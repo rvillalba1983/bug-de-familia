@@ -14,8 +14,13 @@
 >   **Verificación ejecutada:** import sin errores; `tests/art` 51/51
 >   (`report_63`) y `tests/ui` 37/37 (`report_62`), JUnit validado; 76 pruebas
 >   de herramientas OK (1 omitida); `verificar.py` OK; formato 0 errores
->   (78 avisos preexistentes); CI completo en las dos corridas, con
+>   (78 avisos preexistentes); CI completo en las dos corridas del PR, con
 >   `despliegue_cero` en 11m11s y 12m54s; prueba de humo del `.exe` OK.
+>   **Revisión del 30-nov:** el run `Pruebas` de `main` `46077948830` falló
+>   una vez al importar en `simulacion` (`signal 11`, exit 134; mismo patrón
+>   intermitente que el PR #46). El reintento del mismo job (`140784674598`)
+>   pasó en 1m13s y el run quedó en verde; `Exportar` terminó en verde en
+>   `46077948846` y `46078072362`.
 >   **`.exe` regenerado desde la rama** (`build/bug_de_familia.exe`,
 >   109.268.480 bytes; `.pck` 44.167.928 bytes).
 >   **Sin ejecutar:** suite completa, medición en gráfica real (no

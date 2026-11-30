@@ -12,3 +12,7 @@ humo.log
 # Snapshots automaticos de edicion (herramienta de backup local).
 .backups/
 medicion.txt
+# Identificadores internos de Godot 4 (.uid junto a cada script o recurso):
+# se regeneran solos al importar y no aportan nada al repo (decision del
+# director del 30-nov). Los ya trackeados siguen trackeados.
+*.uid

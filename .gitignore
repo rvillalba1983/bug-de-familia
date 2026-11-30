@@ -16,3 +16,12 @@ medicion.txt
 # se regeneran solos al importar y no aportan nada al repo (decision del
 # director del 30-nov). Los ya trackeados siguen trackeados.
 *.uid
+# Basura de los sistemas operativos (Windows y Linux).
+Thumbs.db
+desktop.ini
+.DS_Store
+# Credenciales de exportacion de Godot: nunca al repo.
+export_credentials.cfg
+# Restos de fusiones y parches.
+*.orig
+*.rej

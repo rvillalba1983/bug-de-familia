@@ -14,6 +14,11 @@ window/size/viewport_height=1080
 window/size/mode=2
 window/stretch/mode="canvas_items"
 
+[editor]
+
+; Godot 4.7.2 puede abortar al importar recursos en varios hilos (ADR 0049).
+import/use_multiple_threads=false
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")

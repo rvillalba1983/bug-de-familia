@@ -10,8 +10,14 @@
 >   **Verificación local:** `use_multiple_threads=false` leído por Godot; tres
 >   importaciones completas en frío con `.godot/` borrado, exit 0 y sin
 >   errores (107,4 s, 73,8 s y 74,6 s); `verificar.py` OK; formato 0 errores.
->   **Sin ejecutar:** CI del PR, suite completa y `.exe` (se genera antes de
->   pedir la fusión).
+>   **CI (PR #50):** verde en las dos corridas de `Pruebas`
+>   (`46495038194` y `46495070978`): verificaciones deterministas, core,
+>   combate, simulación, `despliegue_cero` (12m56s) y arranque del binario
+>   Linux, con importación en un solo hilo y sin abortos.
+>   **`.exe`:** generado con el preset «Windows»; prueba de humo OK
+>   (`despliegue_cero`, 36 individuos).
+>   **Pendiente:** aprobación del director y fusión. Al fusionar,
+>   **cambiar de conversación**.
 > - **Estado (27-nov, fase FUSIONADA):** `fase/auditoria-arte-27-11`
 >   **fusionada en `main`** (PR #49, aprobado por el director; CI verde en los
 >   runs `46072900849` y `46072954875`, fusión `fe8cddb`).

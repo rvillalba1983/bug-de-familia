@@ -1,6 +1,23 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (30-nov, fix en REVISION):** rama `fix/import-un-hilo-30-11`.
+>   Godot 4.7.2 abortaba de forma intermitente al importar en paralelo
+>   (`propagate_notification` desde un hilo, `signal 11`; visto en el PR #46 y
+>   en el run `46077948830`). `project.godot` fija ahora
+>   `[editor] import/use_multiple_threads=false` (**ADR 0049**). El ajuste solo
+>   afecta al editor: no cambia el juego exportado.
+>   **Verificación local:** `use_multiple_threads=false` leído por Godot; tres
+>   importaciones completas en frío con `.godot/` borrado, exit 0 y sin
+>   errores (107,4 s, 73,8 s y 74,6 s); `verificar.py` OK; formato 0 errores.
+>   **CI (PR #50):** verde en las dos corridas de `Pruebas`
+>   (`46495038194` y `46495070978`): verificaciones deterministas, core,
+>   combate, simulación, `despliegue_cero` (12m56s) y arranque del binario
+>   Linux, con importación en un solo hilo y sin abortos.
+>   **`.exe`:** generado con el preset «Windows»; prueba de humo OK
+>   (`despliegue_cero`, 36 individuos).
+>   **Pendiente:** aprobación del director y fusión. Al fusionar,
+>   **cambiar de conversación**.
 > - **Estado (27-nov, fase FUSIONADA):** `fase/auditoria-arte-27-11`
 >   **fusionada en `main`** (PR #49, aprobado por el director; CI verde en los
 >   runs `46072900849` y `46072954875`, fusión `fe8cddb`).

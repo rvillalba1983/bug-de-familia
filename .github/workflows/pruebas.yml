@@ -77,6 +77,8 @@ jobs:
       # Godot puede devolver 0 aunque deje scripts sin cargar. Los prefijos
       # ERROR:/SCRIPT ERROR:/Parse Error: son inequivocos: si aparecen, el
       # proyecto esta roto y no se sigue gastando tiempo en la suite.
+      # Importacion en un solo hilo (project.godot): Godot 4.7.2 aborta de
+      # forma intermitente al reimportar en paralelo. Ver ADR 0049.
       - name: Importar proyecto (falla ante errores de script)
         run: |
           set -o pipefail
@@ -197,6 +199,7 @@ jobs:
       - name: Añadir Godot al PATH
         run: echo "/tmp/godot" >> "$GITHUB_PATH"
 
+      # Importacion en un solo hilo (project.godot). Ver ADR 0049.
       - name: Importar proyecto (falla ante errores de script)
         run: |
           set -o pipefail

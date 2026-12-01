@@ -20,9 +20,12 @@
 >   **`.exe`:** regenerado desde `main` con el preset «Windows» y prueba de
 >   humo OK (`despliegue_cero`, 36 individuos).
 >   **Siguiente fase:** empezar una conversación nueva.
-> - **Estado (30-nov, fase EN CURSO):** rama `feature/rediseño-cargas-transiciones`
->   creada desde `main` (6ebb29c). Criterio de aceptación: **prueba de humo
->   OK**. No se medirá en gráfica real (decisión del director).
+> - **Estado (30-nov, fase FUSIONADA):** rama `feature/rediseño-cargas-transiciones`
+>   **fusionada en `main`** (PR #51, aprobado por el director; CI verde en
+>   `46716367689` y `46716238906`; fusión `6265960`). **Cambiar de
+>   conversación.**
+>   Criterio de aceptación: **prueba de humo OK**. No se medirá en gráfica real
+>   (decisión del director).
 >   **Alcance:** rediseño visual de las 24 zonas (bioma/tinte) y cargas y
 >   transiciones entre zonas (animaciones). Ambos temas ya estaban
 >   implementados en `main`:
@@ -41,9 +44,8 @@
 >     el motor arranca, la partida tiene el esquema esperado, protagonista
 >     guardado, zona actual `despliegue_cero` marcada como visitada y
 >     población de 36 individuos (jubilado=18, mohocrata=18).
->   **Pendiente:** commit, push de la rama, PR a `main` (requiere
->   confirmación del director), CI verde, aprobación de fusión y `.exe`
->   regenerado desde `main`.
+>   - CI verde: jobs `Pruebas` (12m7s) y `Exportar` (1m7s) en PR #51.
+>   - `.exe` regenerado desde `main` tras la fusión (preset «Windows»).
 > - **Estado (27-nov, fase FUSIONADA):** `fase/auditoria-arte-27-11`
 >   **fusionada en `main`** (PR #49, aprobado por el director; CI verde en los
 >   runs `46072900849` y `46072954875`, fusión `fe8cddb`).

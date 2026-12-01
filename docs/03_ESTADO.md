@@ -20,6 +20,30 @@
 >   **`.exe`:** regenerado desde `main` con el preset «Windows» y prueba de
 >   humo OK (`despliegue_cero`, 36 individuos).
 >   **Siguiente fase:** empezar una conversación nueva.
+> - **Estado (30-nov, fase EN CURSO):** rama `feature/rediseño-cargas-transiciones`
+>   creada desde `main` (6ebb29c). Criterio de aceptación: **prueba de humo
+>   OK**. No se medirá en gráfica real (decisión del director).
+>   **Alcance:** rediseño visual de las 24 zonas (bioma/tinte) y cargas y
+>   transiciones entre zonas (animaciones). Ambos temas ya estaban
+>   implementados en `main`:
+>   - Bioma/tinte: `FLOOR_ART_BY_ZONE` en `scenes/zones/zone_base.gd`
+>     (24 zonas; `despliegue_cero` se pinta aparte). Ver ADR 0044 / P-62.
+>   - Transiciones: `ZoneManager` con `MIN_TRANSITION = 5.0` s,
+>     `transition_started`/`transition_finished`, y `AiSpectres` (fantasmas
+>     IA) durante la carga; `world.gd` conecta las señales y muestra el
+>     nombre de la zona destino sobre los fantasmas.
+>   **Verificación ejecutada (30-nov):**
+>   - `verificar.py` OK (105 comprobaciones, 314 literales `res://`, 900
+>     conversaciones, 0 errores; 1 aviso de salto de línea en
+>     `opencode.jsonc` corregido).
+>   - `.exe` exportado con el preset «Windows» (`build/bug_de_familia.exe`,
+>     109.268.480 bytes; `.pck` 44.364.088 bytes) y **prueba de humo OK**:
+>     el motor arranca, la partida tiene el esquema esperado, protagonista
+>     guardado, zona actual `despliegue_cero` marcada como visitada y
+>     población de 36 individuos (jubilado=18, mohocrata=18).
+>   **Pendiente:** commit, push de la rama, PR a `main` (requiere
+>   confirmación del director), CI verde, aprobación de fusión y `.exe`
+>   regenerado desde `main`.
 > - **Estado (27-nov, fase FUSIONADA):** `fase/auditoria-arte-27-11`
 >   **fusionada en `main`** (PR #49, aprobado por el director; CI verde en los
 >   runs `46072900849` y `46072954875`, fusión `fe8cddb`).

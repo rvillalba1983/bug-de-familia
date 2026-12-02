@@ -336,6 +336,16 @@
         96,
         96
       ]
+    },
+    {
+      "at": "open_spots",
+      "id_prefix": "observador",
+      "material": "cristal_plasma",
+      "prop": "objetivo",
+      "size": [
+        48,
+        64
+      ]
     }
   ],
   "species": [
@@ -352,6 +362,11 @@
       "id": "archivista_plegado",
       "route": "plegado_route",
       "species": "plegado"
+    },
+    {
+      "id": "observador_eco",
+      "route": "eco_route",
+      "species": "eco"
     }
   ]
 }

@@ -56,6 +56,15 @@
         "ramon"
       ],
       "route": "ramon_route"
+    },
+    {
+      "id": "contestador",
+      "passive": true,
+      "progenitor": "contestador",
+      "roles": [
+        "contestador"
+      ],
+      "route": "ramon_route"
     }
   ],
   "convertibles": [

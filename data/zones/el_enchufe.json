@@ -368,6 +368,14 @@
       "at": "pickup_arm",
       "id": "pickup_arm_1",
       "type": "arm"
+    },
+    {
+      "at": "crate_a",
+      "id": "recinto_antiguo",
+      "label": "ITEM_RECINTO",
+      "reusable": true,
+      "type": "named",
+      "art": "res://art/shared/props/panel.svg"
     }
   ],
   "name": "El Enchufe",
@@ -404,6 +412,16 @@
         56,
         84
       ]
+    },
+    {
+      "at": "panels",
+      "id_prefix": "consola",
+      "material": "gel_memoria",
+      "prop": "consola",
+      "size": [
+        56,
+        84
+      ]
     }
   ],
   "species": [
@@ -418,6 +436,16 @@
     },
     {
       "id": "escrutador",
+      "route": "escrutador_route",
+      "species": "mohocrata"
+    },
+    {
+      "id": "jub_guardi_norte",
+      "route": "operador_route",
+      "species": "jubilado"
+    },
+    {
+      "id": "moho_guardi_sur",
       "route": "escrutador_route",
       "species": "mohocrata"
     }

@@ -28,6 +28,8 @@ var current_zone: ZoneBase = null
 var current_id: String = ""
 var records: Dictionary = {}
 var world_seconds: float = 0.0
+## Cambios permanentes entre zonas (puentes rotos, misiones cerradas, etc.).
+var persistent_changes: Dictionary = {}
 ## Datos globales del protagonista: cuerpo, semilla y muerte. Las zonas no los pisan.
 var profile: Dictionary = {}
 ## Las pruebas lo bajan a 0 para no esperar. En partida vale MIN_TRANSITION.
@@ -209,6 +211,7 @@ func autosave() -> bool:
 	payload["dead"] = bool(profile.get("dead", payload.get("dead", false)))
 	payload["world_zones"] = {"current": current_id, "records": record_dicts()}
 	payload["world_seconds"] = world_seconds
+	payload["persistent_changes"] = persistent_changes
 	return SaveSystem.write(payload)
 
 
@@ -307,6 +310,7 @@ func _capture_current() -> void:
 	record.population = ZoneRecord.counts_from_world(record.world)
 	record.visited = true
 	record.last_seen_day = WorldCalendar.today()
+	record.changes = record.level_state.get("changes", {})
 	profile["body"] = record.level_state.get("body", {})
 	profile["seed"] = int(record.level_state.get("seed", 0))
 	profile["dead"] = bool(record.level_state.get("dead", false))
@@ -336,6 +340,9 @@ func _restore(data: Dictionary) -> void:
 		var record: ZoneRecord = ZoneRecord.from_dict(entry)
 		record.zone_id = migrated
 		records[migrated] = record
+	if persistent_changes and zone_id in persistent_changes:
+		record.changes = persistent_changes[zone_id]
+		persistent_changes[zone_id] = {**persistent_changes.get(zone_id, {}), **record.changes}
 
 
 func _record(zone_id: String) -> ZoneRecord:

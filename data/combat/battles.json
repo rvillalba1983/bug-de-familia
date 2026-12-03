@@ -1,0 +1,122 @@
+{
+  "battles": [
+    {
+      "id": "batalla_frontera_norte",
+      "name": "Batalla de la Frontera Norte",
+      "description": "Jubilados y Mohócratas se enfrentan por el control del paso norte.",
+      "faction_a": "jubilado",
+      "faction_b": "mohocrata",
+      "location": "frontera_norte",
+      "rewards": {
+        "winner": ["material_aleacion", "reputacion_jubilado"],
+        "loser": ["material_restos"]
+      },
+      "min_participants": 3,
+      "max_participants": 8,
+      "wave_config": {
+        "total_waves": 5,
+        "wave_interval": 30.0,
+        "enemy_count_base": 3,
+        "enemy_count_scale": 1.5,
+        "elite_chance": 0.2
+      }
+    },
+    {
+      "id": "batalla_valle_esquinas",
+      "name": "Batalla del Valle de las Esquinas",
+      "description": "Plegados y Grux luchan por el archivo del valle.",
+      "faction_a": "plegado",
+      "faction_b": "grux",
+      "location": "valle",
+      "rewards": {
+        "winner": ["material_fibra", "reputacion_plegado"],
+        "loser": ["material_restos"]
+      },
+      "min_participants": 3,
+      "max_participants": 8,
+      "wave_config": {
+        "total_waves": 5,
+        "wave_interval": 25.0,
+        "enemy_count_base": 4,
+        "enemy_count_scale": 1.3,
+        "elite_chance": 0.25
+      }
+    },
+    {
+      "id": "batalla_instalacion",
+      "name": "Batalla de la Instalación",
+      "description": "Ecos y Manadas se disputan la instalación abandonada.",
+      "faction_a": "eco",
+      "faction_b": "manada",
+      "location": "instalacion",
+      "rewards": {
+        "winner": ["material_cristal", "reputacion_eco"],
+        "loser": ["material_restos"]
+      },
+      "min_participants": 3,
+      "max_participants": 8,
+      "wave_config": {
+        "total_waves": 6,
+        "wave_interval": 20.0,
+        "enemy_count_base": 5,
+        "enemy_count_scale": 1.4,
+        "elite_chance": 0.3
+      }
+    }
+  ],
+  "factions": {
+    "jubilado": {
+      "name": "Jubilados",
+      "rival": "mohocrata",
+      "color": "#a0a8b8"
+    },
+    "mohocrata": {
+      "name": "Mohócratas",
+      "rival": "jubilado",
+      "color": "#8fbf60"
+    },
+    "plegado": {
+      "name": "Plegados",
+      "rival": "grux",
+      "color": "#c8b8e8"
+    },
+    "grux": {
+      "name": "Grux",
+      "rival": "plegado",
+      "color": "#d0a040"
+    },
+    "eco": {
+      "name": "Ecos",
+      "rival": "manada",
+      "color": "#80e0e0"
+    },
+    "manada": {
+      "name": "Manadas",
+      "rival": "eco",
+      "color": "#a0d060"
+    }
+  },
+  "battle_events": [
+    {
+      "id": "emboscada",
+      "name": "Emboscada",
+      "description": "Un grupo rival tiende una emboscada.",
+      "trigger": "random",
+      "effect": "surprise_attack"
+    },
+    {
+      "id": "asalto",
+      "name": "Asalto",
+      "description": "Un grupo rival asalta la zona.",
+      "trigger": "random",
+      "effect": "direct_confrontation"
+    },
+    {
+      "id": "refuerzos",
+      "name": "Refuerzos",
+      "description": "Llegan refuerzos de una facción aliada.",
+      "trigger": "random",
+      "effect": "reinforcements"
+    }
+  ]
+}

@@ -43,9 +43,38 @@ func load_battles() -> void:
 		for event_data in battles_data["battle_events"]:
 			battle_events[event_data["id"]] = event_data
 
+func load_wave_types(battle_data) -> void:
+	var wave_config = battle_data.get("wave_config", {})
+	if wave_config.has("wave_types"):
+		state.wave_types = wave_config["wave_types"]
+	if battle_data.has("loot_tables"):
+		state.loot_tables = battle_data["loot_tables"]
+
 func initialize_reputation() -> void:
 	for faction in ["jubilado", "mohocrata", "plegado", "grux", "eco", "manada"]:
 		faction_reputation[faction] = 0
+
+func get_loot_quality(rand_value: float) -> String:
+	var qualities = ["common", "rare", "epic", "legendary"]
+	var cumulative_weight = 0
+	for quality, data in ["common": 60, "rare": 25, "epic": 12, "legendary": 3]:
+		cumulative_weight += data
+		if rand_value < cumulative_weight:
+			return quality
+	return "common"
+
+func get_loot_drop(quality: String) -> Dictionary:
+	var loot_tables = {"common": {"material_aleacion": 0.4, "material_fibra": 0.35, "material_restos": 0.5},
+		"rare": {"material_aleacion": 0.3, "material_fibra": 0.3, "material_cristal": 0.2, "material_restos": 0.4},
+		"epic": {"material_aleacion": 0.2, "material_fibra": 0.25, "material_cristal": 0.3, "material_restos": 0.3},
+		"legendary": {"material_aleacion": 0.1, "material_fibra": 0.15, "material_cristal": 0.2, "material_restos": 0.15}
+	}
+	var drop = loot_tables[quality]
+	var result = {}
+	for material, drop_rate in drop:
+		if randf() < drop_rate:
+			result[material] = randi_range(1, 3)
+	return result
 
 func get_battle(battle_id: String) -> Dictionary:
 	return battles.get(battle_id, null)
@@ -123,6 +152,8 @@ func start_battle(battle_id: String, participant_ids_a: Array[String], participa
 		"boss_spawned": false,
 		"wave_enemies_spawned": 0,
 		"wave_enemies_max": 0,
+		"wave_types": wave_config.has("wave_types") ? wave_config["wave_types"] : ["normal"],
+		"loot_tables": battle_data.has("loot_tables") ? battle_data["loot_tables"] : {}
 	}
 	
 	active_battles[battle_id] = battle_state
@@ -204,14 +235,35 @@ func spawn_wave_enemies(state: Dictionary) -> void:
 	var base_count = wave_config.get("enemy_count_base", 3)
 	var scale = wave_config.get("enemy_count_scale", 1.0)
 	var elite_chance = wave_config.get("elite_chance", 0.2)
+	var wave_types = state.wave_types
+	
+	# Determine wave type for this wave
+	var wave_type = "normal"
+	if wave_types.size() > 0:
+		wave_type = wave_types[(state.current_wave - 1) % wave_types.size()]
+	
+	# Adjust enemy count based on wave type
+	var type_multiplier = 1.0
+	match wave_type:
+		"horde":
+			type_multiplier = 1.5
+		"ambush":
+			type_multiplier = 0.7
+		"defense":
+			type_multiplier = 1.2
+		"survival":
+			type_multiplier = 1.3
+		"boss_rush":
+			type_multiplier = 0.8
+		_:
+			type_multiplier = 1.0
 	
 	# Difficulty scales with wave number
 	var difficulty_multiplier = state.wave_difficulty_multiplier
-	var enemy_count = int(base_count * pow(scale * difficulty_multiplier, state.current_wave))
+	var enemy_count = int(base_count * pow(scale * difficulty_multiplier * type_multiplier, state.current_wave))
 	
-	# Determine if this wave has a boss (every wave_boss_interval waves)
+	# Determine if this wave has a boss
 	var is_boss_wave = state.current_wave % wave_boss_interval == 0 and not state.boss_spawned
-	var is_elite = randf() < elite_chance * difficulty_multiplier
 	
 	# Cap total enemies to reasonable limit
 	var max_enemies_per_wave = 15
@@ -220,12 +272,10 @@ func spawn_wave_enemies(state: Dictionary) -> void:
 	# Generate enemies for faction A
 	var enemies_this_wave = 0
 	for i in range(final_enemy_count):
-		# Determine if this enemy is elite or a boss
 		var is_elite_enemy = randf() < elite_chance * difficulty_multiplier and not state.boss_spawned
 		var enemy_id
-		if state.boss_spawned and state.boss_battle_id == state.id:
-			# Boss enemy
-			enemy_id = "%s_w%d_boss_%d" % [state.faction_a, state.current_wave, enemies_this_wave]
+		if is_boss_wave and i == 0:
+			enemy_id = "%s_w%d_boss" % [state.faction_a, state.current_wave]
 		elif is_elite_enemy:
 			enemy_id = "%s_w%d_elite_%d" % [state.faction_a, state.current_wave, enemies_this_wave]
 		else:
@@ -236,13 +286,11 @@ func spawn_wave_enemies(state: Dictionary) -> void:
 	
 	# Generate enemies for faction B similarly
 	for i in range(final_enemy_count):
-		# Determine if this enemy is elite or a boss
-		var is_b_boss = state.boss_spawned and state.boss_battle_id == state.id
 		var is_elite_b = randf() < elite_chance * difficulty_multiplier and not state.boss_spawned
 		
 		var enemy_b_id
-		if state.boss_spawned and state.boss_battle_id == state.id:
-			enemy_b_id = "%s_w%d_boss_%d" % [state.faction_b, state.current_wave, enemies_this_wave]
+		if is_boss_wave and i == 0:
+			enemy_b_id = "%s_w%d_boss" % [state.faction_b, state.current_wave]
 		elif is_elite_b:
 			enemy_b_id = "%s_w%d_elite_%d" % [state.faction_b, state.current_wave, enemies_this_wave]
 		else:
@@ -256,7 +304,7 @@ func spawn_wave_enemies(state: Dictionary) -> void:
 	state.wave_timer_max = state.wave_interval * difficulty_multiplier
 	state.wave_timer_countdown = state.wave_interval * difficulty_multiplier
 	state.wave_enemies_spawned = final_enemy_count * 2  # A + B
-	state.wave_boss_spawned = state.boss_spawned
+	state.wave_boss_spawned = is_boss_wave
 	wave_started.emit(state.id, state.current_wave)
 
 func get_wave_enemy_count(state: Dictionary) -> int:

@@ -8,9 +8,11 @@ signal battle_tick(battle_id: String, elapsed: float)
 signal unit_defeated(unit_id: String, faction: String, battle_id: String)
 signal wave_started(battle_id: String, wave_number: int)
 signal wave_completed(battle_id: String, wave_number: int, rewards: Dictionary)
+signal wave_timer_expired(battle_id: String, wave_number: int)
 signal reputation_changed(faction: String, amount: int)
 signal battle_event_triggered(event_id: String, battle_id: String)
 signal loot_dropped(battle_id: String, loot: Dictionary)
+signal boss_spawned(battle_id: String, boss_id: String, wave_number: int)
 
 var battles: Dictionary = {}
 var active_battles: Dictionary = {}  # battle_id -> BattleState
@@ -18,6 +20,11 @@ var faction_reputation: Dictionary = {}  # faction -> reputation points
 var battle_events: Dictionary = {}  # event definitions
 var battle_history: Array = []  # completed battles for stats
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var wave_difficulty_multiplier: float = 1.0
+var wave_timer_countdown: float = 0.0
+var wave_boss_interval: int = 5  # Spawn boss every 5 waves
+var boss_battle_id: String = ""
+var boss_battle_wave: int = 0
 
 func _ready() -> void:
 	load_battles()
@@ -85,6 +92,8 @@ func start_battle(battle_id: String, participant_ids_a: Array[String], participa
 		faction_b = participant_ids_b[0]
 	
 	var wave_config: Dictionary = battle_data.get("wave_config", {})
+	var total_waves: int = wave_config.get("total_waves", 3)
+	var wave_interval: float = wave_config.get("wave_interval", 30.0)
 	
 	var battle_state = {
 		"id": battle_id,
@@ -94,9 +103,10 @@ func start_battle(battle_id: String, participant_ids_a: Array[String], participa
 		"participants_b": participant_ids_b,
 		"state": "setting_up",
 		"current_wave": 0,
-		"total_waves": wave_config.get("total_waves", 3),
-		"wave_interval": wave_config.get("wave_interval", 30.0),
-		"wave_timer": 0.0,
+		"total_waves": total_waves,
+		"wave_interval": wave_interval,
+		"wave_timer": wave_interval,  # Countdown timer starts at wave_interval
+		"wave_timer_max": wave_interval,
 		"wave_enemies_defeated": 0,
 		"turn": 0,
 		"elapsed": 0.0,
@@ -107,7 +117,12 @@ func start_battle(battle_id: String, participant_ids_a: Array[String], participa
 		"max_participants": battle_data.get("max_participants", 8),
 		"events_triggered": [],
 		"wave_config": wave_config,
-		"wave_loot": []
+		"wave_loot": [],
+		"wave_difficulty": 1.0,
+		"wave_timer_countdown": wave_interval,
+		"boss_spawned": false,
+		"wave_enemies_spawned": 0,
+		"wave_enemies_max": 0,
 	}
 	
 	active_battles[battle_id] = battle_state
@@ -124,7 +139,6 @@ func update_battle(delta: float) -> void:
 			# Iniciar primera oleada
 			state.state = "active"
 			state.current_wave = 1
-			state.wave_timer = 0.0
 			spawn_wave_enemies(state)
 			wave_started.emit(battle_id, 1)
 			state.state = "active"
@@ -132,7 +146,9 @@ func update_battle(delta: float) -> void:
 		elif state.state == "active":
 			state.elapsed += delta
 			state.turn = int(state.elapsed)
-			state.wave_timer += delta
+			
+			# Wave timer countdown
+			state.wave_timer_countdown -= delta
 			
 			# Verificar eventos aleatorios (5% de probabilidad por turno)
 			if state.turn > 0 and randf() < 0.05:
@@ -147,18 +163,32 @@ func update_battle(delta: float) -> void:
 			if state.turn > 0 and randf() < 0.1:
 				apply_random_casualty(state)
 			
-			# Verificar si la oleada actual se completó
+			# Verificar si la oleada actual se completó por derrotas
 			if state.current_wave > 0:
-				var wave_config = state.wave_config
-				var total_waves = wave_config.get("total_waves", 3)
-				
-				# Verificar si todos los enemigos de la oleada actual fueron derrotados
 				var enemies_remaining = state.participants_a.size() + state.participants_b.size()
 				if enemies_remaining == 0:
 					complete_wave(battle_id)
 				
-				# Si la oleada actual se completa por tiempo o derrotas, pasar a la siguiente
-				if state.wave_timer >= state.wave_interval or state.wave_enemies_defeated >= get_wave_enemy_count(state):
+			# Verificar si la oleada actual se completó por tiempo
+			if state.wave_timer_countdown <= 0.0 and state.state == "active":
+				# Timer expired - complete wave or spawn boss
+				wave_timer_expired.emit(battle_id, state.current_wave)
+				if state.current_wave % wave_boss_interval == 0 and not state.boss_spawned:
+					spawn_boss(state)
+				else:
+					complete_wave(battle_id)
+			
+			# Verificar si la oleada actual se completó por derrotas (backup)
+			if state.current_wave > 0:
+				var wave_config = state.wave_config
+				var total_waves = wave_config.get("total_waves", 3)
+				
+				var enemies_remaining = state.participants_a.size() + state.participants_b.size()
+				if enemies_remaining == 0:
+					complete_wave(battle_id)
+				
+				# Backup check: si la oleada actual se completa por derrotas, pasar a la siguiente
+				if state.wave_enemies_defeated >= get_wave_enemy_count(state):
 					complete_wave(battle_id)
 			
 			# Verificar victoria/derrota final
@@ -175,28 +205,78 @@ func spawn_wave_enemies(state: Dictionary) -> void:
 	var scale = wave_config.get("enemy_count_scale", 1.0)
 	var elite_chance = wave_config.get("elite_chance", 0.2)
 	
-	var enemy_count = int(base_count * pow(scale, state.current_wave))
+	# Difficulty scales with wave number
+	var difficulty_multiplier = state.wave_difficulty_multiplier
+	var enemy_count = int(base_count * pow(scale * difficulty_multiplier, state.current_wave))
 	
-	# Generar enemigos para facción A
-	for i in range(enemy_count):
-		var enemy_id = "%s_w%d_e%d" % [state.faction_a, state.current_wave, i]
+	# Determine if this wave has a boss (every wave_boss_interval waves)
+	var is_boss_wave = state.current_wave % wave_boss_interval == 0 and not state.boss_spawned
+	var is_elite = randf() < elite_chance * difficulty_multiplier
+	
+	# Cap total enemies to reasonable limit
+	var max_enemies_per_wave = 15
+	var final_enemy_count = min(enemy_count, max_enemies_per_wave)
+	
+	# Generate enemies for faction A
+	var enemies_this_wave = 0
+	for i in range(final_enemy_count):
+		# Determine if this enemy is elite or a boss
+		var is_elite_enemy = randf() < elite_chance * difficulty_multiplier and not state.boss_spawned
+		var enemy_id
+		if state.boss_spawned and state.boss_battle_id == state.id:
+			# Boss enemy
+			enemy_id = "%s_w%d_boss_%d" % [state.faction_a, state.current_wave, enemies_this_wave]
+		elif is_elite_enemy:
+			enemy_id = "%s_w%d_elite_%d" % [state.faction_a, state.current_wave, enemies_this_wave]
+		else:
+			enemy_id = "%s_w%d_e%d" % [state.faction_a, state.current_wave, enemies_this_wave]
+		
 		state.participants_a.append(enemy_id)
+		enemies_this_wave += 1
 	
-	# Generar enemigos para facción B
-	for i in range(enemy_count):
-		var enemy_id = "%s_w%d_e%d" % [state.faction_b, state.current_wave, i]
-		state.participants_b.append(enemy_id)
+	# Generate enemies for faction B similarly
+	for i in range(final_enemy_count):
+		# Determine if this enemy is elite or a boss
+		var is_b_boss = state.boss_spawned and state.boss_battle_id == state.id
+		var is_elite_b = randf() < elite_chance * difficulty_multiplier and not state.boss_spawned
+		
+		var enemy_b_id
+		if state.boss_spawned and state.boss_battle_id == state.id:
+			enemy_b_id = "%s_w%d_boss_%d" % [state.faction_b, state.current_wave, enemies_this_wave]
+		elif is_elite_b:
+			enemy_b_id = "%s_w%d_elite_%d" % [state.faction_b, state.current_wave, enemies_this_wave]
+		else:
+			enemy_b_id = "%s_w%d_e%d" % [state.faction_b, state.current_wave, enemies_this_wave]
+		
+		state.participants_b.append(enemy_b_id)
+		enemies_this_wave += 1
 	
-	# Resetear contadores de oleada
+	# Reset wave counters
 	state.wave_enemies_defeated = 0
-	state.wave_timer = 0.0
+	state.wave_timer_max = state.wave_interval * difficulty_multiplier
+	state.wave_timer_countdown = state.wave_interval * difficulty_multiplier
+	state.wave_enemies_spawned = final_enemy_count * 2  # A + B
+	state.wave_boss_spawned = state.boss_spawned
 	wave_started.emit(state.id, state.current_wave)
 
 func get_wave_enemy_count(state: Dictionary) -> int:
 	var wave_config = state.wave_config
 	var base_count = wave_config.get("enemy_count_base", 3)
 	var scale = wave_config.get("enemy_count_scale", 1.0)
-	return int(base_count * pow(scale, state.current_wave)) * 2  # A + B
+	return int(base_count * pow(scale * state.wave_difficulty_multiplier, state.current_wave)) * 2  # A + B
+
+func spawn_boss(state: Dictionary) -> void:
+	# Spawn a boss enemy on the current wave
+	if state.boss_spawned:
+		return
+	
+	var boss_id = "%s_w%d_boss" % [state.faction_a, state.current_wave]
+	state.participants_a.append(boss_id)
+	state.boss_spawned = true
+	state.boss_battle_id = state.id
+	state.boss_battle_wave = state.current_wave
+	state.wave_boss_spawned = true
+	boss_spawned.emit(state.id, boss_id, state.current_wave)
 
 func complete_wave(battle_id: String) -> void:
 	if not active_battles.has(battle_id):
@@ -212,6 +292,9 @@ func complete_wave(battle_id: String) -> void:
 	wave_completed.emit(battle_id, state.current_wave, wave_loot)
 	loot_dropped.emit(battle_id, wave_loot)
 	
+	# Increment difficulty for next wave
+	state.wave_difficulty_multiplier *= 1.15  # 15% increase per wave
+	
 	# Verificar si hay más oleadas
 	if state.current_wave >= total_waves:
 		# Batalla terminada - determinar ganador por participantes restantes
@@ -226,6 +309,7 @@ func complete_wave(battle_id: String) -> void:
 	else:
 		# Pasar a la siguiente oleada
 		state.current_wave += 1
+		state.boss_spawned = false  # Reset boss spawn flag for next wave
 		spawn_wave_enemies(state)
 
 func generate_wave_loot(state: Dictionary) -> Dictionary:

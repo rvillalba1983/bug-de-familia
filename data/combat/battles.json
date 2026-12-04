@@ -13,6 +13,13 @@
       },
       "min_participants": 3,
       "max_participants": 8,
+      "terrain": {
+        "terrain_type": "open",
+        "terrain_modifiers": {"defense": 0.0, "movement": 1.0},
+        "cover": "none",
+        "hazard": "none"
+      },
+      "formation_types": ["line", "wedge", "circle"],
       "wave_config": {
         "total_waves": 5,
         "wave_interval": 30.0,

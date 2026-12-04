@@ -15,6 +15,8 @@ signal loot_dropped(battle_id: String, loot: Dictionary)
 signal boss_spawned(battle_id: String, boss_id: String, wave_number: int)
 signal boss_phase_changed(battle_id: String, boss_id: String, phase: int)
 signal boss_ability_used(battle_id: String, boss_id: String, ability: String)
+signal terrain_effect_applied(battle_id: String, effect: String, value: float)
+signal formation_changed(battle_id: String, formation: String)
 
 var battles: Dictionary = {}
 var active_battles: Dictionary = {}  # battle_id -> BattleState
@@ -40,6 +42,31 @@ var boss_abilities: Dictionary = {
     "phase_3": ["golpe_mortal", "regeneracion"]
 }
 var boss_phases: Array[Dictionary] = []
+var terrain_types: Dictionary = {
+    "open": {"defense": 0.0, "movement": 1.0, "hazard_damage": 0},
+    "forest": {"defense": 0.15, "movement": 0.8, "hazard_damage": 0},
+    "ruins": {"defense": 0.25, "movement": 0.9, "hazard_damage": 0},
+    "high_ground": {"defense": 0.3, "movement": 0.7, "hazard_damage": 0},
+    "swamp": {"defense": 0.0, "movement": 0.5, "hazard_damage": 2},
+    "volcanic": {"defense": 0.1, "movement": 0.8, "hazard_damage": 5}
+}
+var formation_types: Dictionary = {
+    "line": {"defense": 0.0, "attack": 1.0, "movement": 1.0},
+    "wedge": {"defense": -0.1, "attack": 1.3, "movement": 1.2},
+    "circle": {"defense": 0.2, "attack": 0.8, "movement": 0.9}
+}
+var cover_types: Dictionary = {
+    "none": {"defense": 0.0, "ranged_defense": 0.0},
+    "light": {"defense": 0.1, "ranged_defense": 0.2},
+    "heavy": {"defense": 0.2, "ranged_defense": 0.4},
+    "full": {"defense": 0.3, "ranged_defense": 0.6}
+}
+var hazard_types: Dictionary = {
+    "none": {"damage": 0, "interval": 0},
+    "fire": {"damage": 3, "interval": 5.0},
+    "poison": {"damage": 2, "interval": 4.0},
+    "acid": {"damage": 4, "interval": 6.0}
+}
 
 func _ready() -> void:
 	load_battles()
@@ -138,6 +165,8 @@ func start_battle(battle_id: String, participant_ids_a: Array[String], participa
 	var wave_config: Dictionary = battle_data.get("wave_config", {})
 	var total_waves: int = wave_config.get("total_waves", 3)
 	var wave_interval: float = wave_config.get("wave_interval", 30.0)
+	var terrain: Dictionary = battle_data.get("terrain", {"terrain_type": "open", "terrain_modifiers": {"defense": 0.0, "movement": 1.0}, "cover": "none", "hazard": "none"})
+	var formation_types: Array = battle_data.get("formation_types", ["line", "wedge", "circle"])
 	
 	var battle_state = {
 		"id": battle_id,
@@ -168,7 +197,16 @@ func start_battle(battle_id: String, participant_ids_a: Array[String], participa
 		"wave_enemies_spawned": 0,
 		"wave_enemies_max": 0,
 		"wave_types": wave_config.has("wave_types") ? wave_config["wave_types"] : ["normal"],
-		"loot_tables": battle_data.has("loot_tables") ? battle_data["loot_tables"] : {}
+		"loot_tables": battle_data.has("loot_tables") ? battle_data["loot_tables"] : {},
+		"terrain": terrain,
+		"formation": "line",
+		"formation_types": formation_types,
+		"cover": terrain.get("cover", "none"),
+		"terrain_modifiers": terrain.get("terrain_modifiers", {"defense": 0.0, "movement": 1.0}),
+		"cover_modifiers": cover_types.get(terrain.get("cover", "none"), {"defense": 0.0, "ranged_defense": 0.0}),
+		"hazard": terrain.get("hazard", "none"),
+		"hazard_timer": 0.0,
+		"hazard_interval": hazard_types.get(terrain.get("hazard", "none"), {"interval": 0}).get("interval", 0.0)
 	}
 	
 	active_battles[battle_id] = battle_state

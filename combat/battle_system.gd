@@ -13,6 +13,8 @@ signal reputation_changed(faction: String, amount: int)
 signal battle_event_triggered(event_id: String, battle_id: String)
 signal loot_dropped(battle_id: String, loot: Dictionary)
 signal boss_spawned(battle_id: String, boss_id: String, wave_number: int)
+signal boss_phase_changed(battle_id: String, boss_id: String, phase: int)
+signal boss_ability_used(battle_id: String, boss_id: String, ability: String)
 
 var battles: Dictionary = {}
 var active_battles: Dictionary = {}  # battle_id -> BattleState
@@ -25,6 +27,19 @@ var wave_timer_countdown: float = 0.0
 var wave_boss_interval: int = 5  # Spawn boss every 5 waves
 var boss_battle_id: String = ""
 var boss_battle_wave: int = 0
+var boss_base_hp: int = 100
+var boss_hp_multiplier: float = 1.5
+var boss_weak_points: Dictionary = {
+    "phase_1": ["corazon", "alas"],
+    "phase_2": ["cabeza"],
+    "phase_3": ["corazon", "espalda"]
+}
+var boss_abilities: Dictionary = {
+    "phase_1": ["area_attack", "guardia"],
+    "phase_2": ["furor", "inmunidad_temporal"],
+    "phase_3": ["golpe_mortal", "regeneracion"]
+}
+var boss_phases: Array[Dictionary] = []
 
 func _ready() -> void:
 	load_battles()
@@ -323,6 +338,10 @@ func spawn_boss(state: Dictionary) -> void:
 	state.boss_spawned = true
 	state.boss_battle_id = state.id
 	state.boss_battle_wave = state.current_wave
+	state.boss_phase = 1
+	state.boss_hp = int(boss_base_hp * boss_hp_multiplier)
+	state.boss_weak_points = boss_weak_points["phase_1"]
+	state.boss_ability_cooldown = 0
 	state.wave_boss_spawned = true
 	boss_spawned.emit(state.id, boss_id, state.current_wave)
 
@@ -400,8 +419,24 @@ func apply_random_casualty(state: Dictionary) -> void:
 		var defeated_id = state.participants_a[randi_range(0, state.participants_a.size() - 1)]
 		state.participants_a.erase(defeated_id)
 		unit_defeated.emit(defeated_id, state.faction_a, state.id)
-		if state.state == "active":
-			state.wave_enemies_defeated += 1
+		if state.boss_spawned and state.boss_battle_id == state.id and state.boss_hp > 0:
+			state.boss_hp -= 10  # Damage to boss
+			if state.boss_hp <= 0:
+				# Boss defeated - change phase
+				if state.boss_phase >= 3:
+					# Boss defeated entirely
+					state.participants_a.erase(state.boss_battle_id)
+					state.boss_spawned = false
+					state.boss_battle_id = ""
+					state.boss_hp = 0
+				else:
+					# New phase
+					state.boss_phase += 1
+					state.boss_hp = int(boss_base_hp * boss_hp_multiplier)
+					state.boss_weak_points = boss_weak_points["phase_%d" % state.boss_phase]
+					boss_phase_changed.emit(state.id, state.boss_battle_id, state.boss_phase)
+				if state.state == "active":
+					state.wave_enemies_defeated += 1
 	elif state.participants_b.size() > 0:
 		var defeated_id = state.participants_b[randi_range(0, state.participants_b.size() - 1)]
 		state.participants_b.erase(defeated_id)

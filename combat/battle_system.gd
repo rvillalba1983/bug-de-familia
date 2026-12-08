@@ -22,6 +22,7 @@ signal formation_changed(battle_id: String, formation: String)
 var battles: Dictionary = {}
 var active_battles: Dictionary = {}  # battle_id -> BattleState
 var faction_reputation: Dictionary = {}  # faction -> reputation points
+var applied_tactics: Array = []  # Tácticas AI aplicadas en la batalla actual
 var battle_events: Dictionary = {}  # event definitions
 var battle_history: Array = []  # completed battles for stats
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -516,21 +517,22 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	if tactic == "flanking":
 		# Flanking attack - 30% chance to hit vulnerable target
 		if randf() < 0.30:
-			battle_ai_tactic_used.emit(state.id, faction, tactic)
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, tactic)
 			# Flanking reduces enemy defense by 20% for one turn
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
-				state.participants_b.erase(defeated_id)
-				unit_defeated.emit(defeated_id, state.faction_b, state.id)
+				state.participants_b.erase(target_id)
+				unit_defeated.emit(target_id, state.faction_b, state.id)
 				if state.state == "active":
 					state.wave_enemies_defeated += 1
-				battle_ai_tactic_used.emit(state.id, state.faction_a, "flanking")
 
 	elif tactic == "tactical_retreat":
 		# Tactical retreat - retreat wounded units to heal
 		if randf() < 0.35:
-			battle_ai_tactic_used.emit(state.id, faction, tactic)
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, tactic)
 			# Retreat 1 unit from battle
 			if state.participants_b.size() > 0:
 				retreat_idx = randi_range(0, state.participants_b.size() - 1)
@@ -543,7 +545,8 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	elif tactic == "skill_use":
 		# Use special ability - chance to deal extra damage
 		if randf() < 0.40:
-			battle_ai_tactic_used.emit(state.id, faction, tactic)
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, tactic)
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
@@ -555,7 +558,8 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	elif tactic == "coordinated_attack":
 		# Coordinate attack on weakest target
 		if randf() < 0.45:
-			battle_ai_tactic_used.emit(state.id, faction, tactic)
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, tactic)
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
@@ -567,14 +571,16 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	elif tactic == "defensive_stance":
 		# Defensive stance - reduce damage taken
 		if randf() < 0.5:
-			battle_ai_tactic_used.emit(state.id, faction, "defensive_stance")
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, "defensive_stance")
 			if state.state == "active":
 				state.wave_enemies_defeated += 1
 
 	elif tactic == "ranged_bombardment":
 		# Ranged bombardment - attack from distance
 		if randf() < 0.3:
-			battle_ai_tactic_used.emit(state.id, faction, "ranged_bombardment")
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, "ranged_bombardment")
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
@@ -586,7 +592,8 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	elif tactic == "ambush":
 		# Surprise attack with surprise bonus
 		if randf() < 0.25:
-			battle_ai_tactic_used.emit(state.id, faction, "ambush")
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, "ambush")
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
@@ -598,14 +605,16 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	elif tactic == "shield_wall":
 		# Shield wall - increase defense
 		if randf() < 0.35:
-			battle_ai_tactic_used.emit(state.id, faction, "shield_wall")
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, "shield_wall")
 			if state.state == "active":
 				state.wave_enemies_defeated += 1
 
 	elif tactic == "hit_and_run":
 		# Hit and run - quick attack then retreat
 		if randf() < 0.3:
-			battle_ai_tactic_used.emit(state.id, faction, "hit_and_run")
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, "hit_and_run")
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
@@ -617,7 +626,8 @@ func apply_ai_tactic(state: Dictionary, faction: String, tactic: String) -> void
 	elif tactic == "focus_fire":
 		# Focus fire - concentrate fire on single target
 		if randf() < 0.45:
-			battle_ai_tactic_used.emit(state.id, faction, "focus_fire")
+			applied_tactics.append(tactic)
+			ai_tactic_used.emit(state.id, faction, "focus_fire")
 			if state.participants_b.size() > 0:
 				target_index = randi_range(0, state.participants_b.size() - 1)
 				target_id = state.participants_b[target_index]
@@ -671,11 +681,6 @@ func choose_ai_tactic(state: Dictionary, faction: String) -> String:
 			]
 		elif state.participants_b.size() > state.participants_a.size():
 			# We have fewer units - use defensive tactics
-			tactic_chances = {
-				"tactic": "tactical_retreat", "chance": 0.50},
-				{"tactic": "shield_wall", "chance": 0.55},
-				{"tactic": "skill_use", "chance": 0.65}
-			]
 			tactic_options = [
 				{"tactic": "tactical_retreat", "chance": 0.50},
 				{"tactic": "shield_wall", "chance": 0.55},
@@ -705,48 +710,6 @@ func execute_ai_tactics() -> void:
 	for zone_id, state in active_battles.items():
 		if state.state == "active":
 			apply_ai_tactics(state)
-
-	if not active_battles.has(battle_id):
-		return
-	
-	var state = active_battles[battle_id]
-	state.state = "ended"
-	state.winner = winner
-	
-	# Consolidar todo el botín de las oleadas
-	var total_loot = {
-		"materials": [],
-		"reputation": {},
-		"special": []
-	}
-	
-	for wave_loot in state.wave_loot:
-		total_loot.materials.append_array(wave_loot.materials)
-		for faction, rep in wave_loot.reputation:
-			total_loot.reputation[faction] = total_loot.reputation.get(faction, 0) + rep
-		total_loot.special.append_array(wave_loot.special)
-	
-	# Añadir recompensas finales de la batalla
-	var battle_data = battles.get(battle_id, {})
-	var rewards = battle_data.get("rewards", {})
-	if rewards.has("winner"):
-		total_loot.reputation[winner == "faction_a" ? state.faction_a : state.faction_b] = \
-			total_loot.reputation.get(winner == "faction_a" ? state.faction_a : state.faction_b, 0) + 5
-	if rewards.has("loser"):
-		total_loot.reputation[winner == "faction_a" ? state.faction_b : state.faction_a] = \
-			total_loot.reputation.get(winner == "faction_a" ? state.faction_b : state.faction_a, 0) - 2
-	
-	# Aplicar reputación
-	for faction, amount in total_loot.reputation:
-		change_reputation(faction, amount)
-	
-	battle_ended.emit(battle_id, winner, {
-		"loot": total_loot,
-		"final_rewards": rewards
-	})
-	
-	battle_history.append(state)
-	active_battles.erase(battle_id)
 
 func end_battle(battle_id: String, winner: String) -> void:
 	if active_battles.has(battle_id):

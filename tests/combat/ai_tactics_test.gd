@@ -38,7 +38,7 @@ func make_test_state() -> Dictionary:
 	return state
 
 func test_ai_tactic_used_signal_exists() -> void:
-	assert_bool(typeof(battle_system).has_signal("ai_tactic_used")).is_true()
+	assert_bool(battle_system.has_signal("ai_tactic_used")).is_true()
 
 func test_choose_ai_tactic_returns_valid_tactic() -> void:
 	var state: Dictionary = make_test_state()
@@ -78,7 +78,7 @@ func test_apply_ai_tacts_valid_tactic_does_not_crash() -> void:
 	battle_system.apply_ai_tactic(state, "mohocrata", "tactical_retreat")
 	battle_system.apply_ai_tactic(state, "mohocrata", "skill_use")
 	assert_int(state["participants_a"].size()).is_equal(3)
-	assert_int(state["participants_b"].size()).is_greater_or_equal(0)
+	assert_bool(state["participants_b"].size() >= 0).is_true()
 
 func test_apply_ai_tactics_skips_non_active_state() -> void:
 	var state: Dictionary = make_test_state()
@@ -92,4 +92,4 @@ func test_execute_ai_tactics_runs_without_errors() -> void:
 	var battle: Dictionary = battle_system.active_battles[id]
 	battle["state"] = "active"
 	battle_system.execute_ai_tactics()
-	assert_true(true)
+	assert_bool(battle_system.active_battles.has(id)).is_true()

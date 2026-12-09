@@ -48,15 +48,15 @@ func test_set_formation_mode() -> void:
 	tactical_view.set_formation_mode("circle")
 	assert_str(tactical_view.formation_mode).is_equal("circle")
 	tactical_view.set_formation_mode("invalid")  # Should not change
-	assert_str(tactical_view.formation_mode).is_equal("wedge")  # Should remain wedge
+	assert_str(tactical_view.formation_mode).is_equal("circle")  # Should remain circle (ultimo valido)
 
 func test_show_health_bars() -> void:
-	assert_bool(tactical_view.show_health_bars).is_true
+	assert_bool(tactical_view.show_health_bars).is_true()
 	tactical_view.show_health_bars = false
 	assert_bool(tactical_view.show_health_bars).is_false
 
 func test_show_turn_indicator() -> void:
-	assert_bool(tactical_view.show_turn_indicator).is_true
+	assert_bool(tactical_view.show_turn_indicator).is_true()
 	tactical_view.show_turn_indicator = false
 	assert_bool(tactical_view.show_turn_indicator).is_false
 

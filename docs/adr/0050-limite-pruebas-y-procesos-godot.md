@@ -1,7 +1,7 @@
 # ADR 0050: límite de 10 GB a los ficheros de pruebas y muerte de Godot a las 2 h (9-dic)
 
-Estado: decisiones del director del 9-dic-2026, implementadas en la rama
-`feature/integracion-batallas-misiones` y todavía **sin fusionar**.
+Estado: decisiones del director del 9-dic-2026, **fusionadas en `main`
+el 10-dic-2026 por el PR #53** (merge `9f0c22f`, CI en verde).
 Sin servicios externos y sin cambiar la versión del motor.
 
 ## Contexto

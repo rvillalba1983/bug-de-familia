@@ -520,11 +520,14 @@ func least_friendly_species() -> String:
 
 
 func id_of_guard(enemy: Guard) -> String:
-	return str(_enemy_ids.get(enemy, ""))
+	var propia: String = str(_enemy_ids.get(enemy, ""))
+	if not propia.is_empty():
+		return propia
+	return super.id_of_guard(enemy)
 
 
 func _id_of(enemy: Guard) -> String:
-	return str(_enemy_ids.get(enemy, ""))
+	return id_of_guard(enemy)
 
 
 func _on_enemy_fell(enemy: Guard) -> void:
@@ -533,9 +536,9 @@ func _on_enemy_fell(enemy: Guard) -> void:
 		challenges.on_ramon_fell()
 
 
-## Don Ramón, como progenitor, se queda visible e inerte (ADR 0043).
+## Don Ramón y El Contestador, como progenitores, se quedan visibles e inertes (ADR 0043).
 func _should_keep_corpse(enemy: Guard) -> bool:
-	return enemy == ramon
+	return enemy == ramon or id_of_guard(enemy) == ID_CONTESTADOR
 
 
 func should_keep_fallen_entity(id: String) -> bool:

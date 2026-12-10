@@ -3,7 +3,9 @@
 
   python tools/verificar.py
 
-Antes de nada borra los .log de reports/ con mas de 8 h (limpiar_logs.py).
+Antes de nada borra los .log de reports/ con mas de 8 h (limpiar_logs.py)
+y aplica el limite de 10 GB a los ficheros de pruebas (limpiar_pruebas.py:
+reports/, salidas de la shell de OpenCode y logs de Godot del juego).
 Despues ejecuta, con el mismo interprete, validar_datos.py, validar_rutas.py,
 validar_conversaciones.py, formatear.py --comprobar, cambiar_modelo.py
 --validar y las pruebas de las propias herramientas; y si existe medicion.txt
@@ -27,6 +29,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 PASOS = [
 	("Limpieza de logs antiguos", ["tools/limpiar_logs.py"]),
+	("Limite de 10 GB de pruebas", ["tools/limpiar_pruebas.py"]),
 	("Datos", ["tools/validar_datos.py"]),
 	("Rutas res:// literales", ["tools/validar_rutas.py"]),
 	("Conversaciones P-42", ["tools/validar_conversaciones.py"]),

@@ -93,6 +93,8 @@ static func texture(name_or_path: String) -> Texture2D:
 	var path: String = name_or_path
 	if not path.begins_with("res://"):
 		path = "%s%s.svg" % [FOLDER, name_or_path]
+	if not ResourceLoader.exists(path):
+		path = FOLDER + "objeto_perdido.svg"
 	if not _cache.has(path):
 		_cache[path] = load(path)
 	return _cache[path]

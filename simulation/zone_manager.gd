@@ -340,9 +340,12 @@ func _restore(data: Dictionary) -> void:
 		var record: ZoneRecord = ZoneRecord.from_dict(entry)
 		record.zone_id = migrated
 		records[migrated] = record
-	if persistent_changes and zone_id in persistent_changes:
-		record.changes = persistent_changes[zone_id]
-		persistent_changes[zone_id] = {**persistent_changes.get(zone_id, {}), **record.changes}
+		if persistent_changes and migrated in persistent_changes:
+			record.changes = persistent_changes[migrated]
+			var merged_changes: Dictionary = persistent_changes[migrated].duplicate()
+			for clave in record.changes.keys():
+				merged_changes[clave] = record.changes[clave]
+			persistent_changes[migrated] = merged_changes
 
 
 func _record(zone_id: String) -> ZoneRecord:

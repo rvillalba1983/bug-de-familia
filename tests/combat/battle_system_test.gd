@@ -55,8 +55,8 @@ func test_get_battle_returns_data() -> void:
 
 func test_battle_rewards_are_defined() -> void:
 	var battle: Dictionary = battle_system.get_battle("batalla_frontera_norte")
-	assert_dict(battle["rewards"]).has_key("winner")
-	assert_dict(battle["rewards"]).has_key("loser")
+	assert_dict(battle["rewards"]).contains_keys(["winner"])
+	assert_dict(battle["rewards"]).contains_keys(["loser"])
 
 func test_invalid_battle_returns_empty() -> void:
 	assert_str(battle_system.start_battle("no_existe", [], [])).is_equal("")

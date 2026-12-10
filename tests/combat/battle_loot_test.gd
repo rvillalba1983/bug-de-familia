@@ -3,9 +3,14 @@ extends GdUnitTestSuite
 
 var BattleSystemClass = load("res://combat/battle_system.gd")
 var battle_system: BattleSystem = null
+var _loot_received: Array = []
+
+func _on_loot_dropped(battle_id: String, loot: Dictionary) -> void:
+	_loot_received.append({"battle_id": battle_id, "loot": loot})
 
 func before_test() -> void:
 	TestSupport.reset_session()
+	_loot_received.clear()
 	battle_system = BattleSystemClass.new()
 	battle_system.load_battles()
 	battle_system.initialize_reputation()
@@ -17,11 +22,7 @@ func after_test() -> void:
 		battle_system.queue_free()
 
 func test_loot_dropped_signal() -> void:
-	var loot_received = []
-	battle_system.loot_dropped.connect(
-		battle_id: String, loot: Dictionary -> void:
-		loot_received.append({"battle_id": battle_id, "loot": loot})
-	)
+	battle_system.loot_dropped.connect(_on_loot_dropped)
 	
 	var id: String = battle_system.start_battle("batalla_frontera_norte", ["j1", "j2"], ["m1", "m2"])
 	battle_system.active_battles[id]["state"] = "active"
@@ -41,8 +42,8 @@ func test_loot_contains_materials() -> void:
 	# El sistema de botín debe incluir materiales
 	# Verificamos que la configuración de rewards existe
 	var battle_data = battle_system.get_battle(id)
-	assert_dict(battle_data["rewards"]).has_key("winner")
-	assert_dict(battle_data["rewards"]).has_key("loser")
+	assert_dict(battle_data["rewards"]).contains_keys(["winner"])
+	assert_dict(battle_data["rewards"]).contains_keys(["loser"])
 
 func test_rewards_applied_on_victory() -> void:
 	var initial_rep_j = battle_system.get_reputation("jubilado")
@@ -53,8 +54,8 @@ func test_rewards_applied_on_victory() -> void:
 	battle_system.end_battle(id, "faction_a")  # Jubilados ganan
 	
 	# La reputación de jubilados debe aumentar
-	assert_int(battle_system.get_reputation("jubilado")).is_equal(3)  # winner reward
-	assert_int(battle_system.get_reputation("mohocrata")).is_equal(-2)  # loser reward
+	assert_int(battle_system.get_reputation("jubilado")).is_equal(5)  # winner reward: +5
+	assert_int(battle_system.get_reputation("mohocrata")).is_equal(0)  # loser reward: -2 con suelo en 0
 
 func test_rewards_applied_on_defeat() -> void:
 	var id: String = battle_system.start_battle("batalla_valle_esquinas", ["p1", "p2"], ["g1", "g2"])
@@ -62,8 +63,8 @@ func test_rewards_applied_on_defeat() -> void:
 	battle_system.end_battle(id, "faction_b")  # Grux ganan
 	
 	# Plegados pierden reputación
-	assert_int(battle_system.get_reputation("plegado")).is_equal(-2)  # loser
-	assert_int(battle_system.get_reputation("grux")).is_equal(3)  # winner
+	assert_int(battle_system.get_reputation("plegado")).is_equal(0)  # loser: -2 con suelo en 0
+	assert_int(battle_system.get_reputation("grux")).is_equal(5)  # winner: +5
 
 func test_multiple_loot_drops_accumulate() -> void:
 	var id: String = battle_system.start_battle("batalla_frontera_norte", ["j1", "j2"], ["m1", "m2"])

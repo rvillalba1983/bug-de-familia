@@ -3,17 +3,25 @@ extends RefCounted
 ## Misiones emergentes: nacen de sucesos, sin lista ni marcadores (P-11).
 
 const PATH: String = "res://data/world/missions.json"
+const BATTLES_PATH: String = "res://data/combat/battles.json"
 const MAX_ACTIVE: int = 2
 const REACH_RANGE: float = 140.0
 const ITEM_OFFSET: Vector2 = Vector2(90.0, 40.0)
 
 var templates: Dictionary = {}
+var battle_catalog: Dictionary = {}
+## Sistema de batallas inyectado por la escena (LiveWorld). Nulo en pruebas puras.
+var battles: BattleSystem = null
 var missions: Array = []
 var next_id: int = 1
 
 
 func _init() -> void:
 	templates = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var battles_data: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(BATTLES_PATH)) as Dictionary
+	for entry: Dictionary in battles_data.get("battles", []):
+		battle_catalog[str(entry["id"])] = entry
 
 
 func open_missions() -> Array:
@@ -36,6 +44,8 @@ func on_event(sim: WorldSim, record: Dictionary) -> void:
 		"a": record["a"], "b": record["b"], "thing": record["x"], "where": record["where"],
 	}
 	if template == "recado" and not _is_alive(sim, mission["target"]):
+		return
+	if template == "batalla" and not _battle_link(sim, mission):
 		return
 	next_id += 1
 	missions.append(mission)
@@ -65,6 +75,9 @@ func options_for(npc: NpcState) -> Array:
 			result.append([info["ask"], int(mission["id"]), "contar"])
 		elif mission["teller"] == npc.id and mission["stage"] == "recogido":
 			result.append([info["deliver"], int(mission["id"]), "entregar"])
+		elif mission["teller"] == npc.id and mission["stage"] == "contada" \
+				and mission["template"] == "batalla":
+			result.append([info["fight"], int(mission["id"]), "luchar"])
 		elif mission["target"] == npc.id and mission["stage"] == "contada":
 			if mission["template"] == "recado":
 				result.append([_fill(info["peace"], mission), int(mission["id"]), "paz"])
@@ -92,6 +105,85 @@ func perform(sim: WorldSim, id: int, action: String) -> String:
 			_relate(sim, mission, -20.0)
 			_finish(sim, mission, "bronca")
 			return _fill(info["war_done"], mission)
+		"luchar":
+			return _start_battle(sim, mission, info)
+	return ""
+
+
+## Enlaza la misión con su batalla: solo si el narrador es de una facción en liza.
+func _battle_link(sim: WorldSim, mission: Dictionary) -> bool:
+	var info: Dictionary = templates[mission["template"]]
+	var battle_id: String = str(info.get("battle_id", ""))
+	if not battle_catalog.has(battle_id):
+		return false
+	var battle_data: Dictionary = battle_catalog[battle_id]
+	var teller: NpcState = sim.npcs[mission["teller"]]
+	if teller.species != str(battle_data.get("faction_a", "")) \
+			and teller.species != str(battle_data.get("faction_b", "")):
+		return false
+	mission["battle_id"] = battle_id
+	mission["supported_faction"] = teller.species
+	return true
+
+
+## Lanza la batalla de la misión con los vivos de cada facción, en orden de npc_ids.
+func _start_battle(sim: WorldSim, mission: Dictionary, info: Dictionary) -> String:
+	if mission["stage"] != "contada":
+		return ""
+	if battles == null:
+		push_error("MissionSystem: la misión %d pide luchar sin BattleSystem"
+			% int(mission["id"]))
+		return ""
+	var battle_id: String = str(mission.get("battle_id", ""))
+	if not battle_catalog.has(battle_id):
+		push_error("MissionSystem: batalla desconocida «%s» en la misión %d"
+			% [battle_id, int(mission["id"])])
+		return ""
+	var battle_data: Dictionary = battle_catalog[battle_id]
+	var ids_a: Array[String] = _alive_ids(sim, str(battle_data.get("faction_a", "")))
+	var ids_b: Array[String] = _alive_ids(sim, str(battle_data.get("faction_b", "")))
+	if ids_a.is_empty() or ids_b.is_empty():
+		push_error("MissionSystem: sin gente viva para la batalla «%s»" % battle_id)
+		return ""
+	if battles.start_battle(battle_id, ids_a, ids_b).is_empty():
+		return ""
+	mission["stage"] = "en_batalla"
+	return _fill(str(info.get("fighting", info.get("told", ""))), mission)
+
+
+func _alive_ids(sim: WorldSim, species: String) -> Array[String]:
+	var result: Array[String] = []
+	for npc: NpcState in sim.alive_of(species):
+		result.append(npc.id)
+	return result
+
+
+## Cierra la misión de batalla al terminar su batalla. Devuelve el texto o "" si no había misión.
+func on_battle_ended(sim: WorldSim, battle_id: String, winner: String,
+		_rewards: Dictionary) -> String:
+	for mission: Dictionary in open_missions():
+		if mission["template"] != "batalla" or mission["stage"] != "en_batalla":
+			continue
+		if str(mission.get("battle_id", "")) != battle_id:
+			continue
+		if not battle_catalog.has(battle_id):
+			return ""
+		var battle_data: Dictionary = battle_catalog[battle_id]
+		var winner_faction: String = ""
+		if winner == "faction_a":
+			winner_faction = str(battle_data.get("faction_a", ""))
+		elif winner == "faction_b":
+			winner_faction = str(battle_data.get("faction_b", ""))
+		if winner_faction.is_empty():
+			return ""
+		var info: Dictionary = templates[mission["template"]]
+		var supported: String = str(mission.get("supported_faction", ""))
+		if winner_faction == supported:
+			_finish(sim, mission, "victoria_batalla")
+			sim.change_standing(supported, 3.0)
+			return _fill(str(info.get("battle_won", info.get("done", ""))), mission)
+		_finish(sim, mission, "derrota_batalla")
+		return _fill(str(info.get("battle_lost", info.get("done", ""))), mission)
 	return ""
 
 

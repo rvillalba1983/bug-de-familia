@@ -22,6 +22,8 @@ var provocations: int = 0
 var level: ZoneBase
 var sim: WorldSim = WorldSim.new()
 var dialogue: LiveDialogue
+## Batallas entre facciones (Fase G): nodo hijo que se tickea con el mundo.
+var battles: BattleSystem = null
 var citizens: Dictionary = {}
 var started: bool = false
 ## El golpe que cae ahora viene de una batalla, no del jugador.
@@ -39,6 +41,11 @@ func _ready() -> void:
 	dialogue = LiveDialogue.new()
 	dialogue.world = self
 	add_child(dialogue)
+	battles = BattleSystem.new()
+	battles.name = "BattleSystem"
+	add_child(battles)
+	sim.missions.battles = battles
+	battles.battle_ended.connect(_on_battle_ended)
 
 
 func start(data: Dictionary) -> void:
@@ -76,6 +83,8 @@ func _physics_process(delta: float) -> void:
 	if not started or get_tree().paused:
 		return
 	sim.tick(delta)
+	if battles != null:
+		battles.update_battle(delta)
 	_direct_time -= delta
 	if _direct_time <= 0.0:
 		_direct_time = DIRECT_INTERVAL
@@ -423,6 +432,12 @@ func provoke_battle(text: String) -> void:
 	say_from(speaker, text)
 	if level.battles != null:
 		level.battles.begin()
+
+
+func _on_battle_ended(battle_id: String, winner: String, rewards: Dictionary) -> void:
+	var text: String = sim.missions.on_battle_ended(sim, battle_id, winner, rewards)
+	if not text.is_empty() and level != null and level.ai != null:
+		level.ai.say_custom(text)
 
 
 func _on_mission_changed(mission: Dictionary) -> void:

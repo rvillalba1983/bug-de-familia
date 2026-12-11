@@ -1,8 +1,9 @@
 # ADR 0051: integración batallas ↔ misiones (Fase G)
 
 Estado: decisión del director (alcance B/A: cableado completo en escena,
-recompensa solo de standing) del 11-dic-2026. Rama
-`fase/integracion-batallas-misiones`, pendiente de fusión.
+recompensa solo de standing) del 11-dic-2026, **fusionada en `main` el
+11-dic-2026 por el PR #54** (merge `199f8ca`, CI en verde en los 6 jobs de
+las corridas `48870177297` y `48870207657`).
 
 ## Contexto
 

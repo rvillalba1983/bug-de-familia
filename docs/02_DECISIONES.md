@@ -4,6 +4,12 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Integración batallas ↔ misiones (11-dic, ADR 0051)
+- **Decidido por el director (alcance B/A):** cableado completo en escena y recompensa solo de standing. La plantilla de misión `batalla` (desde el suceso `bronca_fronteriza`) lanza `BattleSystem.start_battle` tras contar el suceso y se cierra según `battle_ended`: victoria de la facción apoyada → `change_standing(+3)`; derrota → sin premio. Ver `adr/0051-integracion-batallas-misiones.md` (fusionado en el PR #54, merge `199f8ca`).
+- El botín de las batallas **no** entra en el inventario del jugador: sus ids (`material_*`) no existen en el catálogo de conversión. Las equivalencias quedan como decisión pendiente (P-65 en `01_CONFLICTOS_Y_PENDIENTES.md`).
+- Cada zona tiene su propio `BattleSystem` (hijo de `LiveWorld`): cambiar de zona a mitad de batalla deja la misión `en_batalla` hasta su plazo. Un sistema único entre zonas es decisión pendiente (P-64).
+- **Procedimiento (13-dic):** el director decidió continuar en la misma conversación tras fusionar la Fase G, en lugar de cambiar de conversación. La regla general («una fase por conversación», ver «Fusiones» y «Autonomía de Claude») sigue vigente salvo decisión expresa en contra.
+
 ## Producto
 | Tema | Decisión | Fecha |
 |---|---|---|

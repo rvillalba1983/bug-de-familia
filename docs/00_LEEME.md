@@ -67,12 +67,12 @@ Comprobaciones deterministas, de más baratas a más caras (todas locales, sin s
 
 | Comando | Qué comprueba |
 |---|---|
-| `python tools/verificar.py` | Punto de entrada único: limpieza de `reports/*.log` con más de 8 h + datos + normas de formato + medición si existe `medicion.txt` |
+| `python tools/verificar.py` | Punto de entrada único: limpieza de logs de pruebas (más de 8 h y tope de 10 GB) + datos + rutas `res://` + conversaciones + normas de formato + modelos + pruebas de las herramientas + medición si existe `medicion.txt` |
 | `python tools/validar_datos.py` | Comprobaciones de `data/` (incluidos los diálogos y las vistas de arte de los 15 progenitores); `--actualizar` y `--estricto` |
 | `python tools/formatear.py --comprobar` | UTF-8 sin BOM, LF y línea final de `docs/35_normas_codigo.md` |
 | `python tools/comparar_medicion.py medicion.txt` | Regresiones de rendimiento contra `tools/medir_windows/referencia.txt` |
 
-El comando `/verificar` de OpenCode lanza el primero. Los dos workflows de GitHub Actions (`.github/workflows/`) ejecutan las pruebas y exportan el `.exe`. Decisión completa: `adr/0019-herramientas-ci-y-mcp.md`.
+El comando `/verificar` de OpenCode lanza el primero. Los workflows de GitHub Actions (`.github/workflows/`) ejecutan `verificar.py` y las pruebas GdUnit en 6 jobs (verificaciones deterministas, core, combate, simulación, despliegue_cero y arranque del binario exportado) y exportan el `.exe` de Windows. Decisión completa: `adr/0019-herramientas-ci-y-mcp.md`. Estado y pasos próximos: `03_ESTADO.md`.
 
 ## Referencias visuales
 `referencias/hoja_diseno_protagonista.png`.

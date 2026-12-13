@@ -35,3 +35,22 @@ El plan anterior ponía el combate antes que la investigación y construía el e
 
 ## Gestión de cambios
 Toda decisión técnica relevante se documenta como ADR. Si obliga a cambiar la experiencia aprobada, se detiene y se pide autorización.
+
+## Después de la Fase G (pasos próximos, 13-dic-2026)
+
+Las fases 0 a 9, la post-beta y la Fase G (integración batallas ↔ misiones,
+PR #54) están fusionadas en `main`; las 54 PRs están cerradas y ninguna está
+abierta. Orden propuesto (el detalle vive en `03_ESTADO.md`, sección
+«Pasos próximos», y los pendientes nuevos en `01_CONFLICTOS_Y_PENDIENTES.md`
+como P-63 a P-65):
+
+1. Validación manual en partida del flujo de la misión de batalla y de la
+   IA táctica nueva; medición en gráfica real con `MEDIR.bat` (director).
+2. Decisión P-64: `BattleSystem` único entre zonas o uno por zona.
+3. Decisión P-65: equivalencias del botín de batalla hacia el catálogo de
+   conversión.
+4. Extender la plantilla `batalla` a `batalla_valle_esquinas` y
+   `batalla_instalacion`, si el director lo aprueba.
+5. Cerrar las validaciones manuales acumuladas (P-29, P-42, P-51, P-53,
+   P-58, P-59, P-60, P-62) jugando en partida.
+6. Limpieza de ramas ya fusionadas (las remotas las borra el director).

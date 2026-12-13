@@ -1,6 +1,19 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (13-dic, documentación actualizada; se sigue en esta misma
+>   conversación):** el director decidió el 13-dic-2026 **no cambiar de
+>   conversación** tras la Fase G (la regla general de una fase por
+>   conversación sigue vigente salvo decisión expresa; ver `02_DECISIONES.md`).
+>   Auditoría de PRs del 13-dic: **las 54 PRs están fusionadas** (`MERGED`),
+>   **ninguna abierta**; la última es el PR #54 (Fase G, merge `199f8ca`) y
+>   `main` va por `daf4373`. Quedan muchas ramas remotas de fases ya
+>   fusionadas: las borra el director (regla del proyecto). Esta actualización
+>   documental (13-dic) pone al día `03_ESTADO.md`, `02_DECISIONES.md`,
+>   `01_CONFLICTOS_Y_PENDIENTES.md`, `40_plan_desarrollo.md`,
+>   `30_arquitectura.md` y `00_LEEME.md`, y deja los **pasos próximos** en la
+>   sección «Pasos próximos» de este documento. Pendiente de validación
+>   manual: el flujo de la misión de batalla en partida (ver Fase G).
 > - **Estado (11-dic, Fase G FUSIONADA):** rama
 >   `fase/integracion-batallas-misiones` **fusionada en `main`** (PR #54,
 >   merge `199f8ca`; CI verde en los 6 jobs de las corridas `48870177297` y
@@ -403,6 +416,38 @@ Se actualiza cada vez que una fase se fusiona en `main`.
 erificar.py OK. .exe regenerado. Pendiente validación manual en partida. |
 | Cierre de consistencia del mundo completo (24-nov) | **Fusionada en `main` el 24-nov** (PR #44, merge `a1e41ce`, aprobado por el director; CI 6/6). Hecho: cierre documental de P-58 (ADR 0041), P-26 y P-32 en conversación y 23 zonas con un único `AiSpectres`, y pruebas de integridad del arte. ADR 0042 (rotación de `documentacion`) y 0043 / P-61 (progenitores visibles tras morir; implementación en la fase de zonas). **539/539 pruebas** (79 suites, JUnit validado), `verificar.py` OK y `.exe` (109 MB, `.pck` 34,9 MB) con humo OK. Pendiente: medición en gráfica real y validación manual. |
 | Zonas: interacción y actividades (26-nov) | **Fusionada en `main` el 26-nov** (PR #45, merge `d3a1b3e`, aprobado por el director; CI 6/6). Hecho: P-61/ADR 0043 (progenitores caídos visibles e inertes), actores guionados hablables en las 24 zonas con `LiveDialogue.open_external()`, ítems `named` con arte que no abren la puerta del sandbox, y tablón de avisos y banco de descanso en `despliegue_cero` con arte existente. Pruebas ejecutadas en paquetes pequeños y JUnit validado; `verificar.py` OK. `.exe` regenerado (104,2 MB, `.pck` 33,5 MB) con humo OK. Pendiente: validación manual y medición en gráfica real; queda el rediseño visual de las 24 zonas. |
+
+## Pasos próximos (actualizado el 13-dic-2026)
+
+Orden propuesto; el director aprueba el alcance de cada fase antes de
+implementarla. Una fase del plan por conversación sigue siendo la regla,
+salvo decisión expresa en contra (como la del 13-dic).
+
+1. **Validación manual de la Fase G en partida (director).** Suceso
+   `bronca_fronteriza` → hablar con el narrador → «luchar» → batalla por
+   oleadas hasta el final → texto de victoria/derrota y standing aplicado.
+   Es la primera batalla de facciones jugable; la IA táctica nueva también
+   queda pendiente de verse en partida. Aprovechar para la medición en
+   gráfica real (`tools/medir_windows/MEDIR.bat`, la ejecuta el director).
+2. **P-64 — ¿Un solo `BattleSystem` entre zonas o uno por zona?** Hoy cada
+   `LiveWorld` crea el suyo: si el jugador cambia de zona a mitad de
+   batalla, la misión queda `en_batalla` hasta su plazo. Decidir si merece
+   la pena un sistema persistente en la raíz del mundo.
+3. **P-65 — Botín de batalla ↔ conversión.** Los ids `material_*` del botín
+   no existen en `data/conversion/catalog.json`. Si se quiere botín útil en
+   el inventario, hace falta una tabla de equivalencias (decisión del
+   director; hoy el botín no entra en el inventario, ADR 0051).
+4. **Extender la plantilla `batalla` a las otras dos batallas**
+   (`batalla_valle_esquinas`, `batalla_instalacion`): hoy solo
+   `batalla_frontera_norte` tiene misión. Reutiliza el mismo mecanismo.
+5. **Validaciones manuales acumuladas** (sin prisa, en partida): timbre de
+   cada IA y paso tapado (P-29), arte y encuentros de progenitores (P-58),
+   muestra de conversaciones (P-42), gestos del protagonista (P-51),
+   aspecto de pasillos y fachadas (P-53/P-62), rellamada de Don Ramón
+   (P-60) y avisos de IA en el chat (P-59).
+6. **Limpieza de ramas (director).** Las 54 PRs están fusionadas y no hay
+   ninguna abierta; quedan decenas de ramas remotas de fases ya fusionadas
+   (las borra el director, por regla del proyecto) y muchas locales.
 
 ## Incidente de arranque tras el PR #7 (13-nov)
 

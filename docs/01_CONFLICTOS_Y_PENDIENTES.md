@@ -9,6 +9,14 @@ Los 13 conflictos entre documentos quedaron resueltos el 8 de noviembre: ver `02
 
 Las peticiones del director del 10-nov que aún tienen dudas abiertas están aquí;
 las ya decididas ese día, en la sección «Decidido el 10 de noviembre».
+
+**Actualizado el 13-dic-2026:** las 54 PRs están fusionadas y no hay ninguna
+abierta (auditoría del 13-dic). La Fase G (integración batallas ↔ misiones,
+PR #54) está hecha; sus pendientes nuevos son P-63, P-64 y P-65 en la tabla.
+El resto de filas conserva su estado: la mayoría están implementadas y les
+falta solo validación manual en partida, como dice cada fila. Los pasos
+próximos ordenados están en `03_ESTADO.md` («Pasos próximos») y en
+`40_plan_desarrollo.md`.
 `Bloquea` usa el nombre de la fase del plan (`40_plan_desarrollo.md`).
 |---|---|---|---|
 | P-02 | **Implementado en `cierre-beta`, todo provisional.** Falta tu revisión jugando (`borradores/P-02_compatibilidades.md`, `adr/0014-cierre-beta.md`) | Resto de la conversión | Revisión de la beta |
@@ -40,6 +48,9 @@ las ya decididas ese día, en la sección «Decidido el 10 de noviembre».
 | P-60 | **Corregido en esta fase** (`fase/p60-p59-p58-rutas-avisos-arte`). **Causa confirmada:** la patrulla de `Guard` avanza en línea recta (`_move_toward_point`) sin consultar `NavGrid`, y el tramo norte de `ramon_route` (y=300) cruzaba las fachadas del corredor norte en x≈1740 y x≈2020. Don Ramón se quedaba empujando contra la fachada de x=1740 y nunca pasaba del segundo punto. **Arreglo:** el primer tramo termina en x=1650, antes de la fachada, y el resto de la ruta (bajada por x=500 y tramo sur y=2300) ya era transitable. Se añade `tests/despliegue_cero/ramon_route_test.gd` (2 casos: cada tramo muestreado es caminable en el `NavGrid` y la patrulla avanza más allá de la fachada). No se tocan El Contestador ni las rutas de los grupos de NPCs. | Despliegue cero, rutas y robustez | Hecho en esta fase |
 | P-61 | **Implementado el 25-nov en `fase/zonas-interaccion-actividades` (commit `2be2da8`).** Tras probar en partida, aprueba el arte de los progenitores pero no que desaparezcan al insultar. No es un fallo: es la mortalidad aprobada el 22-nov (insulto → «Golpear» → pelea → muerte; cadáver de 25 s y `queue_free` en Guards, `visible = false` inmediato en el Contestador). **Decisión:** mantener insulto, pelea, mortalidad, flag `progenitor_<id>_muerto` y frase `death`, pero dejar el progenitor visible y no interactuable; corregir también que el Contestador muerto pueda reabrir su diálogo. Sustituye solo el «ocultar al actor» de la fila «Mortalidad»; ver ADR 0043. | Progenitores, encuentros y mortalidad | Hecho (25-nov) |
 | P-62 | **Decidido por el director el 26-nov e implementado en `fase/arte-identidad-24-zonas`.** Incluir la opción L3-B (suelo con bioma y tinte por zona) y dar fachadas propias a `despliegue_cero`. Las 24 zonas tienen 96 fachadas, 8 texturas de suelo y carteles declarados; 0 créditos y sin servicios externos. Ver ADR 0044. Pendiente: validación visual en partida y CI. | Arte y mundo | Hecho en esta fase |
+| P-63 | **Implementado el 11-dic (Fase G, PR #54, ADR 0051); pendiente la validación manual en partida.** La misión `batalla` (suceso `bronca_fronteriza`) lanza la batalla `batalla_frontera_norte` y se cierra según su resultado. Falta verlo en partida (conversación → «luchar» → oleadas → texto y standing) y decidir si se extienden misiones a `batalla_valle_esquinas` y `batalla_instalacion`, que hoy no tienen ninguna | Batallas y misiones | Fase siguiente (decisión del director) |
+| P-64 | **Decisión pendiente.** Cada `LiveWorld` crea su propio hijo `BattleSystem` (Fase G): si el jugador cambia de zona a mitad de batalla, el nodo se libera con la zona y la misión queda `en_batalla` hasta su plazo. ¿Un único `BattleSystem` persistente en la raíz del mundo o se acepta el comportamiento por zona? | Batallas y zonas | Fase siguiente (decisión del director) |
+| P-65 | **Decisión pendiente.** El botín de batalla usa ids `material_aleacion`, `material_fibra`, `material_cristal` y `material_restos`, que no existen en `data/conversion/catalog.json`: por eso la Fase G no lo vuelca al inventario del jugador. Si se quiere botín útil, hace falta una tabla de equivalencias aprobada por el director | Batallas y conversión | Fase siguiente (decisión del director) |
 
 ## Decidido el 22 de noviembre
 Decisiones del director para la fase «Post-beta: progenitores y contenido». Ya

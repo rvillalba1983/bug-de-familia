@@ -101,6 +101,8 @@ El EventSystem debe:
 
 El MissionSystem debe crear misiones desde eventos elegibles. Una misión debe tener identificador estable, origen, objetivos, condiciones, etapas, plazo opcional, estado y resultado. No debe depender de generación textual online. Las plantillas, reglas y fragmentos se preparan durante el desarrollo.
 
+Integración con batallas (Fase G, ADR 0051, 11-dic): la plantilla `batalla` guarda en la propia misión el `battle_id` y la facción apoyada (especie del narrador). Al elegir «luchar» en la conversación, `MissionSystem` llama a `BattleSystem.start_battle` con los NPC vivos de cada facción y la misión pasa a la etapa `en_batalla`; `LiveWorld` (que crea y tickea su hijo `BattleSystem`) conecta la señal `battle_ended` con `MissionSystem.on_battle_ended`, que cierra la misión y aplica el standing. El botín de la batalla no entra en el inventario (P-65) y cada zona tiene su propio `BattleSystem` (P-64).
+
 ## 8. Protagonista modular
 
 - Construcción basada en piezas independientes y huesos 2D, adecuada a la vista alta inclinada.

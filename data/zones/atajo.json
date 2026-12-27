@@ -273,6 +273,86 @@
     "paraguas_rebelde": [
       2200,
       2000
+    ],
+    "walls": [
+      [
+        3400,
+        2540,
+        480,
+        40
+      ],
+      [
+        3840,
+        2580,
+        40,
+        320
+      ],
+      [
+        3400,
+        2580,
+        40,
+        110
+      ],
+      [
+        3400,
+        2770,
+        40,
+        130
+      ],
+      [
+        3700,
+        2900,
+        180,
+        40
+      ],
+      [
+        3400,
+        2900,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        3740,
+        2990
+      ],
+      [
+        3640,
+        2990
+      ],
+      [
+        3690,
+        3010
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        3260,
+        2590
+      ],
+      [
+        2880,
+        2590
+      ],
+      [
+        3070,
+        2620
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        3120,
+        2920
+      ],
+      [
+        2800,
+        2920
+      ],
+      [
+        2960,
+        2940
+      ]
     ]
   },
   "id": "atajo",
@@ -378,7 +458,25 @@
       "id": "mohocrata_archivista",
       "route": "ruta_2",
       "species": "mohocrata"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "mohocrata"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "mohocrata",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "mohocrata",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_atajo.json"
 }

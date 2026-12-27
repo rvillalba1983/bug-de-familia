@@ -1,0 +1,1025 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: se lee la papeleta. Era la lista de la compra. El giro queda abierto.",
+    "tregua": "Tregua: el giro se abre de forma provisional. Lleva fecha de nunca.",
+    "guerra": "Ha estallado la guerra del giro a la derecha.",
+    "tension": "Otra vuelta de la Manada. Otra votación. Suben los ladridos."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Ujier Sombrerete",
+      "race": "mohocrata",
+      "pos": [
+        3740,
+        2990
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "brujula",
+      "patient": true,
+      "name": "Brújula Tercera (Manada)",
+      "race": "manada",
+      "pos": [
+        1450,
+        1350
+      ],
+      "dialogue": "brujula_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "papeleta_moho",
+      "patient": true,
+      "name": "Quórum Laminado (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        2700,
+        1700
+      ],
+      "dialogue": "papeleta_moho_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "urna",
+      "patient": true,
+      "name": "La urna original",
+      "race": "maquina",
+      "pos": [
+        3640,
+        2710
+      ],
+      "dialogue": "urna_start",
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "later": [
+        {
+          "requires": [
+            "papeleta"
+          ],
+          "dialogue": "urna_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_acta_giro",
+      "name": "Acta de los tres recuentos",
+      "pos": [
+        2400,
+        1450
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "Recuento uno: 40 a 12. Recuento dos: 12 a 40. Recuento tres: «mejor lo dejamos». Falta un cuarto que los compruebe.",
+      "observation": "Tres recuentos, tres resultados. Al menos hay variedad."
+    },
+    {
+      "id": "e_papeleta",
+      "name": "Copia manchada de caldo",
+      "pos": [
+        1300,
+        1850
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Copia borrosa: «…errar… derecha… sopa». La mancha tapa el resto. El original sigue en la urna.",
+      "observation": "Una ley con caldo. Las hay con peor base."
+    },
+    {
+      "id": "e_surco",
+      "name": "Surco redondo",
+      "pos": [
+        3310,
+        2840
+      ],
+      "art": [
+        "zapatilla_gps",
+        80,
+        60
+      ],
+      "text": "Un surco de un metro de hondo. Siempre a la derecha, siempre al mismo sitio. Pasa por debajo de la pared de la sala.",
+      "observation": "Han cavado un foso a base de no llegar."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "brujula"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "brujula",
+          "Derecha cerrada. Recalculando."
+        ],
+        [
+          "brujula",
+          "A la izquierda no. La izquierda no existe."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "brujula"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "brujula",
+          "¡Giro completado! ¡Otra vez!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "brujula"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "brujula",
+          "Giro mientras me dejen. Me dejan. Giro."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "brujula"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "brujula",
+          "¡Ladrido binario! ¡Uno, cero, uno!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "papeleta_moho"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "papeleta_moho",
+          "Se vota si dan vueltas. Se aprueba por mareo."
+        ],
+        [
+          "papeleta_moho",
+          "El recuento cuadra. Consigo mismo no, pero cuadra."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "papeleta_moho"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "papeleta_moho",
+          "La sopa estaba a la derecha. Histórico."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "papeleta_moho"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "papeleta_moho",
+          "El giro es provisional. Nosotros, también."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "papeleta_moho"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "papeleta_moho",
+          "¡Votos contra ladridos!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sala de votos. Solo entra quien no tenga opinión. ¿La tiene?",
+      "options": [
+        {
+          "text": "Me abstengo.",
+          "next": "portero_abstencion_1",
+          "requires": [
+            "oido_papeleta_moho"
+          ],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "¿Cómo se entra?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Sin opinar. Pregúntele a Quórum, que tiene muchas y todas en contra.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Adelante. No diga ni que sí ni que gracias.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_abstencion_1": {
+      "speaker": "portero",
+      "text": "Bien. ¿Y sobre su propia abstención?",
+      "options": [
+        {
+          "text": "También me abstengo.",
+          "next": "portero_abstencion_2",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Estoy muy a favor.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_abstencion_2": {
+      "speaker": "portero",
+      "text": "Notable. ¿Quiere pasar?",
+      "options": [
+        {
+          "text": "Me abstengo.",
+          "next": "portero_abstencion_3",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¡Sí!",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_abstencion_3": {
+      "speaker": "portero",
+      "text": "Uno de los nuestros. Pase, o no pase. Da igual, y eso es lo bonito.",
+      "options": [
+        {
+          "text": "Sin comentarios.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "urna_start": {
+      "speaker": "urna",
+      "text": "La urna de la votación del giro. Huele a caldo. Los tres escrutadores no le quitan ojo.",
+      "options": [
+        {
+          "text": "Pedir el recuento del recuento.",
+          "next": "urna_recuento",
+          "requires": [
+            "e_acta_giro"
+          ],
+          "forbids": [],
+          "sets": [
+            "papeleta"
+          ]
+        },
+        {
+          "text": "Volcar la urna.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "papeleta",
+            "urna_volcada"
+          ]
+        },
+        {
+          "text": "No tocar nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "urna_libre": {
+      "speaker": "urna",
+      "text": "La urna está vacía. Dentro queda una mancha de sopa con derecho a voto.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "urna_recuento": {
+      "speaker": "urna",
+      "text": "Tres recuentos y ninguno coincide. Procede un cuarto. Sujete esta papeleta mientras contamos.",
+      "options": [
+        {
+          "text": "La sujeto. Muy lejos.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "brujula_start": {
+      "speaker": "brujula",
+      "text": "No puedo parar. Habla mientras paso. Ahora. Ahora no. Ahora.",
+      "options": [
+        {
+          "text": "¿Qué pasa con el giro a la derecha?",
+          "next": "brujula_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Mira la papeleta original. Es la lista de la compra.",
+          "next": "brujula_sabe",
+          "requires": [
+            "papeleta"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "brujula_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si giráis por turnos?",
+          "next": "brujula_acepta",
+          "requires": [
+            "oido_brujula"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_brujula"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo que ponía. La leo en voz alta y se abre el giro.",
+          "next": "brujula_paz",
+          "requires": [
+            "brujula_sabe",
+            "papeleta_moho_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "giro_abierto"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis los turnos y la papeleta ha aparecido. Giro abierto, de momento.",
+          "next": "brujula_tregua",
+          "requires": [
+            "acepta_brujula",
+            "acepta_papeleta_moho",
+            "papeleta"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "giro_abierto"
+          ]
+        },
+        {
+          "text": "Los hongos cerraron el giro para reírse de vosotros.",
+          "next": "brujula_guerra",
+          "requires": [
+            "oido_brujula"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "brujula_historia": {
+      "speaker": "brujula",
+      "text": "Nos cerraron la derecha. Solo giramos a la derecha. Llevamos semanas llegando al mismo sitio, que tampoco es.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_brujula"
+          ]
+        }
+      ]
+    },
+    "brujula_sabe": {
+      "speaker": "brujula",
+      "text": "¿Tomates? ¿Damos vueltas por unos tomates? Que lo vean los hongos. Yo se lo diría, pero me pilla de paso dentro de un rato.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "brujula_sabe"
+          ]
+        }
+      ]
+    },
+    "brujula_acepta": {
+      "speaker": "brujula",
+      "text": "Turnos. Uno gira, los demás miran. Aceptado.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_brujula"
+          ]
+        }
+      ]
+    },
+    "brujula_paz": {
+      "speaker": "brujula",
+      "text": "¡Derecha! ¡Derecha! ¡DERECHA!",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "brujula_tregua": {
+      "speaker": "brujula",
+      "text": "Provisional es más de lo que tenía la izquierda.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "brujula_guerra": {
+      "speaker": "brujula",
+      "text": "¡Recalculando a los hongos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "papeleta_moho_start": {
+      "speaker": "papeleta_moho",
+      "text": "Votación en curso. Siempre hay votación en curso.",
+      "options": [
+        {
+          "text": "¿Qué pasa con el giro a la derecha?",
+          "next": "papeleta_moho_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Mira la papeleta original. Es la lista de la compra.",
+          "next": "papeleta_moho_sabe",
+          "requires": [
+            "papeleta"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "papeleta_moho_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si giráis por turnos?",
+          "next": "papeleta_moho_acepta",
+          "requires": [
+            "oido_papeleta_moho"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_papeleta_moho"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo que ponía. La leo en voz alta y se abre el giro.",
+          "next": "papeleta_moho_paz",
+          "requires": [
+            "brujula_sabe",
+            "papeleta_moho_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "giro_abierto"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis los turnos y la papeleta ha aparecido. Giro abierto, de momento.",
+          "next": "papeleta_moho_tregua",
+          "requires": [
+            "acepta_brujula",
+            "acepta_papeleta_moho",
+            "papeleta"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "giro_abierto"
+          ]
+        },
+        {
+          "text": "La Manada piensa girar sin permiso.",
+          "next": "papeleta_moho_guerra",
+          "requires": [
+            "oido_papeleta_moho"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "papeleta_moho_historia": {
+      "speaker": "papeleta_moho",
+      "text": "Se votó cerrar el giro. Es legal: hay acta y tres recuentos, todos distintos. En la sala solo entran abstencionistas; discuten menos.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_papeleta_moho"
+          ]
+        }
+      ]
+    },
+    "papeleta_moho_sabe": {
+      "speaker": "papeleta_moho",
+      "text": "Tomates, setas no, sopa a la derecha. Hemos legislado una compra. Que lo sepa la Manada, y que nadie lo sepa.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "papeleta_moho_sabe"
+          ]
+        }
+      ]
+    },
+    "papeleta_moho_acepta": {
+      "speaker": "papeleta_moho",
+      "text": "Turnos de giro: aprobado en primera, segunda y ordinaria.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_papeleta_moho"
+          ]
+        }
+      ]
+    },
+    "papeleta_moho_paz": {
+      "speaker": "papeleta_moho",
+      "text": "Se abre el giro. Y se aprueban los tomates.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "papeleta_moho_tregua": {
+      "speaker": "papeleta_moho",
+      "text": "Provisional hasta nueva votación. Faltan catorce años.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "papeleta_moho_guerra": {
+      "speaker": "papeleta_moho",
+      "text": "Se aprueba la guerra. Falta votar contra quién.",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        3600,
+        2900,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala de votos"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3400,
+        2690,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Surco de la Manada"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "urna_volcada",
+      "at": [
+        3640,
+        2710
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "El ujier suelta el sello de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3580,
+        2960
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada y lacrada. El sello lo lleva el ujier.",
+      "done": "El sello encaja. La puerta se da por votada."
+    },
+    {
+      "id": "hueco",
+      "name": "Surco de la Manada",
+      "pos": [
+        3380,
+        2730
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Pasan tan deprisa que solo hay sitio por debajo. Habría que agacharse.",
+      "done": "Esperas la vuelta, te agachas y cruzas entre las patas."
+    },
+    {
+      "id": "campanilla",
+      "name": "Campanilla de votación",
+      "pos": [
+        3220,
+        2750
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "requires": [],
+      "sets": [
+        "votando"
+      ],
+      "missing": "",
+      "done": "¡Tilín! Los escrutadores levantan la mano. Todas. Nadie mira la urna."
+    },
+    {
+      "id": "ranura",
+      "name": "Ranura de la urna",
+      "pos": [
+        3780,
+        2820
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "votando"
+      ],
+      "sets": [
+        "papeleta"
+      ],
+      "missing": {
+        "votando": "Los escrutadores miran. Si estuvieran votando, no mirarían. Hay una campanilla fuera.",
+        "crouch": "De pie te cuentan como voto. Agáchate."
+      },
+      "done": "Metes dos dedos mientras votan si votar. Sale la papeleta original.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Señal de giro",
+      "pos": [
+        2980,
+        2680
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "crouch": true,
+      "requires": [
+        "papeleta"
+      ],
+      "sets": [
+        "giro_abierto"
+      ],
+      "missing": {
+        "papeleta": "Sin la papeleta, volverán a cerrarlo en la próxima votación.",
+        "crouch": "De pie te ven las escrutadoras. Agachado, quizá no."
+      },
+      "done": "Das la vuelta a la señal. Ahora prohíbe la izquierda, que a nadie le importa."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Barrera del giro",
+      "pos": [
+        2980,
+        2810
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "requires": [
+        "papeleta",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "giro_abierto"
+      ],
+      "noise": 500,
+      "missing": {
+        "papeleta": "Sin la papeleta, la votarían otra vez antes de que cayera.",
+        "celadora_1_fuera": "Las escrutadoras no dejan que nadie toque la barrera.",
+        "celadora_2_fuera": "Todavía queda una escrutadora vigilando la barrera."
+      },
+      "done": "La barrera cae. Hacia la derecha, por supuesto."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala de votos",
+      "goal": {
+        "area": [
+          3440,
+          2580,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala de votos.",
+      "ai": "No opinar te ha abierto una puerta. Toma nota."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Conseguir la papeleta original",
+      "goal": {
+        "flags": [
+          "papeleta"
+        ]
+      },
+      "done": "Tienes la papeleta original.",
+      "ai": "Tomates, sopa y una mancha. He leído constituciones peores."
+    },
+    {
+      "id": "reto_final",
+      "name": "Reabrir el giro a la derecha",
+      "goal": {
+        "flags": [
+          "giro_abierto"
+        ]
+      },
+      "done": "El giro a la derecha está abierto.",
+      "ai": "Ya pueden girar. Seguirán sin llegar, pero con ilusión."
+    }
+  ]
+}

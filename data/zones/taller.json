@@ -297,6 +297,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        2800,
+        2340,
+        480,
+        40
+      ],
+      [
+        2800,
+        2380,
+        40,
+        320
+      ],
+      [
+        3240,
+        2380,
+        40,
+        110
+      ],
+      [
+        3240,
+        2570,
+        40,
+        130
+      ],
+      [
+        2800,
+        2700,
+        180,
+        40
+      ],
+      [
+        3080,
+        2700,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2940,
+        2790
+      ],
+      [
+        3040,
+        2790
+      ],
+      [
+        2990,
+        2810
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        3420,
+        2390
+      ],
+      [
+        3800,
+        2390
+      ],
+      [
+        3610,
+        2420
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        3560,
+        2720
+      ],
+      [
+        3880,
+        2720
+      ],
+      [
+        3720,
+        2740
+      ]
     ]
   },
   "id": "taller",
@@ -401,7 +481,25 @@
         "biela"
       ],
       "route": "biela_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "jubilado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "mohocrata",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "mohocrata",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_taller.json"
 }

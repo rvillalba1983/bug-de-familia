@@ -43,3 +43,13 @@ Doblez Tercero, un Plegado que hace cola, no estaba en la propuesta: alguien ten
 - Validación del director jugando la zona.
 - Textos, nombres, distancias y ruidos son provisionales.
 - La guerra de esta zona empieza una batalla real desde la fase 4 (ADR 0055).
+
+## Primer grupo de la fase 5 (27-dic-2026)
+
+Aprobado por el director: `lonja`, `taller`, `desguace` y `atajo`. No ha hecho falta código nuevo.
+
+- Las cuatro repiten la planta de la sala de El Enchufe, girada o movida para que quepa.
+- `desguace`: el paso entre la chatarra se puede usar a cualquier hora. La propuesta decía «de
+  noche», pero la hora del juego es la real y eso cerraría esa vía durante el día.
+- `desguace`: si la mina explota, ya no se puede firmar la paz; la tregua sí.
+- `tests/zones/zone_cases_test.gd` recorre los nueve caminos y los finales de las cuatro.

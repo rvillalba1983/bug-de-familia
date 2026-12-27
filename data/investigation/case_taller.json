@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el difunto saluda en persona. Queda inscrito como vecino.",
+    "tregua": "Tregua: la ficha queda pendiente. El robot también.",
+    "guerra": "Ha estallado la guerra por el difunto.",
+    "tension": "Otra discusión sobre el difunto. Suben el volumen."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Honorio Perno, guardia del depósito",
+      "race": "jubilado",
+      "pos": [
+        2940,
+        2790
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "virtudes",
+      "patient": true,
+      "name": "Virtudes Remache (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        1200,
+        1550
+      ],
+      "dialogue": "virtudes_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "espora",
+      "patient": true,
+      "name": "Espora Enmienda (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        2800,
+        1600
+      ],
+      "dialogue": "espora_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "armario",
+      "patient": true,
+      "name": "El armario",
+      "race": "maquina",
+      "pos": [
+        3040,
+        2510
+      ],
+      "dialogue": "armario_start",
+      "art": [
+        "nevera_que_te_juzga_por_lo_que_comes",
+        70,
+        90
+      ],
+      "later": [
+        {
+          "requires": [
+            "robot_fuera"
+          ],
+          "dialogue": "armario_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_pizarra",
+      "name": "Pizarra de quejas",
+      "pos": [
+        1700,
+        1550
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "text": "214 quejas firmadas. Entre la 88 y la 90 hay un borrón reciente: «hablan de mí como si no estuviera».",
+      "observation": "Una queja nueva y ya borrada. Eficiencia."
+    },
+    {
+      "id": "e_ficha",
+      "name": "Ficha de defunción",
+      "pos": [
+        2350,
+        1550
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Difunto o material (tache lo que proceda)». Nadie ha tachado nada. La firma está en blanco.",
+      "observation": "Muerto a falta de firma. Yo conozco vivos así."
+    },
+    {
+      "id": "e_huellas",
+      "name": "Huellas de un solo sentido",
+      "pos": [
+        3370,
+        2640
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Pisadas de aceite. Salen de la mesa de los difuntos, se meten por el túnel y no vuelven.",
+      "observation": "El muerto anda. Y anda mejor que tú."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "virtudes"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "virtudes",
+          "Era un difunto muy educado."
+        ],
+        [
+          "virtudes",
+          "Cuatro horas de discurso. Y sin público."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "virtudes"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "virtudes",
+          "El difunto me ha dado los buenos días. Qué detalle."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "virtudes"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "virtudes",
+          "No pregunto por la ficha. La ficha no pregunta por mí."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "virtudes"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "virtudes",
+          "¡Devolved al difunto, champiñones!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "espora"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "espora",
+          "Reclamamos el material. Tres veces, por escrito."
+        ],
+        [
+          "espora",
+          "Un entierro sin quorum no es un entierro."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "espora"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "espora",
+          "El vecino ha votado. En blanco, pero ha votado."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "espora"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "espora",
+          "La ficha está pendiente de pendencia."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "espora"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "espora",
+          "¡Moción contra la chatarra!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Depósito cerrado. Las quejas, en la pizarra. Hoy van 214.",
+      "options": [
+        {
+          "text": "Vengo a presentar la queja 215: ayer borrasteis una.",
+          "next": "portero_queja",
+          "requires": [
+            "e_pizarra"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Ha entrado alguien?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Salir, salió uno. Entrar no entra nadie sin una queja nueva, y nueva no hay: están todas en la pizarra.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Y si oyes un armario, no eres tú.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_queja": {
+      "speaker": "portero",
+      "text": "¡215! ¡Récord! Entra, entra. Abuela RAM se va a emocionar por dentro.",
+      "options": [
+        {
+          "text": "Es un honor.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "armario_start": {
+      "speaker": "armario",
+      "text": "El armario respira. Cuando te acercas, deja de hacerlo muy fuerte.",
+      "options": [
+        {
+          "text": "Sal. Nadie va a llamarte viejo ni difunto.",
+          "next": "armario_sale",
+          "requires": [
+            "e_ficha"
+          ],
+          "forbids": [],
+          "sets": [
+            "robot_fuera"
+          ]
+        },
+        {
+          "text": "Echar la puerta abajo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "robot_fuera",
+            "portazo"
+          ]
+        },
+        {
+          "text": "Dejarlo respirar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "armario_libre": {
+      "speaker": "armario",
+      "text": "El robot está fuera. Pregunta si ya se puede no ser nada.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "armario_sale": {
+      "speaker": "armario",
+      "text": "¿Prometido? Vi mi ficha de defunción sin firmar. No quise molestar corrigiéndola.",
+      "options": [
+        {
+          "text": "Prometido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "virtudes_start": {
+      "speaker": "virtudes",
+      "text": "Estoy de duelo. Habla bajo y no digas «viejo».",
+      "options": [
+        {
+          "text": "¿Qué ha pasado con el robot muerto?",
+          "next": "virtudes_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No estaba muerto. Se escondió para no oíros discutir.",
+          "next": "virtudes_sabe",
+          "requires": [
+            "robot_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "virtudes_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si le llamáis «vecino» y ya está?",
+          "next": "virtudes_acepta",
+          "requires": [
+            "oido_virtudes"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_virtudes"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos que está vivo. Dejad que se presente.",
+          "next": "virtudes_paz",
+          "requires": [
+            "virtudes_sabe",
+            "espora_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "ficha_resuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis «vecino» y él ha salido. La ficha queda pendiente.",
+          "next": "virtudes_tregua",
+          "requires": [
+            "acepta_virtudes",
+            "acepta_espora",
+            "robot_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "ficha_resuelta"
+          ]
+        },
+        {
+          "text": "Lo han reciclado los hongos. He visto las virutas.",
+          "next": "virtudes_guerra",
+          "requires": [
+            "oido_virtudes"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "virtudes_historia": {
+      "speaker": "virtudes",
+      "text": "Teníamos un difunto precioso, y los hongos se lo han llevado para reciclarlo. Material, lo llaman. ¡Material!",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_virtudes"
+          ]
+        }
+      ]
+    },
+    "virtudes_sabe": {
+      "speaker": "virtudes",
+      "text": "¿Vivo? Le hice un discurso de cuatro horas. Que ahora me lo devuelva. Díselo a los hongos.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "virtudes_sabe"
+          ]
+        }
+      ]
+    },
+    "virtudes_acepta": {
+      "speaker": "virtudes",
+      "text": "Vecino. Suena a alguien que se queja por la pared. Me vale.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_virtudes"
+          ]
+        }
+      ]
+    },
+    "virtudes_paz": {
+      "speaker": "virtudes",
+      "text": "Bienvenido, joven con antigüedad. El discurso te lo guardo.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "virtudes_tregua": {
+      "speaker": "virtudes",
+      "text": "Pendiente. Como todo lo importante.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "virtudes_guerra": {
+      "speaker": "virtudes",
+      "text": "¡Han reciclado a un difunto! ¡A las llaves inglesas!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "espora_start": {
+      "speaker": "espora",
+      "text": "¿Vienes a votar o a estorbar? Ambas constan.",
+      "options": [
+        {
+          "text": "¿Qué ha pasado con el robot muerto?",
+          "next": "espora_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No estaba muerto. Se escondió para no oíros discutir.",
+          "next": "espora_sabe",
+          "requires": [
+            "robot_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "espora_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si le llamáis «vecino» y ya está?",
+          "next": "espora_acepta",
+          "requires": [
+            "oido_espora"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_espora"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos que está vivo. Dejad que se presente.",
+          "next": "espora_paz",
+          "requires": [
+            "virtudes_sabe",
+            "espora_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "ficha_resuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis «vecino» y él ha salido. La ficha queda pendiente.",
+          "next": "espora_tregua",
+          "requires": [
+            "acepta_virtudes",
+            "acepta_espora",
+            "robot_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "ficha_resuelta"
+          ]
+        },
+        {
+          "text": "Lo enterraron los robots de noche, sin acta.",
+          "next": "espora_guerra",
+          "requires": [
+            "oido_espora"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "espora_historia": {
+      "speaker": "espora",
+      "text": "Los robots enterraron el material sin votación. Era un material de primera: casi entero y muy callado.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_espora"
+          ]
+        }
+      ]
+    },
+    "espora_sabe": {
+      "speaker": "espora",
+      "text": "El material se ha movido solo. Eso no estaba en el orden del día. Que lo sepan los robots.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "espora_sabe"
+          ]
+        }
+      ]
+    },
+    "espora_acepta": {
+      "speaker": "espora",
+      "text": "«Vecino»: aprobado. La abstención ha sido del propio vecino.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_espora"
+          ]
+        }
+      ]
+    },
+    "espora_paz": {
+      "speaker": "espora",
+      "text": "Consta en acta: el material tiene nombre y nos debe una cuota.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "espora_tregua": {
+      "speaker": "espora",
+      "text": "Queda pendiente. Es nuestra resolución favorita.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "espora_guerra": {
+      "speaker": "espora",
+      "text": "Guerra aprobada por tres votos y un tornillo.",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        2700,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Depósito del taller"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2490,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Túnel de piezas"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "portazo",
+      "at": [
+        3040,
+        2510
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Honorio suelta la llave del depósito."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del depósito",
+      "pos": [
+        3100,
+        2760
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Honorio, atornillada.",
+      "done": "La llave gira. Algo dentro contiene el ruido."
+    },
+    {
+      "id": "hueco",
+      "name": "Túnel de piezas",
+      "pos": [
+        3300,
+        2530
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "El túnel es para piezas, no para gente de pie. Habría que agacharse.",
+      "done": "Apartas dos bielas y queda hueco."
+    },
+    {
+      "id": "pieza",
+      "name": "Rótula de regalo",
+      "pos": [
+        3460,
+        2550
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_rotula"
+      ],
+      "missing": "",
+      "done": "Coges una rótula limpia. A cualquiera le ablanda una rótula limpia."
+    },
+    {
+      "id": "ofrenda",
+      "name": "Suelo ante el armario",
+      "pos": [
+        2900,
+        2620
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_rotula"
+      ],
+      "sets": [
+        "robot_fuera"
+      ],
+      "missing": {
+        "tiene_rotula": "Falta algo que dejar en la puerta. En el túnel sobran piezas.",
+        "crouch": "Si te ve de pie, no sale. Agáchate y espera."
+      },
+      "done": "Dejas la rótula y esperas agachado. Una mano sale, la coge y arrastra al resto.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Archivador de fichas",
+      "pos": [
+        3700,
+        2480
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "robot_fuera"
+      ],
+      "sets": [
+        "ficha_resuelta"
+      ],
+      "missing": {
+        "robot_fuera": "Sin el robot fuera, no sabes qué poner en la ficha.",
+        "crouch": "De pie te ven las archiveras. Agachado, quizá no."
+      },
+      "done": "Cambias la ficha por otra que dice «vecino». Nadie recuerda haberla escrito."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Ficha oficial vigilada",
+      "pos": [
+        3700,
+        2610
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "requires": [
+        "robot_fuera",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "ficha_resuelta"
+      ],
+      "noise": 500,
+      "missing": {
+        "robot_fuera": "Romperla ahora no aclara nada: el robot sigue escondido.",
+        "celadora_1_fuera": "Las archiveras no dejan que nadie toque la ficha.",
+        "celadora_2_fuera": "Todavía queda una archivera vigilando la ficha."
+      },
+      "done": "Rompes la ficha. Sin ficha no hay difunto: es la ley."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el depósito del taller",
+      "goal": {
+        "area": [
+          2840,
+          2380,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el depósito.",
+      "ai": "Un cuarto lleno de piezas sueltas. Estás en familia."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Sacar a quien respira en el armario",
+      "goal": {
+        "flags": [
+          "robot_fuera"
+        ]
+      },
+      "done": "El robot ha salido del armario.",
+      "ai": "Se escondió para que no hablaran de él. Yo te entiendo, robot."
+    },
+    {
+      "id": "reto_final",
+      "name": "Aclarar qué es el robot",
+      "goal": {
+        "flags": [
+          "ficha_resuelta"
+        ]
+      },
+      "done": "Ya está claro qué es: un vecino.",
+      "ai": "Ni difunto ni material. Contigo no fueron tan claros."
+    }
+  ]
+}

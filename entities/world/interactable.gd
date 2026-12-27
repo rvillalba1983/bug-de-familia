@@ -36,6 +36,8 @@ var custom_color: Color = Color.TRANSPARENT
 var reusable: bool = false
 ## Si existe, se dibuja en lugar del cuadro de color.
 var art: Texture2D
+## Dibujo declarado en los datos: [archivo, ancho, alto]. Vacío: el de `PropArt`.
+var art_entry: Array = []
 ## Para personajes que ya se dibujan solos.
 var body_hidden: bool = false
 ## Ya no se puede usar, pero se sigue viendo: por ejemplo, un grupo que se marcha andando.
@@ -60,7 +62,7 @@ func _draw() -> void:
 	if art != null:
 		draw_texture_rect(art, Rect2(-28.0, -56.0, 56.0, 56.0), false)
 	else:
-		PropArt.draw_entry(self, PropArt.entry_for(item_id, kind))
+		PropArt.draw_entry(self, _art_entry())
 
 
 ## Una caja rota deja restos, que se siguen pudiendo convertir.
@@ -74,8 +76,12 @@ func art_height() -> float:
 		return GuardVisual.ART_HEIGHT * CharacterScale.value
 	if art != null:
 		return ART_ICON_HEIGHT
-	var entry: Array = PropArt.entry_for(item_id, kind)
+	var entry: Array = _art_entry()
 	return float(entry[2]) * PropArt.scale_of(entry)
+
+
+func _art_entry() -> Array:
+	return PropArt.entry_for(item_id, kind) if art_entry.is_empty() else art_entry
 
 
 ## Ranuras donde puede guardarse este objeto; vacío si no se recoge.

@@ -1,0 +1,19 @@
+{
+  "start_x": 0,
+  "notices": {"paz": "Paz de prueba"},
+  "npcs": [{"id": "portera", "name": "Portera", "race": "jubilado", "pos": [1900, 2100], "dialogue": "portera_start"}],
+  "evidence": [{"id": "e_papel", "name": "Papel", "pos": [2100, 2100], "text": "Un papel doblado.", "observation": "Hay un papel."}],
+  "ambient": [],
+  "dialogue": {
+    "portera_start": {"speaker": "portera", "text": "¿Qué quieres?", "options": [
+      {"text": "Mira este papel.", "next": "", "requires": ["e_papel"], "forbids": [], "sets": ["puerta_abierta"]},
+      {"text": "Nada.", "next": "", "requires": [], "forbids": [], "sets": []}
+    ]}
+  },
+  "doors": [{"id": "puerta", "rect": [2300, 1900, 40, 200], "flag": "puerta_abierta", "name": "Puerta", "noise": 500}],
+  "objects": [{"id": "palanca", "name": "Palanca", "pos": [2000, 2150], "requires": ["e_papel"], "sets": ["puerta_abierta", "paz"], "missing": "Le falta algo.", "done": "Clac.", "noise": 300}],
+  "challenges": [
+    {"id": "reto_abrir", "name": "Abrir la puerta", "done": "Abierta.", "ai": "Bien.", "goal": {"flags": ["puerta_abierta"]}},
+    {"id": "reto_entrar_sala", "name": "Entrar en la sala", "done": "Dentro.", "ai": "Vale.", "goal": {"area": [2400, 1900, 200, 200]}}
+  ]
+}

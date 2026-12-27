@@ -25,6 +25,8 @@ var case_path: String = CASE_PATH
 ## Las zonas genéricas no montan caso: solo tienen mundo vivo.
 var enabled: bool = true
 var case_data: Dictionary = {}
+## Da el nodo del personaje guionado de una zona, para los `npcs` con `actor`.
+var actor_lookup: Callable
 var flags: Dictionary = {}
 ## Cosas descubiertas (retos conocidos): no son lo mismo que los flags,
 ## que marcan lo completado. P-32: el chat solo enseña lo descubierto.
@@ -82,7 +84,7 @@ func _process(delta: float) -> void:
 	_tick_answer_limit(delta)
 	if get_tree().paused:
 		return
-	if level.player.global_position.x >= ZONE_START_X:
+	if level.player.global_position.x >= float(case_data.get("start_x", ZONE_START_X)):
 		zone_entered = true
 	tick_ambient(delta)
 	advance_neglect(delta)
@@ -98,6 +100,9 @@ func validate() -> Array[String]:
 	for npc: Dictionary in case_data["npcs"]:
 		if not nodes.has(npc["dialogue"]):
 			problems.append("npcs.%s.dialogue: no existe" % npc["id"])
+		for later: Dictionary in npc.get("later", []):
+			if not nodes.has(later["dialogue"]):
+				problems.append("npcs.%s.later: no existe %s" % [npc["id"], later["dialogue"]])
 	for id: String in nodes:
 		if not npc_ids.has(nodes[id]["speaker"]):
 			problems.append("dialogue.%s.speaker: no existe" % id)
@@ -110,6 +115,12 @@ func validate() -> Array[String]:
 func set_flag(flag: String) -> void:
 	flags[flag] = true
 	flags_changed.emit()
+
+
+## Para quien pone varias marcas de golpe: avisa una sola vez y comprueba el desenlace.
+func announce_flags() -> void:
+	flags_changed.emit()
+	_check_outcome()
 
 
 func clear_flag(flag: String) -> void:
@@ -159,8 +170,24 @@ func open_dialogue(npc_id: String) -> void:
 	for npc: Dictionary in case_data["npcs"]:
 		if npc["id"] == npc_id:
 			level.pause.begin_modal()
-			_show_node(npc["dialogue"])
+			_show_node(_entry_node(npc))
 			return
+
+
+## `later` cambia la conversación inicial cuando se cumplen sus marcas.
+func _entry_node(npc: Dictionary) -> String:
+	for later: Dictionary in npc.get("later", []):
+		if meets(later):
+			return later["dialogue"]
+	return npc["dialogue"]
+
+
+## Las máquinas y quienes no tienen cuerpo no se enfadan por insistir (`patient`).
+func _is_patient(npc_id: String) -> bool:
+	for npc: Dictionary in case_data["npcs"]:
+		if npc["id"] == npc_id:
+			return npc.get("patient", false)
+	return false
 
 
 func available_options(node_id: String) -> Array:
@@ -170,7 +197,7 @@ func available_options(node_id: String) -> Array:
 		var option: Dictionary = options[index]
 		if _option_exhausted(node_id, index):
 			continue
-		if _meets(option):
+		if meets(option):
 			result.append(option)
 	return result
 
@@ -219,6 +246,8 @@ func _original_option_index(node_id: String, option: Dictionary) -> int:
 
 
 func _register_option_use(node_id: String, index: int) -> bool:
+	if _is_patient(case_data["dialogue"][node_id]["speaker"]):
+		return false
 	var key: String = _option_key(node_id, index)
 	if not _option_limits.has(key):
 		_option_limits[key] = level.rng.randi_range(2, 5)
@@ -249,7 +278,7 @@ func tick_ambient(delta: float) -> void:
 	if _line_time > 0.0:
 		return
 	_line_time = AMBIENT_LINE_TIME
-	var groups: Array = case_data["ambient"].filter(_meets)
+	var groups: Array = case_data["ambient"].filter(meets)
 	if groups.is_empty():
 		return
 	_ambient_index = _ambient_index % groups.size()
@@ -269,7 +298,7 @@ func advance_neglect(delta: float) -> void:
 	neglect_time += delta
 	if neglect_time >= TENSION_WARNING and not _tension_warned:
 		_tension_warned = true
-		level.show_notice(tr("CASE_TENSION"))
+		level.show_notice(_notice("tension", "CASE_TENSION"))
 	if neglect_time >= NEGLECT_LIMIT:
 		flags["guerra"] = true
 		_check_outcome()
@@ -292,7 +321,7 @@ func restore(data: Dictionary) -> void:
 	_apply_outcome_look()
 
 
-func _meets(entry: Dictionary) -> bool:
+func meets(entry: Dictionary) -> bool:
 	for flag: String in entry.get("requires", []):
 		if not has_flag(flag):
 			return false
@@ -385,11 +414,16 @@ func _check_outcome() -> void:
 			_apply_outcome_look()
 			if not _announced:
 				_announced = true
-				level.show_notice(tr("CASE_OUTCOME_%s" % result))
+				level.show_notice(_notice(result, "CASE_OUTCOME_%s" % result))
 			outcome_reached.emit(result)
 			if level.fight.phase == FightDirector.Phase.CALM and current_node.is_empty():
 				level.autosave()
 			return
+
+
+## Cada caso puede traer sus propios avisos en `notices`.
+func _notice(id: String, default_key: String) -> String:
+	return str((case_data.get("notices", {}) as Dictionary).get(id, tr(default_key)))
 
 
 func _apply_outcome_look() -> void:
@@ -410,7 +444,7 @@ func _build_world() -> void:
 		var item: Interactable = _spawn(npc, Interactable.Kind.NPC, color)
 		npc_nodes[npc["id"]] = item
 		var bubble: SpeechBubble = SpeechBubble.new()
-		bubble.position = Vector2(0.0, -60.0)
+		bubble.position = Vector2(0.0, -120.0 if npc.get("actor", false) else -60.0)
 		bubble.visible = false
 		item.add_child(bubble)
 		bubbles[npc["id"]] = bubble
@@ -425,6 +459,12 @@ func _spawn(entry: Dictionary, kind: Interactable.Kind, color: Color) -> Interac
 	item.custom_label = entry["name"]
 	item.custom_color = color
 	item.reusable = true
+	item.art_entry = entry.get("art", [])
 	item.activated.connect(level.on_item_activated)
-	level.actors.add_child(item)
+	if entry.get("actor", false):
+		item.position = Vector2.ZERO
+		item.body_hidden = true
+		(actor_lookup.call(entry["id"]) as Node2D).add_child(item)
+	else:
+		level.actors.add_child(item)
 	return item

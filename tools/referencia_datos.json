@@ -14,6 +14,12 @@
     "evidence": 8,
     "npcs": 9
   },
+  "case_el_enchufe": {
+    "ambient": 9,
+    "dialogue": 23,
+    "evidence": 3,
+    "npcs": 5
+  },
   "comments_grupos": 41,
   "conversion_actions": 104,
   "conversion_materials": 60,

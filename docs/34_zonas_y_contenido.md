@@ -184,7 +184,7 @@ Clima y anomalÃ­as: pueden determinarse al generar la zona o por reglas de la 
 | Zona | Especies | Población | Contenido | Estado |
 |---|---|---|---|---|
 | despliegue_cero (Despliegue Cero) | jubilado, mohocrata | 18/20/26 | Completo (escena propia) | Jugable |
-| el_enchufe | jubilado, mohocrata | 8/10/14 | Completo (items, convertibles, props, actors) | Jugable |
+| el_enchufe | jubilado, mohocrata | 8/10/14 | Completo, con caso y tres retos (ADR 0054) | Jugable |
 | lonja | jubilado, grux | 8/10/14 | Completo (items, convertibles, props, actors) | Jugable |
 
 ### Zonas con contenido y actores guionados (14-nov)

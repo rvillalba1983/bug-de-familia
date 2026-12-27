@@ -1,0 +1,45 @@
+# ADR 0054: caso y retos por datos en cualquier zona
+
+Estado: sistema y zona piloto (El Enchufe) hechos el 27-dic-2026 (fase 3). El director aprobó
+la propuesta de caso y retos ese día. Falta que juegue la zona.
+
+## Problema
+
+Los retos vivían dentro de `DespliegueCeroChallenges`, con coordenadas, objetos y personajes de
+esa zona. Repetirlo en 23 zonas obligaría a escribir una clase por zona.
+
+## Decisión
+
+- El JSON de una zona puede declarar `case`, con la ruta de su caso en `data/investigation/`.
+  Sin `case`, la zona se comporta como hasta ahora.
+- El caso usa el mismo formato que ya leía `InvestigationDirector`, con más secciones:
+  `challenges`, `objects`, `doors`, `noises`, `gone` y `notices`. El formato está descrito en
+  `scenes/zones/zone_challenges.gd`.
+- `ZoneChallenges` comprueba los objetivos, abre las puertas y gasta los objetos. Todo el estado
+  son marcas del caso, así que se guarda con lo que ya había.
+- La lista de retos conocidos del chat (P-32) sale de `ZoneBase` para cualquier zona con caso.
+- `despliegue_cero` conserva su clase propia: tiene reglas que no se repiten (Don Ramón, los
+  grupos que patrullan, el apagón).
+
+- Un `npc` del caso con `actor` habla desde el personaje guionado del mismo id, así que se le
+  puede pegar. Un actor con `hostile` vigila y ataca; con paz o tregua deja de hacerlo.
+- Un `npc` con `patient` no se enfada ni pierde opciones por insistir. Lo llevan las máquinas y
+  los personajes sin cuerpo, a los que no se puede atacar.
+- Las zonas con caso enseñan el chat de las IAs y la ventana de controles, como `despliegue_cero`.
+- `tools/validar_datos.py` comprueba que toda marca exigida se pueda conseguir en el caso.
+
+## El Enchufe
+
+| Reto | Hablando | Con sigilo | Por la fuerza |
+|---|---|---|---|
+| Entrar en la sala | El reloj parado convence al portero | Rejilla, agachado | La llave del portero |
+| Sacar la queja | Sello de Doblez, con dos pistas | Cortar la corriente antes | De un tirón: ruido de 1800 |
+| Devolver la luz | Paz o tregua entre los dos bandos | Cable suelto, agachado | Cuadro, sin las dos celadoras |
+
+Doblez Tercero, un Plegado que hace cola, no estaba en la propuesta: alguien tenía que dar el sello.
+
+## Pendiente
+
+- Validación del director jugando la zona.
+- Textos, nombres, distancias y ruidos son provisionales.
+- La guerra de esta zona solo cambia avisos, tinte y conversaciones: no hay batalla (fase 4).

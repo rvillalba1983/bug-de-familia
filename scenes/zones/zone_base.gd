@@ -252,6 +252,10 @@ var definition: ZoneDefinition = null
 var live_world: LiveWorld = null
 var battles: BattleDirector = null
 var music: MusicDirector = null
+## Solo en las zonas cuyo JSON declara `case` (ruta del caso con sus retos).
+var zone_challenges: ZoneChallenges = null
+
+var _case_data: Dictionary = {}
 
 var _zone_enemy_ids: Dictionary = {}
 var _zone_materials: Dictionary = {}
@@ -310,7 +314,7 @@ func low_cover_rects() -> Array[Rect2]:
 
 
 func door_rects() -> Array[Rect2]:
-	return []
+	return ZoneChallenges.door_rects_of(case_data())
 
 
 func save_point_positions() -> Array[Vector2]:
@@ -426,7 +430,8 @@ func _build_walls() -> void:
 	for rect: Rect2 in shape_blocks():
 		_add_blocker(rect)
 	var doors: Array[Rect2] = door_rects()
-	if not doors.is_empty():
+	# Las puertas de un caso las monta `ZoneChallenges`, que sabe abrirlas.
+	if not doors.is_empty() and case_data().is_empty():
 		door = _add_wall(doors[0], SandboxLayout.WALL_FRONT_HEIGHT, Wall.Kind.DOOR)
 		door.label_key = "ITEM_DOOR"
 
@@ -738,16 +743,40 @@ func _spawn_actor(actor: Dictionary) -> void:
 		return
 	var guard_node: Guard = _add_zone_guard(id, route, look, weapon_id)
 	guard_node.visual.individual_scale = NpcState.stable_adult_scale(id)
-	guard_node.set_passive(true)
+	guard_node.set_passive(not actor.get("hostile", false))
 	_add_convertible(id, guard_node, str(_zone_materials.get(guard_node, "")))
 	var progenitor: String = str(actor.get("progenitor", ""))
 	if not progenitor.is_empty():
 		_attach_progenitor(guard_node, progenitor)
-	elif not species.is_empty():
+	elif not species.is_empty() and not _talks_in_case(id):
 		_attach_actor_talk(guard_node, id, species)
 	# La caída la conecta el Sandbox en _connect_enemies, con el id del JSON.
 	if not species.is_empty():
 		guard_node.attacked.connect(_on_zone_citizen_attacked.bind(guard_node, species))
+
+
+func guard_by_id(id: String) -> Guard:
+	for enemy: Guard in guards():
+		if id_of_guard(enemy) == id:
+			return enemy
+	return null
+
+
+## Vigilantes guionados que atacan a quien ven (`hostile` en el JSON).
+func hostile_actors() -> Array[Guard]:
+	var result: Array[Guard] = []
+	for actor: Dictionary in _definition().list_optional("actors"):
+		var enemy: Guard = guard_by_id(str(actor["id"])) if actor.get("hostile", false) else null
+		if enemy != null:
+			result.append(enemy)
+	return result
+
+
+## Quien tiene conversación en el caso no usa la conversación genérica.
+func _talks_in_case(actor_id: String) -> bool:
+	return case_data().get("npcs", []).any(
+		func(npc: Dictionary) -> bool: return npc["id"] == actor_id and npc.get("actor", false)
+	)
 
 
 ## Da al guardia de un progenitor un bocadillo y un objeto de conversación.
@@ -887,11 +916,41 @@ func _build_investigation() -> void:
 	add_child(ai)
 	investigation = InvestigationDirector.new()
 	investigation.level = self
-	investigation.enabled = false
+	investigation.enabled = not case_data().is_empty()
+	if investigation.enabled:
+		investigation.case_path = case_path()
+		investigation.actor_lookup = guard_by_id
 	add_child(investigation)
+	if investigation.enabled:
+		zone_challenges = ZoneChallenges.new()
+		zone_challenges.level = self
+		zone_challenges.case_data = case_data()
+		add_child(zone_challenges)
+		zone_challenges.build()
+		investigation.flags_changed.connect(zone_challenges.apply_flags)
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
+
+
+## Ruta del caso de la zona; vacía si la zona no tiene caso propio.
+func case_path() -> String:
+	return str(_definition().data.get("case", ""))
+
+
+func case_data() -> Dictionary:
+	if _case_data.is_empty() and not case_path().is_empty():
+		_case_data = DataFile.load_dictionary(case_path())
+	return _case_data
+
+
+func add_case_door(rect: Rect2, height: float) -> Wall:
+	return _add_wall(rect, height, Wall.Kind.DOOR)
+
+
+func open_case_door(case_door: Wall, rect: Rect2) -> void:
+	case_door.set_open(true)
+	nav.clear_rect(rect, Player.RADIUS, _all_blockers())
 
 
 func _register_convertibles() -> void:
@@ -1009,7 +1068,28 @@ func on_item_activated(item: Interactable) -> void:
 		if not item.custom_label.is_empty():
 			show_notice(item.custom_label)
 		return
+	if zone_challenges != null and investigation.npc_nodes.has(item.item_id):
+		discover_challenge()
 	super(item)
+
+
+## Las zonas con caso enseñan el chat de las IAs, con sus retos conocidos (P-32).
+func _build_interface() -> void:
+	super()
+	if zone_challenges == null:
+		return
+	var irc: IrcChat = IrcChat.new()
+	irc.team = ai.team
+	hud.add_child(irc)
+	hud.add_child(ControlsWindow.new())
+	for child: Node in player.get_children():
+		if child is CameraZoom:
+			(child as CameraZoom).screen_shift = IrcChat.AREA.end.x * 0.5
+	ai.chat = irc
+	var refresh: Callable = func() -> void: irc.set_topic(chat_topic())
+	refresh.call()
+	investigation.known_changed.connect(refresh)
+	investigation.flags_changed.connect(refresh)
 
 
 func reward_piece() -> void:
@@ -1060,6 +1140,14 @@ func _on_enemy_fell(enemy: Guard) -> void:
 			break
 	if live_world != null:
 		live_world.on_citizen_gone(id_of_guard(enemy))
+	if zone_challenges != null:
+		zone_challenges.on_actor_gone(id_of_guard(enemy))
+
+
+func _on_converted(entity_id: String) -> void:
+	if zone_challenges != null:
+		zone_challenges.on_actor_gone(entity_id)
+	super(entity_id)
 
 
 ## Los progenitores muertos se quedan visibles e inertes (ADR 0043).
@@ -1105,8 +1193,9 @@ func _on_zone_citizen_attacked(victim: Guard, species: String) -> void:
 			other.join_fight()
 
 
+## Con chat, los controles van en su ventana y no en las etiquetas de ayuda.
 func _shows_help_labels() -> bool:
-	return true
+	return case_data().is_empty()
 
 
 ## Los bloques de forma cierran el paso y deben estar en la rejilla de navegación.
@@ -1128,12 +1217,20 @@ func objective_key() -> String:
 
 
 func chat_topic() -> String:
-	return tr("ZONE_OBJECTIVE")
+	if zone_challenges == null:
+		return tr("ZONE_OBJECTIVE")
+	var pending: Array[String] = zone_challenges.pending_names()
+	if pending.is_empty():
+		return tr("ZONE_OBJECTIVE")
+	var last: String = pending.pop_back()
+	var joined: String = last if pending.is_empty() else ", ".join(pending) + " y " + last
+	return tr("ZONE_OBJECTIVE_PENDING") % joined
 
 
 ## P-32: descubre un reto pendiente. Las zonas sin retos no hacen nada.
 func discover_challenge() -> void:
-	pass
+	if zone_challenges != null:
+		zone_challenges.discover_next()
 
 
 func _check_goal(_feet: Vector2) -> void:
@@ -1172,6 +1269,8 @@ func _begin_fresh() -> void:
 
 func _apply_save(data: Dictionary) -> bool:
 	var result: bool = super(data)
+	if result and zone_challenges != null:
+		zone_challenges.apply_saved_flags()
 	if result and not data["dead"] and live_world != null:
 		live_world.start(data.get("world", {}))
 	return result

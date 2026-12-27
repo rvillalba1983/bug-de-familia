@@ -14,6 +14,8 @@ func after_test() -> void:
 
 func test_los_edificios_son_los_rectangulos_reales_de_la_zona() -> void:
 	var vista: StrategyView = auto_free(StrategyView.new())
+	vista.director = auto_free(BattleDirector.new())
+	vista.director.level = auto_free(DespliegueCeroZone.new())
 	var rects: Array[Rect2] = vista.building_rects()
 	assert_int(rects.size()).is_equal(4)
 	for esperado: Rect2 in [

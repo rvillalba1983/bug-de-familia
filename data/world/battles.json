@@ -1,7 +1,11 @@
 {
  "names": {
   "jubilado": "Jubilados de Hierro",
-  "mohocrata": "Mohócratas"
+  "mohocrata": "Mohócratas",
+  "plegado": "Plegados",
+  "eco": "Ecos",
+  "grux": "Grux",
+  "manada": "Manadas"
  },
  "roles": [
   "cebo",
@@ -20,11 +24,35 @@
    "Votado por mayoría: tú al {dir}, de {rol}.",
    "La colonia te asigna el puesto de {rol}. Abstenciones: una, la tuya.",
    "¡Al {dir}! Lo hemos votado tres veces, ya no hay marcha atrás."
+  ],
+  "plegado": [
+   "Consta en acta: tú al {dir}, de {rol}. Firma después, si puedes.",
+   "Pliégate hacia el {dir}. En ángulo recto, que nos miran.",
+   "Tu puesto es {rol}. Se archiva por triplicado y se lamenta una vez."
+  ],
+  "eco": [
+   "¡Al {dir}! ¡Dir, dir! Tú, de {rol}, rol, rol.",
+   "Repite conmigo: voy al {dir}. Ahora ve, que repetirlo no cuenta.",
+   "Suena a que te toca de {rol}. Lo hemos oído dos veces."
+  ],
+  "grux": [
+   "¡Tú, al {dir}! Te alquilo el puesto de {rol} a buen precio.",
+   "Por el {dir} hay menos. O más. La información se cobra aparte.",
+   "De {rol} pagas la mitad. El entierro no va incluido."
+  ],
+  "manada": [
+   "¡Al {dir} todos! Tú también, que hueles a {rol}.",
+   "La manada dice {dir}. Yo digo {dir}. Muerde el que esté en medio.",
+   "Vas de {rol}. Si corres bien, luego hay reparto."
   ]
  },
  "witness": {
   "jubilado": "¡Lo he visto! ¡Estás convirtiendo a mi compañero de petanca! ¡No se me olvida!",
-  "mohocrata": "Queda en acta de la colonia: has reciclado a uno de los nuestros."
+  "mohocrata": "Queda en acta de la colonia: has reciclado a uno de los nuestros.",
+  "plegado": "Queda registrado: has reciclado a un compañero sin rellenar el formulario.",
+  "eco": "¡Te hemos oído! ¡Oído! ¡Lo estás convirtiendo! ¡Tiendo!",
+  "grux": "¡Eh! Ese era nuestro. Convertirlo tenía un precio y no lo has pagado.",
+  "manada": "Has reciclado a uno de la manada. La manada tiene muy buen olfato y peor perdón."
  },
  "offer_title": "¡Ha estallado una batalla!",
  "offer_join": "Unirte a los %s",

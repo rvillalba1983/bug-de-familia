@@ -9,7 +9,7 @@
     "ask": "¿Algún problema?", "told": "Dile a {b} que lo de {x} no se va a quedar así. O que lo siento. Tú verás.",
     "peace": "Traigo disculpas de parte de {a}.", "war": "{a} dice que eres un desperdicio.",
     "peace_done": "Mira. Bueno. Que no se repita.", "war_done": "¿Ah, sí? Pues se va a enterar.", "hint": "Aquel parece a punto de mandar un recado a alguien."},
-  "batalla": {"deadline": 600, "battle_id": "batalla_frontera_norte",
+  "batalla": {"deadline": 600,
     "ask": "¿Por qué te preparas para pelear?", "told": "{a} y {b} van a cruzar {x} por {w}. Si echas una mano a los tuyos, no lo olvidaremos.",
     "fight": "Me apunto. Peleo con vosotros.", "fighting": "A luchar por {x} en {w}. Que sea lo que tenga que ser.",
     "done": "La frontera sigue respirando. Tú has tenido algo que ver.",

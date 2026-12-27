@@ -1216,6 +1216,27 @@ func objective_key() -> String:
 	return "ZONE_OBJECTIVE"
 
 
+## Dónde se encuentran los dos bandos: a medio camino entre sus barrios.
+func battle_front() -> Vector2:
+	var center: Vector2 = Vector2.ZERO
+	for side: String in battles.species:
+		center += _definition().home_area(side).get_center() / float(battles.species.size())
+	return center
+
+
+## Edificios que dibuja la vista de estrategia, sin contar las fachadas de corredor.
+func strategy_blocks() -> Array[Rect2]:
+	var result: Array[Rect2] = shape_blocks()
+	for side: String in battles.species:
+		result.append(_definition().home_area(side))
+	return result
+
+
+## Contorno de la ciudad en la vista de estrategia.
+func strategy_outline() -> Rect2:
+	return floor_rect()
+
+
 func chat_topic() -> String:
 	if zone_challenges == null:
 		return tr("ZONE_OBJECTIVE")

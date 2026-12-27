@@ -10,6 +10,12 @@ func before_test() -> void:
 	Sandbox.pending_save = {}
 
 
+## Golpear a un progenitor puede abrir la pelea, que pausa el árbol. Si la última suite lo
+## deja pausado, GdUnit4 no avanza y el proceso no termina nunca.
+func after_test() -> void:
+	get_tree().paused = false
+
+
 func _mount(zone_path: String) -> ZoneBase:
 	var zone: ZoneBase = auto_free(load("res://scenes/zones/zone.tscn").instantiate())
 	var definition: ZoneDefinition = ZoneDefinition.load_from(zone_path)

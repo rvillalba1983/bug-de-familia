@@ -22,8 +22,6 @@ var provocations: int = 0
 var level: ZoneBase
 var sim: WorldSim = WorldSim.new()
 var dialogue: LiveDialogue
-## Batallas entre facciones (Fase G): nodo hijo que se tickea con el mundo.
-var battles: BattleSystem = null
 var citizens: Dictionary = {}
 var started: bool = false
 ## El golpe que cae ahora viene de una batalla, no del jugador.
@@ -35,20 +33,20 @@ var _direct_time: float = 0.0
 var _call_time: float = 0.0
 var _decor: FestivalDecor
 var _mission_items: Dictionary = {}
+## Misión que ha lanzado la batalla en curso, o -1.
+var _battle_mission: int = -1
 
 
 func _ready() -> void:
 	dialogue = LiveDialogue.new()
 	dialogue.world = self
 	add_child(dialogue)
-	battles = BattleSystem.new()
-	battles.name = "BattleSystem"
-	add_child(battles)
-	sim.missions.battles = battles
-	battles.battle_ended.connect(_on_battle_ended)
 
 
 func start(data: Dictionary) -> void:
+	if level.battles != null:
+		sim.missions.battle_launcher = _launch_mission_battle
+		level.battles.finished.connect(_on_battle_finished)
 	var zone: ZoneDefinition = level.zone_definition()
 	var active: Array[String] = zone.active_species()
 	for species: String in active:
@@ -83,8 +81,6 @@ func _physics_process(delta: float) -> void:
 	if not started or get_tree().paused:
 		return
 	sim.tick(delta)
-	if battles != null:
-		battles.update_battle(delta)
 	_direct_time -= delta
 	if _direct_time <= 0.0:
 		_direct_time = DIRECT_INTERVAL
@@ -416,6 +412,11 @@ func _do_mission(id: int, action: String) -> void:
 	if action == "bronca" and _is_between_species(was):
 		provoke_battle(text)
 		return
+	if action == "luchar" and was["stage"] == "en_batalla":
+		var speaker: NpcState = dialogue.npc
+		dialogue.close()
+		say_from(speaker, text)
+		return
 	dialogue.reply(text)
 
 
@@ -434,9 +435,20 @@ func provoke_battle(text: String) -> void:
 		level.battles.begin()
 
 
-func _on_battle_ended(battle_id: String, winner: String, rewards: Dictionary) -> void:
-	var text: String = sim.missions.on_battle_ended(sim, battle_id, winner, rewards)
-	if not text.is_empty() and level != null and level.ai != null:
+func _launch_mission_battle(mission_id: int, side: String) -> bool:
+	if not level.battles.begin_joined(side):
+		return false
+	_battle_mission = mission_id
+	return true
+
+
+## Las batallas que no vienen de una misión no cierran ninguna.
+func _on_battle_finished(winner: String) -> void:
+	if _battle_mission < 0:
+		return
+	var text: String = sim.missions.on_battle_ended(sim, _battle_mission, winner)
+	_battle_mission = -1
+	if not text.is_empty():
 		level.ai.say_custom(text)
 
 

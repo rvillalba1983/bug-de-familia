@@ -10,8 +10,9 @@ const ITEM_OFFSET: Vector2 = Vector2(90.0, 40.0)
 
 var templates: Dictionary = {}
 var battle_catalog: Dictionary = {}
-## Sistema de batallas inyectado por la escena (LiveWorld). Nulo en pruebas puras.
-var battles: BattleSystem = null
+## Lo pone la escena (LiveWorld) donde hay batallas visibles: recibe el id de la misión y la
+## especie apoyada, y devuelve si la batalla ha empezado. Sin él no nacen misiones de batalla.
+var battle_launcher: Callable = Callable()
 var missions: Array = []
 var next_id: int = 1
 
@@ -54,10 +55,14 @@ func on_event(sim: WorldSim, record: Dictionary) -> void:
 
 func step(sim: WorldSim) -> void:
 	for mission: Dictionary in open_missions():
-		if not _is_alive(sim, mission["teller"]):
+		var teller_alive: bool = _is_alive(sim, mission["teller"])
+		## El narrador pelea en su propia batalla: si cae, la misión espera al resultado.
+		if not teller_alive and mission["stage"] != "en_batalla":
 			_finish(sim, mission, "sin_nadie")
 		elif sim.elapsed >= float(mission["deadline"]):
 			_finish(sim, mission, "ignorada")
+			if not teller_alive:
+				continue
 			var teller: NpcState = sim.npcs[mission["teller"]]
 			sim.events.report(sim, "oportunidad_perdida", teller.id, "", teller.pos)
 
@@ -76,7 +81,7 @@ func options_for(npc: NpcState) -> Array:
 		elif mission["teller"] == npc.id and mission["stage"] == "recogido":
 			result.append([info["deliver"], int(mission["id"]), "entregar"])
 		elif mission["teller"] == npc.id and mission["stage"] == "contada" \
-				and mission["template"] == "batalla":
+				and mission["template"] == "batalla" and battle_launcher.is_valid():
 			result.append([info["fight"], int(mission["id"]), "luchar"])
 		elif mission["target"] == npc.id and mission["stage"] == "contada":
 			if mission["template"] == "recado":
@@ -106,12 +111,15 @@ func perform(sim: WorldSim, id: int, action: String) -> String:
 			_finish(sim, mission, "bronca")
 			return _fill(info["war_done"], mission)
 		"luchar":
-			return _start_battle(sim, mission, info)
+			return _start_battle(mission, info)
 	return ""
 
 
-## Enlaza la misión con su batalla: solo si el narrador es de una facción en liza.
+## Enlaza la misión con su batalla: solo donde puede haberla y si el narrador es de una
+## facción en liza.
 func _battle_link(sim: WorldSim, mission: Dictionary) -> bool:
+	if not battle_launcher.is_valid():
+		return false
 	var info: Dictionary = templates[mission["template"]]
 	var battle_id: String = str(info.get("battle_id", ""))
 	if not battle_catalog.has(battle_id):
@@ -126,65 +134,38 @@ func _battle_link(sim: WorldSim, mission: Dictionary) -> bool:
 	return true
 
 
-## Lanza la batalla de la misión con los vivos de cada facción, en orden de npc_ids.
-func _start_battle(sim: WorldSim, mission: Dictionary, info: Dictionary) -> String:
+## Pide a la escena la batalla visible, con el jugador en el bando del narrador.
+## Si ahora no se puede (otra batalla en marcha o poca gente), la misión sigue igual.
+func _start_battle(mission: Dictionary, info: Dictionary) -> String:
 	if mission["stage"] != "contada":
 		return ""
-	if battles == null:
-		push_error("MissionSystem: la misión %d pide luchar sin BattleSystem"
+	if not battle_launcher.is_valid():
+		push_error("MissionSystem: la misión %d pide luchar donde no hay batallas"
 			% int(mission["id"]))
 		return ""
-	var battle_id: String = str(mission.get("battle_id", ""))
-	if not battle_catalog.has(battle_id):
-		push_error("MissionSystem: batalla desconocida «%s» en la misión %d"
-			% [battle_id, int(mission["id"])])
-		return ""
-	var battle_data: Dictionary = battle_catalog[battle_id]
-	var ids_a: Array[String] = _alive_ids(sim, str(battle_data.get("faction_a", "")))
-	var ids_b: Array[String] = _alive_ids(sim, str(battle_data.get("faction_b", "")))
-	if ids_a.is_empty() or ids_b.is_empty():
-		push_error("MissionSystem: sin gente viva para la batalla «%s»" % battle_id)
-		return ""
-	if battles.start_battle(battle_id, ids_a, ids_b).is_empty():
-		return ""
+	if not bool(battle_launcher.call(int(mission["id"]), str(mission["supported_faction"]))):
+		return _fill(str(info["battle_busy"]), mission)
 	mission["stage"] = "en_batalla"
-	return _fill(str(info.get("fighting", info.get("told", ""))), mission)
+	return _fill(str(info["fighting"]), mission)
 
 
-func _alive_ids(sim: WorldSim, species: String) -> Array[String]:
-	var result: Array[String] = []
-	for npc: NpcState in sim.alive_of(species):
-		result.append(npc.id)
-	return result
-
-
-## Cierra la misión de batalla al terminar su batalla. Devuelve el texto o "" si no había misión.
-func on_battle_ended(sim: WorldSim, battle_id: String, winner: String,
-		_rewards: Dictionary) -> String:
-	for mission: Dictionary in open_missions():
-		if mission["template"] != "batalla" or mission["stage"] != "en_batalla":
-			continue
-		if str(mission.get("battle_id", "")) != battle_id:
-			continue
-		if not battle_catalog.has(battle_id):
-			return ""
-		var battle_data: Dictionary = battle_catalog[battle_id]
-		var winner_faction: String = ""
-		if winner == "faction_a":
-			winner_faction = str(battle_data.get("faction_a", ""))
-		elif winner == "faction_b":
-			winner_faction = str(battle_data.get("faction_b", ""))
-		if winner_faction.is_empty():
-			return ""
-		var info: Dictionary = templates[mission["template"]]
-		var supported: String = str(mission.get("supported_faction", ""))
-		if winner_faction == supported:
-			_finish(sim, mission, "victoria_batalla")
-			sim.change_standing(supported, 3.0)
-			return _fill(str(info.get("battle_won", info.get("done", ""))), mission)
+## Cierra la misión al terminar su batalla. `winner` es la especie que gana, o vacío si hay
+## tablas. Devuelve el texto, o vacío si la misión ya estaba cerrada.
+func on_battle_ended(sim: WorldSim, id: int, winner: String) -> String:
+	var mission: Dictionary = _by_id(id)
+	if mission.is_empty() or mission["state"] != "abierta" or mission["stage"] != "en_batalla":
+		return ""
+	var info: Dictionary = templates[mission["template"]]
+	var supported: String = str(mission["supported_faction"])
+	if winner.is_empty():
+		_finish(sim, mission, "tablas_batalla")
+		return _fill(str(info["battle_draw"]), mission)
+	if winner != supported:
 		_finish(sim, mission, "derrota_batalla")
-		return _fill(str(info.get("battle_lost", info.get("done", ""))), mission)
-	return ""
+		return _fill(str(info["battle_lost"]), mission)
+	_finish(sim, mission, "victoria_batalla")
+	sim.change_standing(supported, 3.0)
+	return _fill(str(info["battle_won"]), mission)
 
 
 func item_taken(sim: WorldSim, id: int) -> void:

@@ -100,6 +100,15 @@ func begin() -> bool:
 	return true
 
 
+## Empieza ya con el jugador en ese bando, sin preguntar: lo ha decidido hablando.
+func begin_joined(side: String) -> bool:
+	var option: int = species.find(side)
+	if option < 0 or not begin():
+		return false
+	_on_offer_chosen(option)
+	return true
+
+
 func choose(option: int) -> void:
 	_on_offer_chosen(option)
 

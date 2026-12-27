@@ -1,18 +1,29 @@
 extends GdUnitTestSuite
-## Fase G: las misiones de batalla lanzan una batalla de facciones y se cierran
-## según su resultado; el botín no toca el inventario (ADR 0051).
+## Las misiones de batalla lanzan la batalla visible de la zona y se cierran según su
+## resultado (ADR 0051 y 0052).
 
-var _bs: BattleSystem = null
+const PATH: String = "res://scenes/despliegue_cero/despliegue_cero_zone.tscn"
+
+var _launched: Array = []
+var _can_launch: bool = true
 
 
 func before_test() -> void:
 	TestSupport.reset_session()
+	_launched = []
+	_can_launch = true
 
 
 func after_test() -> void:
-	if _bs != null:
-		_bs.queue_free()
-		_bs = null
+	DespliegueCeroZone.forced_hour = -1
+	Engine.time_scale = 1.0
+	get_tree().paused = false
+
+
+func _launch(mission_id: int, side: String) -> bool:
+	if _can_launch:
+		_launched.append([mission_id, side])
+	return _can_launch
 
 
 func _sim(seed_value: int = 11) -> WorldSim:
@@ -21,15 +32,17 @@ func _sim(seed_value: int = 11) -> WorldSim:
 	sim.open_spots = [Vector2(100, 100), Vector2(200, 200)]
 	sim.gates = {"jubilado": Vector2(5, 5), "mohocrata": Vector2(6, 6)}
 	sim.start(seed_value, {})
+	sim.missions.battle_launcher = _launch
 	return sim
 
 
-func _battles_for(sim: WorldSim) -> BattleSystem:
-	_bs = BattleSystem.new()
-	add_child(_bs)
-	_bs.load_battles()
-	sim.missions.battles = _bs
-	return _bs
+## Misión ya contada y con la batalla en marcha.
+func _fighting(sim: WorldSim) -> Dictionary:
+	var mission: Dictionary = _battle_mission(sim)
+	sim.missions.perform(sim, int(mission["id"]), "contar")
+	sim.missions.perform(sim, int(mission["id"]), "luchar")
+	assert_str(mission["stage"]).is_equal("en_batalla")
+	return mission
 
 
 ## Suceso bronca_fronteriza (jubilado contra mohocrata) con narrador jubilado.
@@ -71,65 +84,70 @@ func test_told_mission_offers_fight_option() -> void:
 	assert_array(actions).contains(["luchar"])
 
 
-func test_fight_without_battle_system_does_not_start() -> void:
+func test_without_battles_in_the_zone_no_mission_is_born() -> void:
 	var sim: WorldSim = _sim()
-	var mission: Dictionary = _battle_mission(sim)
-	sim.missions.perform(sim, int(mission["id"]), "contar")
-	assert_str(sim.missions.perform(sim, int(mission["id"]), "luchar")).is_empty()
-	assert_str(mission["stage"]).is_equal("contada")
-	assert_str(mission["state"]).is_equal("abierta")
-
-
-func test_fight_starts_battle_and_victory_pays_standing() -> void:
-	var sim: WorldSim = _sim()
-	var bs: BattleSystem = _battles_for(sim)
-	var mission: Dictionary = _battle_mission(sim)
-	assert_int(bs.battles.size()).is_greater(0)
-	sim.missions.perform(sim, int(mission["id"]), "contar")
-	assert_str(sim.missions.perform(sim, int(mission["id"]), "luchar")).is_not_empty()
-	assert_str(mission["stage"]).is_equal("en_batalla")
-	assert_bool(bs.active_battles.has("batalla_frontera_norte")).is_true()
-	var state: Dictionary = bs.active_battles["batalla_frontera_norte"]
-	assert_int(state["participants_a"].size()).is_greater(0)
-	assert_int(state["participants_b"].size()).is_greater(0)
-	var text: String = sim.missions.on_battle_ended(sim, "batalla_frontera_norte",
-		"faction_a", {})
-	assert_str(text).is_not_empty()
-	assert_str(mission["state"]).is_equal("cerrada")
-	assert_str(mission["result"]).is_equal("victoria_batalla")
-	assert_float(float(sim.player_standing.get("jubilado", 0.0))).is_equal(3.0)
+	sim.missions.battle_launcher = Callable()
+	sim.events.report(sim, "bronca_fronteriza", sim.alive_of("jubilado")[0].id,
+		sim.alive_of("mohocrata")[0].id, Vector2(50, 50))
 	assert_array(sim.missions.open_missions()).is_empty()
 
 
-func test_defeat_closes_without_standing() -> void:
+func test_fight_that_cannot_start_can_be_retried() -> void:
 	var sim: WorldSim = _sim()
-	_battles_for(sim)
 	var mission: Dictionary = _battle_mission(sim)
 	sim.missions.perform(sim, int(mission["id"]), "contar")
-	sim.missions.perform(sim, int(mission["id"]), "luchar")
-	sim.missions.on_battle_ended(sim, "batalla_frontera_norte", "faction_b", {})
-	assert_str(mission["result"]).is_equal("derrota_batalla")
-	assert_float(float(sim.player_standing.get("jubilado", 0.0))).is_equal(0.0)
-
-
-func test_unrelated_battle_end_is_ignored() -> void:
-	var sim: WorldSim = _sim()
-	_battles_for(sim)
-	var mission: Dictionary = _battle_mission(sim)
-	sim.missions.perform(sim, int(mission["id"]), "contar")
-	sim.missions.perform(sim, int(mission["id"]), "luchar")
-	assert_str(sim.missions.on_battle_ended(sim, "batalla_valle_esquinas",
-		"faction_a", {})).is_empty()
+	_can_launch = false
+	assert_str(sim.missions.perform(sim, int(mission["id"]), "luchar")).is_not_empty()
+	assert_str(mission["stage"]).is_equal("contada")
 	assert_str(mission["state"]).is_equal("abierta")
+	_can_launch = true
+	sim.missions.perform(sim, int(mission["id"]), "luchar")
 	assert_str(mission["stage"]).is_equal("en_batalla")
+
+
+func test_victory_pays_standing() -> void:
+	var sim: WorldSim = _sim()
+	var mission: Dictionary = _fighting(sim)
+	assert_array(_launched).is_equal([[int(mission["id"]), "jubilado"]])
+	assert_str(sim.missions.on_battle_ended(sim, int(mission["id"]), "jubilado")).is_not_empty()
+	assert_str(mission["state"]).is_equal("cerrada")
+	assert_str(mission["result"]).is_equal("victoria_batalla")
+	assert_float(float(sim.player_standing.get("jubilado", 0.0))).is_equal(3.0)
+
+
+func test_defeat_and_draw_close_without_standing() -> void:
+	for ending: Array in [["mohocrata", "derrota_batalla"], ["", "tablas_batalla"]]:
+		var sim: WorldSim = _sim()
+		var mission: Dictionary = _fighting(sim)
+		assert_str(sim.missions.on_battle_ended(sim, int(mission["id"]), ending[0])).is_not_empty()
+		assert_str(mission["result"]).is_equal(ending[1])
+		assert_float(float(sim.player_standing.get("jubilado", 0.0))).is_equal(0.0)
+
+
+func test_teller_fallen_in_battle_does_not_cancel_the_mission() -> void:
+	var sim: WorldSim = _sim()
+	var mission: Dictionary = _fighting(sim)
+	sim.kill(mission["teller"])
+	sim.missions.step(sim)
+	assert_str(mission["state"]).is_equal("abierta")
+	assert_array(ConsistencyChecker.check(sim)).is_empty()
+	sim.missions.on_battle_ended(sim, int(mission["id"]), "jubilado")
+	assert_str(mission["result"]).is_equal("victoria_batalla")
+
+
+func test_expired_battle_with_fallen_teller_closes_quietly() -> void:
+	var sim: WorldSim = _sim()
+	var mission: Dictionary = _fighting(sim)
+	sim.kill(mission["teller"])
+	mission["deadline"] = sim.elapsed
+	sim.missions.step(sim)
+	assert_str(mission["result"]).is_equal("ignorada")
+	assert_str(sim.missions.on_battle_ended(sim, int(mission["id"]), "jubilado")).is_empty()
 
 
 func test_battle_mission_survives_save_roundtrip() -> void:
 	var sim: WorldSim = _sim()
-	_battles_for(sim)
-	var mission: Dictionary = _battle_mission(sim)
-	sim.missions.perform(sim, int(mission["id"]), "contar")
-	sim.missions.perform(sim, int(mission["id"]), "luchar")
+	_fighting(sim)
 	var copy: WorldSim = WorldSim.new()
 	copy.spawn_areas = sim.spawn_areas
 	copy.open_spots = sim.open_spots
@@ -150,15 +168,64 @@ func test_old_templates_unchanged() -> void:
 		"batalla_frontera_norte")
 
 
-func test_scene_wires_battle_system_into_missions() -> void:
-	TestSupport.reset_session()
+func _zone() -> DespliegueCeroZone:
 	DespliegueCeroZone.forced_hour = 12
-	var path: String = "res://scenes/despliegue_cero/despliegue_cero_zone.tscn"
-	var runner: GdUnitSceneRunner = scene_runner(path)
-	var zone: DespliegueCeroZone = runner.scene()
-	await await_millis(100)
+	var zone: DespliegueCeroZone = scene_runner(PATH).scene()
+	zone.set_enemies_active(false)
+	for _attempt: int in range(10):
+		if zone.live_world != null and zone.live_world.started:
+			break
+		await get_tree().physics_frame
+	var events: EventSystem = zone.live_world.sim.events
+	events.timer = 1e9
+	events.staged.clear()
+	events.pending.clear()
+	return zone
+
+
+## Recorrido completo por la conversación real: contar, luchar, pelea en el mapa y cierre.
+func _play_mission(side: String, winner: String) -> Dictionary:
+	var zone: DespliegueCeroZone = await _zone()
 	var world: LiveWorld = zone.live_world
-	assert_bool(world.battles != null).is_true()
-	assert_bool(world.sim.missions.battles == world.battles).is_true()
-	assert_int(world.battles.battles.size()).is_greater(0)
-	DespliegueCeroZone.forced_hour = -1
+	var sim: WorldSim = world.sim
+	var rival: String = SpeciesCatalog.rival(side)
+	sim.events.report(sim, "bronca_fronteriza", sim.alive_of(side)[0].id,
+		sim.alive_of(rival)[0].id, Vector2(50, 50))
+	var mission: Dictionary = sim.missions.open_missions().back()
+	var id: int = int(mission["id"])
+	world.dialogue.open(sim.npcs[mission["teller"]])
+	world._do_mission(id, "contar")
+	assert_bool(world.dialogue.is_open()).is_true()
+	world._do_mission(id, "luchar")
+	assert_bool(world.dialogue.is_open()).is_false()
+	assert_int(zone.battles.phase).is_equal(BattleDirector.Phase.RUNNING)
+	assert_str(zone.battles.joined).is_equal(side)
+	assert_int(zone.battles.alive_in(rival).size()).is_greater_equal(BattleDirector.MIN_PER_SIDE)
+	assert_str(mission["stage"]).is_equal("en_batalla")
+	for fighter: Guard in zone.battles.alive_in(SpeciesCatalog.rival(winner)):
+		fighter.health = 1.0
+		zone.battles._strike(fighter)
+	zone.battles._run(0.1)
+	return mission
+
+
+func test_scene_mission_battle_is_won_with_mohocratas() -> void:
+	var mission: Dictionary = await _play_mission("mohocrata", "mohocrata")
+	assert_str(mission["result"]).is_equal("victoria_batalla")
+
+
+func test_scene_mission_battle_is_lost_with_jubilados() -> void:
+	var mission: Dictionary = await _play_mission("jubilado", "mohocrata")
+	assert_str(mission["result"]).is_equal("derrota_batalla")
+
+
+func test_scene_other_battles_do_not_close_missions() -> void:
+	var zone: DespliegueCeroZone = await _zone()
+	var sim: WorldSim = zone.live_world.sim
+	sim.events.report(sim, "bronca_fronteriza", sim.alive_of("jubilado")[0].id,
+		sim.alive_of("mohocrata")[0].id, Vector2(50, 50))
+	var mission: Dictionary = sim.missions.open_missions().back()
+	assert_bool(zone.battles.begin()).is_true()
+	zone.battles.choose(3)
+	zone.battles._finish(3, 0)
+	assert_str(mission["state"]).is_equal("abierta")

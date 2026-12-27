@@ -11,9 +11,11 @@
     "peace_done": "Mira. Bueno. Que no se repita.", "war_done": "¿Ah, sí? Pues se va a enterar.", "hint": "Aquel parece a punto de mandar un recado a alguien."},
   "batalla": {"deadline": 600, "battle_id": "batalla_frontera_norte",
     "ask": "¿Por qué te preparas para pelear?", "told": "{a} y {b} van a cruzar {x} por {w}. Si echas una mano a los tuyos, no lo olvidaremos.",
-    "fight": "Pelea por nosotros en {w}.", "fighting": "A luchar por {x} en {w}. Que sea lo que tenga que ser.",
+    "fight": "Me apunto. Peleo con vosotros.", "fighting": "A luchar por {x} en {w}. Que sea lo que tenga que ser.",
     "done": "La frontera sigue respirando. Tú has tenido algo que ver.",
     "battle_won": "Hemos ganado en {w}. No lo olvidaremos.",
+    "battle_draw": "Tablas en {w}. Cada uno a su casa y la culpa para ti.",
+    "battle_busy": "Ahora no hay gente para una bronca en condiciones. Vuelve en un rato.",
     "battle_lost": "Nos han vencido en {w}. Pero gracias por intentarlo.",
     "hint": "Aquél está juntando gente para una bronca de las serias."}
 }

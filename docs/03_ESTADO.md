@@ -1,6 +1,13 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (27-dic, el desarrollo sigue con Claude):** rama
+>   `claude/project-thread-4y40hu`, sin fusionar. La misión de batalla lanza
+>   la batalla visible (**ADR 0052**). Ejecutado: `mission_battle_test` 14/14,
+>   `battle_test` 9/9, 52 batallas completas simuladas en la zona real
+>   (jubilados 33, mohócratas 19, con el jugador quieto) y capturas con
+>   ventana. Sin ejecutar: suite completa en local, `.exe` y validación en
+>   partida. Pasos siguientes: `40_plan_desarrollo.md`.
 > - **Estado (13-dic, documentación actualizada; se sigue en esta misma
 >   conversación):** el director decidió el 13-dic-2026 **no cambiar de
 >   conversación** tras la Fase G (la regla general de una fase por
@@ -418,6 +425,8 @@ erificar.py OK. .exe regenerado. Pendiente validación manual en partida. |
 | Zonas: interacción y actividades (26-nov) | **Fusionada en `main` el 26-nov** (PR #45, merge `d3a1b3e`, aprobado por el director; CI 6/6). Hecho: P-61/ADR 0043 (progenitores caídos visibles e inertes), actores guionados hablables en las 24 zonas con `LiveDialogue.open_external()`, ítems `named` con arte que no abren la puerta del sandbox, y tablón de avisos y banco de descanso en `despliegue_cero` con arte existente. Pruebas ejecutadas en paquetes pequeños y JUnit validado; `verificar.py` OK. `.exe` regenerado (104,2 MB, `.pck` 33,5 MB) con humo OK. Pendiente: validación manual y medición en gráfica real; queda el rediseño visual de las 24 zonas. |
 
 ## Pasos próximos (actualizado el 13-dic-2026)
+
+**Sustituidos el 27-dic por el plan de continuación de `40_plan_desarrollo.md`.**
 
 Orden propuesto; el director aprueba el alcance de cada fase antes de
 implementarla. Una fase del plan por conversación sigue siendo la regla,

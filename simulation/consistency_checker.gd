@@ -67,5 +67,8 @@ static func _check_population(sim: WorldSim, problems: Array[String]) -> void:
 static func _check_missions(sim: WorldSim, problems: Array[String]) -> void:
 	for mission: Dictionary in sim.missions.open_missions():
 		var teller: NpcState = sim.npcs.get(mission["teller"])
+		## En plena batalla el narrador puede haber caído: la misión espera al resultado.
+		if teller != null and mission["stage"] == "en_batalla":
+			continue
 		if teller == null or not teller.alive:
 			problems.append("misión %d: quien la cuenta no está vivo" % int(mission["id"]))

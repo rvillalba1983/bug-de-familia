@@ -4,6 +4,11 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Batallas en las demás zonas (27-dic, ADR 0055)
+- **Decidido por el director:** solo hay batallas entre razas rivales, en las nueve zonas donde conviven. No se inventan motivos para otras parejas.
+- **Decidido por el director (P-64):** una batalla de misión cortada por cambiar de zona o recargar se puede reintentar.
+- **Decidido por el director (P-65):** ganar la batalla de una misión da una pieza de repuesto del material de la raza ganadora. Sustituye la recompensa solo de reputación.
+
 ## Misiones con batalla visible (27-dic, ADR 0052)
 - **Decidido por el director:** la misión `batalla` lanza la batalla que se ve en la ciudad (`BattleDirector`), con el jugador en el bando de quien se la cuenta. Sustituye el uso de `BattleSystem` descrito abajo; la recompensa (+3 de reputación) no cambia. Ver `adr/0052-misiones-con-batalla-visible.md`.
 

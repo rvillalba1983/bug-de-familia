@@ -176,6 +176,14 @@ func on_battle_ended(sim: WorldSim, id: int, winner: String) -> String:
 	return _fill(str(info["battle_won"]), mission)
 
 
+## P-64: al volver a la zona o recargar, la batalla que estaba en marcha ya no existe.
+## La misión vuelve a estar contada, así que se puede pedir luchar otra vez.
+func reopen_interrupted_battles() -> void:
+	for mission: Dictionary in open_missions():
+		if mission["stage"] == "en_batalla":
+			mission["stage"] = "contada"
+
+
 func item_taken(sim: WorldSim, id: int) -> void:
 	var mission: Dictionary = _by_id(id)
 	if mission["state"] == "abierta" and mission["template"] == "pertenencia":

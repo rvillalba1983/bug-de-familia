@@ -494,9 +494,7 @@ func _build_investigation() -> void:
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
-	battles = BattleDirector.new()
-	battles.level = self
-	add_child(battles)
+	_build_battles()
 
 
 func _connect_systems() -> void:

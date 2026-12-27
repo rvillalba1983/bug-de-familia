@@ -218,6 +218,17 @@ func test_accusing_starts_war_but_light_is_still_possible() -> void:
 	assert_bool(_done("reto_luz")).is_true()
 
 
+func test_war_starts_one_real_battle() -> void:
+	BattleDirector.auto_start = true
+	_case().set_flag("guerra")
+	assert_int(zone.battles.phase).is_equal(BattleDirector.Phase.OFFER)
+	zone.battles.choose(3)
+	zone.battles._finish(2, 0)
+	_case().set_flag("oido_portero")
+	assert_int(zone.battles.phase).is_equal(BattleDirector.Phase.NONE)
+	BattleDirector.auto_start = false
+
+
 func test_neglect_ends_in_war() -> void:
 	_case().zone_entered = true
 	_case().advance_neglect(InvestigationDirector.NEGLECT_LIMIT + 1.0)

@@ -57,6 +57,7 @@ func start(data: Dictionary) -> void:
 	sim.species_limits = zone.population()
 	sim.open_spots = level.open_spots()
 	sim.start(level.rng.seed, data)
+	sim.missions.reopen_interrupted_battles()
 	var added_traces: Array = sim.festivals.collect_traces(sim, sim.last_seen_day)
 	sim.last_seen_day = WorldCalendar.today()
 	sim.festivals.update(sim)
@@ -446,10 +447,16 @@ func _launch_mission_battle(mission_id: int, side: String) -> bool:
 func _on_battle_finished(winner: String) -> void:
 	if _battle_mission < 0:
 		return
+	var mission: Dictionary = sim.missions._by_id(_battle_mission)
 	var text: String = sim.missions.on_battle_ended(sim, _battle_mission, winner)
 	_battle_mission = -1
-	if not text.is_empty():
-		level.ai.say_custom(text)
+	if text.is_empty():
+		return
+	level.ai.say_custom(text)
+	if mission["result"] == "victoria_batalla":
+		var info: Dictionary = sim.missions.templates["batalla"]
+		var piece: BodyPiece = level.reward_battle_piece(winner)
+		level.show_notice(str(info["prize_full"]) if piece == null else str(info["prize"]) % piece.label)
 
 
 func _on_mission_changed(mission: Dictionary) -> void:

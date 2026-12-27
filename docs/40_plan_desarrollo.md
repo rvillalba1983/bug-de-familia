@@ -46,7 +46,7 @@ implementarla.
 | 1 | Batalla de la misión | Fusionada en `main` (PR #55, ADR 0052) | El director la juega de principio a fin | — |
 | 2 | Rendimiento | Encontrar y reducir el coste de caminar: 148,58 ms por fotograma (unos 7 fps) el 19-nov en la Intel HD 520. Primera mejora hecha (ADR 0053), sin medir aún en ese equipo | Objetivo propuesto: 30 fps (33 ms) en ciudad y caminando, medido con `MEDIR.bat` | Objetivo aprobado y mediciones del director |
 | 3 | Zona piloto | Caso de investigación y retos propios en una segunda zona, con el sistema de retos separado de `despliegue_cero`. El Enchufe, hecho (ADR 0054), sin jugar aún por el director | Cada reto se resuelve de tres formas, una sin matar, y hay pruebas de las rutas | Elegir la zona |
-| 4 | Batallas en todo el mundo | Llevar `BattleDirector` a las demás zonas, misiones para las otras dos batallas, P-64 y P-65 | Una batalla visible de cada pareja de razas, terminada en partida | P-64, P-65 y el escenario de Ecos contra Manada |
+| 4 | Batallas en todo el mundo | Llevar `BattleDirector` a las demás zonas, misiones para las otras dos batallas, P-64 y P-65. Hecho en las nueve zonas con razas rivales (ADR 0055), sin jugar aún por el director | Una batalla visible de cada pareja de razas, terminada en partida | Decidido el 27-dic |
 | 5 | Retos en el resto de zonas | Las otras 22 zonas, por lotes, con el molde de la piloto | El mismo que la fase 3, por lote | Fase 3 aprobada |
 | 6 | Cierre | Textos y valores provisionales, código sin uso (`BattleSystem`, `TacticalView`), documentos con caracteres rotos y ramas antiguas | Sin pendientes abiertos en `01_CONFLICTOS_Y_PENDIENTES.md` | Validaciones del director |
 

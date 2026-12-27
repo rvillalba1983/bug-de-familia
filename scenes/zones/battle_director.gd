@@ -10,6 +10,8 @@ enum Phase { NONE, OFFER, RUNNING }
 const DATA_PATH: String = "res://data/world/battles.json"
 const MAX_PER_SIDE: int = 8
 const MIN_PER_SIDE: int = 3
+## Parte de cada raza que acude: con todos, una batalla vaciaba las zonas pequeñas.
+const FIGHTING_SHARE: float = 0.5
 const ORDER_INTERVAL: float = 0.5
 const STRIKE_RANGE: float = 95.0
 const STRIKE_COOLDOWN: float = 1.6
@@ -95,8 +97,10 @@ func begin() -> bool:
 	var world: LiveWorld = level.live_world
 	for side: String in species:
 		sides[side] = []
-		for npc: NpcState in world.sim.alive_of(side):
-			if (sides[side] as Array).size() < MAX_PER_SIDE and world.citizens.has(npc.id):
+		var alive: Array[NpcState] = world.sim.alive_of(side)
+		var limit: int = clampi(ceili(alive.size() * FIGHTING_SHARE), MIN_PER_SIDE, MAX_PER_SIDE)
+		for npc: NpcState in alive:
+			if (sides[side] as Array).size() < limit and world.citizens.has(npc.id):
 				(sides[side] as Array).append(npc.id)
 		if (sides[side] as Array).size() < MIN_PER_SIDE:
 			sides = _empty_sides()

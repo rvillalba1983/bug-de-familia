@@ -13,6 +13,7 @@
     "ask": "¿Por qué te preparas para pelear?", "told": "{a} y {b} van a cruzar {x} por {w}. Si echas una mano a los tuyos, no lo olvidaremos.",
     "fight": "Me apunto. Peleo con vosotros.", "fighting": "A luchar por {x} en {w}. Que sea lo que tenga que ser.",
     "done": "La frontera sigue respirando. Tú has tenido algo que ver.",
+    "prize": "Te llevas: %s.", "prize_full": "Te ofrecen una pieza, pero no te cabe ni una más.",
     "battle_won": "Hemos ganado en {w}. No lo olvidaremos.",
     "battle_draw": "Tablas en {w}. Cada uno a su casa y la culpa para ti.",
     "battle_busy": "Ahora no hay gente para una bronca en condiciones. Vuelve en un rato.",

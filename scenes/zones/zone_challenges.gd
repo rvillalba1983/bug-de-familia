@@ -15,6 +15,7 @@ extends Node
 signal challenge_completed(id: String)
 
 const DOOR_HEIGHT: float = 110.0
+const WAR_BATTLE: String = "batalla_guerra"
 const TRUCE_FLAGS: Array[String] = ["paz", "tregua"]
 
 var level: ZoneBase
@@ -100,6 +101,7 @@ func apply_flags() -> void:
 				var at: Array = entry["at"]
 				level.noise_bus.emit_noise(Vector2(float(at[0]), float(at[1])), float(entry["radius"]))
 	_apply_truce()
+	_start_war()
 
 
 ## Con paz o tregua, los vigilantes de la zona dejan de atacar.
@@ -109,6 +111,16 @@ func _apply_truce() -> void:
 	_truce_applied = true
 	for enemy: Guard in level.hostile_actors():
 		enemy.set_passive(true)
+
+
+## La guerra estalla de verdad: una batalla entre los dos bandos, una sola vez.
+func _start_war() -> void:
+	if not is_done("guerra") or is_done(WAR_BATTLE) or _applying_save:
+		return
+	if not BattleDirector.auto_start or level.battles == null or not level.live_world.started:
+		return
+	level.investigation.flags[WAR_BATTLE] = true
+	level.battles.begin()
 
 
 ## Un personaje guionado ha caído o lo han convertido.

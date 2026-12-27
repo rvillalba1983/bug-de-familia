@@ -13,6 +13,20 @@ func after_test() -> void:
 	AudioMixer.ensure_buses()
 
 
+func test_solo_suenan_los_pasos_que_se_pueden_oir() -> void:
+	var steps: FootstepAudio = auto_free(FootstepAudio.new())
+	add_child(steps)
+	var center: Vector2 = get_viewport().canvas_transform.affine_inverse() * (
+		get_viewport().get_visible_rect().size * 0.5
+	)
+	steps.global_position = center + Vector2(steps.max_distance * 2.0, 0.0)
+	steps.tick(1.0, 100.0, false, false)
+	assert_object(steps.stream).is_null()
+	steps.global_position = center + Vector2(steps.max_distance * 0.9, 0.0)
+	steps.tick(1.0, 100.0, false, false)
+	assert_object(steps.stream).is_not_null()
+
+
 func test_se_crean_los_buses_de_pasos_y_de_timbre() -> void:
 	for bus: StringName in [
 		AudioMixer.BUS_MUSIC, AudioMixer.BUS_VOICES, AudioMixer.BUS_STEPS,

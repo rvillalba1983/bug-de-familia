@@ -36,15 +36,15 @@ El plan anterior ponía el combate antes que la investigación y construía el e
 ## Gestión de cambios
 Toda decisión técnica relevante se documenta como ADR. Si obliga a cambiar la experiencia aprobada, se detiene y se pide autorización.
 
-## Plan de continuación (27-dic-2026, propuesta pendiente de aprobar)
+## Plan de continuación (27-dic-2026, aprobado por el director)
 
 Sustituye los pasos del 13-dic. El director aprueba el alcance de cada fase antes de
 implementarla.
 
 | Orden | Fase | Contenido | Criterio de aceptación | Necesita |
 |---|---|---|---|---|
-| 1 | Batalla de la misión | Hecha en la rama `claude/project-thread-4y40hu` (ADR 0052) | El director la juega de principio a fin | — |
-| 2 | Rendimiento | Encontrar y reducir el coste de caminar: 148,58 ms por fotograma (unos 7 fps) el 19-nov en la Intel HD 520 | Objetivo propuesto: 30 fps (33 ms) en ciudad y caminando, medido con `MEDIR.bat` | Objetivo aprobado y mediciones del director |
+| 1 | Batalla de la misión | Fusionada en `main` (PR #55, ADR 0052) | El director la juega de principio a fin | — |
+| 2 | Rendimiento | Encontrar y reducir el coste de caminar: 148,58 ms por fotograma (unos 7 fps) el 19-nov en la Intel HD 520. Primera mejora hecha (ADR 0053), sin medir aún en ese equipo | Objetivo propuesto: 30 fps (33 ms) en ciudad y caminando, medido con `MEDIR.bat` | Objetivo aprobado y mediciones del director |
 | 3 | Zona piloto | Caso de investigación y retos propios en una segunda zona, con el sistema de retos separado de `despliegue_cero` | Cada reto se resuelve de tres formas, una sin matar, y hay pruebas de las rutas | Elegir la zona |
 | 4 | Batallas en todo el mundo | Llevar `BattleDirector` a las demás zonas, misiones para las otras dos batallas, P-64 y P-65 | Una batalla visible de cada pareja de razas, terminada en partida | P-64, P-65 y el escenario de Ecos contra Manada |
 | 5 | Retos en el resto de zonas | Las otras 22 zonas, por lotes, con el molde de la piloto | El mismo que la fase 3, por lote | Fase 3 aprobada |

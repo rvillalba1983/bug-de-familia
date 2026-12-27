@@ -16,6 +16,9 @@ const MUFFLED_LOSS_DB: float = -7.0
 ## Un paso tapado suena un poco más grave: parece venir de más lejos.
 const MUFFLED_PITCH: float = 0.88
 
+## Lo que puede acercarse quien camina mientras suena el paso.
+const EARSHOT_MARGIN: float = 200.0
+
 var _streams: Array[AudioStream] = []
 var _cooldown: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -58,6 +61,8 @@ func tick(delta: float, speed: float, running: bool, crouching: bool) -> void:
 	if _cooldown > 0.0:
 		return
 	_cooldown = _interval(running, crouching)
+	if not _in_earshot():
+		return
 	var pick: AudioStream = _streams[_rng.randi_range(0, _streams.size() - 1)]
 	stream = pick
 	var base_pitch: float = _rng.randf_range(0.92, 1.08)
@@ -70,6 +75,14 @@ func tick(delta: float, speed: float, running: bool, crouching: bool) -> void:
 	volume_db = base_volume
 	bus = AudioMixer.bus_for_steps(muffled)
 	play()
+
+
+## Más allá de max_distance del centro de la pantalla, que es desde donde oye Godot, el paso
+## no se oye: no merece la pena reproducirlo.
+func _in_earshot() -> bool:
+	var view: Viewport = get_viewport()
+	var center: Vector2 = view.canvas_transform.affine_inverse() * (view.get_visible_rect().size * 0.5)
+	return center.distance_to(global_position) <= max_distance + EARSHOT_MARGIN
 
 
 ## P-29: ¿hay una pared entre el oyente y este paso?

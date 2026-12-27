@@ -11,6 +11,12 @@ func is_empty() -> bool:
 	return _vertices.is_empty()
 
 
+## Copia las formas de otro lote ya calculado.
+func add_batch(other: PolyBatch) -> void:
+	_vertices.append_array(other._vertices)
+	_colors.append_array(other._colors)
+
+
 ## colors admite un color por punto o uno solo para todos.
 func add_polygon(points: PackedVector2Array, colors: PackedColorArray) -> void:
 	var triangles: PackedInt32Array = Geometry2D.triangulate_polygon(points)

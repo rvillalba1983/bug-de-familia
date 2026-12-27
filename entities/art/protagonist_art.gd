@@ -68,6 +68,10 @@ const SILHOUETTE_NEUTRAL: Color = Color("#8894b5")
 const SILHOUETTE_HOLLOW: Color = Color(0.96, 0.9, 0.78, 0.55)
 const SILHOUETTE_HOLLOW_WIDTH: float = 5.0
 const SILHOUETTE_LOW: float = 0.25
+## Tonos distintos de desgaste y de parpadeo que se dibujan: más no se aprecian.
+const SILHOUETTE_WEAR_STEPS: float = 64.0
+const SILHOUETTE_PULSE_STEPS: float = 16.0
+const SILHOUETTE_CACHE_MAX: int = 512
 
 const VIEWS: Array[String] = ["E", "SE", "S", "SW", "W", "NW", "N", "NE"]
 const VIEWS_FROM_BEHIND: Array[String] = ["N", "NE", "NW"]
@@ -91,6 +95,8 @@ static var _variants: Dictionary = {}
 static var _baked: Dictionary = {}
 static var _meshes: Dictionary = {}
 static var _silhouette_meshes: Dictionary = {}
+## Piezas de la silueta ya calculadas, por nombre y color de estado.
+static var _silhouette_parts: Dictionary = {}
 
 
 static func draw(
@@ -238,13 +244,27 @@ static func _add_silhouette_part(
 			missing = true
 		else:
 			var ratio: float = piece.durability / BodyPiece.MAX_DURABILITY
-			base = wear_color(ratio)
+			base = wear_color(snappedf(ratio, 1.0 / SILHOUETTE_WEAR_STEPS))
 			if ratio < SILHOUETTE_LOW:
-				base = base.lerp(Color.WHITE, 0.45 * pulse)
+				base = base.lerp(Color.WHITE, 0.45 * snappedf(pulse, 1.0 / SILHOUETTE_PULSE_STEPS))
 			if hits.has(slot):
 				base = Color.WHITE
+	batch.add_batch(_silhouette_part(part_name, base, missing))
+
+
+## Calcular las formas cuesta varios ms: cada pieza se guarda por color y solo se rehace al
+## cambiar de tono.
+static func _silhouette_part(part_name: String, base: Color, missing: bool) -> PolyBatch:
+	var key: String = part_name if missing else part_name + base.to_html()
+	if _silhouette_parts.has(key):
+		return _silhouette_parts[key]
+	if _silhouette_parts.size() >= SILHOUETTE_CACHE_MAX:
+		_silhouette_parts.clear()
+	var part: PolyBatch = PolyBatch.new()
 	for shape: Dictionary in _shapes_for(SILHOUETTE_VIEW, part_name, "", 0, false):
-		_add_silhouette_shape(batch, shape, base, missing)
+		_add_silhouette_shape(part, shape, base, missing)
+	_silhouette_parts[key] = part
+	return part
 
 
 static func _add_silhouette_shape(batch: PolyBatch, shape: Dictionary, base: Color, missing: bool) -> void:

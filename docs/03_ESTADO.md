@@ -1,8 +1,13 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (27-dic, fase 2 del plan, velocidad):** el director aprobó el plan
+>   de `40_plan_desarrollo.md`. Caminar cuesta la mitad de procesador
+>   (10,3 → 5,1 ms por fotograma, sin gráfica; **ADR 0053**). Falta medir con
+>   `MEDIR.bat` en la gráfica real del director.
 > - **Estado (27-dic, el desarrollo sigue con Claude):** rama
->   `claude/project-thread-4y40hu`, sin fusionar. La misión de batalla lanza
+>   `claude/project-thread-4y40hu`, **fusionada en `main`** (PR #55, merge
+>   `7ba5942`, aprobado por el director; CI verde). La misión de batalla lanza
 >   la batalla visible (**ADR 0052**). Ejecutado: `mission_battle_test` 14/14,
 >   `battle_test` 9/9, 52 batallas completas simuladas en la zona real
 >   (jubilados 33, mohócratas 19, con el jugador quieto) y capturas con

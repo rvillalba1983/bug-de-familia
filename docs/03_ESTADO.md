@@ -4,6 +4,7 @@
 > - **Estado (27-dic, fase 4 del plan, batallas en todo el mundo):** batallas y sus
 >   misiones en las nueve zonas con razas rivales, reintento tras cortarse (P-64) y
 >   pieza al ganar (P-65). Ver **ADR 0055**. Falta que el director las juegue.
+> - **Fase 3 fusionada en `main`** (PR #57, merge `c6d574e`; CI verde).
 > - **Estado (27-dic, fase 3 del plan, zona piloto):** El Enchufe tiene caso y
 >   tres retos con tres soluciones cada uno, sobre un sistema por datos válido para
 >   cualquier zona (**ADR 0054**). Propuesta aprobada por el director; falta que

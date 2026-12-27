@@ -963,6 +963,59 @@ def validar_combat(informe: Informe) -> dict[str, Any]:
     return conteos
 
 
+def _comprobar_retos(caso: dict[str, Any], rel: str, informe: Informe) -> None:
+    """Secciones de scenes/zones/zone_challenges.gd (ADR 0054). Solo casos con retos.
+
+    Toda marca que se exige tiene que poder ponerse desde algun sitio del caso:
+    si no, el reto o la opcion serian imposibles.
+    """
+    if "challenges" not in caso:
+        return
+    obligatorios = {
+        "challenges": ("id", "name", "goal", "done", "ai"),
+        "objects": ("id", "name", "pos", "sets", "missing", "done"),
+        "doors": ("id", "rect", "flag", "name"),
+        "noises": ("flag", "at", "radius"),
+        "gone": ("actor", "flag"),
+    }
+    puestas: set[str] = {"paz", "tregua", "guerra"}
+    exigidas: list[tuple[str, str]] = []
+    for prueba in caso.get("evidence", []):
+        puestas.add(str(prueba.get("id")))
+    for npc in caso.get("npcs", []):
+        for indice, luego in enumerate(npc.get("later", [])):
+            campo = "npcs.%s.later[%d]" % (npc.get("id"), indice)
+            if luego.get("dialogue") not in caso.get("dialogue", {}):
+                informe.error(rel, "%s: '%s' no es un nodo de dialogo" % (campo, luego.get("dialogue")))
+            exigidas += [(campo, marca) for marca in luego.get("requires", [])]
+    for clave, nodo in caso.get("dialogue", {}).items():
+        for indice, opcion in enumerate(nodo.get("options", [])):
+            campo = "dialogue.%s.options[%d]" % (clave, indice)
+            puestas.update(opcion.get("sets", []))
+            exigidas += [(campo, marca) for marca in opcion.get("requires", [])]
+    for seccion, claves in obligatorios.items():
+        for indice, entrada in enumerate(caso.get(seccion, [])):
+            campo = "%s[%d]" % (seccion, indice)
+            for clave in claves:
+                if clave not in entrada:
+                    informe.error(rel, "%s: falta '%s'" % (campo, clave))
+            if seccion == "objects":
+                puestas.update(entrada.get("sets", []))
+                exigidas += [(campo, marca) for marca in entrada.get("requires", [])]
+            elif seccion == "gone":
+                puestas.add(str(entrada.get("flag")))
+            elif seccion == "challenges":
+                objetivo = entrada.get("goal", {})
+                if not objetivo.get("flags") and "area" not in objetivo:
+                    informe.error(rel, "%s.goal: necesita flags o area" % campo)
+                exigidas += [(campo, marca) for marca in objetivo.get("flags", [])]
+            else:
+                exigidas.append((campo, str(entrada.get("flag"))))
+    for campo, marca in exigidas:
+        if marca not in puestas:
+            informe.error(rel, "%s: nada del caso pone la marca '%s'" % (campo, marca))
+
+
 def validar_investigacion(informe: Informe) -> dict[str, Any]:
     """Casos de investigacion: npcs, pruebas, ambiente y dialogos.
 
@@ -1093,6 +1146,8 @@ def validar_investigacion(informe: Informe) -> dict[str, Any]:
                         )
         else:
             informe.error(rel, "ambient: falta o no es una lista")
+
+        _comprobar_retos(caso, rel, informe)
 
         conteos[ruta.stem] = {
             "npcs": len(npcs) if isinstance(npcs, list) else 0,

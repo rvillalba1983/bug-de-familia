@@ -6,12 +6,16 @@ extends Node
 ## Secciones que lee del caso, todas opcionales salvo `challenges`:
 ## - `challenges`: {id, name, done, ai, goal}. `goal` es {flags} y/o {area: [x, y, w, h]};
 ##   si están las dos, hacen falta las dos.
-## - `objects`: {id, name, pos, sets, requires, forbids, missing, done, noise, art, reusable}.
+## - `objects`: {id, name, pos, sets, requires, forbids, crouch, missing, done, noise, art,
+##   reusable}. `missing` es un texto o {marca que falta: texto}, con «crouch» para agacharse.
 ## - `doors`: {id, rect, flag, name, noise}. Se abren al ponerse su marca.
+## - `noises`: {flag, at, radius}. Ruido al ponerse una marca, por ejemplo desde un diálogo.
+## - `gone`: {actor, flag, notice}. Marca al caer o convertirse un personaje guionado.
 
 signal challenge_completed(id: String)
 
 const DOOR_HEIGHT: float = 110.0
+const TRUCE_FLAGS: Array[String] = ["paz", "tregua"]
 
 var level: ZoneBase
 var case_data: Dictionary = {}
@@ -19,6 +23,8 @@ var objects: Dictionary = {}
 var doors: Dictionary = {}
 
 var _applying_save: bool = false
+var _noises_done: Dictionary = {}
+var _truce_applied: bool = false
 
 
 ## Las puertas cerradas tienen que estar en la rejilla antes de montar la zona.
@@ -40,8 +46,7 @@ func build() -> void:
 		item.setup(entry["id"], Interactable.Kind.TERMINAL, Vector2(float(at[0]), float(at[1])))
 		item.custom_label = str(entry["name"])
 		item.reusable = true
-		if entry.has("art"):
-			item.art = load(entry["art"]) as Texture2D
+		item.art_entry = entry.get("art", [])
 		level.actors.add_child(item)
 		item.activated.connect(_use_object.bind(entry))
 		objects[entry["id"]] = item
@@ -88,6 +93,35 @@ func apply_flags() -> void:
 		if not item.used and not entry.get("reusable", false) and _all_set(entry.get("sets", [])):
 			item.reusable = false
 			item.mark_used()
+	for entry: Dictionary in case_data.get("noises", []):
+		if level.investigation.has_flag(entry["flag"]) and not _noises_done.has(entry["flag"]):
+			_noises_done[entry["flag"]] = true
+			if not _applying_save:
+				var at: Array = entry["at"]
+				level.noise_bus.emit_noise(Vector2(float(at[0]), float(at[1])), float(entry["radius"]))
+	_apply_truce()
+
+
+## Con paz o tregua, los vigilantes de la zona dejan de atacar.
+func _apply_truce() -> void:
+	if _truce_applied or not TRUCE_FLAGS.any(is_done):
+		return
+	_truce_applied = true
+	for enemy: Guard in level.hostile_actors():
+		enemy.set_passive(true)
+
+
+## Un personaje guionado ha caído o lo han convertido.
+func on_actor_gone(actor_id: String) -> void:
+	var node: Variant = level.investigation.npc_nodes.get(actor_id)
+	if is_instance_valid(node):
+		(node as Interactable).mark_used()
+	for entry: Dictionary in case_data.get("gone", []):
+		if entry["actor"] != actor_id or level.investigation.has_flag(entry["flag"]):
+			continue
+		level.investigation.set_flag(entry["flag"])
+		if entry.has("notice"):
+			level.show_notice(str(entry["notice"]))
 
 
 ## Al cargar, lo que ya pasó no vuelve a hacer ruido.
@@ -122,14 +156,31 @@ func _complete(entry: Dictionary) -> void:
 
 func _use_object(item: Interactable, entry: Dictionary) -> void:
 	level.player.gesture_for(item.kind, item.item_id)
-	if not level.investigation.meets(entry):
-		level.show_notice(str(entry["missing"]))
+	var missing: String = _missing_text(entry)
+	if not missing.is_empty():
+		level.show_notice(missing)
 		return
 	level.show_notice(str(entry["done"]))
 	_make_noise(item.global_position, entry)
 	for flag: String in entry.get("sets", []):
 		level.investigation.flags[flag] = true
 	level.investigation.announce_flags()
+
+
+## Texto de lo primero que falta para usar el objeto; vacío si se puede usar.
+func _missing_text(entry: Dictionary) -> String:
+	var lacking: String = ""
+	for flag: String in entry.get("requires", []):
+		if lacking.is_empty() and not level.investigation.has_flag(flag):
+			lacking = flag
+	if lacking.is_empty() and entry.get("crouch", false) and not level.player.is_crouching:
+		lacking = "crouch"
+	if lacking.is_empty() and not level.investigation.meets(entry):
+		lacking = "forbids"
+	if lacking.is_empty():
+		return ""
+	var texts: Variant = entry["missing"]
+	return str(texts.get(lacking, lacking)) if texts is Dictionary else str(texts)
 
 
 func _make_noise(at: Vector2, entry: Dictionary) -> void:

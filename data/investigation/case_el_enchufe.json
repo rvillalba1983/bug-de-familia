@@ -1,0 +1,1054 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: los dos bandos saben que la queja era de un Plegado. Comparten el enchufe.",
+    "tregua": "Tregua: la corriente va por turnos. Nadie ha preguntado quién fue.",
+    "guerra": "Ha estallado la guerra por el enchufe.",
+    "tension": "Otro corte. Los dos bandos se miran cada vez peor."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Fermín Casquillo, portero",
+      "race": "jubilado",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "amparo",
+      "patient": true,
+      "name": "Amparo Fusible (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        1700,
+        1900
+      ],
+      "dialogue": "amparo_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "boleto",
+      "patient": true,
+      "name": "Boleto Quórum (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        2450,
+        2110
+      ],
+      "dialogue": "boleto_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "doblez",
+      "patient": true,
+      "name": "Doblez Tercero (Plegado, en la cola)",
+      "race": "plegado",
+      "pos": [
+        2800,
+        3340
+      ],
+      "dialogue": "doblez_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "enchufe",
+      "patient": true,
+      "name": "El enchufe",
+      "race": "maquina",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "enchufe_start",
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "later": [
+        {
+          "requires": [
+            "queja_fuera"
+          ],
+          "dialogue": "enchufe_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_reloj",
+      "name": "Reloj parado",
+      "pos": [
+        1780,
+        2080
+      ],
+      "art": [
+        "reloj_que_marca_la_hora_en_base_7",
+        70,
+        60
+      ],
+      "text": "Un reloj de pared enchufado a la red. Se paró a las 03:12, con el último corte.",
+      "observation": "Ese reloj está parado. Como tu carrera, pero con hora exacta."
+    },
+    {
+      "id": "e_papel",
+      "name": "Papel con sello",
+      "pos": [
+        2220,
+        1920
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "Copia de una queja: «No cabe mi archivo. Adjunto archivo de la queja, que tampoco cabe». Sello plegado, sin tinta en la firma.",
+      "observation": "Un papel doblado catorce veces. Alguien se odia mucho."
+    },
+    {
+      "id": "e_pliegues",
+      "name": "Marcas de dobleces",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Marcas de esquinas en el polvo. Entran por la rejilla y no salen. Aquí se plegó alguien que no era ni robot ni hongo.",
+      "observation": "El polvo tiene esquinas. El polvo no debería tener esquinas."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "amparo"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "amparo",
+          "¡Otra vez a oscuras!"
+        ],
+        [
+          "amparo",
+          "Los hongos lo desenchufan de noche. Los oigo crecer."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "boleto"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "boleto",
+          "Los robots cortan la luz para quedársela. Consta en acta."
+        ],
+        [
+          "boleto",
+          "El acta no se lee: no hay luz."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "doblez"
+      ],
+      "forbids": [
+        "queja_fuera"
+      ],
+      "lines": [
+        [
+          "doblez",
+          "Mi queja está en trámite. Donde cabía."
+        ],
+        [
+          "doblez",
+          "Llevo aquí tres cortes. Todos archivados."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "amparo"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "amparo",
+          "Hoy cargo yo, mañana los hongos. Como personas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "boleto"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "boleto",
+          "Aprobado por unanimidad: era un papel."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "amparo"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "amparo",
+          "Me toca hasta en punto. En punto y un minuto, también."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "boleto"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "boleto",
+          "Votamos si el turno ha terminado. Vamos empatados."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "amparo"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "amparo",
+          "¡Ni un voltio a los hongos!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "boleto"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "boleto",
+          "Moción de guerra aprobada a oscuras."
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sala cerrada por orden de alguien. El enchufe no recibe visitas.",
+      "options": [
+        {
+          "text": "El último corte fue a las 03:12. A esa hora estabais todos apagados.",
+          "next": "portero_convencido",
+          "requires": [
+            "e_reloj"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Quién ha entrado últimamente?",
+          "next": "portero_nadie",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_nadie": {
+      "speaker": "portero",
+      "text": "Nadie. Y nadie es nadie. Bueno, uno muy plano pasó por la rejilla, pero plano no cuenta.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_convencido": {
+      "speaker": "portero",
+      "text": "¿Las 03:12? Entonces no fuimos nosotros. Pasa y mira, antes de que alguien me lo pregunte a mí.",
+      "options": [
+        {
+          "text": "Gracias.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Está abierto. No toques nada que chispee.",
+      "options": [
+        {
+          "text": "Ni se me ocurriría.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "amparo_start": {
+      "speaker": "amparo",
+      "text": "¿Vienes a arreglar la luz o a mirar cómo me apago?",
+      "options": [
+        {
+          "text": "¿Qué pasa con la luz?",
+          "next": "amparo_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Mira esta queja. Estaba dentro del enchufe y lleva sello plegado.",
+          "next": "amparo_sabe",
+          "requires": [
+            "queja_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "amparo_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si os repartís la corriente por turnos?",
+          "next": "amparo_turnos",
+          "requires": [
+            "oido_amparo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "turnos_amparo"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién fue. Compartid el enchufe.",
+          "next": "amparo_paz",
+          "requires": [
+            "amparo_sabe",
+            "boleto_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "luz"
+          ]
+        },
+        {
+          "text": "Los dos habéis aceptado y el enchufe está libre. Empiezan los turnos.",
+          "next": "amparo_tregua",
+          "requires": [
+            "turnos_amparo",
+            "turnos_boleto",
+            "queja_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "luz"
+          ]
+        },
+        {
+          "text": "Han sido los hongos. Los he visto con el cable en la mano.",
+          "next": "amparo_guerra",
+          "requires": [
+            "oido_amparo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "amparo_historia": {
+      "speaker": "amparo",
+      "text": "Se corta cada noche. Son los hongos: les molesta que brillemos. Pregúntale a Fermín, el de la sala.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_amparo"
+          ]
+        }
+      ]
+    },
+    "amparo_sabe": {
+      "speaker": "amparo",
+      "text": "¿Un papel? ¿Medio barrio a oscuras por un papel? Que lo sepan los hongos, y que se disculpen por si acaso.",
+      "options": [
+        {
+          "text": "Ahora se lo enseño a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "amparo_sabe"
+          ]
+        }
+      ]
+    },
+    "amparo_turnos": {
+      "speaker": "amparo",
+      "text": "Turnos. Vale. Pero el primero, el nuestro, por edad.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "turnos_amparo"
+          ]
+        }
+      ]
+    },
+    "amparo_paz": {
+      "speaker": "amparo",
+      "text": "Pues era verdad. Diles que hoy cargan ellos. Un ratito.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "amparo_tregua": {
+      "speaker": "amparo",
+      "text": "Vuelve la luz. No preguntaré quién fue mientras no me lo cuenten.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "amparo_guerra": {
+      "speaker": "amparo",
+      "text": "¡Lo sabía! ¡Sacad las minas de petanca!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boleto_start": {
+      "speaker": "boleto",
+      "text": "Hay quórum pero no hay luz. ¿Qué quieres?",
+      "options": [
+        {
+          "text": "¿Qué pasa con la luz?",
+          "next": "boleto_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Mira esta queja. Estaba dentro del enchufe y lleva sello plegado.",
+          "next": "boleto_sabe",
+          "requires": [
+            "queja_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "boleto_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si os repartís la corriente por turnos?",
+          "next": "boleto_turnos",
+          "requires": [
+            "oido_boleto"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "turnos_boleto"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién fue. Compartid el enchufe.",
+          "next": "boleto_paz",
+          "requires": [
+            "amparo_sabe",
+            "boleto_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "luz"
+          ]
+        },
+        {
+          "text": "Los dos habéis aceptado y el enchufe está libre. Empiezan los turnos.",
+          "next": "boleto_tregua",
+          "requires": [
+            "turnos_amparo",
+            "turnos_boleto",
+            "queja_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "luz"
+          ]
+        },
+        {
+          "text": "Han sido los robots. Se están guardando la corriente.",
+          "next": "boleto_guerra",
+          "requires": [
+            "oido_boleto"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boleto_historia": {
+      "speaker": "boleto",
+      "text": "Los robots cortan la corriente para cargarse ellos. Lo hemos votado y es verdad por mayoría.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_boleto"
+          ]
+        }
+      ]
+    },
+    "boleto_sabe": {
+      "speaker": "boleto",
+      "text": "Un sello plegado. Entonces no fueron los robots. Habrá que anular la votación, y eso exige otra votación.",
+      "options": [
+        {
+          "text": "Ahora se lo enseño a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "boleto_sabe"
+          ]
+        }
+      ]
+    },
+    "boleto_turnos": {
+      "speaker": "boleto",
+      "text": "Turnos: a favor, 611; en contra, un champiñón. Aprobado.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "turnos_boleto"
+          ]
+        }
+      ]
+    },
+    "boleto_paz": {
+      "speaker": "boleto",
+      "text": "Aprobado: el enchufe es de todos y el papel, de nadie.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boleto_tregua": {
+      "speaker": "boleto",
+      "text": "Hay luz y no hay culpables. El mejor de los acuerdos.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boleto_guerra": {
+      "speaker": "boleto",
+      "text": "Moción de guerra. Se aprueba. ¡Se aprueba!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "doblez_start": {
+      "speaker": "doblez",
+      "text": "Respete la cola. La cola soy yo.",
+      "options": [
+        {
+          "text": "Esta queja es tuya, y las marcas de la rejilla también.",
+          "next": "doblez_sello",
+          "requires": [
+            "e_papel",
+            "e_pliegues"
+          ],
+          "forbids": [
+            "tiene_sello"
+          ],
+          "sets": [
+            "tiene_sello"
+          ]
+        },
+        {
+          "text": "¿Qué esperas?",
+          "next": "doblez_espera",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigue esperando.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "doblez_espera": {
+      "speaker": "doblez",
+      "text": "Que contesten a mi queja. La dejé en el único hueco libre de la zona. Encajaba de maravilla.",
+      "options": [
+        {
+          "text": "Ajá.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_doblez"
+          ]
+        }
+      ]
+    },
+    "doblez_sello": {
+      "speaker": "doblez",
+      "text": "Presunta. Tome el sello de cierre: al ponérselo, se pliega sola. Pero que conste que la he retirado yo.",
+      "options": [
+        {
+          "text": "Constará.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "enchufe_start": {
+      "speaker": "enchufe",
+      "text": "Bzzz. Hay un taco de papel metido a presión, doblado hasta doler.",
+      "options": [
+        {
+          "text": "Poner el sello de cierre.",
+          "next": "",
+          "requires": [
+            "tiene_sello"
+          ],
+          "forbids": [],
+          "sets": [
+            "queja_fuera"
+          ]
+        },
+        {
+          "text": "Sacarla despacio, sin corriente.",
+          "next": "",
+          "requires": [
+            "corriente_cortada"
+          ],
+          "forbids": [],
+          "sets": [
+            "queja_fuera"
+          ]
+        },
+        {
+          "text": "Arrancarla de un tirón.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "queja_fuera",
+            "tiron"
+          ]
+        },
+        {
+          "text": "Dejarla donde está.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "enchufe_libre": {
+      "speaker": "enchufe",
+      "text": "Bzz. Hueco libre. Falta que alguien devuelva la luz al barrio.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala del enchufe"
+    },
+    {
+      "id": "rejilla_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "rejilla_abierta",
+      "name": "Rejilla de ventilación"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "tiron",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Fermín suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Fermín, y Fermín la quiere mucho.",
+      "done": "La llave gira. La puerta también se queja."
+    },
+    {
+      "id": "rejilla",
+      "name": "Rejilla de ventilación",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "rejilla_abierta"
+      ],
+      "missing": "La rejilla está a ras de suelo. Habría que agacharse.",
+      "done": "La rejilla cede sin hacer ruido."
+    },
+    {
+      "id": "diferencial",
+      "name": "Diferencial de la sala",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "requires": [],
+      "sets": [
+        "corriente_cortada"
+      ],
+      "missing": "",
+      "done": "Clic. El enchufe de la sala se queda sin corriente."
+    },
+    {
+      "id": "cable",
+      "name": "Cable suelto",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+        70,
+        60
+      ],
+      "crouch": true,
+      "requires": [
+        "queja_fuera"
+      ],
+      "sets": [
+        "luz"
+      ],
+      "missing": {
+        "queja_fuera": "Sin corriente no sirve de nada: el enchufe sigue atascado.",
+        "crouch": "De pie te ven las celadoras. Agachado, quizá no."
+      },
+      "done": "El cable encaja a la tercera. Vuelve la luz y nadie sabe por qué."
+    },
+    {
+      "id": "cuadro",
+      "name": "Cuadro de luz",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "generador",
+        77,
+        77
+      ],
+      "requires": [
+        "queja_fuera",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "luz"
+      ],
+      "noise": 500,
+      "missing": {
+        "queja_fuera": "El cuadro no da nada: el enchufe sigue atascado.",
+        "celadora_1_fuera": "Las celadoras no dejan que nadie toque el cuadro.",
+        "celadora_2_fuera": "Todavía queda una celadora vigilando el cuadro."
+      },
+      "done": "Palanca arriba. Vuelve la luz, con aplauso de chispas."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala del enchufe",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala del enchufe.",
+      "ai": "Un enchufe. Tanta puerta para dos agujeros."
+    },
+    {
+      "id": "reto_queja",
+      "name": "Sacar lo que atasca el enchufe",
+      "goal": {
+        "flags": [
+          "queja_fuera"
+        ]
+      },
+      "done": "Has sacado la queja del enchufe.",
+      "ai": "Una queja metida a presión. Por fin alguien con iniciativa."
+    },
+    {
+      "id": "reto_luz",
+      "name": "Devolver la luz al barrio",
+      "goal": {
+        "flags": [
+          "luz"
+        ]
+      },
+      "done": "Has devuelto la luz al barrio.",
+      "ai": "Hay luz. Ahora se ve peor todo."
+    }
+  ]
+}

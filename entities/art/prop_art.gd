@@ -3,7 +3,10 @@ extends RefCounted
 ## Qué dibujo lleva cada objeto de la zona: [archivo, ancho, alto y, opcional, copias].
 
 const FOLDER: String = "res://art/shared/props/"
-const CHARACTER_ART: Array[String] = ["res://art/shared/jubilado_hierro.svg", "res://art/shared/mohocrata.svg"]
+const CHARACTER_ART: Array[String] = [
+	"res://art/shared/jubilado_hierro.svg", "res://art/shared/mohocrata.svg", "res://art/shared/plegado.svg",
+	"res://art/shared/eco.svg", "res://art/shared/grux.svg", "res://art/shared/manada.svg",
+]
 const BY_ID: Dictionary = {
 	"paca": ["res://art/shared/jubilado_hierro.svg", 77.0, 77.0],
 	"eusebio": ["res://art/shared/jubilado_hierro.svg", 77.0, 77.0],

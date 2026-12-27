@@ -1,9 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
-> - **Estado (27-dic, fase 3 del plan, zona piloto):** sistema de caso y retos por
->   datos para cualquier zona (**ADR 0054**), sin contenido todavía. El caso de
->   El Enchufe está propuesto y pendiente de que lo apruebe el director.
+> - **Estado (27-dic, fase 3 del plan, zona piloto):** El Enchufe tiene caso y
+>   tres retos con tres soluciones cada uno, sobre un sistema por datos válido para
+>   cualquier zona (**ADR 0054**). Propuesta aprobada por el director; falta que
+>   juegue la zona.
 > - **Fase 2 fusionada en `main`** (PR #56, merge `448c516`; CI verde).
 > - **Estado (27-dic, fase 2 del plan, velocidad):** el director aprobó el plan
 >   de `40_plan_desarrollo.md`. Caminar cuesta la mitad de procesador

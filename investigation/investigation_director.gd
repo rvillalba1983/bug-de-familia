@@ -25,6 +25,8 @@ var case_path: String = CASE_PATH
 ## Las zonas genéricas no montan caso: solo tienen mundo vivo.
 var enabled: bool = true
 var case_data: Dictionary = {}
+## Da el nodo del personaje guionado de una zona, para los `npcs` con `actor`.
+var actor_lookup: Callable
 var flags: Dictionary = {}
 ## Cosas descubiertas (retos conocidos): no son lo mismo que los flags,
 ## que marcan lo completado. P-32: el chat solo enseña lo descubierto.
@@ -98,6 +100,9 @@ func validate() -> Array[String]:
 	for npc: Dictionary in case_data["npcs"]:
 		if not nodes.has(npc["dialogue"]):
 			problems.append("npcs.%s.dialogue: no existe" % npc["id"])
+		for later: Dictionary in npc.get("later", []):
+			if not nodes.has(later["dialogue"]):
+				problems.append("npcs.%s.later: no existe %s" % [npc["id"], later["dialogue"]])
 	for id: String in nodes:
 		if not npc_ids.has(nodes[id]["speaker"]):
 			problems.append("dialogue.%s.speaker: no existe" % id)
@@ -165,8 +170,24 @@ func open_dialogue(npc_id: String) -> void:
 	for npc: Dictionary in case_data["npcs"]:
 		if npc["id"] == npc_id:
 			level.pause.begin_modal()
-			_show_node(npc["dialogue"])
+			_show_node(_entry_node(npc))
 			return
+
+
+## `later` cambia la conversación inicial cuando se cumplen sus marcas.
+func _entry_node(npc: Dictionary) -> String:
+	for later: Dictionary in npc.get("later", []):
+		if meets(later):
+			return later["dialogue"]
+	return npc["dialogue"]
+
+
+## Las máquinas y quienes no tienen cuerpo no se enfadan por insistir (`patient`).
+func _is_patient(npc_id: String) -> bool:
+	for npc: Dictionary in case_data["npcs"]:
+		if npc["id"] == npc_id:
+			return npc.get("patient", false)
+	return false
 
 
 func available_options(node_id: String) -> Array:
@@ -225,6 +246,8 @@ func _original_option_index(node_id: String, option: Dictionary) -> int:
 
 
 func _register_option_use(node_id: String, index: int) -> bool:
+	if _is_patient(case_data["dialogue"][node_id]["speaker"]):
+		return false
 	var key: String = _option_key(node_id, index)
 	if not _option_limits.has(key):
 		_option_limits[key] = level.rng.randi_range(2, 5)
@@ -421,7 +444,7 @@ func _build_world() -> void:
 		var item: Interactable = _spawn(npc, Interactable.Kind.NPC, color)
 		npc_nodes[npc["id"]] = item
 		var bubble: SpeechBubble = SpeechBubble.new()
-		bubble.position = Vector2(0.0, -60.0)
+		bubble.position = Vector2(0.0, -120.0 if npc.get("actor", false) else -60.0)
 		bubble.visible = false
 		item.add_child(bubble)
 		bubbles[npc["id"]] = bubble
@@ -436,6 +459,12 @@ func _spawn(entry: Dictionary, kind: Interactable.Kind, color: Color) -> Interac
 	item.custom_label = entry["name"]
 	item.custom_color = color
 	item.reusable = true
+	item.art_entry = entry.get("art", [])
 	item.activated.connect(level.on_item_activated)
-	level.actors.add_child(item)
+	if entry.get("actor", false):
+		item.position = Vector2.ZERO
+		item.body_hidden = true
+		(actor_lookup.call(entry["id"]) as Node2D).add_child(item)
+	else:
+		level.actors.add_child(item)
 	return item

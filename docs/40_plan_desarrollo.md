@@ -36,21 +36,18 @@ El plan anterior ponía el combate antes que la investigación y construía el e
 ## Gestión de cambios
 Toda decisión técnica relevante se documenta como ADR. Si obliga a cambiar la experiencia aprobada, se detiene y se pide autorización.
 
-## Después de la Fase G (pasos próximos, 13-dic-2026)
+## Plan de continuación (27-dic-2026, propuesta pendiente de aprobar)
 
-Las fases 0 a 9, la post-beta y la Fase G (integración batallas ↔ misiones,
-PR #54) están fusionadas en `main`; las 54 PRs están cerradas y ninguna está
-abierta. Orden propuesto (el detalle vive en `03_ESTADO.md`, sección
-«Pasos próximos», y los pendientes nuevos en `01_CONFLICTOS_Y_PENDIENTES.md`
-como P-63 a P-65):
+Sustituye los pasos del 13-dic. El director aprueba el alcance de cada fase antes de
+implementarla.
 
-1. Validación manual en partida del flujo de la misión de batalla y de la
-   IA táctica nueva; medición en gráfica real con `MEDIR.bat` (director).
-2. Decisión P-64: `BattleSystem` único entre zonas o uno por zona.
-3. Decisión P-65: equivalencias del botín de batalla hacia el catálogo de
-   conversión.
-4. Extender la plantilla `batalla` a `batalla_valle_esquinas` y
-   `batalla_instalacion`, si el director lo aprueba.
-5. Cerrar las validaciones manuales acumuladas (P-29, P-42, P-51, P-53,
-   P-58, P-59, P-60, P-62) jugando en partida.
-6. Limpieza de ramas ya fusionadas (las remotas las borra el director).
+| Orden | Fase | Contenido | Criterio de aceptación | Necesita |
+|---|---|---|---|---|
+| 1 | Batalla de la misión | Hecha en la rama `claude/project-thread-4y40hu` (ADR 0052) | El director la juega de principio a fin | — |
+| 2 | Rendimiento | Encontrar y reducir el coste de caminar: 148,58 ms por fotograma (unos 7 fps) el 19-nov en la Intel HD 520 | Objetivo propuesto: 30 fps (33 ms) en ciudad y caminando, medido con `MEDIR.bat` | Objetivo aprobado y mediciones del director |
+| 3 | Zona piloto | Caso de investigación y retos propios en una segunda zona, con el sistema de retos separado de `despliegue_cero` | Cada reto se resuelve de tres formas, una sin matar, y hay pruebas de las rutas | Elegir la zona |
+| 4 | Batallas en todo el mundo | Llevar `BattleDirector` a las demás zonas, misiones para las otras dos batallas, P-64 y P-65 | Una batalla visible de cada pareja de razas, terminada en partida | P-64, P-65 y el escenario de Ecos contra Manada |
+| 5 | Retos en el resto de zonas | Las otras 22 zonas, por lotes, con el molde de la piloto | El mismo que la fase 3, por lote | Fase 3 aprobada |
+| 6 | Cierre | Textos y valores provisionales, código sin uso (`BattleSystem`, `TacticalView`), documentos con caracteres rotos y ramas antiguas | Sin pendientes abiertos en `01_CONFLICTOS_Y_PENDIENTES.md` | Validaciones del director |
+
+En paralelo, cuando el director juegue: P-29, P-42, P-43, P-51, P-52, P-53, P-58, P-59, P-60 y P-62.

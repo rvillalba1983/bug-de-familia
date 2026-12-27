@@ -4,6 +4,9 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Misiones con batalla visible (27-dic, ADR 0052)
+- **Decidido por el director:** la misión `batalla` lanza la batalla que se ve en la ciudad (`BattleDirector`), con el jugador en el bando de quien se la cuenta. Sustituye el uso de `BattleSystem` descrito abajo; la recompensa (+3 de reputación) no cambia. Ver `adr/0052-misiones-con-batalla-visible.md`.
+
 ## Integración batallas ↔ misiones (11-dic, ADR 0051)
 - **Decidido por el director (alcance B/A):** cableado completo en escena y recompensa solo de standing. La plantilla de misión `batalla` (desde el suceso `bronca_fronteriza`) lanza `BattleSystem.start_battle` tras contar el suceso y se cierra según `battle_ended`: victoria de la facción apoyada → `change_standing(+3)`; derrota → sin premio. Ver `adr/0051-integracion-batallas-misiones.md` (fusionado en el PR #54, merge `199f8ca`).
 - El botín de las batallas **no** entra en el inventario del jugador: sus ids (`material_*`) no existen en el catálogo de conversión. Las equivalencias quedan como decisión pendiente (P-65 en `01_CONFLICTOS_Y_PENDIENTES.md`).

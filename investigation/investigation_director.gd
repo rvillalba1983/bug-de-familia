@@ -82,7 +82,7 @@ func _process(delta: float) -> void:
 	_tick_answer_limit(delta)
 	if get_tree().paused:
 		return
-	if level.player.global_position.x >= ZONE_START_X:
+	if level.player.global_position.x >= float(case_data.get("start_x", ZONE_START_X)):
 		zone_entered = true
 	tick_ambient(delta)
 	advance_neglect(delta)
@@ -110,6 +110,12 @@ func validate() -> Array[String]:
 func set_flag(flag: String) -> void:
 	flags[flag] = true
 	flags_changed.emit()
+
+
+## Para quien pone varias marcas de golpe: avisa una sola vez y comprueba el desenlace.
+func announce_flags() -> void:
+	flags_changed.emit()
+	_check_outcome()
 
 
 func clear_flag(flag: String) -> void:
@@ -170,7 +176,7 @@ func available_options(node_id: String) -> Array:
 		var option: Dictionary = options[index]
 		if _option_exhausted(node_id, index):
 			continue
-		if _meets(option):
+		if meets(option):
 			result.append(option)
 	return result
 
@@ -249,7 +255,7 @@ func tick_ambient(delta: float) -> void:
 	if _line_time > 0.0:
 		return
 	_line_time = AMBIENT_LINE_TIME
-	var groups: Array = case_data["ambient"].filter(_meets)
+	var groups: Array = case_data["ambient"].filter(meets)
 	if groups.is_empty():
 		return
 	_ambient_index = _ambient_index % groups.size()
@@ -269,7 +275,7 @@ func advance_neglect(delta: float) -> void:
 	neglect_time += delta
 	if neglect_time >= TENSION_WARNING and not _tension_warned:
 		_tension_warned = true
-		level.show_notice(tr("CASE_TENSION"))
+		level.show_notice(_notice("tension", "CASE_TENSION"))
 	if neglect_time >= NEGLECT_LIMIT:
 		flags["guerra"] = true
 		_check_outcome()
@@ -292,7 +298,7 @@ func restore(data: Dictionary) -> void:
 	_apply_outcome_look()
 
 
-func _meets(entry: Dictionary) -> bool:
+func meets(entry: Dictionary) -> bool:
 	for flag: String in entry.get("requires", []):
 		if not has_flag(flag):
 			return false
@@ -385,11 +391,16 @@ func _check_outcome() -> void:
 			_apply_outcome_look()
 			if not _announced:
 				_announced = true
-				level.show_notice(tr("CASE_OUTCOME_%s" % result))
+				level.show_notice(_notice(result, "CASE_OUTCOME_%s" % result))
 			outcome_reached.emit(result)
 			if level.fight.phase == FightDirector.Phase.CALM and current_node.is_empty():
 				level.autosave()
 			return
+
+
+## Cada caso puede traer sus propios avisos en `notices`.
+func _notice(id: String, default_key: String) -> String:
+	return str((case_data.get("notices", {}) as Dictionary).get(id, tr(default_key)))
 
 
 func _apply_outcome_look() -> void:

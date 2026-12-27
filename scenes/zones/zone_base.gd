@@ -252,6 +252,10 @@ var definition: ZoneDefinition = null
 var live_world: LiveWorld = null
 var battles: BattleDirector = null
 var music: MusicDirector = null
+## Solo en las zonas cuyo JSON declara `case` (ruta del caso con sus retos).
+var zone_challenges: ZoneChallenges = null
+
+var _case_data: Dictionary = {}
 
 var _zone_enemy_ids: Dictionary = {}
 var _zone_materials: Dictionary = {}
@@ -310,7 +314,7 @@ func low_cover_rects() -> Array[Rect2]:
 
 
 func door_rects() -> Array[Rect2]:
-	return []
+	return ZoneChallenges.door_rects_of(case_data())
 
 
 func save_point_positions() -> Array[Vector2]:
@@ -887,11 +891,40 @@ func _build_investigation() -> void:
 	add_child(ai)
 	investigation = InvestigationDirector.new()
 	investigation.level = self
-	investigation.enabled = false
+	investigation.enabled = not case_data().is_empty()
+	if investigation.enabled:
+		investigation.case_path = case_path()
 	add_child(investigation)
+	if investigation.enabled:
+		zone_challenges = ZoneChallenges.new()
+		zone_challenges.level = self
+		zone_challenges.case_data = case_data()
+		add_child(zone_challenges)
+		zone_challenges.build()
+		investigation.flags_changed.connect(zone_challenges.apply_flags)
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
+
+
+## Ruta del caso de la zona; vacía si la zona no tiene caso propio.
+func case_path() -> String:
+	return str(_definition().data.get("case", ""))
+
+
+func case_data() -> Dictionary:
+	if _case_data.is_empty() and not case_path().is_empty():
+		_case_data = DataFile.load_dictionary(case_path())
+	return _case_data
+
+
+func add_case_door(rect: Rect2, height: float) -> Wall:
+	return _add_wall(rect, height, Wall.Kind.DOOR)
+
+
+func open_case_door(case_door: Wall, rect: Rect2) -> void:
+	case_door.set_open(true)
+	nav.clear_rect(rect, Player.RADIUS, _all_blockers())
 
 
 func _register_convertibles() -> void:
@@ -1128,12 +1161,20 @@ func objective_key() -> String:
 
 
 func chat_topic() -> String:
-	return tr("ZONE_OBJECTIVE")
+	if zone_challenges == null:
+		return tr("ZONE_OBJECTIVE")
+	var pending: Array[String] = zone_challenges.pending_names()
+	if pending.is_empty():
+		return tr("ZONE_OBJECTIVE")
+	var last: String = pending.pop_back()
+	var joined: String = last if pending.is_empty() else ", ".join(pending) + " y " + last
+	return tr("ZONE_OBJECTIVE_PENDING") % joined
 
 
 ## P-32: descubre un reto pendiente. Las zonas sin retos no hacen nada.
 func discover_challenge() -> void:
-	pass
+	if zone_challenges != null:
+		zone_challenges.discover_next()
 
 
 func _check_goal(_feet: Vector2) -> void:
@@ -1172,6 +1213,8 @@ func _begin_fresh() -> void:
 
 func _apply_save(data: Dictionary) -> bool:
 	var result: bool = super(data)
+	if result and zone_challenges != null:
+		zone_challenges.apply_saved_flags()
 	if result and not data["dead"] and live_world != null:
 		live_world.start(data.get("world", {}))
 	return result

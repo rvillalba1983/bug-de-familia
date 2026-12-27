@@ -62,8 +62,6 @@ func build(body: ModularBody, shows_help: bool, objective_key: String) -> void:
 func set_body(body: ModularBody) -> void:
 	action_bar.body = body
 	_body_hud.body = body
-	body.changed.connect(_body_hud.queue_redraw)
-	_body_hud.queue_redraw()
 
 
 func show_saved() -> void:

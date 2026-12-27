@@ -32,7 +32,17 @@ const HIT_TIME: float = 0.3
 const LOW_RATIO: float = 0.25
 const LOW_PULSE_SPEED: float = 8.0
 
-var body: ModularBody
+var body: ModularBody:
+	set(value):
+		if body == value:
+			return
+		if body != null and body.changed.is_connected(_on_body_changed):
+			body.changed.disconnect(_on_body_changed)
+		body = value
+		body.changed.connect(_on_body_changed)
+		_remember_ratios()
+		_shown = _visible_state()
+		queue_redraw()
 var feet: Vector2 = FEET
 var art_size: float = ART_SIZE
 var plate: Rect2 = PLATE
@@ -42,6 +52,8 @@ var show_info: bool = true
 var _ratios: Dictionary = {}
 var _hits: Dictionary = {}
 var _mono: SystemFont
+## Lo último que se mandó dibujar. Al andar, el desgaste avisa en cada paso.
+var _shown: Array = []
 
 
 func _ready() -> void:
@@ -50,8 +62,6 @@ func _ready() -> void:
 	_mono.font_names = PackedStringArray([
 		"Courier New", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace"
 	])
-	body.changed.connect(_on_body_changed)
-	_remember_ratios()
 
 
 func _process(delta: float) -> void:
@@ -122,7 +132,26 @@ func _on_body_changed() -> void:
 		if float(_ratios.get(slot, 0.0)) - ratio >= HIT_DROP:
 			_hits[slot] = HIT_TIME
 	_remember_ratios()
-	queue_redraw()
+	var state: Array = _visible_state()
+	if state != _shown:
+		_shown = state
+		queue_redraw()
+
+
+## Todo lo que se ve del cuerpo, con el desgaste redondeado a los tonos que se dibujan.
+func _visible_state() -> Array:
+	var state: Array = []
+	for slot: int in ModularBody.Slot.values():
+		var piece: BodyPiece = body.equipped(slot as ModularBody.Slot)
+		state.append(body.spares(slot as ModularBody.Slot).size())
+		state.append(_hits.has(slot))
+		if piece == null:
+			state.append(null)
+			continue
+		state.append(ceili(_ratio_of(slot) * ProtagonistArt.SILHOUETTE_WEAR_STEPS))
+		state.append(piece.level)
+		state.append(piece.is_special())
+	return state
 
 
 func _remember_ratios() -> void:

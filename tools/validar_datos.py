@@ -566,6 +566,21 @@ def _comprobar_reparto(zona: dict[str, Any], geometria: dict[str, Any], rel: str
         informe.error(rel, "variation.mine_spots: hacen falta mas puntos que minas")
 
 
+def _comprobar_doble(informe: Informe) -> None:
+    """Frases del doble de scenes/zones/zone_double.gd (ADR 0070)."""
+    rel = "data/world/body_double.json"
+    informe.cuenta(rel)
+    frases = cargar_json(DATA / "world" / "body_double.json", informe) or {}
+    if not frases.get("formed"):
+        informe.error(rel, "falta 'formed'")
+    for clave in ("gather", "watch", "hunt", "whole", "again"):
+        if not isinstance(frases.get(clave), list) or not frases[clave]:
+            informe.error(rel, "%s: hace falta una lista con frases" % clave)
+    for frase in frases.get("gather", []):
+        if frase.count("%d") != 1:
+            informe.error(rel, "gather: cada frase lleva un solo %d")
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -973,6 +988,7 @@ def validar_zonas(informe: Informe) -> None:
         _comprobar_reparto(zona, geometria, rel, informe)
 
     _comprobar_pasos_cortados(zonas_validas, informe)
+    _comprobar_doble(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 

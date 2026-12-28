@@ -268,6 +268,7 @@ var zone_hazards: ZoneHazards = null
 var zone_climate: ZoneClimate = null
 ## Grupos errantes que están de paso (ADR 0062).
 var zone_wanderers: ZoneWanderers = null
+var zone_double: ZoneDouble = null
 var dares: AiDares
 var opinions: PieceOpinions
 var rare_pieces: RarePieces
@@ -403,6 +404,10 @@ func _build_wanderers() -> void:
 	zone_wanderers.wanderers = zone_manager.wanderers
 	add_child(zone_wanderers)
 	zone_wanderers.build()
+	zone_double = ZoneDouble.new()
+	zone_double.level = self
+	zone_double.pursuer = zone_manager.pursuer
+	add_child(zone_double)
 	zone_front = ZoneFront.new()
 	zone_front.level = self
 	zone_front.wars = zone_manager.wars
@@ -1254,6 +1259,19 @@ func add_citizen(id: String, species: String, at: Vector2, home: Rect2) -> Guard
 	guard_node.corpse_expired.connect(_on_corpse_expired)
 	guard_node.attacked.connect(_on_zone_citizen_attacked.bind(guard_node, species))
 	return guard_node
+
+
+## Tu doble (ADR 0070). No se anota entre los caídos: siempre puede volver.
+func add_double(id: String, enemy: BodyDouble, at: Vector2) -> void:
+	enemy.target = player
+	enemy.nav = nav
+	enemy.rng = rng
+	enemy.setup([at] as Array[Vector2], ground)
+	actors.add_child(enemy)
+	_zone_enemy_ids[enemy] = id
+	entities[id] = enemy
+	fight.track(enemy)
+	enemy.corpse_expired.connect(func(_who: Guard) -> void: remove_entity(id))
 
 
 func guards() -> Array[Guard]:

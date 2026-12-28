@@ -1,0 +1,65 @@
+{
+ "short_races": ["manada"],
+ "gags": {
+  "cotilla": {
+   "view": "3d", "seconds": 6.0, "again": 1500.0, "from": "2d",
+   "lines": ["Desde arriba no se te ve la cara de susto. Así, mucho mejor.", "Bajo la cámara un momento. Quiero ver qué cara pones.", "¿Eso es tu cara? Desde arriba parecía una avería.", "No te muevas, que te estoy enseñando a las demás."],
+   "fight_lines": ["Como no me haces caso, ahora se ve así.", "¿Ignorarme a mí? Toma primer plano, en plena pelea."],
+   "after": ["Ya está. No sé qué esperaba.", "Vale, desde arriba ganas."]
+  },
+  "jefe": {
+   "view": "3d", "seconds": 2.8, "fights": true, "freeze": true,
+   "lines": ["La cámara se ha tirado al suelo por respeto."],
+   "short_lines": ["La cámara busca al jefe. Más abajo. Más abajo."]
+  },
+  "doble": {
+   "view": "3d", "seconds": 5.0, "again": 1200.0,
+   "after": ["Perdona, me he puesto detrás del que no era.", "Ese no eras tú. La cámara pide disculpas a medias.", "Es que de espaldas os parecéis mucho. Él anda mejor."]
+  },
+  "huida": {
+   "view": "3d", "seconds": 2.6, "fights": true,
+   "lines": ["La cámara se queda. Alguien tiene que dar la cara."]
+  },
+  "cabeza": {
+   "view": "2d", "seconds": 5.0, "fights": true, "paused": true,
+   "lines": ["Sin cabeza ves el mundo desde arriba, como un alma en pena."],
+   "after": ["Cabeza puesta. El alma ha vuelto a bajar, de mala gana."]
+  },
+  "juicio": {
+   "view": "2d", "seconds": 4.0,
+   "lines": ["El tribunal exige verte desde una posición superior."],
+   "after": ["El tribunal ya no te mira por encima del hombro. Por ahora."]
+  },
+  "enterado": {
+   "view": "2d", "seconds": 7.0, "again": 1500.0,
+   "lines": ["Nemesio: «¡Quita eso! ¡Que tiene fondo! ¡Que me mareo!»", "Nemesio: «¿Quién ha puesto una tercera dimensión sin avisar?»"],
+   "after": ["Nemesio: «Ahora se ve plano. ¿No había nada intermedio?»", "Nemesio: «Vale, vuélvela a poner. Así parezco una pegatina.»"]
+  },
+  "huelga": {
+   "view": "3d", "seconds": 4.0, "then": 4.0,
+   "lines": ["Tus IAs están en huelga y ninguna piensa sujetar la cámara."],
+   "then_lines": ["La han dejado colgada del techo. Servicios mínimos."],
+   "after": ["La cámara vuelve sola. Ella no está sindicada."]
+  },
+  "sombra": {
+   "view": "3d", "seconds": 4.5, "again": 1200.0,
+   "lines": ["La cámara prefiere a tu sombra. Tú sales de fondo."]
+  },
+  "bichito": {
+   "view": "3d", "seconds": 6.0, "again": 1200.0,
+   "lines": ["Así te ve él. Todo tobillos.", "La vida a cuatro dedos del suelo."]
+  },
+  "mutacion": {
+   "view": "3d", "seconds": 2.6, "freeze": true,
+   "lines": ["La cámara no ha firmado para esto y sale corriendo."]
+  },
+  "culto": {
+   "view": "3d", "seconds": 5.0, "again": 1200.0,
+   "lines": ["La cámara también reza. La cabeza no le interesa.", "Encuadre oficial del culto: brazo sí, cabeza no."]
+  },
+  "foto": {
+   "view": "3d", "seconds": 2.4, "again": 900.0, "fights": true, "freeze": true,
+   "headlines": ["PIERDE UNA PIEZA Y LA COMPOSTURA", "«ESTABA ASÍ CUANDO LLEGUÉ», DECLARA", "SE LE CAE UN TROZO EN PLENA VÍA PÚBLICA", "NUESTRO FOTÓGRAFO: «ES SU MEJOR ÁNGULO»"]
+  }
+ }
+}

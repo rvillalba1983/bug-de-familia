@@ -134,6 +134,7 @@ func _ignore() -> void:
 	ais.ignored = 0
 	ais.strike_left = STRIKE_TIME
 	level.show_notice(str(_data["strike"]))
+	level.gags.want(&"huelga", level.player)
 
 
 func _physics_process(_delta: float) -> void:

@@ -17,6 +17,8 @@ static var limit_30_fps: bool = false
 ## Vista con la que se juega: la de siempre o la tercera persona (ADR 0084).
 static var third_person: bool = false
 static var shadows_3d: bool = true
+## Situaciones que se quedan con la cámara unos segundos (ADR 0086).
+static var camera_gags: bool = true
 static var _loaded: bool = false
 
 
@@ -35,6 +37,7 @@ static func ensure_loaded() -> void:
 	limit_30_fps = bool(file.get_value("opciones", "limite_30", false))
 	third_person = bool(file.get_value("opciones", "tercera_persona", false))
 	shadows_3d = bool(file.get_value("opciones", "sombras_3d", true))
+	camera_gags = bool(file.get_value("opciones", "bromas_camara", true))
 	apply_frame_limit()
 
 
@@ -48,6 +51,7 @@ static func save() -> void:
 	file.set_value("opciones", "limite_30", limit_30_fps)
 	file.set_value("opciones", "tercera_persona", third_person)
 	file.set_value("opciones", "sombras_3d", shadows_3d)
+	file.set_value("opciones", "bromas_camara", camera_gags)
 	var result: Error = file.save(path)
 	if result != OK:
 		push_error("No se han podido guardar las opciones en %s: %s" % [path, error_string(result)])
@@ -63,6 +67,7 @@ static func reset() -> void:
 	limit_30_fps = false
 	third_person = false
 	shadows_3d = true
+	camera_gags = true
 	_loaded = true
 
 

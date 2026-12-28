@@ -83,7 +83,7 @@ func _build_rows() -> void:
 	keyboard.position = Vector2(40.0, 92.0)
 	_plate.add_child(keyboard)
 	var mouse: MouseMap = MouseMap.new()
-	mouse.position = Vector2(OPTIONS_X, 400.0)
+	mouse.position = Vector2(OPTIONS_X, 456.0)
 	_plate.add_child(mouse)
 
 
@@ -105,6 +105,7 @@ func _refresh_options() -> void:
 	_add_option("Reducir temblores y destellos: %s" % ("sí" if GameSettings.reduce_motion else "no"), _toggle_motion)
 	_add_option("Alto contraste: %s" % ("sí" if GameSettings.high_contrast else "no"), _toggle_contrast)
 	_add_option("Sombras en tercera persona: %s" % ("sí" if GameSettings.shadows_3d else "no"), _toggle_shadows)
+	_add_option("Bromas de la cámara: %s" % ("sí" if GameSettings.camera_gags else "no"), _toggle_gags)
 	_add_option("Limitar a 30 imágenes por segundo: %s" % ("sí" if GameSettings.limit_30_fps else "no"), _toggle_frame_limit)
 	_add_option("Música: %d %%" % roundi(GameSettings.music_volume * 100.0), _cycle_music)
 	_add_option("Voces: %d %%" % roundi(GameSettings.voice_volume * 100.0), _cycle_voice)
@@ -142,6 +143,11 @@ func _toggle_contrast() -> void:
 
 func _toggle_shadows() -> void:
 	GameSettings.shadows_3d = not GameSettings.shadows_3d
+	_changed()
+
+
+func _toggle_gags() -> void:
+	GameSettings.camera_gags = not GameSettings.camera_gags
 	_changed()
 
 

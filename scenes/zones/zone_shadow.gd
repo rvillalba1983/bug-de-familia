@@ -112,6 +112,8 @@ func _start(gesture: RogueShadow.Gesture, aim: Vector2) -> void:
 	figure.aim = aim
 	figure.gesture = gesture
 	_left = GESTURE_TIME
+	if gesture != RogueShadow.Gesture.SNITCH:
+		level.gags.play(&"sombra", level.player)
 	if not manager.oddities.has("shadow"):
 		manager.oddities["shadow"] = true
 		level.ai.say_custom(str(_data["ais_first"]))

@@ -38,6 +38,12 @@
     "evidence": 3,
     "npcs": 4
   },
+  "case_colmena": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_desguace": {
     "ambient": 8,
     "dialogue": 24,
@@ -50,7 +56,25 @@
     "evidence": 3,
     "npcs": 5
   },
+  "case_gran_mercado": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_lonja": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_paso": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_poligono": {
     "ambient": 8,
     "dialogue": 21,
     "evidence": 3,

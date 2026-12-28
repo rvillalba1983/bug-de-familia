@@ -349,6 +349,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        1360,
+        3000,
+        480,
+        40
+      ],
+      [
+        1800,
+        3040,
+        40,
+        320
+      ],
+      [
+        1360,
+        3040,
+        40,
+        110
+      ],
+      [
+        1360,
+        3230,
+        40,
+        130
+      ],
+      [
+        1660,
+        3360,
+        180,
+        40
+      ],
+      [
+        1360,
+        3360,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        1700,
+        3450
+      ],
+      [
+        1600,
+        3450
+      ],
+      [
+        1650,
+        3470
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        1220,
+        3050
+      ],
+      [
+        840,
+        3050
+      ],
+      [
+        1030,
+        3080
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        1080,
+        3380
+      ],
+      [
+        760,
+        3380
+      ],
+      [
+        920,
+        3400
+      ]
     ]
   },
   "id": "gran_mercado",
@@ -463,7 +543,25 @@
         "garantia"
       ],
       "route": "garantia_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "grux"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "grux",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "grux",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_gran_mercado.json"
 }

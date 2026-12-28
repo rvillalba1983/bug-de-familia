@@ -61,3 +61,12 @@ código nuevo.
 
 - Solo `camara` tiene razas rivales: su guerra empieza una batalla.
 - `ultima_ruta`: ningún personaje confiesa que el paquete está vacío, como dice el lore.
+
+## Tercer grupo de la fase 5 (28-dic-2026)
+
+Aprobado por el director: `gran_mercado`, `colmena`, `poligono` y `paso`. Sin código nuevo.
+
+- Solo `paso` tiene razas rivales: su guerra empieza una batalla.
+- `gran_mercado` y `poligono` usan el molde girado y pegado al borde sur, porque sus manzanas
+  ocupan el sitio habitual de la sala.
+- `gran_mercado`: la Manada vive allí, pero no es parte del conflicto.

@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, fase 5 del plan, tercer grupo):** `gran_mercado`, `colmena`,
+>   `poligono` y `paso` tienen caso, retos y finales, aprobados por el director.
+>   Quedan 10 zonas sin caso. Falta que las juegue.
+> - **Segundo grupo de la fase 5 fusionado en `main`** (PR #60, merge `82f7aed`; CI verde).
 > - **Estado (28-dic, fase 5 del plan, segundo grupo):** `asamblea`, `archivo`,
 >   `ultima_ruta` y `camara` tienen caso, retos y finales, aprobados por el director.
 >   Quedan 14 zonas sin caso. Falta que las juegue.

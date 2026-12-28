@@ -287,6 +287,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        1360,
+        3040,
+        480,
+        40
+      ],
+      [
+        1800,
+        3080,
+        40,
+        320
+      ],
+      [
+        1360,
+        3080,
+        40,
+        110
+      ],
+      [
+        1360,
+        3270,
+        40,
+        130
+      ],
+      [
+        1660,
+        3400,
+        180,
+        40
+      ],
+      [
+        1360,
+        3400,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        1700,
+        3490
+      ],
+      [
+        1600,
+        3490
+      ],
+      [
+        1650,
+        3510
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        1220,
+        3090
+      ],
+      [
+        840,
+        3090
+      ],
+      [
+        1030,
+        3120
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        1080,
+        3420
+      ],
+      [
+        760,
+        3420
+      ],
+      [
+        920,
+        3440
+      ]
     ]
   },
   "id": "poligono",
@@ -391,7 +471,25 @@
         "avalista"
       ],
       "route": "avalista_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "jubilado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "jubilado",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "jubilado",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_poligono.json"
 }

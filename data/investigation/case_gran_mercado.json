@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el tomate ha tenido hijos. Se repartirán los que salgan.",
+    "tregua": "Tregua: el tomate consta como «vendido a sí mismo».",
+    "guerra": "Ha estallado la guerra del tomate.",
+    "tension": "Otra enmienda al precio del tomate. Ha volado una caja de lechugas."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Tasador Sarro",
+      "race": "grux",
+      "pos": [
+        1700,
+        3450
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "quilate",
+      "patient": true,
+      "name": "Quilate Colmillero (Grux)",
+      "race": "grux",
+      "pos": [
+        1650,
+        2200
+      ],
+      "dialogue": "quilate_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "enmienda",
+      "patient": true,
+      "name": "Enmienda Hifa (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        2350,
+        2200
+      ],
+      "dialogue": "enmienda_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "tendero",
+      "patient": true,
+      "name": "El cajón del tomate y su tendero",
+      "race": "maquina",
+      "pos": [
+        1600,
+        3170
+      ],
+      "dialogue": "tendero_start",
+      "art": [
+        "caja",
+        90,
+        90
+      ],
+      "later": [
+        {
+          "requires": [
+            "tomate_hallado"
+          ],
+          "dialogue": "tendero_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_tasacion",
+      "name": "Tasación con tu cara",
+      "pos": [
+        1750,
+        1750
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Cabeza: 0 dientes. Pelo: sin peritar. Futuro: a la baja. Entrada recomendada: gratis, por lástima».",
+      "observation": "Cero. El perito estaba generoso."
+    },
+    {
+      "id": "e_mancha",
+      "name": "Etiqueta del tomate",
+      "pos": [
+        2350,
+        1750
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Pone «FRESCO». Debajo hay una mancha seca y redonda, con pepitas. La tierra de al lado está abierta.",
+      "observation": "«Fresco». Tú también lo pones en tu perfil."
+    },
+    {
+      "id": "e_acta_tomate",
+      "name": "Acta del precio",
+      "pos": [
+        1270,
+        3300
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "«Se abre la votación del precio del tomate». La fecha es de hace ocho meses. Sigue abierta.",
+      "observation": "Ocho meses por un tomate. Y luego dicen que tú no te decides."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "quilate"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "quilate",
+          "Tomate desaparecido: 40 dientes. Con tomate, 2."
+        ],
+        [
+          "quilate",
+          "Vendo la ausencia del tomate. Poco uso."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "quilate"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "quilate",
+          "Regar es gratis. No me acostumbro."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "quilate"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "quilate",
+          "Vendido a sí mismo. Le hice descuento."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "quilate"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "quilate",
+          "¡Rebajas de guerra! ¡Todo roto!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "enmienda"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "enmienda",
+          "Punto uno: el tomate. Punto dos: dónde está el punto uno."
+        ],
+        [
+          "enmienda",
+          "Ocho meses de debate. El tomate ni agradeció."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "enmienda"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "enmienda",
+          "Hoy toca regar. Unanimidad."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "enmienda"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "enmienda",
+          "El tomate se compró solo. Es legal si no lo miras."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "enmienda"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "enmienda",
+          "¡Moción de lechugazo!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Puesto central. Se paga por entrar según lo que valgas.",
+      "options": [
+        {
+          "text": "Tásame. Aquí dice que valgo 0.",
+          "next": "portero_tasa",
+          "requires": [
+            "e_tasacion"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Y cuánto valgo yo?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Eso ya se miró. Hay una tasación tuya por el mercado. El perito cobró un plus por verte la cara.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Cero dientes. No me hagas repetirlo, que da pena.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_tasa": {
+      "speaker": "portero",
+      "text": "Cabeza, 0. Futuro, a la baja. El cero por ciento de tu valor es... Pasa. Casi te debo yo.",
+      "options": [
+        {
+          "text": "Quédate el cambio.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tendero_start": {
+      "speaker": "tendero",
+      "text": "Un cajón de tierra sin tomate y con un hierbajo. El tendero levanta unas tijeras. «Mala hierba», dice.",
+      "options": [
+        {
+          "text": "Espere. Hay una mancha donde estaba el tomate. Eso ha nacido de él.",
+          "next": "tendero_brote",
+          "requires": [
+            "e_mancha"
+          ],
+          "forbids": [],
+          "sets": [
+            "tomate_hallado"
+          ]
+        },
+        {
+          "text": "Arrancar el cajón.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "tomate_hallado",
+            "cajon_caido"
+          ]
+        },
+        {
+          "text": "Dejar que pode.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tendero_libre": {
+      "speaker": "tendero",
+      "text": "El brote sigue ahí. El tendero lo riega y le pide perdón por lo de las tijeras.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tendero_brote": {
+      "speaker": "tendero",
+      "text": "¿Del tomate? ¿Es su hijo? Y yo con las tijeras. No se lo digas al niño.",
+      "options": [
+        {
+          "text": "Queda entre nosotros tres.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quilate_start": {
+      "speaker": "quilate",
+      "text": "Preguntar, 1 diente. Que te conteste, 3. Mirarme así, gratis.",
+      "options": [
+        {
+          "text": "¿Dónde está el tomate?",
+          "next": "quilate_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No lo ha tocado nadie. Se pudrió esperando el precio y ha brotado.",
+          "next": "quilate_sabe",
+          "requires": [
+            "tomate_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "quilate_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si ponéis precio a la semilla?",
+          "next": "quilate_acepta",
+          "requires": [
+            "oido_quilate"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_quilate"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del brote. Repartid lo que salga.",
+          "next": "quilate_paz",
+          "requires": [
+            "quilate_sabe",
+            "enmienda_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "precio_cerrado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis el precio de la semilla y ya hay brote. Que conste como vendido.",
+          "next": "quilate_tregua",
+          "requires": [
+            "acepta_quilate",
+            "acepta_enmienda",
+            "tomate_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "precio_cerrado"
+          ]
+        },
+        {
+          "text": "Los hongos se lo comieron mientras votaban.",
+          "next": "quilate_guerra",
+          "requires": [
+            "oido_quilate"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quilate_historia": {
+      "speaker": "quilate",
+      "text": "Se lo han comido los hongos. Votaban, votaban, y mientras, ñam. Un tomate sin vender es un robo. Se lo han robado a mi futuro.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_quilate"
+          ]
+        }
+      ]
+    },
+    "quilate_sabe": {
+      "speaker": "quilate",
+      "text": "¿Ha brotado? O sea, que ha dado intereses. Sin contrato. Cuéntaselo a los hongos, que yo tengo que sentarme.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "quilate_sabe"
+          ]
+        }
+      ]
+    },
+    "quilate_acepta": {
+      "speaker": "quilate",
+      "text": "Precio de semilla. Es bajo, pero crece. Como los intereses. Acepto.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_quilate"
+          ]
+        }
+      ]
+    },
+    "quilate_paz": {
+      "speaker": "quilate",
+      "text": "Reparto a partes iguales. Me tiembla la calculadora.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quilate_tregua": {
+      "speaker": "quilate",
+      "text": "Vendido a sí mismo. Y sin comisión. Qué tomate tan listo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quilate_guerra": {
+      "speaker": "quilate",
+      "text": "¡Embargo general! ¡Empezad por las rodillas!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "enmienda_start": {
+      "speaker": "enmienda",
+      "text": "Habla. Tienes medio turno. Ya vas por la mitad.",
+      "options": [
+        {
+          "text": "¿Dónde está el tomate?",
+          "next": "enmienda_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No lo ha tocado nadie. Se pudrió esperando el precio y ha brotado.",
+          "next": "enmienda_sabe",
+          "requires": [
+            "tomate_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "enmienda_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si ponéis precio a la semilla?",
+          "next": "enmienda_acepta",
+          "requires": [
+            "oido_enmienda"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_enmienda"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del brote. Repartid lo que salga.",
+          "next": "enmienda_paz",
+          "requires": [
+            "quilate_sabe",
+            "enmienda_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "precio_cerrado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis el precio de la semilla y ya hay brote. Que conste como vendido.",
+          "next": "enmienda_tregua",
+          "requires": [
+            "acepta_quilate",
+            "acepta_enmienda",
+            "tomate_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "precio_cerrado"
+          ]
+        },
+        {
+          "text": "Los Grux lo vendieron sin acta.",
+          "next": "enmienda_guerra",
+          "requires": [
+            "oido_enmienda"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "enmienda_historia": {
+      "speaker": "enmienda",
+      "text": "Los Grux lo han vendido por la puerta de atrás, al contado y sin acta. Quedaba nada para acordar el precio: solo cuatro votaciones y un puente.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_enmienda"
+          ]
+        }
+      ]
+    },
+    "enmienda_sabe": {
+      "speaker": "enmienda",
+      "text": "¿Se pudrió por esperar? ¿Por esperarnos? Que nadie lo apunte. Díselo a los Grux antes de que alguien lo proponga como punto del día.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "enmienda_sabe"
+          ]
+        }
+      ]
+    },
+    "enmienda_acepta": {
+      "speaker": "enmienda",
+      "text": "Precio de semilla. Aprobado por cansancio, que es una mayoría.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_enmienda"
+          ]
+        }
+      ]
+    },
+    "enmienda_paz": {
+      "speaker": "enmienda",
+      "text": "Hemos aprobado regarlo. A la primera. Estoy mareada.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "enmienda_tregua": {
+      "speaker": "enmienda",
+      "text": "Consta vendido. No consta a quién. Ni preguntamos.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "enmienda_guerra": {
+      "speaker": "enmienda",
+      "text": "¡Se aprueba la guerra! ¡Sin enmiendas!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        1560,
+        3360,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Puesto central"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        1360,
+        3150,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Toldo caído"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "cajon_caido",
+      "at": [
+        1600,
+        3170
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Sarro suelta la llave del puesto."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del puesto",
+      "pos": [
+        1540,
+        3420
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Sarro, entre dos muelas.",
+      "done": "La llave gira. Huele a menta y a embargo."
+    },
+    {
+      "id": "hueco",
+      "name": "Toldo caído",
+      "pos": [
+        1340,
+        3190
+      ],
+      "art": [
+        "toldo",
+        110,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "El toldo deja un palmo por debajo. Habría que agacharse.",
+      "done": "Pasas bajo el toldo. Dos Grux discuten el precio de la sombra."
+    },
+    {
+      "id": "campana_oferta",
+      "name": "Campana de las ofertas",
+      "pos": [
+        1180,
+        3210
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        70,
+        70
+      ],
+      "requires": [],
+      "sets": [
+        "oferta"
+      ],
+      "missing": "",
+      "done": "¡Oferta! Todos corren a mirar un estante vacío. Alguien ya lo ha comprado."
+    },
+    {
+      "id": "tierra",
+      "name": "Tierra del cajón",
+      "pos": [
+        1740,
+        3280
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "oferta"
+      ],
+      "sets": [
+        "tomate_hallado"
+      ],
+      "missing": {
+        "oferta": "El tendero no aparta los ojos del cajón. Fuera hay una campana de ofertas.",
+        "crouch": "De pie te ve hasta el cliente que no compra. Agáchate."
+      },
+      "done": "Apartas la tierra. Las raíces salen de una piel de tomate. Vuelves a taparlo, con cuidado.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Pizarra del precio",
+      "pos": [
+        940,
+        3140
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "tomate_hallado"
+      ],
+      "sets": [
+        "precio_cerrado"
+      ],
+      "missing": {
+        "tomate_hallado": "Sin tomate no hay precio, y sin precio no hay tomate.",
+        "crouch": "De pie te ven los tasadores. Agachado, quizá no."
+      },
+      "done": "Borras «precio pendiente» y pones «precio: regarlo». Nadie se atreve a preguntar."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Balanza oficial",
+      "pos": [
+        940,
+        3270
+      ],
+      "art": [
+        "generador",
+        100,
+        80
+      ],
+      "requires": [
+        "tomate_hallado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "precio_cerrado"
+      ],
+      "noise": 500,
+      "missing": {
+        "tomate_hallado": "Mientras falte el tomate, pesarán el hueco.",
+        "celadora_1_fuera": "Los tasadores no dejan que nadie toque la balanza.",
+        "celadora_2_fuera": "Todavía queda un tasador vigilando la balanza."
+      },
+      "done": "La balanza se rompe. Sin peso no hay precio. Todos se van a casa más ligeros."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el puesto central",
+      "goal": {
+        "area": [
+          1400,
+          3040,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el puesto central.",
+      "ai": "Has entrado gratis por no valer nada. Al fin una ventaja."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar qué fue del tomate",
+      "goal": {
+        "flags": [
+          "tomate_hallado"
+        ]
+      },
+      "done": "Has encontrado lo que queda del tomate.",
+      "ai": "Se pudrió esperando y salió adelante. Aprende, que tú solo haces lo primero."
+    },
+    {
+      "id": "reto_final",
+      "name": "Cerrar la votación del precio",
+      "goal": {
+        "flags": [
+          "precio_cerrado"
+        ]
+      },
+      "done": "La votación del precio se ha cerrado.",
+      "ai": "Ocho meses y un tomate. El sistema funciona."
+    }
+  ]
+}

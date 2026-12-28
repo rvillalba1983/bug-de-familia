@@ -94,6 +94,50 @@ const CASES: Dictionary = {
 		"core_loud": [["talk", "boton", ["Arrancar"]]],
 		"locked": [["boton", "Firmar la entrega"], ["portero", "Buenas tardes"]],
 	},
+	"gran_mercado": {
+		"free": "tomate_hallado", "goal": "precio_cerrado", "sides": ["quilate", "enmienda"],
+		"ask": "¿Dónde está", "show": "No lo ha tocado nadie", "deal": "precio a la semilla?",
+		"peace": "Repartid lo que salga", "truce": "conste como vendido", "blame": "Los hongos se lo comieron",
+		"enter": [["examine", "e_tasacion"], ["talk", "portero", ["Tásame"]]],
+		"core_talk": [["examine", "e_mancha"], ["talk", "tendero", ["Hay una mancha"]]],
+		"core_quiet": [["use", "campana_oferta"], ["crouch", "tierra"]],
+		"core_loud": [["talk", "tendero", ["Arrancar"]]],
+		"locked": [["tendero", "Hay una mancha"], ["portero", "Tásame"]],
+	},
+	"colmena": {
+		"free": "seta_callada", "goal": "ley_derogada", "sides": ["quorum", "sordina"],
+		"ask": "¿Quién aprueba", "show": "Vota una seta hueca", "deal": "el viento no vota?",
+		"peace": "pero sin voto", "truce": "días de viento", "blame": "Los Ecos inventan votos",
+		"enter": [["use", "impreso"], ["talk", "portero", ["Aquí está el permiso"]]],
+		"core_talk": [
+			["talk", "sordina", ["¿Quién aprueba", "Lo miraré"]], ["talk", "recuento", ["por favor"]],
+		],
+		"core_quiet": [["use", "musgo"], ["crouch", "boca_seta"]],
+		"core_loud": [["talk", "recuento", ["Partir la seta"]]],
+		"locked": [["recuento", "por favor"], ["portero", "Aquí está el permiso"]],
+	},
+	"poligono": {
+		"free": "firma_aclarada", "goal": "ruta_resuelta", "sides": ["eusebia", "trotona"],
+		"ask": "¿Quién ha firmado", "show": "No es una firma", "deal": "la ruta sigue pendiente?",
+		"peace": "La ruta 9 continúa", "truce": "Archivad la mancha", "blame": "La Manada se ha firmado",
+		"enter": [["examine", "e_expediente"], ["talk", "portero", ["Traigo un paquete"]]],
+		"core_talk": [["examine", "e_mancha_suelo"], ["talk", "mesa_acuse", ["Mire hacia arriba"]]],
+		"core_quiet": [["use", "cubo"], ["crouch", "gotera"]],
+		"core_loud": [["talk", "mesa_acuse", ["Sacudir"]]],
+		"locked": [["mesa_acuse", "Mire hacia arriba"], ["portero", "Traigo un paquete"]],
+	},
+	"paso": {
+		"free": "cartel_derecho", "goal": "reclamacion_cerrada", "sides": ["anselmo", "trufina"],
+		"ask": "¿Qué ha pasado", "show": "Están los nueve", "deal": "firmáis los dos",
+		"peace": "Contadlos juntos", "truce": "por su lado", "blame": "Los hongos han reciclado",
+		"enter": [
+			["talk", "anselmo", ["¿Qué ha pasado", "Lo miraré"]], ["talk", "portero", ["Vengo del 97"]],
+		],
+		"core_talk": [["examine", "e_marca_pared"], ["talk", "cartel", ["en voz alta"]]],
+		"core_quiet": [["use", "tornillo"], ["crouch", "soporte"]],
+		"core_loud": [["talk", "cartel", ["Darle un golpe"]]],
+		"locked": [["cartel", "en voz alta"], ["portero", "Vengo del 97"]],
+	},
 }
 
 var zone: ZoneBase
@@ -194,6 +238,7 @@ func _door_open(id: String) -> bool:
 @warning_ignore("unused_parameter")
 func test_everything_is_reachable(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	await _mount(id)
 	assert_array(zone.investigation.validate()).is_empty()
@@ -214,6 +259,7 @@ func test_everything_is_reachable(id: String, test_parameters := [
 @warning_ignore("unused_parameter")
 func test_three_ways_in(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	await _mount(id)
 	for lock: Array in CASES[id]["locked"]:
@@ -236,6 +282,7 @@ func test_three_ways_in(id: String, test_parameters := [
 @warning_ignore("unused_parameter")
 func test_walking_in_completes_the_room(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	await _mount(id)
 	zone.investigation.set_flag("sala_abierta")
@@ -254,6 +301,7 @@ func test_walking_in_completes_the_room(id: String, test_parameters := [
 @warning_ignore("unused_parameter")
 func test_three_ways_through_the_middle(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	for way: String in ["core_talk", "core_quiet", "core_loud"]:
 		if zone == null or not is_instance_valid(zone) or not zone.is_inside_tree():
@@ -272,6 +320,7 @@ func test_three_ways_through_the_middle(id: String, test_parameters := [
 @warning_ignore("unused_parameter")
 func test_quiet_and_forced_endings(id: String, test_parameters := [
 	["lonja"], ["taller"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	await _mount(id)
 	_run([["crouch", "atajo_final"]])
@@ -319,6 +368,7 @@ func _tell_both(id: String) -> void:
 @warning_ignore("unused_parameter")
 func test_peace_truce_and_war(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	var info: Dictionary = CASES[id]
 	var first: String = info["sides"][0]
@@ -350,6 +400,7 @@ func test_peace_truce_and_war(id: String, test_parameters := [
 @warning_ignore("unused_parameter")
 func test_progress_survives_reload(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
 ]) -> void:
 	await _mount(id)
 	_run([["kill", "portero"], ["use", "cerradura"]] + CASES[id]["core_quiet"])

@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: la ruta 9 sigue pendiente. Todos respiran.",
+    "tregua": "Tregua: la mancha consta como «cliente de pocas palabras».",
+    "guerra": "Ha estallado la guerra del acuse.",
+    "tension": "La firma ha crecido otro poco. Los dos bandos la han vuelto a medir a empujones."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Don Hilario Traspalé",
+      "race": "jubilado",
+      "pos": [
+        1700,
+        3490
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "eusebia",
+      "patient": true,
+      "name": "Eusebia Remache (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        1650,
+        2250
+      ],
+      "dialogue": "eusebia_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "trotona",
+      "patient": true,
+      "name": "Trotona Albarán (Manada)",
+      "race": "manada",
+      "pos": [
+        2350,
+        2250
+      ],
+      "dialogue": "trotona_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "mesa_acuse",
+      "patient": true,
+      "name": "El acuse y su vigilante",
+      "race": "maquina",
+      "pos": [
+        1600,
+        3210
+      ],
+      "dialogue": "mesa_acuse_start",
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "later": [
+        {
+          "requires": [
+            "firma_aclarada"
+          ],
+          "dialogue": "mesa_acuse_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_expediente",
+      "name": "Expediente de la ruta 9",
+      "pos": [
+        1750,
+        1750
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Destinatario: 3º B». El edificio no tenía tercero, ni B, ni ahora edificio. «Entregar igualmente».",
+      "observation": "Buscan a alguien que no está en un sitio que no existe. Lo tuyo con el amor."
+    },
+    {
+      "id": "e_mancha_suelo",
+      "name": "Otra firma, en el suelo",
+      "pos": [
+        1270,
+        3340
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "La misma firma, en el suelo. Huele a aceite. A un paso hay otra, y otra. Siguen el raíl de la grúa.",
+      "observation": "Un autógrafo por el suelo. O una fuga. Yo apostaría por la fuga."
+    },
+    {
+      "id": "e_medida_firma",
+      "name": "Medidas de la firma",
+      "pos": [
+        2350,
+        1750
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "«Lunes: tres dedos. Martes: cuatro. Miércoles: cinco». Al margen: «el cliente está cogiendo confianza».",
+      "observation": "Crece sola. Tu nómina debería tomar nota."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "eusebia"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "eusebia",
+          "Cuarenta años guardando sitio para un paquete."
+        ],
+        [
+          "eusebia",
+          "Esa firma me suena. Me huele, más bien."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "eusebia"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "eusebia",
+          "He engrasado menos. Me ha costado."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "eusebia"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "eusebia",
+          "La mancha no molesta. Es muy educada."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "eusebia"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "eusebia",
+          "¡Nadie toca mis palés!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trotona"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "trotona",
+          "Tercero B. No hay tercero. No hay B. Hay ruta."
+        ],
+        [
+          "trotona",
+          "Si está firmado, ¿yo qué hago los martes?"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trotona"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "trotona",
+          "¡Mañana reparto! ¡Y pasado!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trotona"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "trotona",
+          "El cliente no habla. Nosotros tampoco preguntamos."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trotona"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "trotona",
+          "¡Devolución al remitente, con dientes!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Almacén de la ruta 9. Solo personal, y el personal soy yo.",
+      "options": [
+        {
+          "text": "Traigo un paquete para el 3º B.",
+          "next": "portero_paquete",
+          "requires": [
+            "e_expediente"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿No entra nadie más?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Quien traiga algo para el destinatario de la ruta 9. Las señas están en el expediente. Nadie se las aprende.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Límpiate los pies. Todos.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_paquete": {
+      "speaker": "portero",
+      "text": "¿Para el tercero B? ¡Otro! Si ese hombre existiera, no cabría en su casa. Pasa y déjalo con los demás.",
+      "options": [
+        {
+          "text": "Pesa poco. No lleva nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mesa_acuse_start": {
+      "speaker": "mesa_acuse",
+      "text": "El acuse de la ruta 9, firmado. La firma brilla. El vigilante no aparta la vista del papel. Algo hace plic.",
+      "options": [
+        {
+          "text": "Mire hacia arriba.",
+          "next": "mesa_arriba",
+          "requires": [
+            "e_mancha_suelo"
+          ],
+          "forbids": [],
+          "sets": [
+            "firma_aclarada"
+          ]
+        },
+        {
+          "text": "Sacudir la grúa.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "firma_aclarada",
+            "crujido"
+          ]
+        },
+        {
+          "text": "No firmar nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mesa_acuse_libre": {
+      "speaker": "mesa_acuse",
+      "text": "Ya no gotea sobre el acuse. La firma, sin ayuda, ha dejado de crecer.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mesa_arriba": {
+      "speaker": "mesa_acuse",
+      "text": "¿Arriba? Llevo tres noches mirando abajo. Anda. La grúa. Entonces el cliente es la grúa. No me hagas caso, es la hora.",
+      "options": [
+        {
+          "text": "Ponga un trapo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "eusebia_start": {
+      "speaker": "eusebia",
+      "text": "Pasa, hijo, pero no pises la raya. La pinté yo en el año de la polca.",
+      "options": [
+        {
+          "text": "¿Quién ha firmado el acuse?",
+          "next": "eusebia_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No es una firma. Es aceite de la grúa del techo.",
+          "next": "eusebia_sabe",
+          "requires": [
+            "firma_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "eusebia_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si la ruta sigue pendiente?",
+          "next": "eusebia_acepta",
+          "requires": [
+            "oido_eusebia"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_eusebia"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del aceite. La ruta 9 continúa.",
+          "next": "eusebia_paz",
+          "requires": [
+            "eusebia_sabe",
+            "trotona_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "ruta_resuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis que siga pendiente y ya no gotea. Archivad la mancha.",
+          "next": "eusebia_tregua",
+          "requires": [
+            "acepta_eusebia",
+            "acepta_trotona",
+            "firma_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "ruta_resuelta"
+          ]
+        },
+        {
+          "text": "La Manada se ha firmado su propio acuse.",
+          "next": "eusebia_guerra",
+          "requires": [
+            "oido_eusebia"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "eusebia_historia": {
+      "speaker": "eusebia",
+      "text": "La Manada se lo ha firmado sola. Se cansaron. No los culpo: yo tuve un marido y también lo di por entregado antes de tiempo.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_eusebia"
+          ]
+        }
+      ]
+    },
+    "eusebia_sabe": {
+      "speaker": "eusebia",
+      "text": "¡La grúa! La engrasé yo misma. Con cariño. Con demasiado cariño. Díselo a los perros, y que no me miren así.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "eusebia_sabe"
+          ]
+        }
+      ]
+    },
+    "eusebia_acepta": {
+      "speaker": "eusebia",
+      "text": "Que siga pendiente. A mi edad, lo que se termina da disgustos.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_eusebia"
+          ]
+        }
+      ]
+    },
+    "eusebia_paz": {
+      "speaker": "eusebia",
+      "text": "Sigue en camino. Como mi pensión.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "eusebia_tregua": {
+      "speaker": "eusebia",
+      "text": "De pocas palabras. Como mi difunto. Qué hombre.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "eusebia_guerra": {
+      "speaker": "eusebia",
+      "text": "¡Sacad las carretillas! ¡Las de pinchos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trotona_start": {
+      "speaker": "trotona",
+      "text": "¡Ruta 9! ¿Eres tú el destinatario? ¿No? Sigue circulando.",
+      "options": [
+        {
+          "text": "¿Quién ha firmado el acuse?",
+          "next": "trotona_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No es una firma. Es aceite de la grúa del techo.",
+          "next": "trotona_sabe",
+          "requires": [
+            "firma_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "trotona_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si la ruta sigue pendiente?",
+          "next": "trotona_acepta",
+          "requires": [
+            "oido_trotona"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_trotona"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del aceite. La ruta 9 continúa.",
+          "next": "trotona_paz",
+          "requires": [
+            "eusebia_sabe",
+            "trotona_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "ruta_resuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis que siga pendiente y ya no gotea. Archivad la mancha.",
+          "next": "trotona_tregua",
+          "requires": [
+            "acepta_eusebia",
+            "acepta_trotona",
+            "firma_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "ruta_resuelta"
+          ]
+        },
+        {
+          "text": "Los Jubilados falsificaron la firma por el hueco.",
+          "next": "trotona_guerra",
+          "requires": [
+            "oido_trotona"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trotona_historia": {
+      "speaker": "trotona",
+      "text": "Mi madre llevó la ruta 9. Y la suya. Hoy el acuse aparece firmado y nadie ha abierto ninguna puerta. Es una falsificación de los Jubilados: quieren el hueco del almacén.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_trotona"
+          ]
+        }
+      ]
+    },
+    "trotona_sabe": {
+      "speaker": "trotona",
+      "text": "¿Aceite? Entonces no ha llegado. ¡No ha llegado! Perdona, es que ya no sabía qué hacer mañana. Díselo a los Jubilados.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "trotona_sabe"
+          ]
+        }
+      ]
+    },
+    "trotona_acepta": {
+      "speaker": "trotona",
+      "text": "Pendiente. Suena bien. Suena a lunes.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_trotona"
+          ]
+        }
+      ]
+    },
+    "trotona_paz": {
+      "speaker": "trotona",
+      "text": "¡Seguimos! ¡Tercero B! ¡Mañana seguro!",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trotona_tregua": {
+      "speaker": "trotona",
+      "text": "Cliente difícil. Volveremos. Siempre volvemos.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trotona_guerra": {
+      "speaker": "trotona",
+      "text": "¡Entrega forzosa! ¡A dientes!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        1560,
+        3400,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Almacén de la ruta 9"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        1360,
+        3190,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Hueco entre palés"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "crujido",
+      "at": [
+        1600,
+        3210
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Hilario suelta la llave del almacén."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del almacén",
+      "pos": [
+        1540,
+        3460
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Hilario, en el bolsillo de las pastillas.",
+      "done": "La llave gira. Alguien la engrasó con cariño."
+    },
+    {
+      "id": "hueco",
+      "name": "Hueco entre palés",
+      "pos": [
+        1340,
+        3230
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Entre los palés se pasa a gatas. Habría que agacharse.",
+      "done": "Pasas entre los palés. Todos ponen «urgente». Todos tienen polvo."
+    },
+    {
+      "id": "cubo",
+      "name": "Cubo vacío",
+      "pos": [
+        1180,
+        3250
+      ],
+      "art": [
+        "papelera_que_te_devuelve_lo_que_tiras",
+        70,
+        80
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_cubo"
+      ],
+      "missing": "",
+      "done": "Coges el cubo. Es la primera cosa útil del polígono."
+    },
+    {
+      "id": "gotera",
+      "name": "Suelo bajo la grúa",
+      "pos": [
+        1740,
+        3320
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_cubo"
+      ],
+      "sets": [
+        "firma_aclarada"
+      ],
+      "missing": {
+        "tiene_cubo": "Aquí cae algo, pero no se ve qué. Fuera hay un cubo.",
+        "crouch": "De pie, la gota te caería en la cabeza y firmarías tú. Agáchate."
+      },
+      "done": "Pones el cubo y esperas. Plic. En el fondo aparece la firma del cliente, idéntica.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Taco de acuses en blanco",
+      "pos": [
+        940,
+        3180
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "crouch": true,
+      "requires": [
+        "firma_aclarada"
+      ],
+      "sets": [
+        "ruta_resuelta"
+      ],
+      "missing": {
+        "firma_aclarada": "Mientras gotee, el cliente seguirá firmando.",
+        "crouch": "De pie te ven los almacenistas. Agachado, quizá no."
+      },
+      "done": "Cambias el acuse por otro en blanco. La ruta 9 vuelve a estar pendiente. Huele a futuro."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Sello de «entregado»",
+      "pos": [
+        940,
+        3310
+      ],
+      "art": [
+        "generador",
+        90,
+        72
+      ],
+      "requires": [
+        "firma_aclarada",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "ruta_resuelta"
+      ],
+      "noise": 500,
+      "missing": {
+        "firma_aclarada": "Mientras gotee, sellarán la mancha.",
+        "celadora_1_fuera": "Los almacenistas no dejan que nadie toque el sello.",
+        "celadora_2_fuera": "Todavía queda un almacenista vigilando el sello."
+      },
+      "done": "El sello se rompe. Sin sello no hay entregas. Estadísticamente, todo sigue igual."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el almacén de la ruta 9",
+      "goal": {
+        "area": [
+          1400,
+          3080,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el almacén de la ruta 9.",
+      "ai": "Rodeado de cosas que no llegan a nada. Estás en casa."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar quién firmó",
+      "goal": {
+        "flags": [
+          "firma_aclarada"
+        ]
+      },
+      "done": "La firma ya no es un misterio.",
+      "ai": "Una mancha con mejor letra que tú."
+    },
+    {
+      "id": "reto_final",
+      "name": "Resolver la ruta 9",
+      "goal": {
+        "flags": [
+          "ruta_resuelta"
+        ]
+      },
+      "done": "La ruta 9 está resuelta: sigue sin resolver.",
+      "ai": "Has trabajado mucho para que nada cambie. Enhorabuena, ya eres adulto."
+    }
+  ]
+}

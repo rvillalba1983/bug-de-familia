@@ -90,7 +90,7 @@ func _physics_process(delta: float) -> void:
 		if float(_rest[id]) <= 0.0:
 			_rest.erase(id)
 			if clothesline != null and id == clothesline.item_id:
-				_prop_of(clothesline).faded = false
+				prop_of(clothesline).faded = false
 	if current.is_empty():
 		return
 	current["left"] = float(current["left"]) - delta
@@ -128,7 +128,7 @@ func wear_clothes(item: Interactable) -> void:
 		level.show_notice(str(_data["disguise"]["taken"]))
 		return
 	_rest[item.item_id] = CLOTHES_REST
-	_prop_of(item).faded = true
+	prop_of(item).faded = true
 	level.player.start_disguise(clothes_race, DISGUISE_TIME, DISGUISE_RANGE)
 	level.show_notice(str(_data["disguise"]["worn"]) % SpeciesCatalog.plural(clothes_race))
 
@@ -306,7 +306,7 @@ func add_prop(id: String, at: Vector2, kind: PrankProp.Kind) -> Interactable:
 	return item
 
 
-func _prop_of(item: Interactable) -> PrankProp:
+func prop_of(item: Interactable) -> PrankProp:
 	return item.get_node("Dibujo") as PrankProp
 
 

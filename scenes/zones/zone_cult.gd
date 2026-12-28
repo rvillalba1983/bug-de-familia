@@ -92,8 +92,15 @@ func _physics_process(delta: float) -> void:
 func _raise_altar() -> void:
 	_state()["wait"] = 0.0
 	altar = level.zone_pranks.add_prop("altar", Vector2(float(_state()["x"]), float(_state()["y"])), PrankProp.Kind.ALTAR)
+	_dress_altar()
 	altar.custom_label = str(_data["label"])
 	altar.activated.connect(open)
+
+
+## En el altar se ve la pieza adorada, con su aspecto.
+func _dress_altar() -> void:
+	var piece: BodyPiece = BodyPiece.from_dict(_state()["piece"])
+	level.zone_pranks.prop_of(altar).show_piece(piece.kind, piece.visual_variant)
 
 
 ## Se reponen los que se han ido o han muerto, siempre de la misma raza.
@@ -191,6 +198,7 @@ func _swap() -> void:
 	body.discard_spare(from as ModularBody.Slot, body.spares(from as ModularBody.Slot).find(paid))
 	if body.keep(BodyPiece.from_dict(_state()["piece"])):
 		_state()["piece"] = paid.to_dict()
+		_dress_altar()
 		_finish("swapped")
 	else:
 		body.add_spare(from as ModularBody.Slot, paid)

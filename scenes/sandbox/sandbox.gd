@@ -612,12 +612,15 @@ func _complete_challenge() -> void:
 	autosave()
 
 
-func _add_pickup(slots: Array[ModularBody.Slot]) -> void:
+## Con `variant` 0 el aspecto se elige solo: así entran los premios, que no estaban en el suelo.
+func _add_pickup(slots: Array[ModularBody.Slot], variant: int = 0) -> void:
 	var key: String = "UI_PICKED_LEG" if slots.has(ModularBody.Slot.LEG_LEFT) else "UI_PICKED_ARM"
 	hud.show_short_notice(tr(key))
 	for slot: ModularBody.Slot in slots:
 		var found: BodyPiece = BodyPiece.new(ModularBody.kind_of(slot))
 		found.pick_visual_variant("hallada_%d_%d" % [slot, player.body.spares(slot).size()])
+		if variant > 0:
+			found.visual_variant = variant
 		if player.body.add_spare(slot, found):
 			return
 
@@ -634,7 +637,7 @@ func on_item_activated(item: Interactable) -> void:
 		Interactable.Kind.TERMINAL:
 			open_door()
 		Interactable.Kind.PICKUP_LEG, Interactable.Kind.PICKUP_ARM:
-			_add_pickup(item.pickup_slots())
+			_add_pickup(item.pickup_slots(), item.piece_variant)
 
 
 ## Ataca al interlocutor de un diálogo de investigación, si tiene cuerpo en escena.

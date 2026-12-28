@@ -82,8 +82,6 @@ const BY_ID: Dictionary = {
 const BY_KIND: Dictionary = {
 	Interactable.Kind.CRATE: ["caja", 65.0, 60.0],
 	Interactable.Kind.TERMINAL: ["terminal", 56.0, 84.0],
-	Interactable.Kind.PICKUP_LEG: ["pierna", 60.0, 60.0],
-	Interactable.Kind.PICKUP_ARM: ["brazo", 60.0, 60.0],
 	Interactable.Kind.EVIDENCE: ["objeto_perdido", 60.0, 56.0],
 	Interactable.Kind.NPC: ["objeto_perdido", 60.0, 56.0],
 }

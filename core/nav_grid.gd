@@ -6,6 +6,9 @@ const CELL_SIZE: float = 16.0
 
 var _grid: AStarGrid2D = AStarGrid2D.new()
 var _area: Rect2
+## Centros de las columnas y de las filas, para saber qué celdas pisa un rectángulo.
+var _xs: PackedFloat32Array = PackedFloat32Array()
+var _ys: PackedFloat32Array = PackedFloat32Array()
 
 
 ## blockers son las huellas sobre el suelo; agent_radius evita rozar paredes.
@@ -18,13 +21,16 @@ func _init(area: Rect2, blockers: Array[Rect2], agent_radius: float) -> void:
 	_grid.offset = area.position + Vector2(CELL_SIZE, CELL_SIZE) * 0.5
 	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	_grid.update()
-	var walkable: Rect2 = area.grow(-agent_radius)
 	for x: int in range(cols):
-		for y: int in range(rows):
-			var id: Vector2i = Vector2i(x, y)
-			var point: Vector2 = _grid.get_point_position(id)
-			var blocked: bool = _hits(point, blockers, agent_radius)
-			_grid.set_point_solid(id, blocked or not walkable.has_point(point))
+		_xs.append(_grid.get_point_position(Vector2i(x, 0)).x)
+	for y: int in range(rows):
+		_ys.append(_grid.get_point_position(Vector2i(0, y)).y)
+	# Por rectángulos enteros: celda a celda contra cada obstáculo, montar una zona
+	# hacía más de 60 000 comprobaciones (ADR 0059).
+	_grid.fill_solid_region(_grid.region, true)
+	_grid.fill_solid_region(_cells_in(area.grow(-agent_radius)), false)
+	for blocker: Rect2 in blockers:
+		_grid.fill_solid_region(_cells_in(blocker.grow(agent_radius)), true)
 
 
 func find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
@@ -38,17 +44,24 @@ func find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 ## Libera las celdas de un obstáculo que ya no bloquea, como una puerta abierta.
 func clear_rect(rect: Rect2, agent_radius: float, others: Array[Rect2]) -> void:
 	var grown: Rect2 = rect.grow(agent_radius)
-	for x: int in range(_grid.region.size.x):
-		for y: int in range(_grid.region.size.y):
+	var cells: Rect2i = _cells_in(grown)
+	for x: int in range(cells.position.x, cells.end.x):
+		for y: int in range(cells.position.y, cells.end.y):
 			var id: Vector2i = Vector2i(x, y)
-			var point: Vector2 = _grid.get_point_position(id)
-			if grown.has_point(point) and not _hits(point, others, agent_radius):
+			if not _hits(_grid.get_point_position(id), others, agent_radius):
 				_grid.set_point_solid(id, false)
 
 
 func is_walkable(point: Vector2) -> bool:
 	var cell: Vector2i = _to_cell(point)
 	return _grid.region.has_point(cell) and not _grid.is_point_solid(cell)
+
+
+## Celdas cuyo centro cae dentro del rectángulo, con el criterio de `Rect2.has_point`.
+func _cells_in(rect: Rect2) -> Rect2i:
+	var from: Vector2i = Vector2i(_xs.bsearch(rect.position.x), _ys.bsearch(rect.position.y))
+	var to: Vector2i = Vector2i(_xs.bsearch(rect.end.x), _ys.bsearch(rect.end.y))
+	return Rect2i(from, (to - from).max(Vector2i.ZERO))
 
 
 func _hits(point: Vector2, blockers: Array[Rect2], agent_radius: float) -> bool:

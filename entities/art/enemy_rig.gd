@@ -14,6 +14,9 @@ const FAR_LEG_TINT: Color = Color(0.68, 0.68, 0.76)
 const CLIPS_PATH: String = "res://data/art/enemy_animations.json"
 
 static var _clips: Dictionary = {}
+## Animaciones ya montadas de cada vista. Solo dependen de sus huesos, así que las
+## comparten todos los personajes con el mismo dibujo.
+static var _libraries: Dictionary = {}
 
 var player: AnimationPlayer
 
@@ -50,12 +53,7 @@ func build(folder: String, height: float, feet: float) -> void:
 	player = AnimationPlayer.new()
 	add_child(player)
 	player.root_node = player.get_path_to(_hips)
-	var library: AnimationLibrary = AnimationLibrary.new()
-	if _clips.is_empty():
-		_clips = DataFile.load_dictionary(CLIPS_PATH)
-	for clip: String in _clips:
-		library.add_animation(StringName(clip), _make_clip(_clips[clip]))
-	player.add_animation_library(&"", library)
+	player.add_animation_library(&"", _library())
 	player.play(IDLE)
 
 
@@ -73,6 +71,18 @@ func show_animation(animation: StringName) -> void:
 
 func current() -> StringName:
 	return player.assigned_animation
+
+
+func _library() -> AnimationLibrary:
+	var view: String = _folder.get_file()
+	if not _libraries.has(view):
+		if _clips.is_empty():
+			_clips = DataFile.load_dictionary(CLIPS_PATH)
+		var library: AnimationLibrary = AnimationLibrary.new()
+		for clip: String in _clips:
+			library.add_animation(StringName(clip), _make_clip(_clips[clip]))
+		_libraries[view] = library
+	return _libraries[view]
 
 
 func _bone(bone_name: String, parent: Node2D, at: Vector2) -> Node2D:

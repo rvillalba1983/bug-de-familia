@@ -19,9 +19,11 @@ const MUFFLED_PITCH: float = 0.88
 ## Lo que puede acercarse quien camina mientras suena el paso.
 const EARSHOT_MARGIN: float = 200.0
 
-var _streams: Array[AudioStream] = []
+## Los mismos sonidos para todos: se leen del catálogo una sola vez.
+static var _streams: Array[AudioStream] = []
 var _cooldown: float = 0.0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _walking: bool = false
 ## P-29: quien escucha (el jugador). Sin él no hay oclusión.
 var listener: Node2D = null
 ## P-29: si es cierto, se comprueba si hay pared entre el oyente y el paso.
@@ -39,7 +41,7 @@ func _ready() -> void:
 
 
 func _load_streams() -> void:
-	if not FileAccess.file_exists(LIBRARY_PATH):
+	if not _streams.is_empty() or not FileAccess.file_exists(LIBRARY_PATH):
 		return
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(LIBRARY_PATH))
 	if not data is Dictionary:
@@ -57,7 +59,13 @@ func _load_streams() -> void:
 func tick(delta: float, speed: float, running: bool, crouching: bool) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	if speed < MIN_SPEED or _streams.is_empty():
+		_walking = false
 		return
+	# Un grupo que echa a andar a la vez no pisa a la vez: sonarían todos en el mismo
+	# fotograma, y se notaba como un tirón (ADR 0059). El jugador empieza sin espera.
+	if occludable and not _walking:
+		_cooldown = maxf(_cooldown, _rng.randf_range(0.0, _interval(running, crouching)))
+	_walking = true
 	if _cooldown > 0.0:
 		return
 	_cooldown = _interval(running, crouching)

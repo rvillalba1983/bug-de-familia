@@ -208,11 +208,7 @@ func _update_growth(npc: NpcState, guard: Guard) -> void:
 	if is_equal_approx(guard.visual.individual_scale, scale):
 		return
 	guard.visual.individual_scale = scale
-	if guard.visual.rig_root != null:
-		guard.visual.rig_root.queue_free()
-		guard.visual.rig_root = null
-	guard.visual.rig = null
-	guard.visual._rigs = [null, null, null]
+	guard.visual.reset_rigs()
 	guard.queue_redraw()
 
 

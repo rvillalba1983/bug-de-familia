@@ -9,6 +9,12 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - **Decidido por el director:** los peligros de la primera ciudad (lluvia ácida, minas, cámaras,
   drones y encuentros con grupos) se llevan a todas las zonas. El reparto es provisional.
 
+## Optimización (28-dic, ADR 0059)
+
+- El director quiere el juego bien optimizado. Lo que se comparte entre personajes
+  (sonidos, animaciones) se carga una vez, y los pasos de un grupo no suenan a la vez.
+- Los sonidos cortos que se repiten mucho van en WAV; música y voces siguen en Ogg.
+
 ## Aspecto de las 24 zonas (28-dic, ADR 0058)
 - **Decidido por el director:** decoración, noche con color por hora, halos y sombras alargadas en todas las zonas, sin zona de prueba. No se pasa a 3D.
 - **Decidido por el director:** lo que se busca es que el juego esté bien optimizado, lo juegue en su PC o en otro mejor.

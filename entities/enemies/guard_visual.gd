@@ -264,6 +264,15 @@ func _ensure_rig_root() -> Node2D:
 	return rig_root
 
 
+## Quita los esqueletos para montarlos de nuevo, por ejemplo cuando un habitante crece.
+func reset_rigs() -> void:
+	if rig_root != null:
+		rig_root.queue_free()
+		rig_root = null
+	rig = null
+	_rigs.fill(null)
+
+
 func _show_view(view: int) -> void:
 	if rig != null and view == _rig_view:
 		return

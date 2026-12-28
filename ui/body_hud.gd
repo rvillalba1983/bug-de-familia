@@ -95,7 +95,13 @@ func _draw_frame() -> void:
 
 ## Lo mismo que enseñan las tarjetas: estado, nivel y repuestos, sin estadísticas ocultas.
 func _draw_info() -> void:
+	# Primero todas las barras y después todos los textos: mezclados, cada cambio es
+	# otra llamada de dibujo (ADR 0059).
 	var y: float = INFO_TOP
+	for row: Array in ROWS:
+		_draw_bar(row[0] as ModularBody.Slot, y)
+		y += ROW_HEIGHT
+	y = INFO_TOP
 	for row: Array in ROWS:
 		_draw_row(row[0] as ModularBody.Slot, str(row[1]), y)
 		y += ROW_HEIGHT
@@ -103,14 +109,19 @@ func _draw_info() -> void:
 	_text(Vector2(INFO_X, y + 8.0), text, COLOR_TEXT)
 
 
-func _draw_row(slot: ModularBody.Slot, label: String, y: float) -> void:
+func _draw_bar(slot: ModularBody.Slot, y: float) -> void:
 	var piece: BodyPiece = body.equipped(slot)
-	_text(Vector2(INFO_X, y), label, COLOR_TEXT)
 	var bar: Rect2 = Rect2(Vector2(INFO_X + BAR_X, y - BAR_SIZE.y), BAR_SIZE)
 	draw_rect(bar, COLOR_EMPTY)
 	if piece != null:
 		var ratio: float = clampf(piece.durability / BodyPiece.MAX_DURABILITY, 0.0, 1.0)
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * ratio, bar.size.y)), ProtagonistArt.wear_color(ratio))
+
+
+func _draw_row(slot: ModularBody.Slot, label: String, y: float) -> void:
+	var piece: BodyPiece = body.equipped(slot)
+	_text(Vector2(INFO_X, y), label, COLOR_TEXT)
+	if piece != null:
 		_text(Vector2(INFO_X + LEVEL_X, y), "Nv%d%s" % [piece.level, "*" if piece.is_special() else ""], COLOR_TEXT)
 	var spares: int = body.spares(slot).size()
 	if spares > 0:

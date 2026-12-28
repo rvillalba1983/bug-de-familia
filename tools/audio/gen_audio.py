@@ -198,7 +198,7 @@ def track(entry):
 def write(samples, path, quality):
     pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16).tobytes()
     command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
-               "-c:a", "libvorbis", "-q:a", quality, path]
+               *(["-c:a", "pcm_s16le"] if path.endswith(".wav") else ["-c:a", "libvorbis", "-q:a", quality]), path]
     subprocess.run(command, input=pcm, check=True)
     return float(np.max(np.abs(samples)))
 
@@ -274,9 +274,9 @@ def _sfx_step(seed, duration, low, high, gain):
     click = (noise - lowpass(noise, 2500)) * np.exp(-t * rng.uniform(70, 120)) * 0.25
     audio = thump * 0.7 + body * 0.35 + click
     audio = audio / max(float(np.max(np.abs(audio))), 1e-6) * gain
-    path = os.path.join(ROOT, "audio/sfx", "paso_%02d.ogg" % seed)
+    path = os.path.join(ROOT, "audio/sfx", "paso_%02d.wav" % seed)
     write(audio, path, "3")
-    return dict(file="res://audio/sfx/paso_%02d.ogg" % seed, kind="step", duration=round(duration, 3))
+    return dict(file="res://audio/sfx/paso_%02d.wav" % seed, kind="step", duration=round(duration, 3))
 
 
 def build_sfx():

@@ -25,6 +25,9 @@ const HIDE_RANGE_FACTOR: float = 0.15
 const DISGUISE_RANGE_FACTOR: float = 0.25
 const TICK_NOISE_RADIUS: float = 200.0
 const TICK_NOISE_INTERVAL: float = 7.0
+## Patines: cuánto agarran al cambiar de dirección y a qué velocidad se paran del todo.
+const SLIDE_GRIP: float = 3.0
+const SLIDE_STOP: float = 12.0
 const SLOW_FACTOR: float = 0.55
 const COLOR_DISGUISE: Color = Color(0.72, 1.0, 0.72)
 const COLOR_HIDDEN: Color = Color(1.0, 1.0, 1.0, 0.45)
@@ -139,7 +142,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_read_toggles()
 	var direction: Vector2 = _resolve_direction()
-	velocity = direction * current_speed()
+	velocity = _slide(direction * current_speed(), delta)
 	if direction != Vector2.ZERO and direction != facing:
 		facing = direction
 	var before: Vector2 = global_position
@@ -335,6 +338,14 @@ func _piece_offset(slot: ModularBody.Slot) -> Vector2:
 
 func current_height() -> float:
 	return CROUCH_HEIGHT if is_crouching else BODY_HEIGHT
+
+
+## Con patines no se frena en seco. Siguiendo una ruta sí, para no pasarse de cada punto.
+func _slide(wanted: Vector2, delta: float) -> Vector2:
+	if has_path() or body.total("slide") <= 0.0:
+		return wanted
+	var next: Vector2 = velocity.lerp(wanted, minf(SLIDE_GRIP * delta, 1.0))
+	return Vector2.ZERO if wanted == Vector2.ZERO and next.length() < SLIDE_STOP else next
 
 
 func is_running() -> bool:

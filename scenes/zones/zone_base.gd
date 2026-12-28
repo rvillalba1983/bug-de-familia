@@ -10,6 +10,7 @@ extends Sandbox
 
 signal transition_requested(to_zone: String)
 
+const RARE_ART: Array = ["pieza_rara", 60.0, 66.0]
 const ART_FOLDER: String = "res://art/shared/"
 const FAST_TRAVEL_LABEL: String = "UI_FAST_TRAVEL"
 const FAST_TRAVEL_ITEM: String = "fast_travel_"
@@ -268,6 +269,8 @@ var zone_climate: ZoneClimate = null
 ## Grupos errantes que están de paso (ADR 0062).
 var zone_wanderers: ZoneWanderers = null
 var dares: AiDares
+var opinions: PieceOpinions
+var rare_pieces: RarePieces
 ## Guerras con las zonas vecinas; null sin gestor o sin caso.
 var zone_front: ZoneFront = null
 ## Cambios permanentes de la zona (`changes` en su JSON, ADR 0060).
@@ -1292,6 +1295,9 @@ func attack_dialogue_speaker(speaker: String) -> void:
 func on_item_activated(item: Interactable) -> void:
 	if live_world != null and live_world.handles_item(item):
 		return
+	if item.kind == Interactable.Kind.PICKUP_RARE:
+		rare_pieces.collect(item)
+		return
 	# Los objetos con nombre de zonas genéricas no abren la puerta del sandbox.
 	if item.kind == Interactable.Kind.TERMINAL and item.item_id != Sandbox.ID_TERMINAL:
 		player.gesture_for(item.kind, item.item_id)
@@ -1317,6 +1323,7 @@ func _build_interface() -> void:
 	if zone_climate != null:
 		zone_climate.build_interface()
 	_build_dares()
+	_build_odd_pieces()
 	if zone_challenges == null:
 		return
 	var irc: IrcChat = IrcChat.new()
@@ -1343,6 +1350,27 @@ func _build_dares() -> void:
 	hud.add_child(card)
 
 
+## Piezas raras y piezas con opinión (ADR 0069). Antes de aplicar lo guardado en la zona.
+func _build_odd_pieces() -> void:
+	opinions = PieceOpinions.new()
+	opinions.level = self
+	add_child(opinions)
+	rare_pieces = RarePieces.new()
+	rare_pieces.level = self
+	add_child(rare_pieces)
+	rare_pieces.build()
+
+
+func add_rare_item(id: String, at: Vector2, slots: Array[ModularBody.Slot]) -> void:
+	var item: Interactable = Interactable.new()
+	item.rare_slots = slots
+	item.art_entry = RARE_ART
+	item.setup(id, Interactable.Kind.PICKUP_RARE, at)
+	item.activated.connect(on_item_activated)
+	actors.add_child(item)
+	items[id] = item
+
+
 ## Premio de una batalla de misión (P-65): una pieza del material de la raza que gana.
 ## Devuelve null si no queda sitio para ninguna.
 func reward_battle_piece(species: String) -> BodyPiece:
@@ -1355,6 +1383,7 @@ func reward_battle_piece(species: String) -> BodyPiece:
 			str(objectives[rng.randi_range(0, objectives.size() - 1)]),
 			ModularBody.kind_of(slot as ModularBody.Slot), BATTLE_PRIZE_SCORE, rng
 		)
+		opinions.maybe_give(piece, species)
 		player.body.receive(slot as ModularBody.Slot, piece)
 		return piece
 	return null

@@ -298,6 +298,16 @@ func investigate(point: Vector2) -> void:
 	state = State.INVESTIGATE
 
 
+## Abandona lo que hacía, también una persecución, y va a mirar a ese punto.
+func lure(point: Vector2) -> void:
+	if state == State.ALERT:
+		attack.cancel()
+		detector.reset()
+		state = State.PATROL
+		alert_ended.emit()
+	investigate(point)
+
+
 ## Deja al guardia fuera de combate un rato, sin matarlo.
 func stun(duration: float) -> void:
 	if state == State.DOWN:

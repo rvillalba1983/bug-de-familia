@@ -119,8 +119,8 @@ func test_catalogo_completo_con_acciones_con_efecto() -> void:
 	assert_int(catalog.materials.size()).is_equal(60)
 	assert_int(catalog.objectives.size()).is_equal(14)
 	assert_int(catalog.properties.size()).is_equal(50)
-	assert_int(catalog.actions.size()).is_equal(104)
-	var legacy: Array = ["a003", "a006", "a009", "a054", "a055", "a056", "a062", "a101", "a102", "a103", "a104"]
+	assert_int(catalog.actions.size()).is_equal(110)
+	var legacy: Array = ["a003", "a006", "a009", "a054", "a055", "a056", "a062", "a101", "a102", "a103", "a104", "r02"]
 	for id: String in catalog.actions:
 		var action: Dictionary = catalog.actions[id]
 		if action["active"]:

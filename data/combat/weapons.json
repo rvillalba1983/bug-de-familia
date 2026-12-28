@@ -63,6 +63,19 @@
    "wear": 3,
    "color": "#90e040",
    "gesture_type": "aturdir"
+  },
+  "r02": {
+   "damage": 45,
+   "stun": 2,
+   "range": 620,
+   "pellets": 1,
+   "spread": 0,
+   "noise": 260,
+   "noise_at_impact": true,
+   "cooldown": 6,
+   "wear": 6,
+   "color": "#ffe14a",
+   "gesture_type": "proyectil"
   }
  },
  "enemy": {

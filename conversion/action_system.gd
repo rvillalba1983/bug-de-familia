@@ -18,6 +18,9 @@ const LURE_NOISE_RADIUS: float = 420.0
 const MAX_KEYS: int = 6
 const CALM_TIME: float = 1.2
 const REDIRECT_RANGE: float = 420.0
+const HOOK_AIM: float = 80.0
+const HOOK_GAP: float = 62.0
+const HOOK_COLOR: Color = Color("#c0c8d8")
 const FAR_ZOOM: float = 0.7
 const RED_BUTTON: Array[Dictionary] = [
 	{"k": "noise", "r": 900.0}, {"k": "boost", "t": 3.0}, {"k": "hide", "t": 6.0},
@@ -182,6 +185,13 @@ func _perform_generic(spec: Dictionary) -> bool:
 			done = _pull_pickup(float(spec["r"]))
 		"steal":
 			done = _steal(time * stun_factor)
+		"hook":
+			_hook(mouse, reach, time * stun_factor)
+		"leap":
+			_blink(mouse, reach)
+			_stun_around(time * stun_factor, float(spec["r"]), "", 99)
+		"mimic":
+			done = _mimic(mouse, float(spec["r"])) > 0
 		"random":
 			return _perform_generic(RED_BUTTON[level.rng.randi_range(0, RED_BUTTON.size() - 1)])
 		_:
@@ -225,6 +235,39 @@ func _blink(point: Vector2, reach: float) -> void:
 		end -= direction * Player.RADIUS
 	if not _blocked(end):
 		player.global_position = end
+
+
+## El gancho trae al enemigo apuntado; si no hay ninguno a tiro, tira del protagonista.
+func _hook(point: Vector2, reach: float, duration: float) -> void:
+	var player: Player = level.player
+	var feet: Vector2 = player.global_position
+	var victim: Guard = null
+	var best: float = HOOK_AIM
+	for guard: Guard in level.guards():
+		var distance: float = guard.global_position.distance_to(point)
+		if not guard.is_down() and distance <= best and _near(guard.global_position, reach):
+			if Detector.ray_end(feet, guard.global_position, player.get_world_2d(), PhysicsLayers.WALLS) == guard.global_position:
+				victim = guard
+				best = distance
+	if victim == null:
+		_blink(point, reach)
+		level.spawn_tracer(feet, player.global_position, HOOK_COLOR)
+		return
+	level.spawn_tracer(feet, victim.global_position, HOOK_COLOR)
+	var spot: Vector2 = feet + feet.direction_to(victim.global_position) * HOOK_GAP
+	if not _blocked(spot):
+		victim.global_position = spot
+	victim.stun(duration)
+
+
+## Imita al jefe: todos los que lo oyen van adonde se apunte, también los que ya perseguían.
+func _mimic(point: Vector2, radius: float) -> int:
+	var count: int = 0
+	for guard: Guard in level.guards():
+		if not guard.passive and not guard.is_down() and _near(guard.global_position, radius):
+			guard.lure(point)
+			count += 1
+	return count
 
 
 func _blocked(point: Vector2) -> bool:

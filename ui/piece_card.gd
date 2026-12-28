@@ -68,7 +68,12 @@ func _draw() -> void:
 	ProtagonistArt.draw_piece(self, Rect2(8.0, 8.0, SIZE.x - 16.0, SIZE.y - 40.0), slot, piece)
 	draw_rect(area, frame, false, 4.0)
 	var font: Font = ThemeDB.fallback_font
-	draw_string(font, Vector2(9.0, SIZE.y - 18.0), "Nv %d" % piece.level, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, frame)
+	var tag: String = "Nv %d" % piece.level
+	if not piece.rare.is_empty():
+		tag = "RARA"
+	elif not piece.opinion.is_empty():
+		tag = "OPINA"
+	draw_string(font, Vector2(9.0, SIZE.y - 18.0), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, frame)
 	if piece.is_special():
 		_draw_star(Vector2(SIZE.x - 17.0, 18.0), 12.0)
 	var ratio: float = piece.durability / BodyPiece.MAX_DURABILITY

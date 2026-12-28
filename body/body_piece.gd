@@ -24,6 +24,11 @@ var metallic: bool = true
 var visual_variant: int = 0
 ## Calidad de 1 a 5, según salió la conversión. Los valores concretos siguen ocultos.
 var level: int = 1
+## Id de `data/conversion/rare_pieces.json` si es una pieza rara (ADR 0069).
+var rare: String = ""
+## Manía de `data/conversion/opinions.json` y raza de quien la llevaba antes.
+var opinion: String = ""
+var origin: String = ""
 
 
 func _init(new_kind: Kind, new_durability: float = MAX_DURABILITY) -> void:
@@ -42,6 +47,9 @@ func to_dict() -> Dictionary:
 		"metallic": metallic,
 		"visual_variant": visual_variant,
 		"level": level,
+		"rare": rare,
+		"opinion": opinion,
+		"origin": origin,
 	}
 
 
@@ -61,6 +69,9 @@ static func from_dict(data: Variant) -> BodyPiece:
 	piece.metallic = bool(values.get("metallic", true))
 	piece.visual_variant = int(values.get("visual_variant", 0))
 	piece.level = int(values.get("level", 1))
+	piece.rare = str(values.get("rare", ""))
+	piece.opinion = str(values.get("opinion", ""))
+	piece.origin = str(values.get("origin", ""))
 	if values.get("effects") is Dictionary:
 		piece.effects = values["effects"]
 	if values.get("actions") is Array:

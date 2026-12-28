@@ -13,6 +13,10 @@ var _particles: Array[Dictionary] = []
 var _phase: int = 0
 
 
+func _ready() -> void:
+	add_to_group(Overlay3D.FLOATING)
+
+
 func play(p_death: Dictionary, p_species_color: Color = Color.WHITE) -> void:
 	death = p_death
 	species_color = p_species_color

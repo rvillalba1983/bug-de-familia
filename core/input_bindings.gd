@@ -19,6 +19,7 @@ const KEY_ACTIONS: Dictionary = {
 	&"help": [KEY_F1],
 	&"close_panel": [KEY_ESCAPE],
 	&"map": [KEY_M],
+	&"change_view": [KEY_V],
 	&"throw": [KEY_F],
 	&"dare_accept": [KEY_Y],
 	&"dare_decline": [KEY_N],

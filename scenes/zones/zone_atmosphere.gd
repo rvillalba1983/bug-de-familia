@@ -64,6 +64,15 @@ func is_night() -> bool:
 	return hour >= NIGHT_START or hour < NIGHT_END
 
 
+## Tono de la hora, con el matiz del bioma.
+func tone() -> Color:
+	return _tint.color
+
+
+func halos() -> Node2D:
+	return _halos
+
+
 ## Halos de sitios fijos: diccionarios con `at`, `radius` y `color`.
 func add_lights(lights: Array[Dictionary]) -> void:
 	var chunks: Dictionary = {}

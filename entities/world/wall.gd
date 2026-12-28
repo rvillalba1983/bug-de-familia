@@ -93,7 +93,7 @@ func _build_mesh() -> ArrayMesh:
 	if kind == Kind.SOLID and footprint.size.x >= MIN_BLOCK_WIDTH:
 		_add_blocks(batch, rng)
 	else:
-		_add_block(batch, Rect2(0.0, 0.0, footprint.size.x, 0.0), 0.0, _kind_colors(), rng)
+		_add_block(batch, Rect2(0.0, 0.0, footprint.size.x, 0.0), 0.0, kind_colors(), rng)
 	return batch.build()
 
 
@@ -142,7 +142,7 @@ func is_tree() -> bool:
 	return kind == Kind.SOLID and footprint.size.is_equal_approx(TREE_FOOTPRINT)
 
 
-func _kind_colors() -> Array[Color]:
+func kind_colors() -> Array[Color]:
 	match kind:
 		Kind.LOW:
 			return [Palette.OXIDO, Palette.OXIDO_OSCURO, COLOR_LOW_TOP]

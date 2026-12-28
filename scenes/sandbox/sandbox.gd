@@ -87,7 +87,7 @@ func _physics_process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"move_to"):
-		orders.order_at(get_global_mouse_position())
+		orders.order_at(WorldView.mouse(self))
 
 
 func _draw() -> void:

@@ -27,16 +27,16 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	var view: Transform2D = get_viewport().get_canvas_transform()
+	var view: Viewport = get_viewport()
 	for guard: Guard in level.guards():
 		if not guard.is_down() and not guard.passive:
-			_ring(view * guard.global_position, COLOR_THREAT)
+			_ring(WorldView.to_screen(view, guard.global_position), COLOR_THREAT)
 	for node: Node in get_tree().get_nodes_in_group(Convertible.GROUP):
 		var convertible: Convertible = node as Convertible
 		if not convertible.get_parent() is Guard:
-			_ring(view * convertible.global_position, COLOR_USABLE)
+			_ring(WorldView.to_screen(view, convertible.global_position), COLOR_USABLE)
 	for node: Node in get_tree().get_nodes_in_group(&"mina"):
-		_ring(view * (node as Node2D).global_position, COLOR_MINE)
+		_ring(WorldView.to_screen(view, (node as Node2D).global_position), COLOR_MINE)
 
 
 func _ring(at: Vector2, color: Color) -> void:

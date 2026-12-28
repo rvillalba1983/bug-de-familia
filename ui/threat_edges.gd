@@ -27,9 +27,9 @@ func _process(delta: float) -> void:
 
 func offscreen_threats() -> int:
 	var count: int = 0
-	var view: Transform2D = get_viewport().get_canvas_transform()
+	var view: Viewport = get_viewport()
 	for guard: Guard in level.guards():
-		if _is_threat(guard) and not VIEW.has_point(view * guard.global_position):
+		if _is_threat(guard) and not VIEW.has_point(WorldView.to_screen(view, guard.global_position)):
 			count += 1
 	return count
 
@@ -44,13 +44,13 @@ func _on_noise(origin: Vector2, radius: float) -> void:
 
 
 func _draw() -> void:
-	var view: Transform2D = get_viewport().get_canvas_transform()
+	var view: Viewport = get_viewport()
 	for guard: Guard in level.guards():
-		var at: Vector2 = view * guard.global_position
+		var at: Vector2 = WorldView.to_screen(view, guard.global_position)
 		if _is_threat(guard) and not VIEW.has_point(at):
 			_arrow(at, COLOR_ALERT)
 	for noise: Array in _noises:
-		var at: Vector2 = view * (noise[0] as Vector2)
+		var at: Vector2 = WorldView.to_screen(view, noise[0] as Vector2)
 		if not VIEW.has_point(at):
 			var edge: Vector2 = _edge_point(at)
 			var color: Color = COLOR_NOISE

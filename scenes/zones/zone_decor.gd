@@ -31,6 +31,7 @@ const KINDS: Dictionary = {
 	"colmena": ["cells", "cells", "mushroom", "puddle", "fern", "stain"],
 	"piedra": ["pebbles", "pebbles", "crack", "crack", "bones", "grass", "puddle"],
 }
+const UPRIGHT: Array[String] = ["grass", "fern", "mushroom"]
 const GRASS: Dictionary = {
 	"bosque": Color("#1f8a5c"), "ciudad": Color("#4b7a5a"), "barro": Color("#8a7a3a"),
 	"mercado": Color("#a08a3c"), "colmena": Color("#7fae2a"), "piedra": Color("#7d8468"),
@@ -40,9 +41,14 @@ const GRASS: Dictionary = {
 ## diccionarios con `at`, `radius` y `color`.
 var lights: Array[Dictionary] = []
 var shadows: Node2D
+## Hierbas y setas: en tercera persona se ponen de pie en vez de pintarse en el suelo.
+var upright: Node2D
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _chunks: Dictionary = {}
+var _upright_chunks: Dictionary = {}
+## Sitio, tipo y estado del azar de cada planta, para repetir su forma suelta.
+var _plants: Array[Dictionary] = []
 var _batch: PolyBatch
 var _biome: String = "ciudad"
 var _puddles: Array[Vector2] = []
@@ -63,8 +69,26 @@ func scatter(
 			var kind: String = main if _rng.randf() < 0.6 else str(kinds[_rng.randi_range(0, kinds.size() - 1)])
 			var at: Vector2 = center + Vector2.from_angle(_rng.randf() * TAU) * CLUSTER_SPREAD * _rng.randf()
 			if area.grow(-30.0).has_point(at) and _is_free(at, keep_out, points):
-				_batch = _chunk_at(at)
+				if UPRIGHT.has(kind):
+					_plants.append({"at": at, "kind": kind, "state": _rng.state})
+				_batch = _chunk_at(at, _upright_chunks if UPRIGHT.has(kind) else _chunks)
 				call("_" + kind, at)
+
+
+## Cada planta por separado, con el origen en su base. Se calcula solo si se pide.
+func standing_plants() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var state: int = _rng.state
+	var lit: int = lights.size()
+	for plant: Dictionary in _plants:
+		_rng.state = plant["state"]
+		_batch = PolyBatch.new()
+		call("_" + str(plant["kind"]), Vector2.ZERO)
+		result.append({"at": plant["at"], "shape": _batch})
+	lights.resize(lit)
+	_rng.state = state
+	_batch = null
+	return result
 
 
 ## Los bloques cerrados dejan de ser un cuadrado negro: borde roto, cascotes y tejado.
@@ -121,7 +145,11 @@ func cast_shadows(casters: Array[Dictionary]) -> void:
 
 func finish() -> void:
 	_mount(_chunks, self)
+	upright = Node2D.new()
+	add_child(upright)
+	_mount(_upright_chunks, upright)
 	_chunks.clear()
+	_upright_chunks.clear()
 	_batch = null
 
 
@@ -135,11 +163,11 @@ func _mount(chunks: Dictionary, parent: Node2D) -> void:
 		parent.add_child(node)
 
 
-func _chunk_at(at: Vector2) -> PolyBatch:
+func _chunk_at(at: Vector2, chunks: Dictionary = _chunks) -> PolyBatch:
 	var key: Vector2i = Vector2i(at / CHUNK)
-	if not _chunks.has(key):
-		_chunks[key] = PolyBatch.new()
-	return _chunks[key]
+	if not chunks.has(key):
+		chunks[key] = PolyBatch.new()
+	return chunks[key]
 
 
 static func _bounds_of(points: PackedVector2Array) -> Rect2:

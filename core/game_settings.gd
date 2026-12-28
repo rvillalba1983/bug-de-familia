@@ -14,6 +14,9 @@ static var high_contrast: bool = false
 static var music_volume: float = 0.7
 static var voice_volume: float = 1.0
 static var limit_30_fps: bool = false
+## Vista con la que se juega: la de siempre o la tercera persona (ADR 0084).
+static var third_person: bool = false
+static var shadows_3d: bool = true
 static var _loaded: bool = false
 
 
@@ -30,6 +33,8 @@ static func ensure_loaded() -> void:
 	music_volume = float(file.get_value("opciones", "musica", 0.7))
 	voice_volume = float(file.get_value("opciones", "voces", 1.0))
 	limit_30_fps = bool(file.get_value("opciones", "limite_30", false))
+	third_person = bool(file.get_value("opciones", "tercera_persona", false))
+	shadows_3d = bool(file.get_value("opciones", "sombras_3d", true))
 	apply_frame_limit()
 
 
@@ -41,6 +46,8 @@ static func save() -> void:
 	file.set_value("opciones", "musica", music_volume)
 	file.set_value("opciones", "voces", voice_volume)
 	file.set_value("opciones", "limite_30", limit_30_fps)
+	file.set_value("opciones", "tercera_persona", third_person)
+	file.set_value("opciones", "sombras_3d", shadows_3d)
 	var result: Error = file.save(path)
 	if result != OK:
 		push_error("No se han podido guardar las opciones en %s: %s" % [path, error_string(result)])
@@ -54,6 +61,8 @@ static func reset() -> void:
 	music_volume = 0.7
 	voice_volume = 1.0
 	limit_30_fps = false
+	third_person = false
+	shadows_3d = true
 	_loaded = true
 
 

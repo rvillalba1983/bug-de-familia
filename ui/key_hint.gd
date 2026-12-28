@@ -12,6 +12,7 @@ var _target: Interactable
 
 func _ready() -> void:
 	z_index = 45
+	add_to_group(Overlay3D.FLOATING)
 
 
 func _process(_delta: float) -> void:
@@ -24,6 +25,11 @@ func _process(_delta: float) -> void:
 		global_position = _target.global_position + Vector2(0.0, -_target.art_height() - GAP)
 	else:
 		visible = false
+
+
+## Lo que se puede usar ahora mismo, o null.
+func target() -> Interactable:
+	return _target if is_instance_valid(_target) else null
 
 
 func _draw() -> void:

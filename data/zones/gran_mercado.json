@@ -580,7 +580,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#e8483c",
+      "pools": [
+        [
+          2100,
+          1670,
+          900,
+          520
+        ],
+        [
+          910,
+          1710,
+          900,
+          520
+        ],
+        [
+          1570,
+          930,
+          760,
+          460
+        ],
+        [
+          1550,
+          2390,
+          760,
+          460
+        ]
+      ],
+      "notice": "El tomate no ha sobrevivido. El mercado, tampoco: salsa hasta el tobillo.",
+      "ai": "Y todo el mundo quería una parte del tomate. Pues toma."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "Los hijos del tomate vigilan solos. Han quitado la cámara.",
+      "ai": "Cambian una cámara por tomates. Al menos estos pestañean."
+    }
+  ],
   "case": "res://data/investigation/case_gran_mercado.json",
   "hazards": {
     "camera": {

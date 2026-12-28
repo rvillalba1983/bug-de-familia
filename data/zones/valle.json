@@ -599,7 +599,26 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "paso_hundido",
+      "flag": "guerra",
+      "kind": "cut",
+      "to": "cementerio",
+      "notice": "El giro de ochenta y nueve grados se ha partido. Ya no hay paso al Cementerio.",
+      "ai": "Un grado menos y un camino menos. Las cuentas salen."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "Con noventa grados exactos, la lluvia resbala por un lado. Ya no llueve ácido.",
+      "ai": "La lluvia cae en la esquina de al lado. Pobre esquina."
+    }
+  ],
   "case": "res://data/investigation/case_valle.json",
   "hazards": {
     "rain": {

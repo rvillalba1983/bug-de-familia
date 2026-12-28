@@ -540,7 +540,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#4a4458",
+      "pools": [
+        [
+          930,
+          2320,
+          900,
+          520
+        ],
+        [
+          2690,
+          1030,
+          900,
+          520
+        ],
+        [
+          2260,
+          1810,
+          760,
+          460
+        ],
+        [
+          470,
+          790,
+          760,
+          460
+        ]
+      ],
+      "notice": "Se ha roto el bidón de aceite usado. El taller resbala, y resbalará siempre.",
+      "ai": "Aceite de 1998. Una gran cosecha."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "mines"
+      ],
+      "notice": "Entre todos han desenterrado las minas del taller. Las usan de pisapapeles.",
+      "ai": "Un pisapapeles que explota. Así nadie toca tus papeles."
+    }
+  ],
   "case": "res://data/investigation/case_taller.json",
   "hazards": {
     "mines": {

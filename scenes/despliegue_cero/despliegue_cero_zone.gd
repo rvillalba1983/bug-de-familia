@@ -502,6 +502,13 @@ func _build_investigation() -> void:
 	live_world.level = self
 	add_child(live_world)
 	_build_battles()
+	_build_changes()
+
+
+## Aquí la lluvia la monta la propia ciudad; es lo único que se retira.
+func retire_hazard(part: String) -> void:
+	assert(part == "rain", "peligro sin retirada en la primera ciudad: %s" % part)
+	rain.retire()
 
 
 func _connect_systems() -> void:

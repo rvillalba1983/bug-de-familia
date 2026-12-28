@@ -501,7 +501,26 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "paso_hundido",
+      "flag": "guerra",
+      "kind": "cut",
+      "to": "instalacion",
+      "notice": "El grito final ha hundido el puente a la Instalación. El eco ha pedido perdón.",
+      "ai": "El puente ha caído. Ha caído. Vale, el eco funciona."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "El cañón ha soplado las nubes y ha dado las gracias. Ya no llueve ácido.",
+      "ai": "El cañón ha dicho «fuera» y las nubes le han hecho caso. Quiero esa voz."
+    }
+  ],
   "case": "res://data/investigation/case_canon.json",
   "hazards": {
     "rain": {

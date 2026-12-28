@@ -59,6 +59,8 @@ var is_crouching: bool = false
 var body: ModularBody = ModularBody.new()
 var knockback: Knockback = Knockback.new()
 var noise_bus: NoiseBus
+## Lo que frena el suelo que pisa, por ejemplo una zona inundada.
+var ground_factor: float = 1.0
 var in_danger: bool = false
 var tail_color: Color = Color("#404050")
 var tail_speaking: bool = false
@@ -356,7 +358,7 @@ func current_speed() -> float:
 		speed *= body.multiplier("panic_speed")
 	if slow_time > 0.0:
 		speed *= SLOW_FACTOR
-	return speed
+	return speed * ground_factor
 
 
 ## Parte del alcance de visión enemigo que se aplica a este personaje.

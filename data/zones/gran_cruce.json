@@ -565,7 +565,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#f0c838",
+      "pools": [
+        [
+          890,
+          2880,
+          900,
+          520
+        ],
+        [
+          810,
+          610,
+          900,
+          520
+        ],
+        [
+          2210,
+          670,
+          760,
+          460
+        ],
+        [
+          2120,
+          2840,
+          640,
+          400
+        ]
+      ],
+      "notice": "La farola ha llorado luz líquida. El cruce brilla, pega y no se seca.",
+      "ai": "Luz líquida. Si te la bebes, eructas de día."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "mines"
+      ],
+      "notice": "La farola ha señalado dónde estaba cada mina. Las han quitado todas.",
+      "ai": "La farola sabía dónde estaban las minas. Y se lo ha callado hasta hoy."
+    }
+  ],
   "case": "res://data/investigation/case_gran_cruce.json",
   "hazards": {
     "mines": {

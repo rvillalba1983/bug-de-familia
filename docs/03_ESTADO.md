@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, cambios permanentes):** el final del caso de cada zona la cambia para
+>   siempre: la guerra la inunda o hunde un paso, y la paz le quita un peligro
+>   (**ADR 0060**). Falta que el director lo juegue.
 > - **Estado (28-dic, optimización):** sin tirones por los pasos de los personajes, zonas que
 >   se montan en menos tiempo y panel con menos llamadas de dibujo (**ADR 0059**). Falta
 >   medirlo con `MEDIR.bat` en la gráfica del director.

@@ -234,6 +234,11 @@ Desde el 28-dic no queda ninguna zona sin contenido: las 24 tienen caso y retos.
 Cada zona declara los suyos en `hazards` (formato en `scenes/zones/zone_hazards.gd`). La tabla del
 reparto está en `adr/0057-peligros-por-datos-en-cualquier-zona.md`.
 
+## Cambios permanentes por zona (28-dic, ADR 0060)
+
+Cada zona declara en `changes` lo que le pasa si su caso acaba en guerra o en paz (formato en
+`scenes/zones/zone_changes.gd`). El reparto está en `adr/0060-cambios-permanentes-de-zona.md`.
+
 ## Identidad visual por zona (26-nov, ADR 0044)
 
 Las 24 zonas tienen cuatro fachadas SVG propias y un suelo repetible con bioma

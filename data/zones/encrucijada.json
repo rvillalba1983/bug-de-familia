@@ -597,7 +597,26 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "paso_hundido",
+      "flag": "guerra",
+      "kind": "cut",
+      "to": "valle",
+      "notice": "Nadie cedió el paso, así que el paso ha cedido. Ya no se va al Valle por aquí.",
+      "ai": "El paso ha cedido. El único educado del cruce."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "drone"
+      ],
+      "notice": "Sin atasco que vigilar, el dron se ha ido a otro cruce. A paso de dron.",
+      "ai": "El dron ha dicho «ustedes primero» y se ha ido él."
+    }
+  ],
   "case": "res://data/investigation/case_encrucijada.json",
   "hazards": {
     "rain": {

@@ -536,7 +536,26 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "paso_hundido",
+      "flag": "guerra",
+      "kind": "cut",
+      "to": "taller",
+      "notice": "¡Bum! La última mina se ha llevado el paso a los Talleres. No se arregla.",
+      "ai": "El paso ha volado. Por fin algo entrega puntual."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "mines"
+      ],
+      "notice": "La Manada ha recogido todas las minas. Una por una, y moviendo el rabo.",
+      "ai": "Han traído las minas. Ahora quieren que se las lances otra vez."
+    }
+  ],
   "case": "res://data/investigation/case_desguace.json",
   "hazards": {
     "mines": {

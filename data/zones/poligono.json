@@ -558,7 +558,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#8a6ad8",
+      "pools": [
+        [
+          1540,
+          1240,
+          900,
+          520
+        ],
+        [
+          970,
+          1900,
+          900,
+          520
+        ],
+        [
+          2090,
+          1890,
+          760,
+          460
+        ],
+        [
+          1700,
+          2510,
+          760,
+          460
+        ]
+      ],
+      "notice": "La mancha que firmaba ha crecido hasta firmar el suelo entero. No sale.",
+      "ai": "Firma en el suelo, firma en tus botas. Ya eres un paquete."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "drone"
+      ],
+      "notice": "La ruta 9 queda pendiente, y el dron, de vacaciones para siempre.",
+      "ai": "El dron se va. Ha dejado un aviso de que no estabas."
+    }
+  ],
   "case": "res://data/investigation/case_poligono.json",
   "hazards": {
     "rain": {

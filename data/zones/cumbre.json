@@ -554,7 +554,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#d8dce8",
+      "pools": [
+        [
+          2150,
+          1560,
+          900,
+          520
+        ],
+        [
+          1540,
+          2300,
+          900,
+          520
+        ],
+        [
+          940,
+          1500,
+          760,
+          460
+        ],
+        [
+          650,
+          2090,
+          760,
+          460
+        ]
+      ],
+      "notice": "De tanto papel mojado, la cumbre es ahora un barrizal de pasta. Para siempre.",
+      "ai": "Papel maché. Con prisa podrías hacer una piñata."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "Como ya hay vistas, han dado la vuelta a la cámara. Mira el paisaje.",
+      "ai": "La cámara mira las nubes. Está más contenta que nosotros."
+    }
+  ],
   "case": "res://data/investigation/case_cumbre.json",
   "hazards": {
     "rain": {

@@ -260,6 +260,8 @@ var music: MusicDirector = null
 var zone_challenges: ZoneChallenges = null
 ## Solo en las zonas cuyo JSON declara `hazards`. La primera ciudad monta los suyos.
 var zone_hazards: ZoneHazards = null
+## Cambios permanentes de la zona (`changes` en su JSON, ADR 0060).
+var zone_changes: ZoneChanges = null
 
 ## Aspecto de la zona: decoración del suelo, ambiente y filtro de pantalla (ADR 0058).
 var decor: ZoneDecor
@@ -370,7 +372,9 @@ func population_counts() -> Dictionary:
 ## El gestor llama a esto después de montar la escena y aplicar el guardado.
 func after_enter(from_zone: String) -> void:
 	if not from_zone.is_empty():
-		player.global_position = _definition().entry_point(from_zone)
+		# Si el paso se ha hundido se llega de viaje rápido, y no se aparece en el hueco.
+		var is_cut: bool = zone_changes.cut_to.has(from_zone)
+		player.global_position = start_point() if is_cut else _definition().entry_point(from_zone)
 	freeze_player(false)
 
 
@@ -1002,6 +1006,7 @@ func _build_investigation() -> void:
 	add_child(live_world)
 	_build_battles()
 	_build_hazards()
+	_build_changes()
 
 
 ## Necesitan el caso: sus marcas recuerdan lo que ya ha saltado.
@@ -1014,6 +1019,28 @@ func _build_hazards() -> void:
 	zone_hazards.spec = spec
 	add_child(zone_hazards)
 	zone_hazards.build()
+
+
+func _build_changes() -> void:
+	zone_changes = ZoneChanges.new()
+	zone_changes.level = self
+	zone_changes.spec = _definition().data.get("changes", [])
+	add_child(zone_changes)
+
+
+## Quita un peligro para siempre. La primera ciudad monta los suyos y tiene su versión.
+func retire_hazard(part: String) -> void:
+	zone_hazards.retire(part)
+
+
+## Un paso a otra zona deja de poder cruzarse. Su nombre pasa a leerse en `edge`.
+func close_passage(to_zone: String, area: Rect2, edge: Vector2) -> void:
+	_add_blocker(area)
+	nav.block_rect(area, Player.RADIUS)
+	var label: Label = _zone_signs[to_zone]
+	label.text += " (%s)" % tr("ZONE_PASSAGE_CUT")
+	label.size = label.get_combined_minimum_size()
+	label.position = edge - label.size * 0.5
 
 
 func add_hazard_convertible(id: String, node: Node2D, material_id: String) -> void:
@@ -1446,6 +1473,8 @@ func _apply_save(data: Dictionary) -> bool:
 		zone_challenges.apply_saved_flags()
 	if result and zone_hazards != null:
 		zone_hazards.apply_saved_flags()
+	if result:
+		zone_changes.apply_saved()
 	if result and not data["dead"] and live_world != null:
 		live_world.start(data.get("world", {}))
 	return result
@@ -1454,6 +1483,7 @@ func _apply_save(data: Dictionary) -> bool:
 func snapshot() -> Dictionary:
 	var data: Dictionary = super()
 	data["world"] = world_state()
+	data["changes"] = zone_changes.applied_ids()
 	return data
 
 

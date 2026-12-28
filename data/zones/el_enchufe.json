@@ -577,7 +577,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#5fd0ff",
+      "pools": [
+        [
+          2690,
+          2260,
+          900,
+          520
+        ],
+        [
+          2120,
+          1460,
+          900,
+          520
+        ],
+        [
+          1680,
+          2200,
+          760,
+          460
+        ],
+        [
+          780,
+          1460,
+          760,
+          460
+        ]
+      ],
+      "notice": "Han peleado con la manguera puesta. El barrio queda inundado para siempre.",
+      "ai": "Agua y enchufes. Qué buena idea. Qué barrio tan valiente."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "Con luz para todos ya no hace falta vigilar el enchufe. Han jubilado la cámara.",
+      "ai": "La cámara se ha despedido parpadeando. Creo que era un insulto."
+    }
+  ],
   "case": "res://data/investigation/case_el_enchufe.json",
   "hazards": {
     "mines": {

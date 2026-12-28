@@ -57,6 +57,11 @@ func is_walkable(point: Vector2) -> bool:
 	return _grid.region.has_point(cell) and not _grid.is_point_solid(cell)
 
 
+## Cierra las celdas de un obstáculo nuevo, como un paso que se hunde.
+func block_rect(rect: Rect2, agent_radius: float) -> void:
+	_grid.fill_solid_region(_cells_in(rect.grow(agent_radius)), true)
+
+
 ## Celdas cuyo centro cae dentro del rectángulo, con el criterio de `Rect2.has_point`.
 func _cells_in(rect: Rect2) -> Rect2i:
 	var from: Vector2i = Vector2i(_xs.bsearch(rect.position.x), _ys.bsearch(rect.position.y))

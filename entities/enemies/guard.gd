@@ -56,6 +56,8 @@ var passive: bool = false
 ## Si es cierto, huye y no devuelve golpes (usado de noche para los Jubilados).
 var no_attack: bool = false
 var knockback: Knockback = Knockback.new()
+## Lo que frena el suelo que pisa, por ejemplo una zona inundada.
+var ground_factor: float = 1.0
 var visual: GuardVisual
 var attack: GuardAttack
 var impacts: GuardImpacts
@@ -446,6 +448,6 @@ func _move_toward_point(point: Vector2, speed: float, on_arrive: Callable) -> vo
 
 
 func _steer(direction: Vector2, speed: float) -> void:
-	velocity = direction * speed
+	velocity = direction * speed * ground_factor
 	detector.facing_angle = direction.angle()
 	move_and_slide()

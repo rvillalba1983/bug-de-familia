@@ -570,7 +570,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#e08a4a",
+      "pools": [
+        [
+          2460,
+          820,
+          900,
+          520
+        ],
+        [
+          720,
+          2640,
+          900,
+          520
+        ],
+        [
+          920,
+          720,
+          760,
+          460
+        ],
+        [
+          1730,
+          2510,
+          760,
+          460
+        ]
+      ],
+      "notice": "El último paquete era de salsa. Mucha salsa. La ruta queda inundada.",
+      "ai": "Entregado. En toda la calle, pero entregado."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "drone"
+      ],
+      "notice": "El dron de reparto se jubila. Su última entrega ha sido él mismo.",
+      "ai": "El dron se ha entregado. Ha firmado y todo."
+    }
+  ],
   "case": "res://data/investigation/case_ultima_ruta.json",
   "hazards": {
     "rain": {

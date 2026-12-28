@@ -523,7 +523,26 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "paso_hundido",
+      "flag": "guerra",
+      "kind": "cut",
+      "to": "colmena",
+      "notice": "De tanto dar vueltas, el camino a la Colmena se ha hundido. Ahora solo se gira a la izquierda.",
+      "ai": "Han gastado el giro. Yo no sabía que se gastaban."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "Las esporas han votado un techo de setas. Aquí ya no lloverá ácido.",
+      "ai": "Techo aprobado. Un voto en contra: el de la lluvia."
+    }
+  ],
   "case": "res://data/investigation/case_atajo.json",
   "hazards": {
     "rain": {

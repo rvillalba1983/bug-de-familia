@@ -135,3 +135,20 @@ func test_cada_ia_tiene_voz_estable() -> void:
 	voice.speak(1.0, "panico")
 	assert_object(voice.stream).is_instanceof(AudioStream)
 	assert_bool(voice.stream is AudioStreamWAV).is_false()
+
+
+## Dos cambios seguidos: el fundido del primero no puede parar la pista del segundo.
+func test_dos_cambios_seguidos_no_dejan_el_juego_en_silencio() -> void:
+	zone.music.set_process(false)
+	for state: String in ["combate", "dia"]:
+		zone.music._play(state)
+		zone.music.current_track = zone.music.current_track.duplicate()
+		zone.music.current_track["crossfade"] = 0.4
+		while not zone.music._pending.is_empty():
+			zone.music._start_pending()
+			await get_tree().process_frame
+	var active: AudioStreamPlayer = zone.music._players[zone.music._active]
+	assert_bool(active.playing).is_true()
+	await get_tree().create_timer(0.8).timeout
+	assert_bool(active.playing).is_true()
+	assert_float(active.volume_db).is_equal_approx(0.0, 0.1)

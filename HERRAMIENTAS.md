@@ -70,6 +70,7 @@ cmd /c "C:\Users\usuario\opencode_projects\godot\Godot_v4.7.2-stable_win64_conso
 
 ## 5. Exportar y medir
 
+- Exportar web: preset «Web», `godot --headless --export-release Web build/web/index.html`. Para jugarlo, copia `build/web` como `juego/` junto a `tools/web/JUGAR.bat` y `servidor.ps1` y abre `JUGAR.bat` (ADR 0065).
 - Exportar Windows: preset «Windows» de `export_presets.cfg`. En PowerShell, con `cmd /c` y `< NUL`, el preset va **sin comillas internas** (con `"Windows"` se pierden y Godot recibe `.`, error `Invalid export preset name`): `cmd /c "C:\Users\usuario\opencode_projects\godot\Godot_v4.7.2-stable_win64_console.exe --headless --export-release Windows build/bug_de_familia.exe < NUL"`. Sale a `build/`, que no va a git. Verificado el 10-nov (`.exe` de 109 MB y `.pck` de 20,9 MB).
 - **Regla del director (10-nov):** en cada fusión a `main` se genera también el `.exe` con este comando, antes de actualizar `docs/03_ESTADO.md` y avisar del cambio de conversación. Ver `adr/0023-exe-en-cada-fusion.md`.
 - Medición en la gráfica del director: preset «Medicion Windows» y zip. El director ejecuta `MEDIR.bat` (unos 20 min) y envía `medicion.txt`. Lo copias a la raíz y ejecutas `verificar.py`. Solo el director puede medir su gráfica.

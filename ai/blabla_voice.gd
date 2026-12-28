@@ -37,6 +37,7 @@ func _ready() -> void:
 ## El timbre decide el bus (y con él, el filtro) y el ajuste de tono.
 func speak(pitch: float, key: String = "", timbre: String = AudioMixer.TIMBRE_NORMAL) -> void:
 	bus = AudioMixer.bus_for_timbre(timbre)
+	playback_type = AudioMixer.playback_for(bus)
 	var ajuste: float = pitch
 	if timbre == AudioMixer.TIMBRE_RADIO:
 		ajuste = pitch * _rng.randf_range(RADIO_JITTER_MIN, RADIO_JITTER_MAX)

@@ -217,3 +217,16 @@ func _efectos(bus: StringName) -> int:
 	if index < 0:
 		return 0
 	return AudioServer.get_bus_effect_count(index)
+
+
+## En la web el navegador no aplica los filtros: esos sonidos los tiene que mezclar Godot.
+func test_los_sonidos_con_filtro_los_mezcla_godot() -> void:
+	for index: int in range(AudioServer.bus_count):
+		var bus: StringName = StringName(AudioServer.get_bus_name(index))
+		var filtered: bool = AudioServer.get_bus_effect_count(index) > 0
+		assert_bool(AudioMixer.FILTERED_BUSES.has(bus)).override_failure_message(
+			"El bus %s no cuadra con FILTERED_BUSES" % bus
+		).is_equal(filtered)
+		assert_bool(
+			AudioMixer.playback_for(bus) == AudioServer.PLAYBACK_TYPE_STREAM
+		).is_equal(filtered)

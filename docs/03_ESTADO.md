@@ -5,6 +5,7 @@
 >   sus pruebas y los datos que solo usaban ellos (**ADR 0056**), y reparadas las letras
 >   estropeadas de cuatro archivos. Quedan las validaciones del director jugando y borrar
 >   las ramas antiguas, que necesita su visto bueno.
+> - **Fase 5 fusionada entera en `main`** (PR #62, merge `9b08823`; CI verde).
 > - **Estado (28-dic, fase 5 del plan, completa):** las diez zonas que faltaban (`cumbre`,
 >   `camino`, `valle`, `canon`, `cementerio`, `sendero`, `encrucijada`, `gran_cruce`,
 >   `antecamara` e `instalacion`) tienen caso, retos y finales. El director pidió hacerlas

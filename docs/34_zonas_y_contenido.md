@@ -1,28 +1,28 @@
-> **Prevalece sobre este documento (8-nov):** nacimientos y llegadas pueden ocurrir tambiÃ©n en directo, con el jugador presente; lo demÃ¡s de "sin generaciÃ³n durante la estancia" sigue vigente para objetos y estructuras. La geometrÃ­a es fija, con estados diseÃ±ados de antemano. Con el juego cerrado el mundo se congela. Al regresar a una zona se aplican los cambios de su nivel de simulaciÃ³n.
+> **Prevalece sobre este documento (8-nov):** nacimientos y llegadas pueden ocurrir también en directo, con el jugador presente; lo demás de "sin generación durante la estancia" sigue vigente para objetos y estructuras. La geometría es fija, con estados diseñados de antemano. Con el juego cerrado el mundo se congela. Al regresar a una zona se aplican los cambios de su nivel de simulación.
 
 # Zonas y contenido
 
 2. Principio fundamental: zonas fijas y contenido aleatorio
-Esta decisiÃ³n condiciona toda la arquitectura grÃ¡fica.
-2.1. Zonas estÃ¡ticas
-Las zonas del videojuego serÃ¡n escenarios diseÃ±ados y construidos previamente.
-Una zona tendrÃ¡ siempre:
-* La misma distribuciÃ³n geogrÃ¡fica.
-* Los mismos lÃ­mites.
+Esta decisión condiciona toda la arquitectura gráfica.
+2.1. Zonas estáticas
+Las zonas del videojuego serán escenarios diseñados y construidos previamente.
+Una zona tendrá siempre:
+* La misma distribución geográfica.
+* Los mismos límites.
 * Los mismos caminos.
 * Los mismos edificios.
 * Las mismas estructuras.
-* Los mismos obstÃ¡culos permanentes.
+* Los mismos obstáculos permanentes.
 * Los mismos accesos.
-* La misma distribuciÃ³n de terreno.
+* La misma distribución de terreno.
 * Los mismos elementos estructurales.
-Una zona no cambiarÃ¡ su geometrÃ­a entre partidas.
+Una zona no cambiará su geometría entre partidas.
 Por ejemplo, una zona puede tener siempre un lago en el centro, una estructura abandonada al norte, un bosque al oeste y una entrada al sur.
-Esta distribuciÃ³n serÃ¡ fija.
+Esta distribución será fija.
 No generaremos mapas nuevos aleatoriamente en cada partida.
 2.2. Contenido aleatorio por partida
-Aunque el escenario sea fijo, su contenido podrÃ¡ cambiar.
-Entre partidas podrÃ¡n variar:
+Aunque el escenario sea fijo, su contenido podrá cambiar.
+Entre partidas podrán variar:
 * Personajes.
 * Criaturas.
 * Individuos de cada especie.
@@ -33,27 +33,27 @@ Entre partidas podrÃ¡n variar:
 * Organismos ambientales.
 * Situaciones y acontecimientos.
 * Elementos temporales.
-* AnomalÃ­as ambientales, cuando corresponda.
-La distribuciÃ³n de estos elementos podrÃ¡ variar dentro de las zonas autorizadas para ello.
-Por ejemplo, el lago siempre estarÃ¡ en el mismo sitio, pero podrÃ¡n aparecer diferentes criaturas en sus alrededores, distintos objetos en sus orillas y diferentes personajes en las proximidades.
-2.3. Sin generaciÃ³n durante la estancia en una zona
-No habrÃ¡ generaciÃ³n procedural de contenido mientras el jugador permanezca dentro de una zona.
-El comportamiento serÃ¡:
+* Anomalías ambientales, cuando corresponda.
+La distribución de estos elementos podrá variar dentro de las zonas autorizadas para ello.
+Por ejemplo, el lago siempre estará en el mismo sitio, pero podrán aparecer diferentes criaturas en sus alrededores, distintos objetos en sus orillas y diferentes personajes en las proximidades.
+2.3. Sin generación durante la estancia en una zona
+No habrá generación procedural de contenido mientras el jugador permanezca dentro de una zona.
+El comportamiento será:
 1. El jugador entra en una zona.
 2. El juego comprueba si ya existe una instancia de esa zona para la partida actual.
-3. Si no existe, genera su contenido aleatorio utilizando la configuraciÃ³n y la semilla de la partida.
+3. Si no existe, genera su contenido aleatorio utilizando la configuración y la semilla de la partida.
 4. Si ya existe, recupera el estado guardado.
 5. Durante la estancia, los personajes y objetos pueden comportarse e interactuar, pero no se regeneran nuevos elementos.
 6. Al abandonar la zona, se conserva su estado.
-7. Al regresar, se recupera exactamente el estado que tenÃ­a.
-La generaciÃ³n se produce exclusivamente durante las transiciones o cargas de zona.
-No debe existir un sistema que estÃ© creando personajes, objetos o estructuras continuamente mientras el jugador juega.
+7. Al regresar, se recupera exactamente el estado que tenía.
+La generación se produce exclusivamente durante las transiciones o cargas de zona.
+No debe existir un sistema que esté creando personajes, objetos o estructuras continuamente mientras el jugador juega.
 2.4. Persistencia entre visitas
 La aleatoriedad debe ser diferente entre partidas, pero coherente dentro de una misma partida.
 Para conseguirlo utilizaremos una semilla global de partida y una semilla derivada para cada zona.
-Una vez generada una zona, su composiciÃ³n inicial quedarÃ¡ registrada.
-Si el jugador sale y vuelve a entrar, no se volverÃ¡ a sortear su contenido.
-Se conservarÃ¡n:
+Una vez generada una zona, su composición inicial quedará registrada.
+Si el jugador sale y vuelve a entrar, no se volverá a sortear su contenido.
+Se conservarán:
 * Personajes presentes.
 * Posiciones.
 * Objetos.
@@ -63,117 +63,117 @@ Se conservarÃ¡n:
 * Personajes fallecidos.
 * Situaciones pendientes.
 * Cambios producidos por el jugador.
-La generaciÃ³n inicial y la simulaciÃ³n posterior serÃ¡n responsabilidades independientes.
-5. Sistema de producciÃ³n de zonas
-Esta es una de las partes mÃ¡s importantes de la arquitectura grÃ¡fica.
-No construiremos zonas mediante generaciÃ³n procedural del mapa.
-Construiremos escenarios previamente diseÃ±ados y utilizaremos un sistema de distribuciÃ³n aleatoria para su contenido.
-5.1. DiseÃ±o fijo del escenario
-Cada zona serÃ¡ un escenario previamente construido en Godot.
-ContendrÃ¡:
+La generación inicial y la simulación posterior serán responsabilidades independientes.
+5. Sistema de producción de zonas
+Esta es una de las partes más importantes de la arquitectura gráfica.
+No construiremos zonas mediante generación procedural del mapa.
+Construiremos escenarios previamente diseñados y utilizaremos un sistema de distribución aleatoria para su contenido.
+5.1. Diseño fijo del escenario
+Cada zona será un escenario previamente construido en Godot.
+Contendrá:
 * Terreno.
 * Caminos.
 * Edificios.
 * Ruinas.
-* VegetaciÃ³n permanente.
-* ObstÃ¡culos.
-* Elementos arquitectÃ³nicos.
-* LÃ­mites.
+* Vegetación permanente.
+* Obstáculos.
+* Elementos arquitectónicos.
+* Límites.
 * Accesos.
 * Zonas transitables.
 * Zonas no transitables.
-* Elementos de oclusiÃ³n.
-Estos elementos serÃ¡n iguales en todas las partidas.
+* Elementos de oclusión.
+Estos elementos serán iguales en todas las partidas.
 Utilizaremos TileMapLayer para terrenos y elementos repetitivos, y escenas independientes para estructuras y objetos complejos.
-5.2. Puntos de apariciÃ³n
-Cada zona tendrÃ¡ puntos o Ã¡reas autorizadas para colocar contenido aleatorio.
+5.2. Puntos de aparición
+Cada zona tendrá puntos o áreas autorizadas para colocar contenido aleatorio.
 Por ejemplo:
 * Puntos para personajes.
-* Ãreas para criaturas.
+* Áreas para criaturas.
 * Puntos para objetos.
-* Ãreas para vegetaciÃ³n variable.
+* Áreas para vegetación variable.
 * Lugares para acontecimientos.
-* Zonas de apariciÃ³n de grupos.
-Estos puntos estarÃ¡n definidos previamente en el escenario.
-El generador no podrÃ¡ colocar contenido en cualquier lugar del mapa.
-DeberÃ¡ respetar:
+* Zonas de aparición de grupos.
+Estos puntos estarán definidos previamente en el escenario.
+El generador no podrá colocar contenido en cualquier lugar del mapa.
+Deberá respetar:
 * Zonas permitidas.
-* Distancias mÃ­nimas.
+* Distancias mínimas.
 * Colisiones.
 * Accesibilidad.
-* Capacidad de poblaciÃ³n.
+* Capacidad de población.
 * Reglas de cada especie.
 * Compatibilidad con el entorno.
-5.3. GeneraciÃ³n inicial de contenido
+5.3. Generación inicial de contenido
 Cuando se visite una zona por primera vez en una partida:
-* Se seleccionarÃ¡n los personajes.
-* Se determinarÃ¡n sus posiciones.
-* Se seleccionarÃ¡n las especies presentes.
-* Se distribuirÃ¡n los objetos.
-* Se establecerÃ¡n los elementos temporales.
-* Se inicializarÃ¡n los acontecimientos correspondientes.
-La generaciÃ³n serÃ¡ controlada mediante reglas y parÃ¡metros.
-No serÃ¡ una distribuciÃ³n completamente aleatoria.
-Cada zona tendrÃ¡ una identidad y unas condiciones propias.
+* Se seleccionarán los personajes.
+* Se determinarán sus posiciones.
+* Se seleccionarán las especies presentes.
+* Se distribuirán los objetos.
+* Se establecerán los elementos temporales.
+* Se inicializarán los acontecimientos correspondientes.
+La generación será controlada mediante reglas y parámetros.
+No será una distribución completamente aleatoria.
+Cada zona tendrá una identidad y unas condiciones propias.
 5.4. Reentrada en una zona
 Al regresar a una zona ya visitada:
-* No se ejecutarÃ¡ una nueva generaciÃ³n.
-* Se recuperarÃ¡n los personajes existentes.
-* Se recuperarÃ¡n las posiciones.
-* Se restaurarÃ¡n los objetos segÃºn su estado real.
-* Se mantendrÃ¡n los cambios producidos.
-* Se actualizarÃ¡n los estados que deban evolucionar con el tiempo.
-La zona seguirÃ¡ siendo la misma instancia lÃ³gica durante toda la partida.
-5.5. AmpliaciÃ³n futura de zonas
-El sistema deberÃ¡ permitir incorporar nuevas zonas sin modificar las existentes.
-Cada nueva zona tendrÃ¡:
-* DiseÃ±o estÃ¡tico.
-* Identificador Ãºnico.
-* ConfiguraciÃ³n propia.
-* Puntos de apariciÃ³n.
-* Reglas de poblaciÃ³n.
-* Recursos grÃ¡ficos.
+* No se ejecutará una nueva generación.
+* Se recuperarán los personajes existentes.
+* Se recuperarán las posiciones.
+* Se restaurarán los objetos según su estado real.
+* Se mantendrán los cambios producidos.
+* Se actualizarán los estados que deban evolucionar con el tiempo.
+La zona seguirá siendo la misma instancia lógica durante toda la partida.
+5.5. Ampliación futura de zonas
+El sistema deberá permitir incorporar nuevas zonas sin modificar las existentes.
+Cada nueva zona tendrá:
+* Diseño estático.
+* Identificador único.
+* Configuración propia.
+* Puntos de aparición.
+* Reglas de población.
+* Recursos gráficos.
 * Accesos y conexiones.
 * Condiciones ambientales.
-El sistema de generaciÃ³n de contenido serÃ¡ reutilizable.
-AÃ±adir una zona nueva no deberÃ¡ exigir desarrollar un generador especÃ­fico desde cero.
+El sistema de generación de contenido será reutilizable.
+Añadir una zona nueva no deberá exigir desarrollar un generador específico desde cero.
 14. Mapas
-Los mapas representarÃ¡n las zonas fijas del videojuego.
-No se generarÃ¡n mapas diferentes para cada partida.
-PodrÃ¡n cambiar los indicadores de contenido:
+Los mapas representarán las zonas fijas del videojuego.
+No se generarán mapas diferentes para cada partida.
+Podrán cambiar los indicadores de contenido:
 * Personajes conocidos.
 * Lugares descubiertos.
 * Objetos identificados.
-* Zonas de interÃ©s.
+* Zonas de interés.
 * Acontecimientos registrados.
-La estructura geogrÃ¡fica serÃ¡ siempre la misma.
+La estructura geográfica será siempre la misma.
 16. Persistencia y semillas aleatorias
-El sistema grÃ¡fico y de contenido deberÃ¡ respetar la persistencia de cada partida.
+El sistema gráfico y de contenido deberá respetar la persistencia de cada partida.
 Utilizaremos:
 * Una semilla global por partida.
 * Una semilla derivada por zona.
-* Una configuraciÃ³n de generaciÃ³n por zona.
+* Una configuración de generación por zona.
 * Un registro de contenido generado.
 * Un registro de cambios de estado.
-La semilla permitirÃ¡ reproducir la composiciÃ³n inicial de una zona si fuera necesario.
+La semilla permitirá reproducir la composición inicial de una zona si fuera necesario.
 Sin embargo, no dependeremos exclusivamente de regenerar el contenido desde la semilla para recuperar una zona visitada.
-La fuente de verdad serÃ¡ el estado persistido.
+La fuente de verdad será el estado persistido.
 Esto es importante porque los personajes pueden morir, desplazarse, recoger objetos o modificar el entorno.
-> **Multi-zona (11-nov):** la infraestructura multi-zona estÃ¡ definida en `docs/adr/0027-multi-zona.md`. Los parÃ¡metros de las 24 zonas (nombres, tamaÃ±os, formas, conexiones) estÃ¡n en `art/mapa_zonas_propuesta.svg`. Cada zona es un escenario cuadrado con geometrÃ­a fija en escena y poblaciÃ³n/objetos desde JSON. Las formas se tallan con `shape_blocks` (rectÃ¡ngulos bloqueados) y los corredores se declaran en `geometry.corridors`.
+> **Multi-zona (11-nov):** la infraestructura multi-zona está definida en `docs/adr/0027-multi-zona.md`. Los parámetros de las 24 zonas (nombres, tamaños, formas, conexiones) están en `art/mapa_zonas_propuesta.svg`. Cada zona es un escenario cuadrado con geometría fija en escena y población/objetos desde JSON. Las formas se tallan con `shape_blocks` (rectángulos bloqueados) y los corredores se declaran en `geometry.corridors`.
 
-> **Mapas de zonas:** `art/mapas_zonas/` contiene 24 SVG (uno por zona, 680Ã520) con la distribuciÃ³n de edificios, vegetaciÃ³n, montaÃ±as, rÃ­os y corredores. Son mapas de diseÃ±o (blueprints): en Godot el juego real se construye con nodos separados (suelo, paredes, props, fachadas). Los SVG son importables en Godot (sin texto). La leyenda de cada mapa estÃ¡ en `art/mapas_zonas/README.md`.
+> **Mapas de zonas:** `art/mapas_zonas/` contiene 24 SVG (uno por zona, 680Ã520) con la distribución de edificios, vegetación, montañas, ríos y corredores. Son mapas de diseño (blueprints): en Godot el juego real se construye con nodos separados (suelo, paredes, props, fachadas). Los SVG son importables en Godot (sin texto). La leyenda de cada mapa está en `art/mapas_zonas/README.md`.
 
-## QuÃ© se genera y cuÃ¡ndo
+## Qué se genera y cuándo
 | Elemento | Momento |
 |---|---|
-| GeometrÃ­a de zonas, caminos, edificios, terrenos y obstÃ¡culos | Desarrollo |
+| Geometría de zonas, caminos, edificios, terrenos y obstáculos | Desarrollo |
 | Bibliotecas de personajes y objetos, animaciones | Desarrollo |
-| DistribuciÃ³n de personajes, criaturas, objetos variables y grupos | Primera entrada en la zona |
-| AnomalÃ­as asignadas a una zona | GeneraciÃ³n inicial de la zona |
+| Distribución de personajes, criaturas, objetos variables y grupos | Primera entrada en la zona |
+| Anomalías asignadas a una zona | Generación inicial de la zona |
 | Efectos visuales, movimiento de personajes, estados de objetos | Durante la partida |
-| RecuperaciÃ³n de zonas visitadas | Al regresar |
+| Recuperación de zonas visitadas | Al regresar |
 
-Clima y anomalÃ­as: pueden determinarse al generar la zona o por reglas de la partida, y su aspecto puede evolucionar mientras estÃ¡s presente.
+Clima y anomalías: pueden determinarse al generar la zona o por reglas de la partida, y su aspecto puede evolucionar mientras estás presente.
 
 ---
 

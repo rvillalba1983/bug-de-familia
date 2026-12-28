@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Escena genÃƒÂ©rica zone.tscn: geometrÃƒÂ­a, corredores, guardado y mundo vivo.
+## Escena genérica zone.tscn: geometría, corredores, guardado y mundo vivo.
 
 
 func before_test() -> void:
@@ -344,8 +344,8 @@ func _visible_texts(root: Node) -> Array[String]:
 	return result
 
 
-## La secciÃƒÂ³n Ã‚Â«actorsÃ‚Â» es opcional: solo algunas zonas la declaran. Montar las
-## otras no debe quejar ni dejar a nadie sin facciÃƒÂ³n.
+## La sección «actors» es opcional: solo algunas zonas la declaran. Montar las
+## otras no debe quejar ni dejar a nadie sin facción.
 func test_zone_without_actors_section_mounts_without_errors() -> void:
 	var zone: ZoneBase = auto_free(load("res://scenes/zones/zone.tscn").instantiate())
 	var definition: ZoneDefinition = ZoneDefinition.load_from("res://data/zones/taller.json")
@@ -359,7 +359,7 @@ func test_zone_without_actors_section_mounts_without_errors() -> void:
 	assert_bool(zone.zone_definition().data.has("actors")).is_false()
 	assert_bool(zone.live_world.started).is_true()
 	assert_int(zone.live_world.citizens.size()).is_greater(0)
-	## Sin actores guionados, los ÃƒÂºnicos cuerpos son los ciudadanos del mundo vivo.
+	## Sin actores guionados, los únicos cuerpos son los ciudadanos del mundo vivo.
 	assert_int(zone.guards().size()).is_equal(zone.live_world.citizens.size())
 
 
@@ -371,8 +371,8 @@ func test_zone_with_actors_mounts_the_scripted_actors() -> void:
 	assert_int(zone.guards().size()).is_equal(zone.live_world.citizens.size() + 5)
 
 
-## Los habitantes y los actores guionados llevan su bando: sin ÃƒÂ©l, las acciones
-## que filtran por facciÃƒÂ³n no encuentran a nadie en las zonas genÃƒÂ©ricas.
+## Los habitantes y los actores guionados llevan su bando: sin él, las acciones
+## que filtran por facción no encuentran a nadie en las zonas genéricas.
 func test_citizens_and_actors_have_their_faction() -> void:
 	var zone: ZoneBase = await _mount("res://data/zones/el_enchufe.json")
 	for id: String in zone.live_world.citizens:

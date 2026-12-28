@@ -48,6 +48,6 @@ implementarla.
 | 3 | Zona piloto | Caso de investigación y retos propios en una segunda zona, con el sistema de retos separado de `despliegue_cero`. El Enchufe, hecho (ADR 0054), sin jugar aún por el director | Cada reto se resuelve de tres formas, una sin matar, y hay pruebas de las rutas | Elegir la zona |
 | 4 | Batallas en todo el mundo | Llevar `BattleDirector` a las demás zonas, misiones para las otras dos batallas, P-64 y P-65. Hecho en las nueve zonas con razas rivales (ADR 0055), sin jugar aún por el director | Una batalla visible de cada pareja de razas, terminada en partida | Decidido el 27-dic |
 | 5 | Retos en el resto de zonas | Las otras 22 zonas, por lotes, con el molde de la piloto. Hechas las 22 (28-dic), sin jugar aún por el director | El mismo que la fase 3, por lote | Fase 3 aprobada |
-| 6 | Cierre | Textos y valores provisionales, código sin uso (`BattleSystem`, `TacticalView`), documentos con caracteres rotos y ramas antiguas | Sin pendientes abiertos en `01_CONFLICTOS_Y_PENDIENTES.md` | Validaciones del director |
+| 6 | Cierre | Textos y valores provisionales, código sin uso (`BattleSystem` y `TacticalView`, retirados: ADR 0056), documentos con caracteres rotos (reparados) y ramas antiguas | Sin pendientes abiertos en `01_CONFLICTOS_Y_PENDIENTES.md` | Validaciones del director |
 
 En paralelo, cuando el director juegue: P-29, P-42, P-43, P-51, P-52, P-53, P-58, P-59, P-60 y P-62.

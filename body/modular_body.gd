@@ -31,6 +31,12 @@ const HEAD_HIT_WEIGHT: int = 1
 ## Con cuánta resistencia vuelve una pieza con apego.
 const CLINGY_DURABILITY: float = 25.0
 const LIMB_HIT_WEIGHT: int = 4
+## Efectos que se suman entre piezas con `total`; los demás se multiplican.
+const ADDED_EFFECTS: Array[String] = [
+	"dodge", "excuse", "jam_radius", "melee_per_spare", "pickup_radius", "repair_all", "thorns_stun",
+]
+## Hueco de teclas que se guarda para los combos, para que siempre se puedan usar.
+const COMBO_KEY: int = 5
 
 var context: Context = Context.FREE
 var is_dead: bool = false
@@ -39,6 +45,13 @@ var is_night: bool = false
 ## Segundos que le quedan de burbujeo por lluvia ácida. Solo es visual.
 var acid_time: float = 0.0
 
+## Combos de piezas (ADR 0072): los activos los calcula `PieceCombos`; lo demás se guarda.
+var combos: Array[String] = []
+var combos_found: Array[String] = []
+var combos_hinted: Array[String] = []
+
+var _combo_effects: Dictionary = {}
+var _combo_actions: Array = []
 var _equipped: Dictionary = {}
 var _spares: Dictionary = {}
 
@@ -121,9 +134,16 @@ func wear_piece(slot: Slot, amount: float) -> void:
 		_reduce(slot, amount * float(piece.effects.get("wear", 1.0)) * night)
 
 
+func set_combos(ids: Array[String], effects: Dictionary, actions: Array) -> void:
+	combos = ids
+	_combo_effects = effects
+	_combo_actions = actions
+	changed.emit()
+
+
 ## Multiplica un efecto de todas las piezas puestas.
 func multiplier(key: String) -> float:
-	var result: float = 1.0
+	var result: float = float(_combo_effects.get(key, 1.0))
 	for piece: BodyPiece in _worn_pieces():
 		result *= float(piece.effects.get(key, 1.0))
 	return result
@@ -131,7 +151,7 @@ func multiplier(key: String) -> float:
 
 ## Suma un efecto de todas las piezas puestas.
 func total(key: String) -> float:
-	var result: float = 0.0
+	var result: float = float(_combo_effects.get(key, 0.0))
 	for piece: BodyPiece in _worn_pieces():
 		result += float(piece.effects.get(key, 0.0))
 	return result
@@ -153,13 +173,17 @@ func active_actions() -> Array:
 			for action: Dictionary in piece.actions:
 				if action["active"]:
 					result.append({"id": action["id"], "name": action["name"], "slot": slot})
+	for action: Dictionary in _combo_actions:
+		var from: Slot = Slot.HEAD if equipped(Slot.HEAD) != null else Slot.LEG_LEFT
+		result.insert(mini(result.size(), COMBO_KEY), {"id": action["id"], "name": action["name"], "slot": from})
 	return result
 
 
 func tick(delta: float) -> void:
+	var shared_repair: float = total("repair_all")
 	acid_time = maxf(acid_time - delta, 0.0)
 	for piece: BodyPiece in _worn_pieces():
-		var repair: float = float(piece.effects.get("self_repair", 0.0))
+		var repair: float = float(piece.effects.get("self_repair", 0.0)) + shared_repair
 		if repair > 0.0:
 			piece.durability = minf(piece.durability + repair * delta, BodyPiece.MAX_DURABILITY)
 
@@ -264,6 +288,7 @@ func to_dict() -> Dictionary:
 			"equipped": piece.to_dict() if piece != null else null,
 			"spares": spare_data,
 		}
+	result["combos"] = {"found": combos_found, "hinted": combos_hinted}
 	return result
 
 
@@ -290,6 +315,9 @@ static func from_dict(data: Variant) -> ModularBody:
 			var spare: BodyPiece = BodyPiece.from_dict(spare_data)
 			if spare == null or not body.add_spare(slot as Slot, spare):
 				return null
+	if values.get("combos") is Dictionary:
+		body.combos_found.assign(values["combos"].get("found", []))
+		body.combos_hinted.assign(values["combos"].get("hinted", []))
 	return body
 
 

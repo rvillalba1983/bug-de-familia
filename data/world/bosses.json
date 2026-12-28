@@ -1,0 +1,263 @@
+{
+ "desguace": {
+  "name": "Don Perpetuo, Presidente Vitalicio",
+  "race": "jubilado",
+  "remark": "Ese es Don Perpetuo. Preside la comunidad desde antes de que hubiera comunidad.",
+  "intro": "Presido esto desde hace noventa y un años. Vengo a renovar el cargo o a renovarte a ti los dientes. ¿Qué toca?",
+  "trick": {
+   "k": "crew",
+   "every": 9.0,
+   "count": 2,
+   "range": 620.0
+  },
+  "rounds": [
+   {
+    "text": "Primera pregunta de la junta: ¿quién ha dejado la luz del portal encendida?",
+    "right": "El del tercero. Siempre es el del tercero.",
+    "wrong": [
+     "He sido yo, perdone.",
+     "No hay portal. No hay luz. No queda edificio."
+    ]
+   },
+   {
+    "text": "Ruegos y preguntas. ¿Se arregla el ascensor?",
+    "right": "Se vota arreglarlo y se deja para la próxima junta.",
+    "wrong": [
+     "Hoy mismo llamo al técnico.",
+     "Son ruinas, Don Perpetuo. Vive usted a ras de suelo."
+    ]
+   },
+   {
+    "text": "¿Y quién debería presidir?",
+    "right": "Usted. Y cuando falte, su retrato.",
+    "wrong": [
+     "Alguien más joven, quizá.",
+     "Yo mismo, si hay sueldo."
+    ]
+   }
+  ],
+  "wrong": "¡Fuera de orden! ¡Que conste en acta y que conste en su cara!",
+  "deal": "Moción aprobada: me caes bien. Toma mi bastón de mando. Tengo otro para los días de fiesta.",
+  "friend": "Pasa, vocal. Hoy no hay junta. Lo cual habrá que tratarlo en una junta.",
+  "cry": "¡Junta extraordinaria! ¡Que baje todo el mundo!",
+  "beaten": "Don Perpetuo dimite por causas físicas. La comunidad guarda un minuto de discusión."
+ },
+ "asamblea": {
+  "name": "La Mayoría Absoluta",
+  "race": "mohocrata",
+  "remark": "La Mayoría Absoluta es un solo Mohócrata, pero votan como si fueran cuarenta.",
+  "intro": "Se abre la sesión. Punto único: tú. A favor de que existas: pendiente de recuento.",
+  "trick": {
+   "k": "vote",
+   "heal": 6.0,
+   "range": 280.0,
+   "voters": 2
+  },
+  "rounds": [
+   {
+    "text": "¿Cuántas veces hay que votar una cosa para que sea verdad?",
+    "right": "Tres. Y una cuarta para celebrarlo.",
+    "wrong": [
+     "Una, si se cuenta bien.",
+     "Las cosas son verdad o no lo son."
+    ]
+   },
+   {
+    "text": "Se propone que el agua moje. ¿Tu voto?",
+    "right": "Me abstengo con entusiasmo.",
+    "wrong": [
+     "A favor, es obvio.",
+     "En contra, por llevar la contraria."
+    ]
+   },
+   {
+    "text": "Última: ¿qué se hace con quien pierde la votación?",
+    "right": "Se le nombra comisión de estudio.",
+    "wrong": [
+     "Se le da la razón a medias.",
+     "Se le recicla."
+    ]
+   }
+  ],
+  "wrong": "¡Moción de censura! ¡Con los puños! ¡Aprobada por mayoría de mí!",
+  "deal": "Aprobado por unanimidad: eres de los nuestros hasta nueva votación. Llévate el sombrero; piensa por ti.",
+  "friend": "Tu amistad sigue vigente. Se revisa cada jueves y siempre sale empate.",
+  "cry": "¡Con mis votantes cerca no hay quien me baje de la encuesta!",
+  "beaten": "La Mayoría Absoluta pierde la mayoría. Y varios trozos."
+ },
+ "cumbre": {
+  "name": "El Octavo Pliegue",
+  "race": "plegado",
+  "remark": "Todos los Plegados niegan que exista un octavo pliegue. Pues ahí está, y te está mirando de canto.",
+  "intro": "Yo no existo. Consta en siete archivos. Si me has visto, el error de imprenta eres tú.",
+  "trick": {
+   "k": "fold",
+   "every": 7.0,
+   "time": 2.4,
+   "near": 110.0
+  },
+  "rounds": [
+   {
+    "text": "Demuestra que no me has visto.",
+    "right": "¿Demostrar qué? Aquí no hay nadie.",
+    "wrong": [
+     "Te he visto perfectamente.",
+     "Firmo una declaración jurada de que te he visto."
+    ]
+   },
+   {
+    "text": "¿Cuántas veces se puede doblar un papel?",
+    "right": "Siete. Ni una más. Que quede entre nosotros.",
+    "wrong": [
+     "Ocho. Es evidente, mírate.",
+     "Depende del papel."
+    ]
+   },
+   {
+    "text": "¿Dónde se archiva lo que no existe?",
+    "right": "En la carpeta que tampoco existe, detrás de la otra.",
+    "wrong": [
+     "En la O de octavo.",
+     "Donde te pille más cerca."
+    ]
+   }
+  ],
+  "wrong": "Testigo detectado. Procedo a doblarte por la línea de puntos.",
+  "deal": "Nunca hemos hablado. Nunca te he dado esta pierna. Nunca la vas a devolver.",
+  "friend": "Aquí no hay nadie. Y ese nadie te aprecia.",
+  "cry": "¡Ahora me ves! ¡Ahora consta que no!",
+  "beaten": "El Octavo Pliegue queda desplegado. Los Plegados emiten un comunicado: no ha pasado."
+ },
+ "gran_mercado": {
+  "name": "Doña Usura Colmillo",
+  "race": "grux",
+  "remark": "Doña Usura Colmillo. Te tasa antes de saludarte y te saluda con recargo.",
+  "intro": "Quieto, que te estoy tasando. Cabeza: usada. Brazos: de segunda mano, y son cuatro. Total: me debes dinero.",
+  "trick": {
+   "k": "seize",
+   "every": 8.0,
+   "time": 4.5,
+   "near": 240.0
+  },
+  "rounds": [
+   {
+    "text": "Te compro la sombra. ¿Cuánto pides?",
+    "right": "Se la alquilo por horas. La noche va aparte.",
+    "wrong": [
+     "Se la regalo.",
+     "La sombra no se puede vender."
+    ]
+   },
+   {
+    "text": "¿Y si te digo que está rota?",
+    "right": "Entonces es antigua, y vale el doble.",
+    "wrong": [
+     "Vaya. Pues bájele el precio.",
+     "No está rota, mírela bien."
+    ]
+   },
+   {
+    "text": "Buen ojo. ¿Qué me cobras por esta conversación?",
+    "right": "Lo mismo que usted a mí, más un diente de gestión.",
+    "wrong": [
+     "Nada, mujer.",
+     "No llevo suelto."
+    ]
+   }
+  ],
+  "wrong": "¡Moroso! ¡Aquí lo que no se paga se muerde!",
+  "deal": "Un negociante. Me emociono y te lo cobro. Toma esta mano: ha cerrado mil tratos y dos ataúdes.",
+  "friend": "Mi socio preferente. No te doy la mano, que ya te la di.",
+  "cry": "¡Tus poderes quedan embargados hasta nuevo aviso!",
+  "beaten": "Doña Usura Colmillo entra en suspensión de pagos. Y de pie, tampoco está."
+ },
+ "canon": {
+  "name": "La Última Palabra",
+  "race": "eco",
+  "remark": "Cuidado con esa. Nadie le ha ganado una discusión, y hubo uno que lo intentó con un megáfono.",
+  "intro": "Yo siempre digo la última palabra. Palabra. ¿Ves? Otra vez. Vez.",
+  "trick": {
+   "k": "echo",
+   "every": 3.2,
+   "delay": 1.1,
+   "radius": 85.0,
+   "damage": 24.0
+  },
+  "rounds": [
+   {
+    "text": "Di algo que yo no pueda repetir.",
+    "right": "(Te quedas callado, con mucha intención.)",
+    "wrong": [
+     "¡Algo que no puedas repetir!",
+     "Paralelepípedo."
+    ]
+   },
+   {
+    "text": "¿Quién habló primero en este cañón?",
+    "right": "Usted. Y también al final.",
+    "wrong": [
+     "Yo, hace un momento.",
+     "El viento, supongo."
+    ]
+   },
+   {
+    "text": "¿Y quién tiene razón?",
+    "right": "Quien hable la última. O sea, usted.",
+    "wrong": [
+     "Los dos un poco.",
+     "Yo, y se acabó."
+    ]
+   }
+  ],
+  "wrong": "¡NO SE ACABÓ! ¡Acabó! ¡Bó!",
+  "deal": "Me has dejado sin... sin... Toma, quédate mi cabeza de repuesto. Habla sola, así descansas.",
+  "friend": "Hola. Hola. Perdona, es la costumbre. Umbre.",
+  "cry": "¡Lo que has pisado te va a contestar!",
+  "beaten": "La Última Palabra se queda en la penúltima."
+ },
+ "poligono": {
+  "name": "El Carrito Alfa",
+  "race": "manada",
+  "remark": "Ese es el jefe de la Manada de carritos. Gira mal, frena peor y no perdona una moneda.",
+  "intro": "RRRUEDA. Yo guiar manada. Tú oler a pasillo siete. ¿Tú cliente o tú obstáculo?",
+  "trick": {
+   "k": "charge",
+   "every": 5.0,
+   "windup": 0.8,
+   "reach": 460.0,
+   "damage": 30.0,
+   "rest": 1.8
+  },
+  "rounds": [
+   {
+    "text": "Carrito tener hambre. ¿Qué echar tú dentro?",
+    "right": "Lo que no iba en la lista. Es la tradición.",
+    "wrong": [
+     "Nada, solo miraba.",
+     "Una moneda, y me la devuelves."
+    ]
+   },
+   {
+    "text": "Rueda mala tirar siempre a izquierda. ¿Tú arreglar?",
+    "right": "Ni se me ocurriría. Es tu personalidad.",
+    "wrong": [
+     "Sí, tengo un destornillador.",
+     "Mejor cambiamos la rueda."
+    ]
+   },
+   {
+    "text": "¿Dónde dormir carrito libre?",
+    "right": "En mitad del aparcamiento, atravesado.",
+    "wrong": [
+     "En su fila, con los demás.",
+     "En el almacén, encadenado."
+    ]
+   }
+  ],
+  "wrong": "¡CADENA NO! ¡CLIENTE MALO! ¡PASO, QUE QUEMO!",
+  "deal": "Tú manada. Tomar rueda buena. Rueda buena llevar lejos. Freno no venir de serie.",
+  "friend": "Tú manada. Manada no hacer cola.",
+  "cry": "¡PASO, QUE QUEMO!",
+  "beaten": "El Carrito Alfa vuelve a su fila. Por primera vez en su vida, recto."
+ }
+}

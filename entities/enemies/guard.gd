@@ -57,6 +57,11 @@ static var _visible_frame: int = -1
 static var _visible_rect: Rect2 = Rect2()
 var _view: VisionConeView
 var health: float = MAX_HEALTH
+## Los jefes y tu doble aguantan más o menos que un vecino corriente.
+var full_health: float = MAX_HEALTH
+## Qué parte de los golpes y de los aturdimientos le llega.
+var damage_factor: float = 1.0
+var stun_factor: float = 1.0
 ## Un guardia pasivo no vigila ni acude a ruidos; solo responde si le atacan.
 var passive: bool = false
 ## Si es cierto, huye y no devuelve golpes (usado de noche para los Jubilados).
@@ -189,7 +194,7 @@ func make_ranged(host: Sandbox, weapon_id: String = WeaponCatalog.ENEMY_RANGED) 
 func take_damage(amount: float) -> void:
 	if state == State.DOWN:
 		return
-	health = maxf(health - amount, 0.0)
+	health = maxf(health - amount * damage_factor, 0.0)
 	attacked.emit()
 	impacts.on_hit()
 	if health <= 0.0:
@@ -315,7 +320,7 @@ func stun(duration: float) -> void:
 	attack.cancel()
 	var was_alert: bool = state == State.ALERT
 	state = State.STUNNED
-	_timer = duration
+	_timer = duration * stun_factor
 	detector.reset()
 	_view.visible = false
 	velocity = Vector2.ZERO

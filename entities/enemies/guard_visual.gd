@@ -216,11 +216,11 @@ func _draw_windup() -> void:
 
 
 func _draw_health() -> void:
-	if _guard.health >= Guard.MAX_HEALTH:
+	if _guard.health >= _guard.full_health:
 		return
 	var bar: Rect2 = Rect2(-24.0, -Guard.BODY_HEIGHT * CharacterScale.value * individual_scale - 16.0, 48.0, 6.0)
 	_guard.draw_rect(bar, Color(0.0, 0.0, 0.0, 0.6))
-	bar.size.x *= _guard.health / Guard.MAX_HEALTH
+	bar.size.x *= _guard.health / _guard.full_health
 	_guard.draw_rect(bar, COLOR_ALERT)
 
 

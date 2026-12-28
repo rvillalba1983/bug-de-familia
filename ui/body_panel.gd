@@ -21,6 +21,9 @@ const SILHOUETTE_SIZE: float = 0.88
 const WORN_GAP: float = 14.0
 const COLUMN_X: Array[float] = [20.0, 1410.0]
 const ROW_Y: Array[float] = [70.0, 300.0, 530.0, 760.0]
+const COMBO_BUTTON_X: float = 170.0
+const COMBO_LIST_AT: Vector2 = Vector2(200.0, 60.0)
+const COMBO_LINE_WIDTH: float = 1520.0
 const COLUMNS: Array = [
 	[ModularBody.Slot.HEAD, ModularBody.Slot.ARM_MAIN_LEFT, ModularBody.Slot.ARM_EXTRA_LEFT, ModularBody.Slot.LEG_LEFT],
 	[null, ModularBody.Slot.ARM_MAIN_RIGHT, ModularBody.Slot.ARM_EXTRA_RIGHT, ModularBody.Slot.LEG_RIGHT],
@@ -142,6 +145,46 @@ func _build_header() -> void:
 	close_button.position = Vector2(COLUMN_X[1], ROW_Y[0] + 126.0)
 	close_button.pressed.connect(close)
 	_root.add_child(close_button)
+	var combos: Button = Button.new()
+	combos.text = tr("COMBO_BUTTON") % [body.combos_found.size(), PieceCombos.all().size()]
+	combos.position = Vector2(COLUMN_X[1] + COMBO_BUTTON_X, ROW_Y[0] + 126.0)
+	combos.pressed.connect(show_combos)
+	_root.add_child(combos)
+
+
+## Lista de combos: lo que hacen los descubiertos y las pistas oídas de los demás.
+func show_combos() -> void:
+	var plate: ColorRect = ColorRect.new()
+	plate.color = Color(0.05, 0.04, 0.08, 1.0)
+	plate.size = Vector2(1920.0, 1080.0)
+	_root.add_child(plate)
+	var list: VBoxContainer = VBoxContainer.new()
+	list.position = COMBO_LIST_AT
+	list.add_theme_constant_override(&"separation", 10)
+	plate.add_child(list)
+	for id: String in PieceCombos.all():
+		var combo: Dictionary = PieceCombos.all()[id]
+		if body.combos_found.has(id):
+			var color: Color = PieceCard.COLOR_WORN if body.combos.has(id) else Color.WHITE
+			_combo_line(list, "%s: %s" % [combo["name"], combo["desc"]], color)
+		elif body.combos_hinted.has(id):
+			_combo_line(list, tr("COMBO_HINT") % combo["hint"], PieceCard.LEVEL_COLORS[0])
+	if list.get_child_count() == 0:
+		_combo_line(list, tr("COMBO_EMPTY"), Color.WHITE)
+	var back: Button = Button.new()
+	back.text = tr("COMBO_BACK")
+	back.pressed.connect(plate.queue_free)
+	list.add_child(back)
+
+
+func _combo_line(list: VBoxContainer, text: String, color: Color) -> void:
+	var line: Label = Label.new()
+	line.text = text
+	line.custom_minimum_size.x = COMBO_LINE_WIDTH
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.add_theme_font_size_override(&"font_size", 22)
+	line.add_theme_color_override(&"font_color", color)
+	list.add_child(line)
 
 
 func _build_column(slots: Array, x: float) -> void:

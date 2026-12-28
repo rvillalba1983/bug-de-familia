@@ -133,6 +133,11 @@ BETA_NOTICE_BOARD_TEXT,El tablón reúne rumores del barrio: ruidos en el genera
 BETA_REST_BENCH_TEXT,Te sientas un momento. El barrio sigue tenso, pero ahora tienes más claro por dónde moverte.
 ZONE_PASSAGE_CUT,cortado
 WANDER_CLASH,«%s» se ha cruzado con «%s» y los segundos han salido corriendo.
+COMBO_FOUND,"Combo descubierto: %s. %s"
+COMBO_BUTTON,Combos: %d de %d
+COMBO_EMPTY,"Aún no sabes nada de ninguno. Algunas piezas juntas hacen algo más, y las IAs sueltan pistas."
+COMBO_HINT,Pista: %s
+COMBO_BACK,Volver a las piezas
 DOUBLE_BEATEN,Tu doble se desmonta. No te cabe nada de lo que llevaba.
 DOUBLE_BEATEN_PIECES,Tu doble se desmonta. Piezas que recuperas: %d.
 WANDER_BEATEN,«%s» huye en desbandada. Se acordarán de ti.

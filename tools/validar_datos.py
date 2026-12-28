@@ -581,6 +581,61 @@ def _comprobar_doble(informe: Informe) -> None:
             informe.error(rel, "gather: cada frase lleva un solo %d")
 
 
+def _comprobar_jefes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
+    """Jefes de zona de scenes/zones/zone_boss.gd (ADR 0071)."""
+    rel = "data/world/bosses.json"
+    informe.cuenta(rel)
+    trucos = {
+        "crew": ("every", "count", "range"), "vote": ("heal", "range", "voters"),
+        "fold": ("every", "time", "near"), "seize": ("every", "time", "near"),
+        "echo": ("every", "delay", "radius", "damage"),
+        "charge": ("every", "windup", "reach", "damage", "rest"),
+    }
+    piezas = cargar_json(DATA / "conversion" / "rare_pieces.json", informe) or {}
+    con_pieza = [pieza.get("boss") for pieza in piezas.values()]
+    razas: set[str] = set()
+    for zona, jefe in (cargar_json(DATA / "world" / "bosses.json", informe) or {}).items():
+        raza = str(jefe.get("race"))
+        if raza not in zonas.get(zona, {}).get("species", []):
+            informe.error(rel, "%s: en esa zona no vive la raza '%s'" % (zona, raza))
+        if raza in razas or con_pieza.count(raza) != 1:
+            informe.error(rel, "%s: la raza '%s' necesita un solo jefe y una sola pieza" % (zona, raza))
+        razas.add(raza)
+        for clave in ("name", "remark", "intro", "wrong", "deal", "friend", "cry", "beaten"):
+            if not jefe.get(clave):
+                informe.error(rel, "%s: falta '%s'" % (zona, clave))
+        truco = jefe.get("trick", {})
+        for clave in trucos.get(truco.get("k"), ("k",)):
+            if clave not in truco or truco.get("k") not in trucos:
+                informe.error(rel, "%s.trick: falta '%s' o el truco no existe" % (zona, clave))
+        rondas = jefe.get("rounds", [])
+        if not rondas or any(not r.get("text") or not r.get("right") or not r.get("wrong") for r in rondas):
+            informe.error(rel, "%s.rounds: cada pregunta lleva texto, una buena y alguna mala" % zona)
+
+
+def _comprobar_combos(informe: Informe) -> None:
+    """Combos de piezas de body/piece_combos.gd (ADR 0072)."""
+    rel = "data/conversion/combos.json"
+    informe.cuenta(rel)
+    catalogo = cargar_json(DATA / "conversion" / "catalog.json", informe) or {}
+    manias = cargar_json(DATA / "conversion" / "opinions.json", informe) or {}
+    for clave, combo in (cargar_json(DATA / "conversion" / "combos.json", informe) or {}).items():
+        for campo in ("name", "desc", "hint", "cheer"):
+            if not combo.get(campo):
+                informe.error(rel, "%s: falta '%s'" % (clave, campo))
+        if not combo.get("effects") and combo.get("action") not in catalogo.get("actions", {}):
+            informe.error(rel, "%s: necesita efectos o una acción del catálogo" % clave)
+        if not combo.get("needs") and not combo.get("soft"):
+            informe.error(rel, "%s: no pide ninguna pieza" % clave)
+        for pide in combo.get("needs", []):
+            objetivo = pide.get("objective")
+            ficha = catalogo.get("objectives", {}).get(objetivo)
+            if objetivo and (ficha is None or pide.get("kind") not in ficha["slots"]):
+                informe.error(rel, "%s: ninguna pieza cumple %s" % (clave, pide))
+            if "opinion" in pide and pide["opinion"] not in manias:
+                informe.error(rel, "%s: la manía '%s' no existe" % (clave, pide["opinion"]))
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -989,6 +1044,8 @@ def validar_zonas(informe: Informe) -> None:
 
     _comprobar_pasos_cortados(zonas_validas, informe)
     _comprobar_doble(informe)
+    _comprobar_jefes(zonas_validas, informe)
+    _comprobar_combos(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 
@@ -1140,7 +1197,8 @@ def _comprobar_piezas_raras(acciones: list[str], informe: Informe) -> None:
             informe.error(rel, "%s: no hay accion con ese id en catalog.json" % nombre)
         if pieza.get("kind") not in tipos:
             informe.error(rel, "%s.kind: '%s' desconocido" % (nombre, pieza.get("kind")))
-        for clave in ("name", "desc", "hint"):
+        # Las de los jefes no se esconden, así que no llevan pista.
+        for clave in ("name", "desc", "boss" if "boss" in pieza else "hint"):
             if not pieza.get(clave):
                 informe.error(rel, "%s: falta '%s'" % (nombre, clave))
         if not isinstance(pieza.get("effects"), dict) or not isinstance(pieza.get("metal"), bool):

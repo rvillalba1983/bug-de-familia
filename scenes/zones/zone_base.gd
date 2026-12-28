@@ -269,7 +269,9 @@ var zone_climate: ZoneClimate = null
 ## Grupos errantes que están de paso (ADR 0062).
 var zone_wanderers: ZoneWanderers = null
 var zone_double: ZoneDouble = null
+var zone_boss: ZoneBoss = null
 var dares: AiDares
+var combos: PieceCombos
 var opinions: PieceOpinions
 var rare_pieces: RarePieces
 ## Guerras con las zonas vecinas; null sin gestor o sin caso.
@@ -408,6 +410,7 @@ func _build_wanderers() -> void:
 	zone_double.level = self
 	zone_double.pursuer = zone_manager.pursuer
 	add_child(zone_double)
+	_build_boss()
 	zone_front = ZoneFront.new()
 	zone_front.level = self
 	zone_front.wars = zone_manager.wars
@@ -1261,6 +1264,26 @@ func add_citizen(id: String, species: String, at: Vector2, home: Rect2) -> Guard
 	return guard_node
 
 
+func _build_boss() -> void:
+	var boss: Dictionary = ZoneBoss.load_all().get(_definition().id, {})
+	if boss.is_empty():
+		return
+	zone_boss = ZoneBoss.new()
+	zone_boss.level = self
+	zone_boss.data = boss
+	ground.add_child(zone_boss)
+	zone_boss.build()
+
+
+## Un jefe (ADR 0071): no se convierte ni se anota entre los caídos, de eso se ocupa su caso.
+func add_boss(id: String, species: String, at: Vector2) -> Guard:
+	var enemy: Guard = _add_zone_guard(id, [at] as Array[Vector2], _species_look(species))
+	entities[id] = enemy
+	fight.track(enemy)
+	enemy.corpse_expired.connect(func(_who: Guard) -> void: remove_entity(id))
+	return enemy
+
+
 ## Tu doble (ADR 0070). No se anota entre los caídos: siempre puede volver.
 func add_double(id: String, enemy: BodyDouble, at: Vector2) -> void:
 	enemy.target = player
@@ -1376,6 +1399,9 @@ func _build_odd_pieces() -> void:
 	rare_pieces = RarePieces.new()
 	rare_pieces.level = self
 	add_child(rare_pieces)
+	combos = PieceCombos.new()
+	combos.level = self
+	add_child(combos)
 	rare_pieces.build()
 
 

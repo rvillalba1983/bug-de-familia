@@ -44,6 +44,24 @@ func with_geometry(changes: Dictionary) -> ZoneDefinition:
 	return copy
 
 
+## Copia con otra población. Una raza sin casa en la zona ocupa la de su rival (ADR 0064).
+func with_population(limits: Dictionary) -> ZoneDefinition:
+	var copy: ZoneDefinition = with_geometry({})
+	var people: Dictionary = population().duplicate()
+	var homes: Dictionary = (data.get("homes", {}) as Dictionary).duplicate()
+	var races: Array = species()
+	for race: String in limits:
+		people[race] = limits[race]
+		if not races.has(race):
+			races.append(race)
+		if not homes.has(race):
+			homes[race] = homes[SpeciesCatalog.rival(race)]
+	copy.data["population"] = people
+	copy.data["homes"] = homes
+	copy.data["species"] = races
+	return copy
+
+
 ## Especies asignadas por el lore que todavía no tienen catálogo jugable.
 func planned_species() -> Array[String]:
 	return _strings("planned_species")

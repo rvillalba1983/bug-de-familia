@@ -43,12 +43,15 @@ var transition_elapsed: float = 0.0
 
 ## Grupos que viajan entre zonas (ADR 0062).
 var wanderers: Wanderers = Wanderers.new()
+## Guerras entre zonas vecinas (ADR 0064).
+var wars: ZoneWars = ZoneWars.new()
 
 var _sims: Dictionary = {}
 ## Con qué se reparten las zonas; 0 en las partidas anteriores al reparto (ADR 0063).
 var layout_seed: int = 0
 
 var _saved_wanderers: Dictionary = {}
+var _saved_wars: Dictionary = {}
 
 
 func setup(zone_host: Node) -> void:
@@ -73,6 +76,9 @@ func start(start_zone_id: String = "despliegue_cero") -> bool:
 		layout_seed = LevelSaveState.layout_seed(profile["seed"])
 	wanderers.setup(registry.graph, is_passage_cut, hash("errantes_%d_%d" % [int(profile["seed"]), int(world_seconds)]))
 	wanderers.restore(_saved_wanderers)
+	wars.setup(registry, is_passage_cut, _people_in, hash("guerras_%d" % int(profile["seed"])))
+	wars.restore(_saved_wars)
+	wars.resolved.connect(_on_war_resolved)
 	var target: String = current_id if not current_id.is_empty() else start_zone_id
 	if not registry.has(target):
 		push_error("ZoneManager: la zona de inicio «%s» no existe" % target)
@@ -89,6 +95,7 @@ func _process(delta: float) -> void:
 	# Con el juego en pausa, por ejemplo hablando con ellos, los grupos esperan.
 	if not loading and not get_tree().paused:
 		wanderers.advance(delta)
+		wars.advance(delta, current_id)
 	if not loading:
 		return
 	transition_elapsed += delta
@@ -152,6 +159,7 @@ func fast_travel(zone_id: String) -> bool:
 	var seconds: float = TRAVEL_SECONDS_PER_HOP * float(hops)
 	_advance_world(seconds)
 	wanderers.advance(seconds)
+	wars.advance(seconds, zone_id)
 	_persist_sims()
 	world_seconds += seconds
 	## P-14/P-02: el viaje rápido cuesta desgaste de piernas y tokens de las
@@ -218,7 +226,7 @@ func hear_about_zone(zone_id: String) -> bool:
 	record.mark_rumored()
 	record.level = ZoneRecord.Level.STATISTICAL
 	if record.population.is_empty():
-		var limits: Dictionary = registry.zone(zone_id).population()
+		var limits: Dictionary = definition_of(zone_id).population()
 		for species_id: String in limits:
 			var initial: int = int((limits[species_id] as Dictionary).get("start", 0))
 			record.population[species_id] = initial
@@ -243,6 +251,7 @@ func autosave() -> bool:
 	payload["persistent_changes"] = persistent_changes
 	payload["layout_seed"] = layout_seed
 	payload["wanderers"] = wanderers.to_dict()
+	payload["wars"] = wars.to_dict()
 	return SaveSystem.write(payload)
 
 
@@ -262,7 +271,7 @@ func _load_zone(zone_id: String, from_zone: String) -> bool:
 	if host == null:
 		push_error("ZoneManager: falta setup(host) antes de cargar «%s»" % zone_id)
 		return false
-	var zone_definition: ZoneDefinition = registry.zone(zone_id)
+	var zone_definition: ZoneDefinition = definition_of(zone_id)
 	if zone_definition == null:
 		push_error("ZoneManager: no existe la zona «%s»" % zone_id)
 		return false
@@ -362,6 +371,7 @@ func _restore(data: Dictionary) -> void:
 	world_seconds = float(data.get("world_seconds", 0.0))
 	layout_seed = int(data.get("layout_seed", 0))
 	_saved_wanderers = data.get("wanderers", {})
+	_saved_wars = data.get("wars", {})
 	profile = {
 		"body": data.get("body", {}),
 		"seed": int(data.get("seed", 0)),
@@ -405,10 +415,11 @@ func _zone_state(zone_id: String, record: ZoneRecord, zone: ZoneDefinition) -> D
 	var state: Dictionary
 	if record.level_state.is_empty():
 		state = LevelSaveState.fresh(zone.start(), _zone_seed(zone_id), _profile_body())
-		if not record.world.is_empty():
-			state["world"] = record.world.duplicate(true)
 	else:
 		state = record.level_state.duplicate(true)
+	# Lo que ha pasado en la zona mientras no estabas.
+	if not record.world.is_empty():
+		state["world"] = record.world.duplicate(true)
 	state["body"] = profile.get("body", state.get("body", {}))
 	state["dead"] = bool(profile.get("dead", state.get("dead", false)))
 	return state
@@ -443,7 +454,7 @@ func _advance_world(seconds: float) -> void:
 
 
 func _tick_simplified(record: ZoneRecord, seconds: float) -> void:
-	var zone: ZoneDefinition = registry.zone(record.zone_id)
+	var zone: ZoneDefinition = definition_of(record.zone_id)
 	if zone == null or zone.species().is_empty():
 		return
 	var sim: WorldSim = _sims.get(record.zone_id) as WorldSim
@@ -468,7 +479,7 @@ func _configure_sim(sim: WorldSim, zone: ZoneDefinition) -> void:
 
 
 func _advance_statistical(record: ZoneRecord, seconds: float) -> void:
-	var zone: ZoneDefinition = registry.zone(record.zone_id)
+	var zone: ZoneDefinition = definition_of(record.zone_id)
 	if zone == null:
 		return
 	for species_id: String in zone.species():
@@ -488,6 +499,104 @@ func _advance_statistical(record: ZoneRecord, seconds: float) -> void:
 				record.zone_id, zone.display_name, species_id,
 				SpeciesCatalog.plural(species_id), after - before
 			)
+
+
+## La zona con la población que le haya dejado una guerra.
+func definition_of(zone_id: String) -> ZoneDefinition:
+	var zone: ZoneDefinition = registry.zone(zone_id)
+	var record: ZoneRecord = records.get(zone_id) as ZoneRecord
+	if zone == null or record == null or record.people_rules.is_empty():
+		return zone
+	return zone.with_population(record.people_rules)
+
+
+func _people_in(zone_id: String, race: String) -> int:
+	if zone_id == current_id and current_zone != null:
+		return int(current_zone.population_counts().get(race, 0))
+	var limits: Dictionary = definition_of(zone_id).population().get(race, {})
+	var record: ZoneRecord = records.get(zone_id) as ZoneRecord
+	if record == null or record.population.is_empty():
+		return int(limits.get("start", 0))
+	return int(record.population.get(race, 0))
+
+
+## El que gana se queda la zona, los vencidos se reducen a unos pocos y el resto se refugia
+## donde ya vivan los suyos.
+func _on_war_resolved(war: Dictionary, won: bool) -> void:
+	var target: String = war["to"]
+	var loser: String = ZoneWars.side_race(war, ZoneWars.DEFENDER)
+	if won:
+		var rulers: Dictionary = ZoneWars.RULERS.duplicate()
+		var before: Dictionary = definition_of(target).population().get(war["race"], {})
+		for key: String in rulers:
+			rulers[key] = maxi(rulers[key], int(before.get(key, 0)))
+		_record(target).people_rules.merge(
+			{war["race"]: rulers, loser: ZoneWars.REMNANT.duplicate()}, true
+		)
+		_give_refuge(target, loser)
+	_apply_people(target, func(sim: WorldSim) -> void: _settle(sim, war["race"], loser, won))
+
+
+func _give_refuge(from: String, race: String) -> void:
+	for zone_id: String in registry.graph.neighbours(from):
+		if is_passage_cut(from, zone_id) or not registry.zone(zone_id).active_species().has(race):
+			continue
+		if wars.conquered.has(zone_id):
+			continue
+		var limits: Dictionary = (definition_of(zone_id).population()[race] as Dictionary).duplicate()
+		for key: String in limits:
+			limits[key] = mini(int(limits[key]) + ZoneWars.REFUGEES, SpeciesCatalog.most(race))
+		_record(zone_id).people_rules[race] = limits
+		_apply_people(zone_id, Callable())
+		return
+
+
+## Cambia la población de una zona, esté montada, simulada o solo contada.
+func _apply_people(zone_id: String, change: Callable) -> void:
+	var record: ZoneRecord = _record(zone_id)
+	if zone_id == current_id and current_zone != null:
+		current_zone.adopt_population(definition_of(zone_id))
+		if change.is_valid():
+			change.call(current_zone.live_world.sim)
+		return
+	if record.world.is_empty() and not _sims.has(zone_id):
+		if change.is_valid() and record.is_known():
+			record.population = {}
+			var limits: Dictionary = definition_of(zone_id).population()
+			for race: String in limits:
+				record.population[race] = int(limits[race]["start"])
+		return
+	var sim: WorldSim = _sims.get(zone_id) as WorldSim
+	if sim == null:
+		sim = WorldSim.new()
+		_configure_sim(sim, definition_of(zone_id))
+		sim.start(0, record.world)
+		_sims[zone_id] = sim
+	_configure_sim(sim, definition_of(zone_id))
+	if change.is_valid():
+		change.call(sim)
+	_persist_sim(zone_id)
+
+
+static func _settle(sim: WorldSim, race: String, loser: String, won: bool) -> void:
+	var invaders: Array[NpcState] = sim.alive_of(race).filter(
+		func(npc: NpcState) -> bool: return npc.origin == ZoneFront.INVADER
+	)
+	for npc: NpcState in invaders:
+		if won:
+			npc.origin = "llegado"
+		else:
+			sim.leave(npc.id)
+	if not won:
+		sim.missions.step(sim)
+		return
+	for _index: int in range(sim.limit_of(race, "start") - sim.alive_of(race).size()):
+		sim.spawn(race, sim.gates[race], "llegado")
+	var losers: Array[NpcState] = sim.alive_of(loser)
+	for index: int in range(sim.limit_of(loser, "start"), losers.size()):
+		sim.leave(losers[index].id)
+	# Los encargos de quien se ha ido se cierran ya, antes de guardar.
+	sim.missions.step(sim)
 
 
 func _persist_sims() -> void:

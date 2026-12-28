@@ -239,6 +239,9 @@ reparto está en `adr/0057-peligros-por-datos-en-cualquier-zona.md`.
 Cada zona declara en `changes` lo que le pasa si su caso acaba en guerra o en paz (formato en
 `scenes/zones/zone_changes.gd`). El reparto está en `adr/0060-cambios-permanentes-de-zona.md`.
 
+## Guerras entre zonas (28-dic, ADR 0064)
+La zona cuyo caso acaba en guerra ataca a la raza rival de una vecina. Los que ganan se quedan a vivir y los vencidos se refugian con los suyos. Una zona en paz queda a salvo. Ver `adr/0064-guerras-entre-zonas.md`.
+
 ## Reparto por partida (28-dic, ADR 0063)
 Cada zona declara en `variation` qué se mueve (`npcs`, `evidence`, `points`, `routes`) y a qué puntos (`spots`, `mine_spots`). Al añadir un punto debe ser accesible desde el inicio de la zona; lo comprueba `zone_variation_test.gd`. Un caso puede traer `secret` para que el dato clave lo sepa uno u otro testigo.
 

@@ -48,13 +48,7 @@ func start(data: Dictionary) -> void:
 		sim.missions.battle_launcher = _launch_mission_battle
 		level.battles.finished.connect(_on_battle_finished)
 	var zone: ZoneDefinition = level.zone_definition()
-	var active: Array[String] = zone.active_species()
-	for species: String in active:
-		sim.spawn_areas[species] = zone.home_area(species)
-		sim.gates[species] = zone.home_gate(species)
-	sim.active_species = active
-	sim.species_declared = true
-	sim.species_limits = zone.population()
+	adopt_population(zone)
 	sim.open_spots = level.open_spots()
 	sim.start(level.rng.seed, data)
 	sim.missions.reopen_interrupted_battles()
@@ -66,6 +60,7 @@ func start(data: Dictionary) -> void:
 			_show_citizen(sim.npcs[id])
 	sim.npc_added.connect(_show_citizen)
 	sim.npc_died.connect(_on_npc_died)
+	sim.npc_left.connect(_on_npc_left)
 	sim.rumor_told.connect(_on_rumor_told)
 	sim.rumor_born.connect(_on_rumor_born)
 	sim.event_happened.connect(_on_event_happened)
@@ -76,6 +71,17 @@ func start(data: Dictionary) -> void:
 	for mission: Dictionary in sim.missions.open_missions():
 		_show_mission_item(mission)
 	started = true
+
+
+## Quién vive en la zona, dónde y cuántos. Una guerra puede cambiarlo sobre la marcha.
+func adopt_population(zone: ZoneDefinition) -> void:
+	var active: Array[String] = zone.active_species()
+	for species: String in active:
+		sim.spawn_areas[species] = zone.home_area(species)
+		sim.gates[species] = zone.home_gate(species)
+	sim.active_species = active
+	sim.species_declared = true
+	sim.species_limits = zone.population()
 
 
 func _physics_process(delta: float) -> void:
@@ -319,6 +325,15 @@ func _on_npc_died(npc: NpcState) -> void:
 	var guard: Variant = citizens.get(npc.id)
 	if is_instance_valid(guard):
 		(guard as Guard).die_quietly()
+
+
+## Se les ve echar a andar hacia la salida más cercana antes de desaparecer.
+func _on_npc_left(npc: NpcState) -> void:
+	var guard: Variant = citizens.get(npc.id)
+	if not is_instance_valid(guard) or (guard as Guard).is_down():
+		return
+	(guard as Guard).investigate(level.nearest_exit((guard as Guard).global_position))
+	get_tree().create_timer(ZoneFront.LEAVE_TIME, false).timeout.connect(level.remove_entity.bind(npc.id))
 
 
 func _on_rumor_told(teller: String, hearer: String, event_id: int) -> void:

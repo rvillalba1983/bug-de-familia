@@ -1,4 +1,4 @@
-# ADR 0087: voces con acentos y palabras inventadas
+# ADR 0088: voces con acentos y palabras inventadas
 
 Estado: elegido por el director el 28-dic-2026 tras oír tres muestras («Mezcla: vecinos bajito, IAs normal»).
 Pidió además que no digan palabras reales. Falta que las oiga jugando.

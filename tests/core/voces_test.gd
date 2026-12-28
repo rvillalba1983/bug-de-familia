@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Voces con acentos: vecinos que cuchichean e IAs en voz normal (ADR 0087).
+## Voces con acentos: vecinos que cuchichean e IAs en voz normal (ADR 0088).
 
 const LONJA: String = "res://data/zones/lonja.json"
 

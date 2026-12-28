@@ -1,6 +1,6 @@
 class_name VoiceBank
 extends RefCounted
-## Voces grabadas: 40 acentos humanos con palabras inventadas (ADR 0087).
+## Voces grabadas: 40 acentos humanos con palabras inventadas (ADR 0088).
 
 const LIBRARY_PATH: String = "res://data/audio/library.json"
 const CLIP: String = "res://audio/voices/%s_%s_%d.ogg"

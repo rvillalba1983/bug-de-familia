@@ -6,7 +6,7 @@ Uso: python3 tools/audio/gen_voces.py <carpeta_de_trabajo> [--descargar] [--solo
 Los modelos de voz son de Piper (https://huggingface.co/rhasspy/piper-voices) y todo se calcula en
 este equipo: no se manda nada a ningún servicio. `--descargar` baja a la carpeta de trabajo los
 modelos (unos 2,5 GB) y los diccionarios con los que se descartan las palabras reales.
-Necesita numpy, scipy, onnxruntime y ffmpeg con libvorbis. Ver docs/adr/0087-voces-con-acentos.md.
+Necesita numpy, scipy, onnxruntime y ffmpeg con libvorbis. Ver docs/adr/0088-voces-con-acentos.md.
 
 Cada acento tiene TAKES tomas de susurro para los vecinos. Los de `ai_voices`, además, tomas en voz
 normal. El susurro conserva la forma de la boca (LPC) y cambia las cuerdas vocales por aire.

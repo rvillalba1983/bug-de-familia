@@ -1,6 +1,6 @@
 class_name NeighbourWhispers
 extends Node
-## Los vecinos cuchichean en su idioma inventado cuando pasas cerca y cuando hablan contigo (ADR 0087).
+## Los vecinos cuchichean en su idioma inventado cuando pasas cerca y cuando hablan contigo (ADR 0088).
 
 ## Valores provisionales, a ajustar al probar.
 const NEAR: float = 260.0

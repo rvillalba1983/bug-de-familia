@@ -1,6 +1,6 @@
 class_name BlablaVoice
 extends AudioStreamPlayer
-## Voz de "blabla": cada IA y el protagonista hablan con su acento, en palabras inventadas (ADR 0087).
+## Voz de "blabla": cada IA y el protagonista hablan con su acento, en palabras inventadas (ADR 0088).
 ## Quien no tiene voz grabada suena con un tono sintetizado. No usa red.
 ##
 ## P-29: además del tono, cada IA tiene un timbre (radio, eco, distorsión).

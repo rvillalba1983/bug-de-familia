@@ -1866,7 +1866,7 @@ def validar_dialogos_progenitores(informe: Informe) -> dict[str, Any]:
 
 
 def validar_voces(voces: dict[str, Any], informe: Informe) -> int:
-    """Cada acento tiene sus susurros, y cada IA y el protagonista, su voz normal (ADR 0087)."""
+    """Cada acento tiene sus susurros, y cada IA y el protagonista, su voz normal (ADR 0088)."""
     rel = "data/audio/library.json"
     acentos = voces.get("whispers", [])
     ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})

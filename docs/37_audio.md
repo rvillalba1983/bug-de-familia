@@ -13,7 +13,7 @@ Preparar metadatos por pista: zona, estado, intensidad, duración, capas, transi
 
 ## 7. Voces y sonidos de criaturas
 
-Objetivo (hecho el 28-dic con voces de modelos locales, no grabadas; ver `adr/0087-voces-con-acentos.md`):
+Objetivo (hecho el 28-dic con voces de modelos locales, no grabadas; ver `adr/0088-voces-con-acentos.md`):
 - Palabras inventadas, nunca reales (director, 28-dic), con al menos 40 acentos humanos. Los vecinos cuchichean y las IAs hablan en voz normal.
 - Los lenguajes de las criaturas se expresan mediante sonidos y gestos propios. Las frases multilingües forman parte de su carácter y humor; no implican que todas las especies hablen literalmente idiomas humanos.
 - Preparar variantes de tono, duración, emoción, distancia y contexto.
@@ -23,7 +23,7 @@ Objetivo (hecho el 28-dic con voces de modelos locales, no grabadas; ver `adr/00
 
 ## Estado en la fase 9
 
-100 melodías generadas por `tools/audio/gen_audio.py`. Los 40 perfiles de voz sintéticos de esta fase los sustituyó la ADR 0087. Ver `adr/0013-audio-y-rendimiento.md`.
+100 melodías generadas por `tools/audio/gen_audio.py`. Los 40 perfiles de voz sintéticos de esta fase los sustituyó la ADR 0088. Ver `adr/0013-audio-y-rendimiento.md`.
 
 ## Estado en la fase de audio ambiental (26-nov)
 

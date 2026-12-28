@@ -28,6 +28,8 @@ var material_hinter: Callable = Callable()
 var advisor: Callable = Callable()
 ## Recibe la pregunta y devuelve { "name": String, "text": String, "color": Color }.
 var taunter: Callable = Callable()
+## Recibe la pieza nueva y la raza de quien viene, vacía si era un objeto (ADR 0069).
+var opinion_giver: Callable = Callable()
 ## Recibe el convertible y devuelve {"name","text","color"} con una descripcion graciosa.
 var describer: Callable = Callable()
 
@@ -316,6 +318,9 @@ func _next_question_or_result() -> void:
 	var piece: BodyPiece = PieceForge.forge(
 		catalog, _target.effective_material(), _objective_id, kind, _final_score(), rng, _target.fixed_property
 	)
+	if opinion_giver.is_valid():
+		var source: Guard = _target.get_parent() as Guard
+		opinion_giver.call(piece, "" if source == null else source.detector.faction)
 	player.body.receive(_slot, piece)
 	step = Step.RESULT
 	screen.show_message(tr("UI_CONVERT_RESULT"), "%s\n\n%s" % [piece.label, piece.description])

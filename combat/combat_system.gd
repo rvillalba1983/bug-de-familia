@@ -23,6 +23,8 @@ const OLD_BLOW_BONUS: float = 25.0
 const OLD_BLOW_INTERVAL_FACTOR: float = 1.6
 
 var level: Sandbox
+## Dice si el brazo que tocaba se niega a pegar a ese enemigo (ADR 0069).
+var refuses: Callable = Callable()
 var target: Guard = null
 
 var _attack_timer: float = 0.0
@@ -99,6 +101,8 @@ func strike(enemy: Guard) -> bool:
 	if _attack_timer > 0.0 or body.arm_count() == 0:
 		return false
 	_attack_timer = attack_interval()
+	if refuses.is_valid() and refuses.call(enemy):
+		return false
 	_mark_action("ataque")
 	level.player.break_disguise()
 	var silent: bool = body.has_action("a002") and not enemy.is_alert()

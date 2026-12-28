@@ -1,0 +1,8 @@
+{
+ "leal": {"kind": "arm", "desc": "Era de {raza} y se niega a pegar a los suyos. A cambio, les cuesta más reconocerte como intruso.", "effects": {"sight_{id}": 0.7},
+  "lines": ["Tu brazo: «A ese no, que es mi primo».", "Tu brazo: «Yo a los míos no les pego. Pégale tú con la cara».", "Tu brazo se cruza de brazo.", "Tu brazo: «Le debo dinero. Ni tocarlo»."]},
+ "cobarde": {"kind": "leg", "desc": "Piernas cobardes: a veces huyen solas al empezar una pelea. Con peligro, corren más.", "effects": {"panic_speed": 1.3},
+  "lines": ["Tus piernas: «Nosotras nos vamos. Tú verás».", "Tus piernas han votado huir. Dos a cero.", "Tus piernas: «¡La valentía es para los que no corren!»."]},
+ "chivata": {"kind": "head", "desc": "Cabeza chivata: te avisa cuando están a punto de verte. A gritos.", "effects": {},
+  "lines": ["Tu cabeza: «¡QUE NOS MIRAN! ¡DISIMULA!».", "Tu cabeza: «¡ESE DE AHÍ TE ESTÁ VIENDO!».", "Tu cabeza: «¡NO MIRES AHORA! ¡AHORA! ¡QUE NO MIRES!»."]}
+}

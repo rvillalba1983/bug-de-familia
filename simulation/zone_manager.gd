@@ -413,6 +413,11 @@ func _record(zone_id: String) -> ZoneRecord:
 
 
 ## Guardado que recibe la escena: cuerpo global y estado propio de la zona.
+## Si un objeto de esa zona ya se ha usado o recogido.
+func has_used(zone_id: String, item_id: String) -> bool:
+	return (_record(zone_id).level_state.get("used", []) as Array).has(item_id)
+
+
 func _zone_state(zone_id: String, record: ZoneRecord, zone: ZoneDefinition) -> Dictionary:
 	var state: Dictionary
 	if record.level_state.is_empty():

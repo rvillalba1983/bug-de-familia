@@ -2174,7 +2174,13 @@
    "do": {
     "k": "random"
    }
-  }
+  },
+  "r01": {"name": "Gancho de grúa", "active": true, "desc": "Tecla: arrastra a un enemigo o te arrastra a ti.", "do": {"k": "hook", "reach": 560, "t": 1.5}},
+  "r02": {"name": "Puño volador", "active": true, "desc": "Tecla: lanza el puño muy lejos."},
+  "r03": {"name": "Gran salto", "active": true, "desc": "Tecla: salta y aturde al caer.", "do": {"k": "leap", "reach": 340, "r": 130, "t": 2.5}},
+  "r04": {"name": "Patinar", "active": false, "desc": "Siempre: rápido y sin freno."},
+  "r05": {"name": "Voz del jefe", "active": true, "desc": "Tecla: manda a todos adonde apuntes.", "do": {"k": "mimic", "r": 620}},
+  "r06": {"name": "Hacerse el maniquí", "active": false, "desc": "Siempre: quieto no eres nadie."}
  },
  "provisional": "Compatibilidades y efectos provisionales (P-02). El director los revisa jugando."
 }

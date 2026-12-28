@@ -1114,6 +1114,33 @@ def validar_ia(informe: Informe) -> dict[str, Any]:
     return conteos
 
 
+def _comprobar_piezas_raras(acciones: list[str], informe: Informe) -> None:
+    """Piezas raras y con opinion, de conversion/rare_pieces.gd y body/piece_opinions.gd (ADR 0069)."""
+    tipos = ("head", "arm", "leg")
+    rel = "data/conversion/rare_pieces.json"
+    informe.cuenta(rel)
+    for nombre, pieza in (cargar_json(DATA / "conversion" / "rare_pieces.json", informe) or {}).items():
+        if nombre not in acciones:
+            informe.error(rel, "%s: no hay accion con ese id en catalog.json" % nombre)
+        if pieza.get("kind") not in tipos:
+            informe.error(rel, "%s.kind: '%s' desconocido" % (nombre, pieza.get("kind")))
+        for clave in ("name", "desc", "hint"):
+            if not pieza.get(clave):
+                informe.error(rel, "%s: falta '%s'" % (nombre, clave))
+        if not isinstance(pieza.get("effects"), dict) or not isinstance(pieza.get("metal"), bool):
+            informe.error(rel, "%s: 'effects' o 'metal' no son validos" % nombre)
+    rel = "data/conversion/opinions.json"
+    informe.cuenta(rel)
+    opiniones = cargar_json(DATA / "conversion" / "opinions.json", informe) or {}
+    if set(opiniones) != {"leal", "cobarde", "chivata"}:
+        informe.error(rel, "raices: tienen que ser 'leal', 'cobarde' y 'chivata'")
+    for nombre, opinion in opiniones.items():
+        if opinion.get("kind") not in tipos:
+            informe.error(rel, "%s.kind: '%s' desconocido" % (nombre, opinion.get("kind")))
+        if not opinion.get("desc") or not opinion.get("lines"):
+            informe.error(rel, "%s: falta 'desc' o 'lines'" % nombre)
+
+
 def validar_conversion(informe: Informe) -> dict[str, Any]:
     """Catalogo de conversion y banco de preguntas."""
     conteos: dict[str, Any] = {}
@@ -1130,6 +1157,8 @@ def validar_conversion(informe: Informe) -> dict[str, Any]:
         conteos["conversion_objectives"] = len(objetivos)
         conteos["conversion_properties"] = len(propiedades)
         conteos["conversion_actions"] = len(acciones)
+
+        _comprobar_piezas_raras(acciones, informe)
 
         conjunto_propiedades = set(propiedades)
         for material, datos in (catalogo.get("materials") or {}).items():

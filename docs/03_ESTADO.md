@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, piezas raras y con opinión):** seis piezas únicas escondidas cada partida
+>   en zonas distintas, y piezas de vecinos que conservan sus manías (**ADR 0069**). Falta que
+>   el director las juegue.
+> - **Retos de las IAs fusionados en `main`** (PR #75, merge `1c6d72a`; CI verde).
 > - **Estado (28-dic, retos de las IAs):** nueve retos que proponen las IAs activas, con premio
 >   o burla (**ADR 0068**). Falta que el director los juegue.
 > - **Habitantes por zona fusionados en `main`** (PR #74, merge `ba1ac78`; CI verde).

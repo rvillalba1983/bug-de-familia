@@ -11,7 +11,7 @@ const RANGE: float = 100.0
 const ART_ICON_HEIGHT: float = 56.0
 const RUBBLE_ART: Array = ["caja_rota", 80.0, 40.0]
 
-enum Kind { CRATE, TERMINAL, PICKUP_LEG, PICKUP_ARM, NPC, EVIDENCE }
+enum Kind { CRATE, TERMINAL, PICKUP_LEG, PICKUP_ARM, NPC, EVIDENCE, PICKUP_RARE }
 
 const LABELS: Dictionary = {
 	Kind.CRATE: "ITEM_CRATE",
@@ -20,6 +20,7 @@ const LABELS: Dictionary = {
 	Kind.PICKUP_ARM: "ITEM_PICKUP_ARM",
 	Kind.NPC: "",
 	Kind.EVIDENCE: "",
+	Kind.PICKUP_RARE: "",
 }
 const COLORS: Dictionary = {
 	Kind.CRATE: Color("#b98a4e"),
@@ -28,9 +29,12 @@ const COLORS: Dictionary = {
 	Kind.PICKUP_ARM: Color("#7fe07f"),
 	Kind.NPC: Color("#b08ad0"),
 	Kind.EVIDENCE: Color("#e8d070"),
+	Kind.PICKUP_RARE: Color("#ffe14a"),
 }
 
 var kind: Kind = Kind.CRATE
+## Ranuras de una pieza rara, que depende de cuál sea (ADR 0069).
+var rare_slots: Array[ModularBody.Slot] = []
 var item_id: String = ""
 var used: bool = false
 var custom_label: String = ""
@@ -95,6 +99,8 @@ func pickup_slots() -> Array[ModularBody.Slot]:
 			return [ModularBody.Slot.LEG_LEFT, ModularBody.Slot.LEG_RIGHT]
 		Kind.PICKUP_ARM:
 			return [ModularBody.Slot.ARM_MAIN_LEFT, ModularBody.Slot.ARM_MAIN_RIGHT]
+		Kind.PICKUP_RARE:
+			return rare_slots
 	return []
 
 

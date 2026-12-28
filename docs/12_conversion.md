@@ -53,4 +53,8 @@ Los caídos en batalla dan materiales propios de su raza.
 | Ancla | Gancho, pegarte a techos, arrastrar objetos |
 | Caos | Hacer que los enemigos peleen entre sí |
 
-Pendiente: catálogos completos y compatibilidades (P-02). 
+Pendiente: catálogos completos y compatibilidades (P-02).
+
+## Piezas raras y con opinión
+Las reglas están en `adr/0069-piezas-raras-y-con-opinion.md`; los datos, en
+`data/conversion/rare_pieces.json` y `data/conversion/opinions.json`.

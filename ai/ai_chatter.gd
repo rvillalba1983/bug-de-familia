@@ -122,6 +122,11 @@ func say_custom(text: String) -> void:
 		_queue.append({"id": speaker, "text": text})
 
 
+## Una IA concreta dice algo ya escrito, sin gastar tokens.
+func say_as(id: String, text: String) -> void:
+	_queue.append({"id": id, "text": text, "free": true})
+
+
 ## P-59: aviso de un rumor recién nacido. Devuelve si se ha encolado.
 ## Sin coste de tokens (aviso de sistema) y con anti-spam propio.
 func announce_rumor(event_id: int, text: String) -> bool:

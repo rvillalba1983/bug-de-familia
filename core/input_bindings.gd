@@ -20,6 +20,8 @@ const KEY_ACTIONS: Dictionary = {
 	&"close_panel": [KEY_ESCAPE],
 	&"map": [KEY_M],
 	&"throw": [KEY_F],
+	&"dare_accept": [KEY_Y],
+	&"dare_decline": [KEY_N],
 	&"action_1": [KEY_1],
 	&"action_2": [KEY_2],
 	&"action_3": [KEY_3],

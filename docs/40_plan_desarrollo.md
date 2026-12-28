@@ -58,7 +58,7 @@ El director aprobó las once ideas; el orden es de Claude y se le comunicó.
 
 | Orden | Fase | Contenido |
 |---|---|---|
-| 1 | Retos de las IAs | Proponen retos y apuestas sobre la marcha (cruzar sin ser visto, ganar sin brazos), con premio o burla |
+| 1 | Retos de las IAs (hecho, ADR 0068) | Proponen retos y apuestas sobre la marcha (cruzar sin ser visto, ganar sin brazos), con premio o burla |
 | 2 | Piezas raras y con opinión | Piezas que cambian cómo se juega (brazo gancho, piernas de muelle, cabeza que imita voces) y piezas con voluntad propia (un brazo de Jubilado no pega a los suyos, unas piernas cobardes huyen) |
 | 3 | El doble perseguidor | Se forma con las piezas que tira el jugador, las de los muertos que no recoge y las que deja sin recoger tras pasar cerca. Cada vez más completo y más ofendido |
 | 4 | Jefes de zona | Uno por raza, con truco propio y pieza única, al vencerlo o convencerlo |

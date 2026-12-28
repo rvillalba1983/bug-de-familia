@@ -19,6 +19,9 @@ var tokens: Dictionary = {}
 var lost: Array = []
 var offenses: Dictionary = {}
 var muted: Dictionary = {}
+## Retos de las IAs ganados y perdidos en esta partida (ADR 0068).
+var dares_won: int = 0
+var dares_lost: int = 0
 ## La zona calla a todas mientras se está dentro (ADR 0061). No se guarda: lo pone la zona.
 var silenced: bool = false
 
@@ -37,6 +40,8 @@ func start(rng: RandomNumberGenerator) -> void:
 	lost.clear()
 	offenses.clear()
 	muted.clear()
+	dares_won = 0
+	dares_lost = 0
 	for id: String in ais:
 		tokens[id] = MAX_TOKENS
 	while active.size() < ACTIVE_COUNT and active.size() < ais.size():
@@ -102,7 +107,10 @@ func lose(id: String, rng: RandomNumberGenerator) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"active": active, "tokens": tokens, "lost": lost, "offenses": offenses}
+	return {
+		"active": active, "tokens": tokens, "lost": lost, "offenses": offenses,
+		"dares_won": dares_won, "dares_lost": dares_lost,
+	}
 
 
 func restore(data: Dictionary, rng: RandomNumberGenerator) -> void:
@@ -113,7 +121,16 @@ func restore(data: Dictionary, rng: RandomNumberGenerator) -> void:
 	tokens = (data["tokens"] as Dictionary).duplicate()
 	lost = (data["lost"] as Array).duplicate()
 	offenses = (data["offenses"] as Dictionary).duplicate()
+	dares_won = int(data.get("dares_won", 0))
+	dares_lost = int(data.get("dares_lost", 0))
 	muted.clear()
+
+
+func count_dare(won: bool) -> void:
+	if won:
+		dares_won += 1
+	else:
+		dares_lost += 1
 
 
 func _activate_random(rng: RandomNumberGenerator) -> void:

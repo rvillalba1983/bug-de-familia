@@ -267,6 +267,7 @@ var zone_hazards: ZoneHazards = null
 var zone_climate: ZoneClimate = null
 ## Grupos errantes que están de paso (ADR 0062).
 var zone_wanderers: ZoneWanderers = null
+var dares: AiDares
 ## Guerras con las zonas vecinas; null sin gestor o sin caso.
 var zone_front: ZoneFront = null
 ## Cambios permanentes de la zona (`changes` en su JSON, ADR 0060).
@@ -1315,6 +1316,7 @@ func _build_interface() -> void:
 		zone_hazards.build_interface()
 	if zone_climate != null:
 		zone_climate.build_interface()
+	_build_dares()
 	if zone_challenges == null:
 		return
 	var irc: IrcChat = IrcChat.new()
@@ -1329,6 +1331,16 @@ func _build_interface() -> void:
 	refresh.call()
 	investigation.known_changed.connect(refresh)
 	investigation.flags_changed.connect(refresh)
+
+
+## Los retos que proponen las IAs sobre la marcha (ADR 0068).
+func _build_dares() -> void:
+	dares = AiDares.new()
+	dares.level = self
+	add_child(dares)
+	var card: DareCard = DareCard.new()
+	card.dares = dares
+	hud.add_child(card)
 
 
 ## Premio de una batalla de misión (P-65): una pieza del material de la raza que gana.

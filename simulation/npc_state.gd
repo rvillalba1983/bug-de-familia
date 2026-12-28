@@ -57,9 +57,16 @@ func trait_value(key: String) -> float:
 	return float(personality.get(key, 50.0))
 
 
+## Una emoción que se apaga del todo se quita: casi todos están tranquilos casi siempre.
 func calm_down(amount: float) -> void:
-	for key: String in emotions:
-		emotions[key] = maxf(float(emotions[key]) - amount, 0.0)
+	if emotions.is_empty():
+		return
+	for key: String in emotions.keys():
+		var left: float = float(emotions[key]) - amount
+		if left > 0.0:
+			emotions[key] = left
+		else:
+			emotions.erase(key)
 
 
 func relate(other: String, key: String, amount: float) -> void:
@@ -95,15 +102,31 @@ static func stable_adult_scale(id: String) -> float:
 	return clampf(result, ADULT_SCALE_MIN, ADULT_SCALE_MAX)
 
 
+## Con 80 habitantes por zona, lo que está vacío no se escribe (ADR 0067).
 func to_dict() -> Dictionary:
-	return {
+	var data: Dictionary = {
 		"id": id, "species": species, "name": name, "role": role, "group": group,
-		"origin": origin, "born": born, "alive": alive, "x": pos.x, "y": pos.y,
-		"activity": activity, "personality": personality, "emotions": emotions,
-		"relations": relations, "memories": memories, "beliefs": beliefs, "lore": lore,
-		"visual_scale": visual_scale, "adult_scale": adult_scale, "child_grows_at": child_grows_at,
-		"mourn_until": mourn_until, "mourn_x": mourn_at.x, "mourn_y": mourn_at.y,
+		"origin": origin, "born": born, "alive": alive,
+		"x": snappedf(pos.x, 0.1), "y": snappedf(pos.y, 0.1),
+		"activity": activity, "lore": lore, "visual_scale": visual_scale,
+		# En el orden de TRAITS.
+		"personality": TRAITS.map(trait_value),
 	}
+	if adult_scale != visual_scale:
+		data["adult_scale"] = adult_scale
+	if child_grows_at > 0.0:
+		data["child_grows_at"] = child_grows_at
+	if mourn_until > 0.0:
+		data["mourn_until"] = mourn_until
+		data["mourn_x"] = mourn_at.x
+		data["mourn_y"] = mourn_at.y
+	var extras: Dictionary = {
+		"emotions": emotions, "relations": relations, "memories": memories, "beliefs": beliefs,
+	}
+	for key: String in extras:
+		if not extras[key].is_empty():
+			data[key] = extras[key]
+	return data
 
 
 static func from_dict(data: Dictionary) -> NpcState:
@@ -118,14 +141,19 @@ static func from_dict(data: Dictionary) -> NpcState:
 	npc.alive = bool(data["alive"])
 	npc.pos = Vector2(float(data["x"]), float(data["y"]))
 	npc.activity = data["activity"]
-	npc.personality = data["personality"]
-	npc.emotions = data["emotions"]
-	npc.relations = data["relations"]
-	npc.memories = data["memories"]
-	npc.beliefs = data["beliefs"]
+	# Las partidas de antes de la ADR 0067 la guardan con los nombres.
+	if data["personality"] is Dictionary:
+		npc.personality = data["personality"]
+	else:
+		for index: int in range(TRAITS.size()):
+			npc.personality[TRAITS[index]] = float(data["personality"][index])
+	npc.emotions = data.get("emotions", {})
+	npc.relations = data.get("relations", {})
+	npc.memories = data.get("memories", [])
+	npc.beliefs = data.get("beliefs", {})
 	npc.lore = data["lore"]
-	npc.adult_scale = float(data.get("adult_scale", 0.7))
-	npc.visual_scale = float(data.get("visual_scale", npc.adult_scale))
+	npc.visual_scale = float(data.get("visual_scale", data.get("adult_scale", 0.7)))
+	npc.adult_scale = float(data.get("adult_scale", npc.visual_scale))
 	npc.child_grows_at = float(data.get("child_grows_at", -1.0))
 	npc.mourn_until = float(data.get("mourn_until", 0.0))
 	npc.mourn_at = Vector2(float(data.get("mourn_x", 0.0)), float(data.get("mourn_y", 0.0)))

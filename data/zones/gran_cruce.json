@@ -498,24 +498,24 @@
   ],
   "population": {
     "eco": {
-      "start": 5,
-      "target": 7,
-      "max": 10
+      "start": 20,
+      "target": 23,
+      "max": 26
     },
     "grux": {
-      "start": 5,
-      "target": 7,
-      "max": 10
+      "start": 20,
+      "target": 23,
+      "max": 26
     },
     "jubilado": {
-      "start": 5,
-      "target": 7,
-      "max": 10
+      "start": 20,
+      "target": 23,
+      "max": 26
     },
     "plegado": {
-      "start": 5,
-      "target": 7,
-      "max": 10
+      "start": 20,
+      "target": 23,
+      "max": 26
     }
   },
   "homes": {

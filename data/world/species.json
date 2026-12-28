@@ -13,7 +13,7 @@
       {"text": "La fórmula correcta es «joven con antigüedad». Escríbela, que la memoria me lo borra.", "true": true},
       {"text": "Las minas de la petanca están desactivadas. Todo el mundo lo firma.", "true": false}
     ],
-    "max": 26,
+    "max": 110,
     "names": ["Paco", "Encarna", "Fermín", "Remedios", "Sisebuto", "Angustias", "Evaristo", "Pura", "Nicanor", "Benita"],
     "nothing": ["No sé nada y encima me duele la rodilla.", "Aquí no pasa nada desde 1987.", "Qué va. La última novedad fue la guerra, y acabó tarde.", "Hoy solo ha sonado una mina. Lo llaman deporte y nadie pregunta."],
     "opener": ["En mis tiempos esto no pasaba, pero", "Te lo digo yo, que tengo garantía caducada:", "Me lo creas o no,", "Te lo juré a la farola esta misma mañana:"],
@@ -46,7 +46,7 @@
       {"text": "Los pies casi nunca ganan la votación para moverse. Es lo decente.", "true": true},
       {"text": "El acta fundacional es un acta de verdad, con leyes y todo.", "true": false}
     ],
-    "max": 26,
+    "max": 110,
     "names": ["Hongoberto", "Espora", "Micelio", "Colmenilla", "Níscalo", "Boletina", "Trufo", "Amanita", "Champi", "Yesquero"],
     "nothing": ["Se ha votado no saber nada.", "Sobre eso aún no hay quorum.", "Se propuso saber algo y no salió el quorum. Voto en blanco, tres veces.", "En eso lleva catorce años de votación. Anda igual que el banco."],
     "opener": ["Consta en acta que", "Por mayoría simple te comunico que", "Sin que sirva de precedente:", "Por tres votos, cero abstenciones y una espora de cortesía:"],
@@ -79,7 +79,7 @@
       {"text": "El octavo pliegue existe. Todos niegan saberlo.", "true": true},
       {"text": "Los sombreros de los Mohócratas son pliegues fallidos. Lo redondo es un error que cría hongos.", "true": false}
     ],
-    "max": 18,
+    "max": 110,
     "names": ["Doblez", "Pliegue", "Esquina", "Bisel", "Canto", "Filigrana", "Solapa", "Cartela", "Bajoplano", "Origami"],
     "nothing": ["No hay nada que archivar aquí. Ya está archivado.", "Eso no figura en ningún índice.", "Eso consta como «ruido sin ficha». O sea, no existe.", "Está archivado en otra carpeta. La carpeta no tiene código."],
     "opener": ["Consta en ficha que", "Según el inventario,", "En este pliegue se dice:", "Voy a anunciarlo con volumen, que es mi idea de diálogo:"],
@@ -112,7 +112,7 @@
       {"text": "Los monólogos de los Jubilados nos producen indigestión aguda.", "true": true},
       {"text": "Los Jubilados tienen un modo fiesta a las 3 de la madrugada. Lo tenemos grabado.", "true": false}
     ],
-    "max": 16,
+    "max": 110,
     "names": ["Reverb", "Delai", "Soniquete", "Retumbo", "Silbato", "Murmullo", "Chasquido", "Resaca", "Tintineo", "Vibración"],
     "nothing": ["Nada, nada, nada...", "Sobre eso no hay sonido. Solo silencio.", "Silencio, silencio... y encima lo pronuncio yo.", "De eso no hay grabación. Y yo soy la grabación."],
     "opener": ["(repitiendo tu última palabra)", "Se oye que", "Por última vez que lo digo:", "(repetido con cariño)"],
@@ -145,7 +145,7 @@
       {"text": "Cobramos por las frases retóricas. El silencio es el producto estrella.", "true": true},
       {"text": "Los paquetes de la Manada van llenos de dientes. Llevamos generaciones interceptándolos.", "true": false}
     ],
-    "max": 20,
+    "max": 110,
     "names": ["Tasa", "Mordisco", "Deudor", "Interés", "Garantía", "Bolsillo", "Recargo", "Embargo", "Vencido", "Fiador"],
     "nothing": ["Nada que cobrar. De momento.", "Eso no vale ni un diente.", "Sin novedad. Informarlo también se factura: 1 diente.", "Eso no genera interés. Aprende, criatura."],
     "opener": ["Te taso por", "Según mi libreta,", "Firmaste sin leer:", "Te lo digo como perito, no como amigo:"],
@@ -178,7 +178,7 @@
       {"text": "El paquete de la Última Ruta está vacío. Nadie lo dice en voz alta: una ruta no se cancela, se completa.", "true": true},
       {"text": "Los zurdos son un mito. En la Manada no existe la izquierda.", "true": false}
     ],
-    "max": 22,
+    "max": 110,
     "names": ["Ruta", "Paquete", "Giro", "Señal", "Norte", "Destino", "Etiqueta", "Bulto", "Recorrido", "Flecha"],
     "nothing": ["No hay entrega para ti.", "Mi ruta no pasa por esa información.", "Sin entrega. Sin acuse. Con respeto al cliente.", "Esa información no está en mi fila de paquetes. Y mi fila lo tiene todo."],
     "opener": ["Según el reparto,", "Mi navegador dice que", "(oliendo un paquete vacío):", "(sobre la ruta número 9, que ya es historia):"],

@@ -14,7 +14,7 @@ func before_test() -> void:
 func _new_wars(seed_value: int) -> ZoneWars:
 	var made: ZoneWars = ZoneWars.new()
 	made.setup(registry, func(_a: String, _b: String) -> bool: return false,
-		func(_zone: String, _race: String) -> int: return 10, seed_value)
+		func(_zone: String, _race: String) -> int: return ZoneWars.MIN_PEOPLE, seed_value)
 	made.resolved.connect(func(_war: Dictionary, won: bool) -> void: results.append(won))
 	return made
 

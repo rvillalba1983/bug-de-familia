@@ -18,6 +18,7 @@ const STEP: float = 1.0
 const FORGET_INTERVAL: int = 30
 const CALM_PER_STEP: float = 1.5
 const TRAIT_SPREAD: float = 30.0
+const NAME_TRIES: int = 12
 const PLAYER_ID: String = "protagonista"
 
 var calendar: WorldCalendar = WorldCalendar.new()
@@ -83,12 +84,20 @@ func start(seed_value: int, data: Dictionary) -> void:
 		npc_ids.append(npc.id)
 
 
-func tick(delta: float) -> void:
+## Devuelve si ha dado algún paso.
+func tick(delta: float) -> bool:
 	_accumulated += delta
+	var stepped: bool = _accumulated >= STEP
 	while _accumulated >= STEP:
 		_accumulated -= STEP
 		elapsed += STEP
 		_step()
+	return stepped
+
+
+## Adelanta parte del primer paso, para no coincidir con otras simulaciones.
+func stagger(fraction: float) -> void:
+	_accumulated = STEP * fraction
 
 
 func alive_of(species: String) -> Array[NpcState]:
@@ -144,7 +153,7 @@ func spawn(species: String, at: Vector2, origin: String) -> NpcState:
 	npc.id = "npc_%06d" % next_npc
 	next_npc += 1
 	npc.species = species
-	npc.name = _pick_name(info)
+	npc.name = _free_name(species, info)
 	npc.role = _needed_role(species)
 	npc.group = species
 	npc.origin = origin
@@ -152,9 +161,7 @@ func spawn(species: String, at: Vector2, origin: String) -> NpcState:
 	npc.pos = at
 	_assign_visual_scale(npc)
 	for key: String in NpcState.TRAITS:
-		npc.personality[key] = clampf(50.0 + rng.randfn(0.0, TRAIT_SPREAD), 0.0, 100.0)
-	for key: String in NpcState.EMOTIONS:
-		npc.emotions[key] = 0.0
+		npc.personality[key] = snappedf(clampf(50.0 + rng.randfn(0.0, TRAIT_SPREAD), 0.0, 100.0), 0.1)
 	var lore: Array = info["lore"]
 	for index: int in range(2):
 		var fact: int = rng.randi_range(0, lore.size() - 1)
@@ -168,12 +175,12 @@ func spawn(species: String, at: Vector2, origin: String) -> NpcState:
 
 ## Tamaño visual provisional: más adultos, niños crecen a los 5 minutos.
 func _assign_visual_scale(npc: NpcState) -> void:
-	npc.adult_scale = rng.randf_range(NpcState.ADULT_SCALE_MIN, NpcState.ADULT_SCALE_MAX)
+	npc.adult_scale = snappedf(rng.randf_range(NpcState.ADULT_SCALE_MIN, NpcState.ADULT_SCALE_MAX), 0.001)
 	if rng.randf() < NpcState.ADULT_CHANCE:
 		npc.visual_scale = npc.adult_scale
 		npc.child_grows_at = -1.0
 	else:
-		npc.visual_scale = rng.randf_range(NpcState.CHILD_SCALE_MIN, NpcState.CHILD_SCALE_MAX)
+		npc.visual_scale = snappedf(rng.randf_range(NpcState.CHILD_SCALE_MIN, NpcState.CHILD_SCALE_MAX), 0.001)
 		npc.child_grows_at = elapsed + NpcState.CHILD_DURATION
 
 
@@ -264,6 +271,26 @@ func _step() -> void:
 		rumors.forget_step(self)
 		rumors.drop_old_beliefs(self)
 		rumors.update_collective(self)
+
+
+## Dos vecinos vivos no se llaman igual: agotados los intentos, se numera.
+func _free_name(species: String, info: Dictionary) -> String:
+	var taken: Dictionary = {}
+	for npc: NpcState in alive_of(species):
+		taken[npc.name] = true
+	var chosen: String = _pick_name(info)
+	for _try: int in range(NAME_TRIES):
+		if not taken.has(chosen):
+			return chosen
+		chosen = _pick_name(info)
+	var number: int = 2
+	while taken.has("%s %s" % [chosen, _roman(number)]):
+		number += 1
+	return "%s %s" % [chosen, _roman(number)] if taken.has(chosen) else chosen
+
+
+static func _roman(number: int) -> String:
+	return ["II", "III", "IV", "V"][number - 2] if number <= 5 else str(number)
 
 
 func _pick_name(info: Dictionary) -> String:

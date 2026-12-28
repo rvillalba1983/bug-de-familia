@@ -420,14 +420,14 @@
   "planned_species": [],
   "population": {
     "eco": {
-      "start": 8,
-      "target": 10,
-      "max": 14
+      "start": 40,
+      "target": 44,
+      "max": 50
     },
     "plegado": {
-      "start": 8,
-      "target": 10,
-      "max": 14
+      "start": 40,
+      "target": 44,
+      "max": 50
     }
   },
   "props": [

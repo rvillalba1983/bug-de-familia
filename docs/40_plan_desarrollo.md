@@ -51,3 +51,20 @@ implementarla.
 | 6 | Cierre | Textos y valores provisionales, código sin uso (`BattleSystem` y `TacticalView`, retirados: ADR 0056), documentos con caracteres rotos (reparados) y ramas antiguas | Sin pendientes abiertos en `01_CONFLICTOS_Y_PENDIENTES.md` | Validaciones del director |
 
 En paralelo, cuando el director juegue: P-29, P-42, P-43, P-51, P-52, P-53, P-58, P-59, P-60 y P-62.
+
+## Siguientes fases (28-dic-2026, aprobadas por el director)
+
+El director aprobó las once ideas; el orden es de Claude y se le comunicó.
+
+| Orden | Fase | Contenido |
+|---|---|---|
+| 1 | Retos de las IAs | Proponen retos y apuestas sobre la marcha (cruzar sin ser visto, ganar sin brazos), con premio o burla |
+| 2 | Piezas raras y con opinión | Piezas que cambian cómo se juega (brazo gancho, piernas de muelle, cabeza que imita voces) y piezas con voluntad propia (un brazo de Jubilado no pega a los suyos, unas piernas cobardes huyen) |
+| 3 | El doble perseguidor | Se forma con las piezas que tira el jugador, las de los muertos que no recoge y las que deja sin recoger tras pasar cerca. Cada vez más completo y más ofendido |
+| 4 | Jefes de zona | Uno por raza, con truco propio y pieza única, al vencerlo o convencerlo |
+| 5 | Combos entre piezas | Combinaciones ocultas, con pistas de las IAs |
+| 6 | Bromas a los vecinos | Disfraz de otra raza, cambio de carteles y rumores falsos |
+| 7 | Fama y juicio | Motes, canciones y carteles de «se busca»; juicio absurdo con las IAs de defensa, y una traiciona |
+| 8 | Funeral y progenitores | Funeral de una pieza y reunión de progenitores que ponen nota |
+
+No elegidas: una IA que se muda, la hora tonta y la cola infinita. Descartado: comercio entre personajes y cargos sociales.

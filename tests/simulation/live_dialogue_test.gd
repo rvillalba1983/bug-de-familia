@@ -111,14 +111,14 @@ func test_los_habitantes_de_una_zona_no_repiten_conversacion() -> void:
 	var elegidas: Dictionary = {}
 	for id: String in world.sim.npc_ids:
 		var npc: NpcState = world.sim.npcs[id]
-		var conversation: Dictionary = ConversationCatalog.pick(npc.species, npc.id + npc.role)
+		var conversation: Dictionary = ConversationCatalog.pick(npc.species, npc.id, "valle")
 		assert_bool(conversation.is_empty()).is_false().override_failure_message(
 			"%s (%s) no tiene conversación" % [id, npc.species])
 		var ident: String = str(conversation.get("id", ""))
 		assert_bool(elegidas.has(ident)).is_false().override_failure_message(
 			"%s comparte la conversación %s con %s" % [id, ident, elegidas.get(ident, "?")])
 		elegidas[ident] = id
-		var otra: Dictionary = ConversationCatalog.pick(npc.species, npc.id + npc.role)
+		var otra: Dictionary = ConversationCatalog.pick(npc.species, npc.id, "valle")
 		assert_str(str(otra.get("id", ""))).is_equal(ident).override_failure_message(
 			"%s cambia de conversación entre dos llamadas" % id)
 

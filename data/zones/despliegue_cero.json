@@ -1314,14 +1314,14 @@
   "planned_species": [],
   "population": {
     "jubilado": {
-      "max": 26,
-      "start": 18,
-      "target": 20
+      "max": 50,
+      "start": 40,
+      "target": 44
     },
     "mohocrata": {
-      "max": 26,
-      "start": 18,
-      "target": 20
+      "max": 50,
+      "start": 40,
+      "target": 44
     }
   },
   "props": [

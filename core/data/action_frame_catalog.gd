@@ -10,6 +10,8 @@ const DEFAULT: String = "idle"
 const SUSTAINED: float = -1.0
 
 static var _data: Dictionary = {}
+## Se piden en cada fotograma y por cada personaje: la lista se prepara una vez.
+static var _frames: Dictionary = {}
 
 
 static func has_action(id: String) -> bool:
@@ -26,10 +28,13 @@ static func actions() -> Array[String]:
 
 
 static func frames(id: String) -> Array[String]:
+	if _frames.has(id):
+		return _frames[id]
 	_ensure_loaded()
 	var out: Array[String] = []
 	for clave: String in (_data[id]["frames"] as Array):
 		out.append(clave)
+	_frames[id] = out
 	return out
 
 

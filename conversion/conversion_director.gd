@@ -11,6 +11,8 @@ enum Step { IDLE, APPROACH, OBJECTIVE, SLOT, QUESTION, FEEDBACK, RESULT }
 
 const FEEDBACK_TIME: float = 1.4
 const HINT_TIME: float = 2.5
+## Lo que se puede convertir se busca entre todos los de la zona, no en cada fotograma.
+const HIGHLIGHT_INTERVAL: float = 0.06
 const FOCUS_OFFSET: Vector2 = Vector2(0.0, -20.0)
 
 var step: Step = Step.IDLE
@@ -31,6 +33,7 @@ var describer: Callable = Callable()
 
 var _target: Convertible
 var _highlighted: Convertible
+var _highlight_left: float = 0.0
 var _approach: String = "convencer"
 var _time_mult: float = 1.0
 var _hint_left: float = 0.0
@@ -67,7 +70,10 @@ func tick(delta: float) -> void:
 		hint.visible = _hint_left > 0.0
 	match step:
 		Step.IDLE:
-			_refresh_highlight()
+			_highlight_left -= delta
+			if _highlight_left <= 0.0:
+				_highlight_left = HIGHLIGHT_INTERVAL
+				_refresh_highlight()
 		Step.QUESTION:
 			_time_left -= delta
 			screen.set_time_fraction(_time_left / _time_total)

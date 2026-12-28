@@ -27,7 +27,7 @@ func test_zone_with_population_has_active_species() -> void:
 	var zone: ZoneDefinition = ZoneDefinition.load_from(EL_ENCHUFE_PATH)
 	assert_str(zone.display_name).is_equal("El Enchufe")
 	assert_array(zone.active_species()).is_equal(["jubilado", "mohocrata"])
-	assert_int(int(zone.population()["jubilado"]["start"])).is_equal(8)
+	assert_int(int(zone.population()["jubilado"]["start"])).is_equal(40)
 
 
 func test_camara_has_eco_and_manada() -> void:
@@ -35,15 +35,15 @@ func test_camara_has_eco_and_manada() -> void:
 	assert_array(zone.species()).is_equal(["eco", "manada"])
 	assert_array(zone.planned_species()).is_empty()
 	assert_array(zone.active_species()).is_equal(["eco", "manada"])
-	assert_int(int(zone.population()["eco"]["start"])).is_equal(8)
+	assert_int(int(zone.population()["eco"]["start"])).is_equal(40)
 
 
 func test_lonja_has_jubilado_and_grux() -> void:
 	var zone: ZoneDefinition = ZoneDefinition.load_from(LONJA_PATH)
 	assert_array(zone.species()).is_equal(["grux", "jubilado"])
 	assert_array(zone.active_species()).is_equal(["grux", "jubilado"])
-	assert_int(int(zone.population()["jubilado"]["target"])).is_equal(10)
-	assert_int(int(zone.population()["grux"]["target"])).is_equal(10)
+	assert_int(int(zone.population()["jubilado"]["target"])).is_equal(44)
+	assert_int(int(zone.population()["grux"]["target"])).is_equal(44)
 
 
 func test_entry_points_are_inside_the_floor() -> void:

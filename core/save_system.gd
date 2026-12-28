@@ -20,7 +20,8 @@ static func write(data: Dictionary) -> bool:
 	if file == null:
 		push_error("No se pudo escribir %s" % temp_path)
 		return false
-	file.store_string(JSON.stringify(payload))
+	# Sin ordenar las claves: con el mundo entero, ordenarlas es buena parte del tiempo.
+	file.store_string(JSON.stringify(payload, "", false))
 	file.close()
 	if DirAccess.rename_absolute(temp_path, path) == OK:
 		return true

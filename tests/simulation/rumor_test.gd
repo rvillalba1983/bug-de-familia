@@ -111,7 +111,7 @@ func test_citizens_appear_in_the_zone_and_can_be_talked_to() -> void:
 	var zone: DespliegueCeroZone = runner.scene()
 	await await_millis(100)
 	var world: LiveWorld = zone.live_world
-	assert_int(world.citizens.size()).is_equal(36)
+	assert_int(world.citizens.size()).is_equal(80)
 	var id: String = world.sim.npc_ids[0]
 	world.dialogue.open(world.sim.npcs[id])
 	assert_int(world.dialogue.options().size()).is_greater(2)

@@ -513,19 +513,19 @@
   ],
   "population": {
     "grux": {
-      "start": 6,
-      "target": 8,
-      "max": 12
+      "start": 27,
+      "target": 30,
+      "max": 34
     },
     "manada": {
-      "start": 6,
-      "target": 8,
-      "max": 12
+      "start": 27,
+      "target": 30,
+      "max": 34
     },
     "mohocrata": {
-      "start": 6,
-      "target": 8,
-      "max": 12
+      "start": 27,
+      "target": 30,
+      "max": 34
     }
   },
   "homes": {

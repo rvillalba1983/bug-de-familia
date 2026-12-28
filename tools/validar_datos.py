@@ -796,6 +796,17 @@ def validar_zonas(informe: Informe) -> None:
                     "population.%s: se esperaba start <= target <= max" % especie_poblacion,
                 )
 
+        # Decision del director (docs/02): entre 80 y 150 habitantes por zona.
+        if poblacion and all(isinstance(limites, dict) for limites in poblacion.values()):
+            al_empezar = sum(limites.get("start", 0) for limites in poblacion.values())
+            como_mucho = sum(limites.get("max", 0) for limites in poblacion.values())
+            if al_empezar < 80 or como_mucho > 150:
+                informe.error(
+                    rel,
+                    "population: suma de %d a %d habitantes, fuera de 80 a 150"
+                    % (al_empezar, como_mucho),
+                )
+
         homes = zona.get("homes")
         casas = homes if isinstance(homes, dict) else {}
         if isinstance(homes, dict):

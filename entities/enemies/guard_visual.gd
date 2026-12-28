@@ -10,6 +10,9 @@ const COLOR_ALERT: Color = Color("#e04040")
 const COLOR_FALLEN: Color = Color(0.5, 0.5, 0.6)
 const COLOR_ART_SHADOW: Color = Color(0.0, 0.0, 0.0, 0.4)
 const ART_HEIGHT: float = 77.0
+## Al llegar a un barrio lleno, los esqueletos se montan poco a poco. Quien espera se ve con
+## su dibujo entero, sin animar.
+const BUILDS_PER_FRAME: int = 3
 ## Altura de los pies dentro del dibujo, medida desde arriba.
 const ART_FEET: float = 0.93
 ## Vistas dibujadas, en el orden de `VIEW_SUFFIX`. Las de poniente son espejos.
@@ -46,6 +49,12 @@ var _guard: Guard
 var _rigs: Array[EnemyRig] = [null, null, null, null, null]
 var _rig_view: int = VIEW_SOUTH
 var _was_alert: bool = false
+## Lo que se dibujó la última vez: mientras no cambie, no se vuelve a dibujar.
+var _drawn_look: int = -1
+var _drawn_health: float = -1.0
+## Esqueletos montados en este fotograma, entre todos los personajes.
+static var _build_frame: int = -1
+static var _built: int = 0
 
 
 func _init(guard: Guard) -> void:
@@ -107,6 +116,22 @@ func draw() -> void:
 	_draw_action_frame()
 
 
+## Con esqueleto, el cuerpo se mueve solo: aquí solo cambian la sombra, la vida y el icono.
+func needs_redraw() -> bool:
+	if _guard.attack.windup_left > 0.0:
+		return true
+	_update_action_frame()
+	var look: int = int(_guard.state) * 64 + frames.current_index() * 2 + (1 if rig != null else 0)
+	if rig == null and not art_views.is_empty():
+		look = look * 8 + octant_of(Vector2.from_angle(_guard.detector.facing_angle))
+	look = look * 4 + (1 if frames.action != ActionFrameCatalog.DEFAULT else 0)
+	if look == _drawn_look and _guard.health == _drawn_health:
+		return false
+	_drawn_look = look
+	_drawn_health = _guard.health
+	return true
+
+
 ## Elige vista y animación según el estado. Caído, conserva la vista en la que cayó.
 func update_rig() -> void:
 	## Las especies sin esqueleto (solo vistas planas) no montan rig.
@@ -116,6 +141,8 @@ func update_rig() -> void:
 	var facing: Vector2 = Vector2.from_angle(_guard.detector.facing_angle)
 	if state != Guard.State.DOWN or rig == null:
 		_show_view(view_for(facing))
+	if rig == null:
+		return
 	if is_side(_rig_view):
 		var flipped: bool = facing.x < 0.0 and state != Guard.State.DOWN
 		rig.scale.x = absf(rig.scale.x) * (-1.0 if flipped else 1.0)
@@ -127,6 +154,13 @@ func update_rig() -> void:
 	elif state != Guard.State.ALERT or not rig.player.is_playing():
 		rig.show_animation(EnemyRig.WALK if _guard.velocity.length() > 1.0 else EnemyRig.IDLE)
 	_was_alert = state == Guard.State.ALERT
+
+
+## Lo que se ve y se anima, según esté o no cerca de la cámara.
+func set_seen(seen: bool) -> void:
+	if rig != null:
+		rig.player.active = seen
+	set_visible(seen)
 
 
 ## Muestra u oculta de golpe el subárbol de esqueletos (P-30). No toca los flags
@@ -273,11 +307,21 @@ func reset_rigs() -> void:
 	_rigs.fill(null)
 
 
+static func _can_build() -> bool:
+	if Engine.get_physics_frames() != _build_frame:
+		_build_frame = Engine.get_physics_frames()
+		_built = 0
+	_built += 1
+	return _built <= BUILDS_PER_FRAME
+
+
 func _show_view(view: int) -> void:
 	if rig != null and view == _rig_view:
 		return
 	var previous: EnemyRig = rig
 	if _rigs[view] == null:
+		if _guard.passive and not art_views.is_empty() and not _can_build():
+			return
 		_rigs[view] = EnemyRig.new()
 		_ensure_rig_root().add_child(_rigs[view])
 		_rigs[view].build(rig_folder + VIEW_SUFFIX[view], _art_height(), ART_FEET)

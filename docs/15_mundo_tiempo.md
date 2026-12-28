@@ -16,7 +16,7 @@
 ## Festividades
 - 36 al año, tres por mes, en fechas del calendario real. Si no estás jugando, pasan y no se recuperan, pero dejan rastro al volver: restos y comentarios, sin simular nada más.
 - Se comunican por comportamiento, conversaciones, IA y ambiente. No son misiones ni bloquean contenido.
-- Afectan a actividades, reuniones, comercio y conversaciones. El jugador puede intervenir y alterarlas, con consecuencias locales permanentes.
+- Afectan a actividades, reuniones y conversaciones. El jugador puede intervenir y alterarlas, con consecuencias locales permanentes.
 - Estructura fija con variaciones. Sin ubicación fija: dependen de quién esté presente. Todas las especies pueden participar y los grupos pueden organizarlas o apropiárselas.
 - Eventos procedentes de catálogos escritos, no de IA generativa.
 

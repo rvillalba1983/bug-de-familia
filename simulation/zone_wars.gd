@@ -17,15 +17,15 @@ const DEFENDER: String = "defensor"
 
 ## Valores provisionales, a ajustar al probar. En segundos de mundo.
 const MARCH_TIME: float = 180.0
-const PARTY: int = 6
+const PARTY: int = 8
 ## Cuánto inclina el resultado que el jugador haya apoyado a un bando y no esté.
 const SUPPORT_WEIGHT: float = 0.25
 ## Por debajo de esta población una raza no ataca ni merece la pena atacarla.
-const MIN_PEOPLE: int = 4
+const MIN_PEOPLE: int = 15
 ## Población tras una conquista: los que mandan y los que se quedan.
-const RULERS: Dictionary = {"start": 8, "target": 10, "max": 14}
-const REMNANT: Dictionary = {"start": 3, "target": 3, "max": 4}
-const REFUGEES: int = 3
+const RULERS: Dictionary = {"start": 60, "target": 66, "max": 75}
+const REMNANT: Dictionary = {"start": 12, "target": 12, "max": 14}
+const REFUGEES: int = 10
 
 var wars: Array = []
 ## Zonas cuyo final en guerra ya ha provocado la suya.

@@ -12,7 +12,7 @@ Seis razas recorren el mapa en grupos: cuatro alienígenas y dos nacidas en el p
 | Los Jubilados de Hierro | Del planeta | Robots de servicio antiguos, gruñones y lentos. Juegan a la petanca con minas | Recuerdan el mundo de antes y lo cuentan mal a propósito. Algunos conocieron a tus progenitores | Se apagan a las 21:00; odian las escaleras; nunca perdonan que les llames "viejos" |
 
 ## Sociedades
-- Las sociedades importantes se conocen entre sí, aunque no se comprendan. Pueden tener jerarquías, alianzas, creencias, comercio y sistemas propios.
+- Las sociedades importantes se conocen entre sí, aunque no se comprendan. Pueden tener jerarquías, alianzas, creencias y sistemas propios.
 - Pueden negociar, combatir o coexistir con tensión; cambiar dirigentes, dividirse, migrar o extinguirse.
 - Cada sociedad recuerda las acciones del protagonista. No hay reputación universal.
 - Los grupos pertenecen a facciones. En la beta, Mohócratas y Jubilados están en tensión por la chatarra: los primeros reciclan robots muertos. Resto de relaciones: P-10. Facciones de cada raza: `50_lore.md`.

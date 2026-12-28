@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, habitantes):** las 24 zonas empiezan con unos 80 habitantes, y cada uno
+>   cuesta menos (**ADR 0067**). Falta que el director lo juegue y medirlo en su equipo.
+> - **Lo siguiente:** las once ideas aprobadas, en el orden de `40_plan_desarrollo.md`.
+> - **Guerras entre zonas fusionadas en `main`** (PR #71, merge `26df738`; CI verde).
 > - **Estado (28-dic, lluvia, casas y bordes):** la lluvia ácida se ve, las dos casas grandes
 >   son opacas hasta estar cerca y el borde del mapa ya no enseña el vacío ni esconde la
 >   franja derecha (**ADR 0066**). Falta que el director lo vea jugando.

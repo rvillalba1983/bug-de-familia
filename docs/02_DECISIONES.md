@@ -89,7 +89,7 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - Geometría de zona fija, con estados diseñados de antemano como puente roto o zona inundada (8-nov).
 - Pueden nacer y llegar nuevos individuos también en directo, con el jugador presente (8-nov).
 - Sin vehículos, pero se puede viajar entre puntos de guardado (8-nov).
-- Rol fijo por individuo, con cargos sociales aparte que sí cambian (8-nov).
+- Rol fijo por individuo. Los cargos sociales que cambian y el comercio entre personajes quedan descartados (28-dic).
 - Los personajes aprenden hechos, lugares y relaciones, pero no habilidades (8-nov).
 - Historia larga de las seis especies; dos razas alienígenas llegaron a este planeta antes del colapso y dos después (8-nov).
 - 36 festividades fijas al año, tres por mes.
@@ -172,7 +172,7 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - Tres niveles de simulación por saltos en el grafo: completa (actual), simplificada (vecinas directas, individuos sin animar), estadística (resto).
 - Transición con carga de 5 s mínimo y fantasmas de IAs del destino.
 - Autoguardado en cada transición. Tiempo del mundo avanza durante el viaje.
-- Especies fijas por zona, relacionadas con el lore. 80–150 NPCs por zona.
+- Especies fijas por zona, relacionadas con el lore. 80–150 NPCs por zona (hecho el 28-dic, ADR 0067).
 - Todas las zonas conocidas se simulan siempre (estadística si están lejos).
 
 Ver `docs/adr/0027-multi-zona.md`.

@@ -24,6 +24,9 @@ const RESIGN_STANDING: float = -2.0
 const FORCE_STANDING: float = -6.0
 const BETRAY_STANDING: float = -5.0
 
+## Hasta aquí la cámara se apunta al rezo.
+const PRAYER_RANGE: float = 380.0
+
 ## Las pruebas lo apagan para que tirar una pieza no dependa del azar.
 static var auto_found: bool = true
 
@@ -87,6 +90,8 @@ func _physics_process(delta: float) -> void:
 	if _chant_left <= 0.0 and not followers.is_empty():
 		_chant_left = _rng.randf_range(CHANT_MIN, CHANT_MAX)
 		_say(followers[_rng.randi_range(0, followers.size() - 1)], "god_chants" if _state()["god"] else "chants")
+		if altar.global_position.distance_to(level.player.global_position) <= PRAYER_RANGE:
+			level.gags.play(&"culto", altar)
 
 
 func _raise_altar() -> void:

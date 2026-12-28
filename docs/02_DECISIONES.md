@@ -14,6 +14,9 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - **Decidido por el director:** los peligros de la primera ciudad (lluvia ácida, minas, cámaras,
   drones y encuentros con grupos) se llevan a todas las zonas. El reparto es provisional.
 
+## Situaciones que fuerzan la vista (28-dic, ADR 0086)
+- **Decidido por el director:** a veces el juego fuerza una vista u otra en situaciones graciosas. Son doce, duran segundos y V las corta.
+
 ## Tercera persona (28-dic, ADR 0084)
 - **Decidido por el director:** el juego se puede jugar como hasta ahora o en tercera persona, con la misma partida. V cambia de vista.
 - **Decidido por el director:** más adelante, algunas situaciones graciosas forzarán una vista u otra durante unos segundos.

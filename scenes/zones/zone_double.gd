@@ -185,6 +185,7 @@ func _follow(delta: float) -> void:
 	if gap <= SPEAK_RANGE and _speak_left <= 0.0:
 		_speak_left = SPEAK_WAIT
 		_bubble.say(_line(), BodyDouble.TAIL, SPEAK_TIME)
+		level.gags.play(&"doble", node)
 	if node.is_alert() or node.state == Guard.State.STUNNED:
 		_visit_left = VISIT_TIME
 		return

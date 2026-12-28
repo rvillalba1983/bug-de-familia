@@ -36,6 +36,7 @@ Regla del director (9-nov): cada tecla hace una sola acción y cada acción se h
 
 ## Diferencias con WoW
 - En la vista de siempre la cámara no orbita. En tercera persona sí, arrastrando con el botón derecho.
+- Algunas situaciones se quedan con la cámara unos segundos: V la recupera y en F1 se pueden apagar.
 - A/D desplazan en lugar de girar, en las dos vistas.
 - Espacio es la pausa táctica. Saltar solo será posible con una pieza de movilidad y tendrá su propia tecla.
 - Se anda por defecto, porque correr hace ruido.

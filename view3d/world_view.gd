@@ -38,4 +38,4 @@ static func to_screen(viewport: Viewport, at: Vector2) -> Vector2:
 
 ## Las teclas de moverse van con la cámara: adelante es siempre hacia el fondo.
 static func steer(input: Vector2) -> Vector2:
-	return input if third == null else input.rotated(OrbitCamera.yaw)
+	return input if third == null else input.rotated(OrbitCamera.heading())

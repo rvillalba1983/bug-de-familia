@@ -297,6 +297,8 @@ var atmosphere: ZoneAtmosphere
 var screen_filter: ScreenFilter
 ## Vista de siempre o tercera persona (ADR 0084).
 var views: ViewSwitcher
+## Situaciones que se quedan con la cámara un momento (ADR 0086).
+var gags: ViewGags
 
 var _case_data: Dictionary = {}
 ## Reparto de esta partida (ADR 0063), que pone el gestor antes de montar la zona.
@@ -484,6 +486,9 @@ func _ready() -> void:
 	views = ViewSwitcher.new()
 	views.zone = self
 	add_child(views)
+	gags = ViewGags.new()
+	gags.level = self
+	add_child(gags)
 
 
 func _physics_process(delta: float) -> void:

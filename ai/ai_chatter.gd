@@ -447,5 +447,5 @@ func _play_next() -> void:
 func _show_protagonist(text: String) -> void:
 	var duration: float = 1.6 + float(text.length()) * 0.045
 	bubble.say("%s: %s" % [PROTAGONIST_NAME, text], PROTAGONIST_COLOR, duration)
-	voice.speak(PROTAGONIST_PITCH)
+	voice.speak(PROTAGONIST_PITCH, PROTAGONIST)
 	level.player.tail_speaking = false

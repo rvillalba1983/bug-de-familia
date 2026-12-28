@@ -13,19 +13,17 @@ Preparar metadatos por pista: zona, estado, intensidad, duración, capas, transi
 
 ## 7. Voces y sonidos de criaturas
 
-Objetivo post-beta (aún sin hacer):
-- Frases absurdas en diferentes idiomas y acentos; referencia previa de al menos 40 idiomas, con voces grabadas y acentos humanos reales.
+Objetivo (hecho el 28-dic con voces de modelos locales, no grabadas; ver `adr/0087-voces-con-acentos.md`):
+- Palabras inventadas, nunca reales (director, 28-dic), con al menos 40 acentos humanos. Los vecinos cuchichean y las IAs hablan en voz normal.
 - Los lenguajes de las criaturas se expresan mediante sonidos y gestos propios. Las frases multilingües forman parte de su carácter y humor; no implican que todas las especies hablen literalmente idiomas humanos.
 - Preparar variantes de tono, duración, emoción, distancia y contexto.
 - Evitar que un mismo personaje repita una frase de forma evidente.
 - Todo el audio se incluye localmente y se reproduce sin red.
 - No sintetizar voz mediante IA online durante la partida.
 
-Estado actual: las voces son síntesis generada por código, no grabaciones, y no llevan acentos humanos reales. Ver la nota de estado más abajo.
-
 ## Estado en la fase 9
 
-100 melodías y 40 perfiles de voz con 3 tomas cada uno, generados por `tools/audio/gen_audio.py`. Son síntesis por código, no grabaciones: los perfiles imitan cadencias inventadas y **no son acentos humanos reales**. Los objetivos de acentos reales y 40 idiomas de la sección 7 quedan para la post-beta. Ver `adr/0013-audio-y-rendimiento.md`.
+100 melodías generadas por `tools/audio/gen_audio.py`. Los 40 perfiles de voz sintéticos de esta fase los sustituyó la ADR 0087. Ver `adr/0013-audio-y-rendimiento.md`.
 
 ## Estado en la fase de audio ambiental (26-nov)
 

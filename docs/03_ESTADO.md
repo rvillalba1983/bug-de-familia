@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, voces):** 40 acentos con palabras inventadas: los vecinos cuchichean y las IAs hablan en
+>   voz normal (**ADR 0087**). Falta que el director lo oiga jugando.
 > - **Estado (28-dic, cámara bromista):** doce situaciones se quedan con la cámara unos segundos
 >   (**ADR 0086**, `scenes/zones/view_gags.gd`). Falta que el director las juegue.
 > - **Estado (28-dic, piezas abandonadas):** dibujos nuevos para brazos, piernas, piezas raras, restos

@@ -8,6 +8,7 @@ signal flags_changed
 ## Se ha elegido esta respuesta en un diálogo.
 signal option_chosen(option: Dictionary)
 signal known_changed
+signal spoke(npc_id: String, at: Vector2)
 
 const CASE_PATH: String = "res://data/investigation/case_01.json"
 const OUTCOMES: Array[String] = ["paz", "tregua", "guerra"]
@@ -380,6 +381,7 @@ func _show_node(node_id: String) -> void:
 		level.show_notice(tr("UI_ANSWER_NOW"))
 	var text: String = level.ai.nicknames.resolve(node["text"], node["speaker"], level.rng)
 	_bubble_for(node["speaker"]).say(text, Color.BLACK, 3600.0)
+	spoke.emit(node["speaker"], _bubble_for(node["speaker"]).global_position)
 	var entries: Array = []
 	var options: Array = available_options(node_id)
 	var notes: Array = annotate.call(options) if annotate.is_valid() else []
@@ -406,6 +408,7 @@ func _speak_ambient(npc_id: String, text: String) -> void:
 	var npc: Node2D = npc_nodes[npc_id]
 	if is_instance_valid(npc) and level.player.global_position.distance_to(npc.global_position) <= HEAR_RANGE:
 		_bubble_for(npc_id).say(text, Color.BLACK, AMBIENT_LINE_TIME - 0.3)
+		spoke.emit(npc_id, npc.global_position)
 
 
 func _observe_nearby() -> void:

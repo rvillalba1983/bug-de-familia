@@ -191,6 +191,8 @@ func _play(third: bool) -> Array:
 	WorldCalendar.forced_local_unix = 1798329600 + 12 * 3600
 	seed(77)
 	## Los vecinos lejanos se turnan según el número de fotograma: se empieza siempre en el mismo.
+	## Se espera siempre al menos un paso: montar la zona fuera de él le quita uno a la partida.
+	await get_tree().physics_frame
 	while Engine.get_physics_frames() % 60 != 0:
 		await get_tree().physics_frame
 	Guard._next_turn = 0

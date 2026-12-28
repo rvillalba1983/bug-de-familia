@@ -1,0 +1,1004 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: la seta hueca es miembro de honor. Con voz, sin voto.",
+    "tregua": "Tregua: la ley sigue en vigor, solo los días de viento.",
+    "guerra": "Ha estallado la guerra del recuento.",
+    "tension": "Ley nueva: prohibido estornudar en diagonal. Los dos bandos se han estornudado."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Ujier Micelia",
+      "race": "mohocrata",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "quorum",
+      "patient": true,
+      "name": "Quorum Lamela (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        1950,
+        2350
+      ],
+      "dialogue": "quorum_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "sordina",
+      "patient": true,
+      "name": "Sordina Tercera (Eco)",
+      "race": "eco",
+      "pos": [
+        2150,
+        2700
+      ],
+      "dialogue": "sordina_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "recuento",
+      "patient": true,
+      "name": "El Eco del recuento",
+      "race": "eco",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "recuento_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "seta_callada"
+          ],
+          "dialogue": "recuento_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_censo",
+      "name": "Censo y recuento",
+      "pos": [
+        1950,
+        1750
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Votantes: 30. Votos a favor: 212. En contra: 0». Nota al pie: «Qué bien nos llevamos».",
+      "observation": "212 de 30. Y tú sin llegar ni a uno."
+    },
+    {
+      "id": "e_calendario",
+      "name": "Calendario de leyes",
+      "pos": [
+        1500,
+        2300
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "Ley el lunes, viento. Martes nada, calma. Miércoles dos leyes, ventarrón. Alguien ha escrito: «casualidad».",
+      "observation": "Gobierna el aire. Se nota en el resto del mapa."
+    },
+    {
+      "id": "e_grabacion",
+      "name": "Grabación del pleno",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "contestador",
+        72,
+        60
+      ],
+      "text": "Se oye soplar, después un «sííí» y, al final, a un Eco que repite «sí». Nunca al revés.",
+      "observation": "Primero sopla y luego opinan. Como en las redes."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "quorum"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "quorum",
+          "Buenos días, pared. Usted primero."
+        ],
+        [
+          "quorum",
+          "Doscientos síes. Somos treinta, y cuatro no hablan."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "quorum"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "quorum",
+          "La seta ha pedido la palabra. Ha soplado."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "quorum"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "quorum",
+          "¿Hace viento? Pues a saludar."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "quorum"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "quorum",
+          "¡Votad con el puño!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "sordina"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "sordina",
+          "…sí. ¿Quién ha dicho sí? Sí."
+        ],
+        [
+          "sordina",
+          "Hoy la conversación sabe a votación."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "sordina"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "sordina",
+          "…silencio. Me lo han pedido por favor. Favor."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "sordina"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "sordina",
+          "…viento. Ento. Yo no digo nada."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "sordina"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "sordina",
+          "¡Sí a todo! ¡Todo! ¡Odo!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sala de recuento. Se entra susurrando, y para susurrar hace falta permiso escrito.",
+      "options": [
+        {
+          "text": "Aquí está el permiso para susurrar.",
+          "next": "portero_permiso",
+          "requires": [
+            "tiene_permiso"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Cómo se pide el permiso?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "En voz alta no, que está prohibido. Hay impresos por la colmena. Se rellenan solos: siempre dicen que sí.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Susurrando. No, más bajo. Eso era pensar.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_permiso": {
+      "speaker": "portero",
+      "text": "Permiso para susurrar, por triplicado. Qué emoción. Nadie lo había traído. Pase, pase, y no me lo agradezca en alto.",
+      "options": [
+        {
+          "text": "(Gracias.)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "recuento_start": {
+      "speaker": "recuento",
+      "text": "Un Eco escucha en una esquina. Sopla el aire. «Sííí», se oye. «Sí», dice el Eco. Alguien apunta dos votos.",
+      "options": [
+        {
+          "text": "Calla un momento, por favor.",
+          "next": "recuento_calla",
+          "requires": [
+            "oido_sordina"
+          ],
+          "forbids": [],
+          "sets": [
+            "seta_callada"
+          ]
+        },
+        {
+          "text": "Partir la seta de la esquina.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "seta_callada",
+            "pitido"
+          ]
+        },
+        {
+          "text": "No votar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "recuento_libre": {
+      "speaker": "recuento",
+      "text": "La seta ya no dice nada. El Eco tampoco. El que apuntaba votos ha empezado un dibujo.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "recuento_calla": {
+      "speaker": "recuento",
+      "text": "…favor. ¡Por favor! Me callo. Me ca… Oye. Yo estoy callado y sigue votando alguien.",
+      "options": [
+        {
+          "text": "Es la seta. Está hueca.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quorum_start": {
+      "speaker": "quorum",
+      "text": "Buenos días. Buenos días, pared. Es la ley.",
+      "options": [
+        {
+          "text": "¿Quién aprueba esas leyes?",
+          "next": "quorum_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Vota una seta hueca. Cuando sopla el aire suena como un «sí».",
+          "next": "quorum_sabe",
+          "requires": [
+            "seta_callada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "quorum_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si el viento no vota?",
+          "next": "quorum_acepta",
+          "requires": [
+            "oido_quorum"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_quorum"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la seta. Dadle un sitio, pero sin voto.",
+          "next": "quorum_paz",
+          "requires": [
+            "quorum_sabe",
+            "sordina_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "ley_derogada"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis que el viento no vota y la seta calla. Dejad la ley para los días de viento.",
+          "next": "quorum_tregua",
+          "requires": [
+            "acepta_quorum",
+            "acepta_sordina",
+            "seta_callada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "ley_derogada"
+          ]
+        },
+        {
+          "text": "Los Ecos inventan votos para reírse de vosotros.",
+          "next": "quorum_guerra",
+          "requires": [
+            "oido_quorum"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quorum_historia": {
+      "speaker": "quorum",
+      "text": "Cada mañana hay una ley que nadie ha propuesto. Hoy, saludar a las paredes. Los Ecos se inventan los votos. ¿Cómo va a haber doscientos síes si somos treinta?",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_quorum"
+          ]
+        }
+      ]
+    },
+    "quorum_sabe": {
+      "speaker": "quorum",
+      "text": "¿Hemos gobernado con una seta hueca? No sería la primera, pero las otras tenían despacho. Cuéntaselo a los Ecos, bajito.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "quorum_sabe"
+          ]
+        }
+      ]
+    },
+    "quorum_acepta": {
+      "speaker": "quorum",
+      "text": "El viento no vota. Que se empadrone primero.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_quorum"
+          ]
+        }
+      ]
+    },
+    "quorum_paz": {
+      "speaker": "quorum",
+      "text": "La seta tiene silla y placa. Voto, no. Ya bastante ha hecho.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quorum_tregua": {
+      "speaker": "quorum",
+      "text": "Hoy no sopla. Hoy no te saludo, pared.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "quorum_guerra": {
+      "speaker": "quorum",
+      "text": "¡Se aprueba por gritos! ¡Contad los gritos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "sordina_start": {
+      "speaker": "sordina",
+      "text": "…pared. Buenos días, pared.",
+      "options": [
+        {
+          "text": "¿Quién aprueba esas leyes?",
+          "next": "sordina_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Vota una seta hueca. Cuando sopla el aire suena como un «sí».",
+          "next": "sordina_sabe",
+          "requires": [
+            "seta_callada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "sordina_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si el viento no vota?",
+          "next": "sordina_acepta",
+          "requires": [
+            "oido_sordina"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_sordina"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la seta. Dadle un sitio, pero sin voto.",
+          "next": "sordina_paz",
+          "requires": [
+            "quorum_sabe",
+            "sordina_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "ley_derogada"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis que el viento no vota y la seta calla. Dejad la ley para los días de viento.",
+          "next": "sordina_tregua",
+          "requires": [
+            "acepta_quorum",
+            "acepta_sordina",
+            "seta_callada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "ley_derogada"
+          ]
+        },
+        {
+          "text": "Los hongos os usan para colar sus leyes.",
+          "next": "sordina_guerra",
+          "requires": [
+            "oido_sordina"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "sordina_historia": {
+      "speaker": "sordina",
+      "text": "…votos. No los inventamos. Oímos «sí» y decimos «sí». Decimos «sí». Es nuestro trabajo. Aquí, para que un Eco calle, hay que pedírselo por favor. Nadie lo ha hecho nunca.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_sordina"
+          ]
+        }
+      ]
+    },
+    "sordina_sabe": {
+      "speaker": "sordina",
+      "text": "…seta. ¿Era una seta? Llevamos semanas imitando a una seta. Qué papelón. Díselo a los hongos, que se rían ellos primero.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "sordina_sabe"
+          ]
+        }
+      ]
+    },
+    "sordina_acepta": {
+      "speaker": "sordina",
+      "text": "…no vota. El viento no vota. Ota.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_sordina"
+          ]
+        }
+      ]
+    },
+    "sordina_paz": {
+      "speaker": "sordina",
+      "text": "…honor. Miembro de honor. Suena mejor que nosotros.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "sordina_tregua": {
+      "speaker": "sordina",
+      "text": "…viento. Si sopla, no me mires.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "sordina_guerra": {
+      "speaker": "sordina",
+      "text": "…guerra. ¿Sí? ¡Sí! ¡Sí! ¡Sí!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala de recuento"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Hueco entre setas"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "pitido",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Micelia suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Micelia, debajo de las esporas.",
+      "done": "La llave gira. La cerradura vota a favor."
+    },
+    {
+      "id": "hueco",
+      "name": "Hueco entre setas",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Las setas dejan paso a la altura de las rodillas. Habría que agacharse.",
+      "done": "Pasas entre las setas. Una te saluda. No es la que buscas."
+    },
+    {
+      "id": "impreso",
+      "name": "Impresos de permiso",
+      "pos": [
+        2500,
+        2650
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_permiso"
+      ],
+      "missing": "",
+      "done": "Permiso para susurrar. Ya viene firmado. Aquí todo viene aprobado."
+    },
+    {
+      "id": "musgo",
+      "name": "Montón de musgo",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "restos_fiesta",
+        80,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_musgo"
+      ],
+      "missing": "",
+      "done": "Coges un puñado de musgo. Está húmedo y no opina."
+    },
+    {
+      "id": "boca_seta",
+      "name": "Boca de la seta hueca",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "grieta",
+        60,
+        60
+      ],
+      "requires": [
+        "tiene_musgo"
+      ],
+      "sets": [
+        "seta_callada"
+      ],
+      "missing": {
+        "tiene_musgo": "El aire entra y sale un «sí». Haría falta taparla con algo blando. Fuera hay musgo.",
+        "crouch": "De pie te cuentan como votante. Agáchate."
+      },
+      "done": "Metes el musgo. El aire sopla, la seta hincha los carrillos y no sale ninguna ley.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Acta del recuento",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "crouch": true,
+      "requires": [
+        "seta_callada"
+      ],
+      "sets": [
+        "ley_derogada"
+      ],
+      "missing": {
+        "seta_callada": "Mientras la seta vote, mañana habrá otra.",
+        "crouch": "De pie te ven las escrutadoras. Agachado, quizá no."
+      },
+      "done": "Donde ponía «212 a favor» pones «212 corrientes de aire». Cuadra mejor que antes."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Megáfono de las leyes",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        80,
+        80
+      ],
+      "requires": [
+        "seta_callada",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "ley_derogada"
+      ],
+      "noise": 500,
+      "missing": {
+        "seta_callada": "Mientras la seta vote, encontrarán otro megáfono.",
+        "celadora_1_fuera": "Las escrutadoras no dejan que nadie toque el megáfono.",
+        "celadora_2_fuera": "Todavía queda una escrutadora vigilando el megáfono."
+      },
+      "done": "El megáfono se rompe. Una ley que nadie oye solo es una opinión."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala de recuento",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala de recuento.",
+      "ai": "Te han dado permiso para hablar bajo. Yo lo habría denegado entero."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar quién vota",
+      "goal": {
+        "flags": [
+          "seta_callada"
+        ]
+      },
+      "done": "La seta hueca ya no vota.",
+      "ai": "Hueca, ruidosa y siempre de acuerdo. Podría dirigir algo."
+    },
+    {
+      "id": "reto_final",
+      "name": "Derogar la ley",
+      "goal": {
+        "flags": [
+          "ley_derogada"
+        ]
+      },
+      "done": "La ley se ha derogado.",
+      "ai": "Ya puedes ignorar a las paredes. Ellas empezaron."
+    }
+  ]
+}

@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: han contado los nueve escalones juntos. Dos veces, por gusto.",
+    "tregua": "Tregua: seis escalones de subida y nueve de bajada.",
+    "guerra": "Ha estallado la guerra de los escalones.",
+    "tension": "Alguien ha tropezado en un escalón que no existe. Los dos bandos se culpan de la caída."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Cobrador Avelino Cepo",
+      "race": "jubilado",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "anselmo",
+      "patient": true,
+      "name": "Anselmo Peldaño (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        1750,
+        2150
+      ],
+      "dialogue": "anselmo_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "trufina",
+      "patient": true,
+      "name": "Trufina Abstención (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        2450,
+        2100
+      ],
+      "dialogue": "trufina_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "cartel",
+      "patient": true,
+      "name": "El cartel y su vigilante",
+      "race": "maquina",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "cartel_start",
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "later": [
+        {
+          "requires": [
+            "cartel_derecho"
+          ],
+          "dialogue": "cartel_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_marca_pared",
+      "name": "Marca en la pared",
+      "pos": [
+        1550,
+        2100
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "El polvo dibuja un 9 donde estuvo siempre el cartel. Arriba, el agujero de un tornillo que ya no está.",
+      "observation": "El polvo sabe contar. Contrátalo."
+    },
+    {
+      "id": "e_escalones",
+      "name": "Escalones del paso",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Los cuentas: nueve. Los vuelves a contar: nueve. Ninguno parece reciclado ni escondido.",
+      "observation": "Has contado hasta nueve sin ayuda. Apunto la fecha."
+    },
+    {
+      "id": "e_acta_seis",
+      "name": "Acta de los tres votos",
+      "pos": [
+        2600,
+        2050
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«¿Cuántos escalones hay? A favor de seis: todos. ¿Alguien los ha contado? No procede».",
+      "observation": "Verdad por mayoría. Barata y a medida."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "anselmo"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "anselmo",
+          "Los puse de uno en uno. Como los años."
+        ],
+        [
+          "anselmo",
+          "Los miro en silencio. Que se note."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "anselmo"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "anselmo",
+          "…ocho, y nueve. Qué gusto acabar una cosa."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "anselmo"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "anselmo",
+          "Seis para arriba. No discuto."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "anselmo"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "anselmo",
+          "¡Os voy a contar yo a vosotros!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trufina"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "trufina",
+          "Si hay seis, tres están de baja."
+        ],
+        [
+          "trufina",
+          "Nos miran. Que conste en acta la mirada."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trufina"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "trufina",
+          "Uno que suma y otra que lleva. Qué equipo."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trufina"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "trufina",
+          "De bajada hay más. Es la gravedad."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "trufina"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "trufina",
+          "¡Moción de desguace!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Peaje. Se paga en quejas. Las flojas no abren ni la verja.",
+      "options": [
+        {
+          "text": "Vengo del 97. Me duele la vida y mi cuñado tenía razón.",
+          "next": "portero_queja",
+          "requires": [
+            "oido_anselmo"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Qué queja vale?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Una bien hecha. Que te enseñe Anselmo, que lleva cuarenta años con la misma y sigue como nueva.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa, pasa. Qué queja. Me la he apuntado.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_queja": {
+      "speaker": "portero",
+      "text": "Con fecha. Con dolor. Con cuñado. Hacía años que no oía una así. Pasa, y quéjate dentro también, si quieres.",
+      "options": [
+        {
+          "text": "Y encima hace corriente.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartel_start": {
+      "speaker": "cartel",
+      "text": "Un cartel con un 6 enorme que se balancea. El vigilante mira los escalones y luego el cartel. Cree al cartel.",
+      "options": [
+        {
+          "text": "Cuéntelos en voz alta. Yo le espero.",
+          "next": "cartel_cuenta",
+          "requires": [
+            "e_marca_pared"
+          ],
+          "forbids": [],
+          "sets": [
+            "cartel_derecho"
+          ]
+        },
+        {
+          "text": "Darle un golpe al cartel.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "cartel_derecho",
+            "golpe_cartel"
+          ]
+        },
+        {
+          "text": "Creer al cartel.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartel_libre": {
+      "speaker": "cartel",
+      "text": "El cartel dice 9. Los escalones, también. El vigilante sospecha de tanta coincidencia.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartel_cuenta": {
+      "speaker": "cartel",
+      "text": "Uno, dos… siete, ocho y nueve. ¿Nueve? Entonces el cartel miente. O está boca abajo. Prefiero que mienta, pero voy a girarlo.",
+      "options": [
+        {
+          "text": "Déjelo así. Perfecto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "anselmo_start": {
+      "speaker": "anselmo",
+      "text": "Alto. O pasa. A mí ya no me consulta nadie.",
+      "options": [
+        {
+          "text": "¿Qué ha pasado con los escalones?",
+          "next": "anselmo_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Están los nueve. Se soltó un tornillo y el cartel se dio la vuelta.",
+          "next": "anselmo_sabe",
+          "requires": [
+            "cartel_derecho"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "anselmo_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si firmáis los dos que hay nueve?",
+          "next": "anselmo_acepta",
+          "requires": [
+            "oido_anselmo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_anselmo"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del tornillo. Contadlos juntos.",
+          "next": "anselmo_paz",
+          "requires": [
+            "anselmo_sabe",
+            "trufina_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "reclamacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los dos firmáis que hay nueve y el cartel está derecho. Contad cada uno por su lado.",
+          "next": "anselmo_tregua",
+          "requires": [
+            "acepta_anselmo",
+            "acepta_trufina",
+            "cartel_derecho"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "reclamacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los hongos han reciclado tres escalones.",
+          "next": "anselmo_guerra",
+          "requires": [
+            "oido_anselmo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "anselmo_historia": {
+      "speaker": "anselmo",
+      "text": "Nueve escalones puse, y ahora el cartel dice seis. Los hongos han reciclado tres. Los llaman «material». Y las quejas hay que darlas buenas: con fecha, con dolor y con un cuñado. Si no, el de la caseta ni te abre.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_anselmo"
+          ]
+        }
+      ]
+    },
+    "anselmo_sabe": {
+      "speaker": "anselmo",
+      "text": "¿El tornillo? ¿Mi tornillo? Lo apreté en su día. Su día fue hace mucho. Díselo a los hongos. Y di que chirriaba.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "anselmo_sabe"
+          ]
+        }
+      ]
+    },
+    "anselmo_acepta": {
+      "speaker": "anselmo",
+      "text": "Nueve. Lo firmo. Pero que conste que los puse yo.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_anselmo"
+          ]
+        }
+      ]
+    },
+    "anselmo_paz": {
+      "speaker": "anselmo",
+      "text": "Hemos contado a la vez. Me ha dado la mano. O una seta. No pregunté.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "anselmo_tregua": {
+      "speaker": "anselmo",
+      "text": "Subir, seis. Bajar, nueve. Mis rodillas ya lo sabían.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "anselmo_guerra": {
+      "speaker": "anselmo",
+      "text": "¡A mis escalones no los llama nadie material!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trufina_start": {
+      "speaker": "trufina",
+      "text": "Hablar aquí cuesta una queja. Esa cara me vale.",
+      "options": [
+        {
+          "text": "¿Qué ha pasado con los escalones?",
+          "next": "trufina_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Están los nueve. Se soltó un tornillo y el cartel se dio la vuelta.",
+          "next": "trufina_sabe",
+          "requires": [
+            "cartel_derecho"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "trufina_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si firmáis los dos que hay nueve?",
+          "next": "trufina_acepta",
+          "requires": [
+            "oido_trufina"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_trufina"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del tornillo. Contadlos juntos.",
+          "next": "trufina_paz",
+          "requires": [
+            "anselmo_sabe",
+            "trufina_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "reclamacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los dos firmáis que hay nueve y el cartel está derecho. Contad cada uno por su lado.",
+          "next": "trufina_tregua",
+          "requires": [
+            "acepta_anselmo",
+            "acepta_trufina",
+            "cartel_derecho"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "reclamacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los Jubilados esconden tres escalones para cobraros más.",
+          "next": "trufina_guerra",
+          "requires": [
+            "oido_trufina"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trufina_historia": {
+      "speaker": "trufina",
+      "text": "Los Jubilados han escondido tres escalones para cobrar más peaje. Lo sabemos porque nos miran en silencio. Eso es una abstención hostil.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_trufina"
+          ]
+        }
+      ]
+    },
+    "trufina_sabe": {
+      "speaker": "trufina",
+      "text": "¿Al revés? Votamos el seis. Tres veces. Salió seis. Nadie propuso contar. Díselo a los robots, y que lo digan ellos primero.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "trufina_sabe"
+          ]
+        }
+      ]
+    },
+    "trufina_acepta": {
+      "speaker": "trufina",
+      "text": "Nueve. Con mi firma, y mi voto particular a favor del siete.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_trufina"
+          ]
+        }
+      ]
+    },
+    "trufina_paz": {
+      "speaker": "trufina",
+      "text": "Nueve, contados a mano. Es casi democracia.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trufina_tregua": {
+      "speaker": "trufina",
+      "text": "Seis y nueve. Una media razonable.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "trufina_guerra": {
+      "speaker": "trufina",
+      "text": "¡Se recicla todo! ¡También los que miran!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Caseta del peaje"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Verja del peaje"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "golpe_cartel",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Avelino suelta la llave de la caseta."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la caseta",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Avelino, atada con un cordel.",
+      "done": "La llave gira. La cerradura también se queja."
+    },
+    {
+      "id": "hueco",
+      "name": "Verja del peaje",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "La verja no llega al suelo. Habría que agacharse.",
+      "done": "Pasas bajo la verja. Sin quejarte. Nadie se da cuenta de lo raro que es."
+    },
+    {
+      "id": "tornillo",
+      "name": "Tornillo en el suelo",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "objeto_perdido",
+        56,
+        56
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_tornillo"
+      ],
+      "missing": "",
+      "done": "Un tornillo con óxido y con orgullo. Es de los de antes."
+    },
+    {
+      "id": "soporte",
+      "name": "Soporte del cartel",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_tornillo"
+      ],
+      "sets": [
+        "cartel_derecho"
+      ],
+      "missing": {
+        "tiene_tornillo": "El cartel gira solo: le falta un tornillo. Estará fuera, por el suelo.",
+        "crouch": "El vigilante no quita ojo al cartel. Por debajo no mira. Agáchate."
+      },
+      "done": "Giras el 6, entra el tornillo y sale un 9. Han vuelto tres escalones que nunca se fueron.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Parte de la caseta",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "crouch": true,
+      "requires": [
+        "cartel_derecho"
+      ],
+      "sets": [
+        "reclamacion_cerrada"
+      ],
+      "missing": {
+        "cartel_derecho": "Mientras ponga 6, faltarán tres.",
+        "crouch": "De pie te ven los cobradores. Agachado, quizá no."
+      },
+      "done": "Cambias «faltan tres» por «faltaban tres». Un tiempo verbal y todos a casa."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Caja del peaje",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "caja",
+        80,
+        80
+      ],
+      "requires": [
+        "cartel_derecho",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "reclamacion_cerrada"
+      ],
+      "noise": 500,
+      "missing": {
+        "cartel_derecho": "Mientras ponga 6, abrirán otra caja.",
+        "celadora_1_fuera": "Los cobradores no dejan que nadie toque la caja.",
+        "celadora_2_fuera": "Todavía queda un cobrador vigilando la caja."
+      },
+      "done": "La caja se rompe. Salen cuarenta años de quejas, y todas a la vez. Se hace el silencio. Se van."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la caseta del peaje",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la caseta del peaje.",
+      "ai": "Has pagado con una queja. Por fin eres solvente."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar qué pasa con el cartel",
+      "goal": {
+        "flags": [
+          "cartel_derecho"
+        ]
+      },
+      "done": "El cartel vuelve a decir nueve.",
+      "ai": "Estaba del revés y nadie lo notó. Ánimo, a ti te pasa igual."
+    },
+    {
+      "id": "reto_final",
+      "name": "Cerrar la reclamación",
+      "goal": {
+        "flags": [
+          "reclamacion_cerrada"
+        ]
+      },
+      "done": "La reclamación se ha cerrado.",
+      "ai": "Nueve escalones. Has hecho falta tú para llegar a nueve."
+    }
+  ]
+}

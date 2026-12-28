@@ -193,6 +193,10 @@ Clima y anomalÃ­as: pueden determinarse al generar la zona o por reglas de la 
 | archivo | jubilado, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 | ultima_ruta | grux, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 | camara | eco, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| gran_mercado | grux, manada, mohocrata | 6/8/12 | Completo, con caso y tres retos (fase 5) | Jugable |
+| colmena | eco, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| poligono | jubilado, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| paso | jubilado, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 
 ### Zonas con contenido y actores guionados (14-nov)
 
@@ -215,13 +219,9 @@ Tienen población y vida, pero todavía ni decorado ni objetos ni actores guiona
 | Zona | Especies | Población |
 |---|---|---|
 | cementerio | grux, jubilado, manada | 6/8/12 |
-| colmena | eco, mohocrata | 8/10/14 |
 | cumbre | plegado | 10/12/16 |
 | encrucijada | eco, grux, jubilado, plegado | 5/7/10 |
 | gran_cruce | eco, grux, jubilado, plegado | 5/7/10 |
-| gran_mercado | grux, manada, mohocrata | 6/8/12 |
-| paso | jubilado, mohocrata | 8/10/14 |
-| poligono | jubilado, manada | 8/10/14 |
 
 ### Especies implementadas
 

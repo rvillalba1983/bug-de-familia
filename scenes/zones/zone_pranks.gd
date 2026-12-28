@@ -300,6 +300,7 @@ func add_prop(id: String, at: Vector2, kind: PrankProp.Kind) -> Interactable:
 	var prop: PrankProp = PrankProp.new()
 	prop.name = "Dibujo"
 	prop.kind = kind
+	prop.scale = Vector2.ONE * float(PrankProp.SIZES.get(kind, 1.0))
 	item.add_child(prop)
 	level.actors.add_child(item)
 	_props.append(item)

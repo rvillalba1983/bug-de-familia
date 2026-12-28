@@ -190,3 +190,15 @@ func test_every_zone_has_room_for_the_pranks() -> void:
 		_start(id)
 		assert_int(pranks.signs.size()).override_failure_message(id).is_equal(ZonePranks.SIGNS)
 		assert_object(pranks.clothesline).override_failure_message(id).is_not_null()
+
+
+## Solo se reducen carteles, lápida y altar; el director quiere lo demás como está.
+func test_only_signs_grave_and_altar_are_shrunk() -> void:
+	var shrunk: Array = [PrankProp.Kind.SIGN, PrankProp.Kind.WANTED, PrankProp.Kind.GRAVE, PrankProp.Kind.ALTAR]
+	for kind: int in PrankProp.Kind.values():
+		var item: Interactable = pranks.add_prop("talla_%d" % kind, Vector2.ZERO, kind as PrankProp.Kind)
+		var size: float = (item.get_node("Dibujo") as PrankProp).scale.x
+		if kind in shrunk:
+			assert_float(size).is_between(CharacterScale.value * 0.7, CharacterScale.value * 1.3)
+		else:
+			assert_float(size).is_equal(1.0)

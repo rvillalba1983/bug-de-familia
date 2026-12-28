@@ -8,6 +8,11 @@ const WOOD: Color = Color("#8a5a34")
 const PAPER: Color = Color("#fff3c4")
 const CLOTHES: Array[Color] = [Color("#ff5fa8"), Color("#35e0ff"), Color("#c6ff00")]
 const LINE: float = 5.0
+## Cuánto se reducen carteles, lápida y altar para que guarden proporción con los personajes
+## (ADR 0073). Lo demás se queda como está, por decisión del director. Valores provisionales.
+const SIZES: Dictionary = {
+	Kind.SIGN: 0.45, Kind.WANTED: 0.45, Kind.GRAVE: 0.4, Kind.ALTAR: 0.5,
+}
 
 enum Kind { SIGN, CLOTHES, WANTED, REMAINS, GRAVE, STASH, KIOSK, ALTAR }
 

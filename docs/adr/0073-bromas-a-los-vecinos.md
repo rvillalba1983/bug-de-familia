@@ -16,9 +16,13 @@ Estado: idea aprobada por el director el 28-dic-2026. Falta que la juegue.
   `ZoneManager`, se guarda en el campo `deeds` y sirve también a la fama y a la reunión familiar.
   Las partidas anteriores cargan igual, con la cuenta a cero.
 
+- **Tamaños (28-dic):** carteles, «se busca», lápida y altar se dibujan reducidos
+  (`PrankProp.SIZES`) para guardar proporción con los personajes. Solo cambia el dibujo. El resto
+  (quiosco, tendedero, alijo y restos) no se reduce: el director da por buenos esos tamaños.
+
 ## Provisional
 
-Duraciones, alcances y probabilidades, constantes en `ZonePranks`.
+Los tamaños de `PrankProp.SIZES`. Duraciones, alcances y probabilidades, constantes en `ZonePranks`.
 
 ## Pruebas
 

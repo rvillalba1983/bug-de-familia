@@ -377,6 +377,24 @@
         2960,
         2840
       ]
+    ],
+    "camara_at": [
+      3500,
+      2340
+    ],
+    "ronda_ruta": [
+      [
+        1780,
+        1120
+      ],
+      [
+        2200,
+        1120
+      ]
+    ],
+    "ronda_fuera": [
+      2700,
+      200
     ]
   },
   "id": "archivo",
@@ -501,5 +519,20 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_archivo.json"
+  "case": "res://data/investigation/case_archivo.json",
+  "hazards": {
+    "camera": {
+      "at": "camara_at",
+      "center": 0,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

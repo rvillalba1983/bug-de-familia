@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, peligros en todas las zonas):** lluvia ácida, minas, cámaras, drones y
+>   rondas que dan el alto en las 23 zonas que no los tenían, por datos (**ADR 0057**).
+>   Es lo primero de lo que faltaba del diseño original. Falta que el director los juegue.
+> - **Fase 6 fusionada en `main`** (PR #63, merge `f9d126b`; CI verde).
 > - **Estado (28-dic, fase 6 del plan, cierre):** retirados `BattleSystem`, `TacticalView`,
 >   sus pruebas y los datos que solo usaban ellos (**ADR 0056**), y reparadas las letras
 >   estropeadas de cuatro archivos. Quedan las validaciones del director jugando y borrar

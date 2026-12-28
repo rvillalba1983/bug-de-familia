@@ -81,6 +81,42 @@
           "dialogue": "dormido_libre"
         }
       ]
+    },
+    {
+      "id": "ronda",
+      "patient": true,
+      "name": "Cobradores de la Lonja (Grux)",
+      "race": "grux",
+      "pos": [
+        1780,
+        2680
+      ],
+      "dialogue": "ronda_alto",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "ronda_bronca"
+          ],
+          "dialogue": "ronda_enfado"
+        },
+        {
+          "requires": [
+            "ronda_desviada"
+          ],
+          "dialogue": "ronda_lejos"
+        },
+        {
+          "requires": [
+            "ronda_pagada"
+          ],
+          "dialogue": "ronda_luego"
+        }
+      ]
     }
   ],
   "evidence": [
@@ -746,6 +782,92 @@
       "options": [
         {
           "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_alto": {
+      "speaker": "ronda",
+      "text": "Alto. Has pasado cerca de una subasta. Has pujado con el codo.",
+      "options": [
+        {
+          "text": "Pago la puja con este repuesto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_pagada"
+          ],
+          "cost_piece": true
+        },
+        {
+          "text": "Allí hay uno pujando con los dos codos.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_desviada"
+          ]
+        },
+        {
+          "text": "Pues ahora pujo con el puño.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        },
+        {
+          "text": "(Callar)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        }
+      ],
+      "limit": [
+        5.0,
+        10.0
+      ]
+    },
+    "ronda_luego": {
+      "speaker": "ronda",
+      "text": "Adjudicado el paso. No muevas los codos.",
+      "options": [
+        {
+          "text": "Buena ronda.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_enfado": {
+      "speaker": "ronda",
+      "text": "Contigo ya hemos hablado bastante.",
+      "options": [
+        {
+          "text": "Ya veo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_lejos": {
+      "speaker": "ronda",
+      "text": "Aquí no hay nada de lo que dijiste. Seguimos buscando.",
+      "options": [
+        {
+          "text": "Mirad mejor.",
           "next": "",
           "requires": [],
           "forbids": [],

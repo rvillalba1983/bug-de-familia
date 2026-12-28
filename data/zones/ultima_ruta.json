@@ -405,6 +405,48 @@
         3720,
         3240
       ]
+    ],
+    "refugios": [
+      [
+        2220,
+        420,
+        200,
+        120
+      ],
+      [
+        700,
+        2720,
+        200,
+        120
+      ],
+      [
+        3640,
+        1500,
+        200,
+        120
+      ],
+      [
+        1480,
+        1320,
+        200,
+        120
+      ],
+      [
+        2380,
+        1300,
+        200,
+        120
+      ]
+    ],
+    "dron_ruta": [
+      [
+        2680,
+        2140
+      ],
+      [
+        2680,
+        2740
+      ]
     ]
   },
   "homes": {
@@ -529,5 +571,14 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_ultima_ruta.json"
+  "case": "res://data/investigation/case_ultima_ruta.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    }
+  }
 }

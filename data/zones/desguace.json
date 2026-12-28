@@ -377,6 +377,42 @@
         3720,
         3240
       ]
+    ],
+    "minas": [
+      [
+        2560,
+        920
+      ],
+      [
+        2940,
+        2180
+      ],
+      [
+        1360,
+        1040
+      ],
+      [
+        2420,
+        2140
+      ],
+      [
+        1960,
+        2760
+      ],
+      [
+        2260,
+        2720
+      ]
+    ],
+    "dron_ruta": [
+      [
+        2380,
+        2440
+      ],
+      [
+        2980,
+        2440
+      ]
     ]
   },
   "id": "desguace",
@@ -501,5 +537,15 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_desguace.json"
+  "case": "res://data/investigation/case_desguace.json",
+  "hazards": {
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    }
+  }
 }

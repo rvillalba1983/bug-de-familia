@@ -81,6 +81,42 @@
           "dialogue": "contable_libre"
         }
       ]
+    },
+    {
+      "id": "ronda",
+      "patient": true,
+      "name": "Peaje Móvil (Grux)",
+      "race": "grux",
+      "pos": [
+        1120,
+        1780
+      ],
+      "dialogue": "ronda_alto",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "ronda_bronca"
+          ],
+          "dialogue": "ronda_enfado"
+        },
+        {
+          "requires": [
+            "ronda_desviada"
+          ],
+          "dialogue": "ronda_lejos"
+        },
+        {
+          "requires": [
+            "ronda_pagada"
+          ],
+          "dialogue": "ronda_luego"
+        }
+      ]
     }
   ],
   "evidence": [
@@ -746,6 +782,92 @@
       "options": [
         {
           "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_alto": {
+      "speaker": "ronda",
+      "text": "Alto, blandito. El peaje se ha movido hasta aquí. Qué casualidad.",
+      "options": [
+        {
+          "text": "Un repuesto, y quiero recibo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_pagada"
+          ],
+          "cost_piece": true
+        },
+        {
+          "text": "He visto pasar a dos sin pagar. Por allí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_desviada"
+          ]
+        },
+        {
+          "text": "Cobradme si podéis.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        },
+        {
+          "text": "(Callar)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        }
+      ],
+      "limit": [
+        5.0,
+        10.0
+      ]
+    },
+    "ronda_luego": {
+      "speaker": "ronda",
+      "text": "Peaje pagado. El recibo se lo ha comido mi socio.",
+      "options": [
+        {
+          "text": "Buena ronda.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_enfado": {
+      "speaker": "ronda",
+      "text": "Contigo ya hemos hablado bastante.",
+      "options": [
+        {
+          "text": "Ya veo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_lejos": {
+      "speaker": "ronda",
+      "text": "Aquí no hay nada de lo que dijiste. Seguimos buscando.",
+      "options": [
+        {
+          "text": "Mirad mejor.",
           "next": "",
           "requires": [],
           "forbids": [],

@@ -351,6 +351,24 @@
         280,
         1840
       ]
+    ],
+    "camara_at": [
+      1100,
+      1340
+    ],
+    "ronda_ruta": [
+      [
+        1780,
+        1120
+      ],
+      [
+        2200,
+        1120
+      ]
+    ],
+    "ronda_fuera": [
+      2700,
+      200
     ]
   },
   "homes": {
@@ -475,5 +493,20 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_camara.json"
+  "case": "res://data/investigation/case_camara.json",
+  "hazards": {
+    "camera": {
+      "at": "camara_at",
+      "center": -180,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

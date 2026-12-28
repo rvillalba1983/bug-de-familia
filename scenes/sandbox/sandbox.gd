@@ -459,13 +459,19 @@ func _on_challenge_completed(_id: String) -> void:
 	player.set_action("celebrar")
 
 
+## Quienes acuden a la alarma de drones y cámaras.
+func alarm_listeners() -> Array[Guard]:
+	return guards()
+
+
 func _connect_enemies() -> void:
-	for enemy: Guard in guards():
-		noise_bus.noise_emitted.connect(enemy.hear)
+	for enemy: Guard in alarm_listeners():
 		if is_instance_valid(drone):
 			drone.alarm_raised.connect(enemy.investigate)
 		if is_instance_valid(security_camera):
 			security_camera.alarm_raised.connect(enemy.investigate)
+	for enemy: Guard in guards():
+		noise_bus.noise_emitted.connect(enemy.hear)
 		enemy.fell.connect(_on_enemy_fell)
 		enemy.corpse_expired.connect(_on_corpse_expired)
 

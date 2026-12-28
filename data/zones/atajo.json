@@ -353,6 +353,52 @@
         2960,
         2940
       ]
+    ],
+    "refugios": [
+      [
+        380,
+        2320,
+        200,
+        120
+      ],
+      [
+        980,
+        640,
+        200,
+        120
+      ],
+      [
+        2360,
+        480,
+        200,
+        120
+      ],
+      [
+        2320,
+        3460,
+        200,
+        120
+      ],
+      [
+        780,
+        1440,
+        200,
+        120
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        2020,
+        1120
+      ],
+      [
+        2020,
+        1540
+      ]
+    ],
+    "ronda_fuera": [
+      1100,
+      200
     ]
   },
   "id": "atajo",
@@ -478,5 +524,17 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_atajo.json"
+  "case": "res://data/investigation/case_atajo.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

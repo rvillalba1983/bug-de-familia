@@ -256,6 +256,8 @@ var battles: BattleDirector = null
 var music: MusicDirector = null
 ## Solo en las zonas cuyo JSON declara `case` (ruta del caso con sus retos).
 var zone_challenges: ZoneChallenges = null
+## Solo en las zonas cuyo JSON declara `hazards`. La primera ciudad monta los suyos.
+var zone_hazards: ZoneHazards = null
 
 var _case_data: Dictionary = {}
 
@@ -934,6 +936,50 @@ func _build_investigation() -> void:
 	live_world.level = self
 	add_child(live_world)
 	_build_battles()
+	_build_hazards()
+
+
+## Necesitan el caso: sus marcas recuerdan lo que ya ha saltado.
+func _build_hazards() -> void:
+	var spec: Dictionary = _definition().data.get("hazards", {})
+	if spec.is_empty() or not investigation.enabled:
+		return
+	zone_hazards = ZoneHazards.new()
+	zone_hazards.level = self
+	zone_hazards.spec = spec
+	add_child(zone_hazards)
+	zone_hazards.build()
+
+
+func add_hazard_convertible(id: String, node: Node2D, material_id: String) -> void:
+	_add_convertible(id, node, material_id)
+
+
+## Interiores a cubierto de la lluvia: la sala del caso.
+func indoor_rects() -> Array[Rect2]:
+	return zone_challenges.indoor_rects() if zone_challenges != null else [] as Array[Rect2]
+
+
+## Los peligros conectan sus propias alarmas, que solo atienden los vigilantes.
+func alarm_listeners() -> Array[Guard]:
+	return super() if zone_hazards == null else [] as Array[Guard]
+
+
+## Habitantes en pie de una raza, del más cercano al más lejano.
+func citizens_near(species: String, at: Vector2, radius: float) -> Array[Guard]:
+	var result: Array[Guard] = []
+	for id: String in live_world.citizens:
+		var citizen: Guard = live_world.citizens[id]
+		var npc: NpcState = live_world.sim.npcs.get(id) as NpcState
+		if npc == null or npc.species != species or not is_instance_valid(citizen) or citizen.is_down():
+			continue
+		if battles != null and battles.is_fighter(id):
+			continue
+		if citizen.global_position.distance_to(at) <= radius:
+			result.append(citizen)
+	result.sort_custom(func(a: Guard, b: Guard) -> bool:
+		return a.global_position.distance_squared_to(at) < b.global_position.distance_squared_to(at))
+	return result
 
 
 ## Solo hay batallas donde conviven dos razas rivales.
@@ -1090,6 +1136,8 @@ func _build_interface() -> void:
 	super()
 	if battles != null:
 		conversion.converted.connect(battles.on_converted)
+	if zone_hazards != null:
+		zone_hazards.build_interface()
 	if zone_challenges == null:
 		return
 	var irc: IrcChat = IrcChat.new()
@@ -1178,6 +1226,8 @@ func _on_enemy_fell(enemy: Guard) -> void:
 func _on_converted(entity_id: String) -> void:
 	if zone_challenges != null:
 		zone_challenges.on_actor_gone(entity_id)
+	if zone_hazards != null:
+		zone_hazards.on_converted(entity_id)
 	super(entity_id)
 
 
@@ -1311,6 +1361,9 @@ func _draw() -> void:
 	draw_texture_rect(texture, floor_rect(), true, art[1])
 	for block: Rect2 in shape_blocks():
 		draw_rect(block, COLOR_BACKGROUND)
+	if zone_hazards != null:
+		for awning: Rect2 in zone_hazards.awnings:
+			draw_texture_rect(PropArt.texture("toldo"), awning, false)
 
 
 func _begin_fresh() -> void:
@@ -1323,6 +1376,8 @@ func _apply_save(data: Dictionary) -> bool:
 	var result: bool = super(data)
 	if result and zone_challenges != null:
 		zone_challenges.apply_saved_flags()
+	if result and zone_hazards != null:
+		zone_hazards.apply_saved_flags()
 	if result and not data["dead"] and live_world != null:
 		live_world.start(data.get("world", {}))
 	return result

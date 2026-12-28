@@ -443,6 +443,52 @@ def _comprobar_delimitadores(
         )
 
 
+def _comprobar_peligros(
+    zona: dict[str, Any], geometria: dict[str, Any], materiales: set[str], rel: str, informe: Informe
+) -> None:
+    """Seccion `hazards` de scenes/zones/zone_hazards.gd (ADR 0057)."""
+    peligros = zona.get("hazards")
+    if peligros is None:
+        return
+    if not isinstance(peligros, dict):
+        informe.error(rel, "hazards: se esperaba un objeto")
+        return
+    # parte: (claves de geometry, claves obligatorias)
+    partes = {
+        "rain": (("shelters",), ("shelters",)),
+        "mines": (("at",), ("at", "material")),
+        "camera": (("at",), ("at", "center", "amplitude", "material")),
+        "drone": (("route",), ("route", "material")),
+        "encounters": (("route", "away"), ("npc", "route", "away")),
+    }
+    for clave in peligros:
+        if clave not in partes:
+            informe.error(rel, "hazards.%s: peligro desconocido" % clave)
+    caso: Any = {}
+    if peligros.get("encounters"):
+        caso = cargar_json(RAIZ / str(zona.get("case", "")).replace("res://", ""), informe) or {}
+    for parte, (geometricas, obligatorias) in partes.items():
+        if parte not in peligros:
+            continue
+        entradas = peligros[parte] if parte == "encounters" else [peligros[parte]]
+        for indice, entrada in enumerate(entradas):
+            campo = "hazards.%s[%d]" % (parte, indice) if parte == "encounters" else "hazards.%s" % parte
+            for clave in obligatorias:
+                if clave not in entrada:
+                    informe.error(rel, "%s: falta '%s'" % (campo, clave))
+            for clave in geometricas:
+                if clave in entrada and entrada[clave] not in geometria:
+                    informe.error(
+                        rel, "%s.%s: '%s' no existe en geometry" % (campo, clave, entrada[clave])
+                    )
+            if "material" in entrada:
+                comprobar_referencia(entrada["material"], materiales, rel, "%s.material" % campo, informe)
+            if parte == "encounters":
+                npc = entrada.get("npc")
+                if npc not in [n.get("id") for n in caso.get("npcs", [])]:
+                    informe.error(rel, "%s.npc: '%s' no esta en el caso" % (campo, npc))
+
+
 def validar_zonas(informe: Informe) -> None:
     """Zonas: indice, grafo, reparto, rutas, objetos y convertibles."""
     directorio = DATA / "zones"
@@ -754,6 +800,7 @@ def validar_zonas(informe: Informe) -> None:
         material_mina = zona.get("mine_material")
         if material_mina is not None:
             comprobar_referencia(material_mina, materiales, rel, "mine_material", informe)
+        _comprobar_peligros(zona, geometria, materiales, rel, informe)
 
     for zona_id, vecinas in grafo.items():
         rel = "data/zones/%s.json" % zona_id

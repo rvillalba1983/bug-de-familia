@@ -367,6 +367,74 @@
         920,
         3440
       ]
+    ],
+    "refugios": [
+      [
+        3520,
+        1260,
+        200,
+        120
+      ],
+      [
+        2740,
+        3540,
+        200,
+        120
+      ],
+      [
+        1140,
+        740,
+        200,
+        120
+      ],
+      [
+        2580,
+        180,
+        200,
+        120
+      ],
+      [
+        1480,
+        3780,
+        200,
+        120
+      ]
+    ],
+    "minas": [
+      [
+        1000,
+        1560
+      ],
+      [
+        1480,
+        1760
+      ],
+      [
+        940,
+        1280
+      ],
+      [
+        2280,
+        2600
+      ],
+      [
+        2580,
+        3060
+      ],
+      [
+        1280,
+        1940
+      ]
+    ],
+    "dron_ruta": [
+      [
+        2080,
+        2380
+      ],
+      [
+        1656,
+        2804
+      ]
     ]
   },
   "id": "poligono",
@@ -491,5 +559,18 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_poligono.json"
+  "case": "res://data/investigation/case_poligono.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    }
+  }
 }

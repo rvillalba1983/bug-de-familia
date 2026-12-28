@@ -329,6 +329,52 @@
         3020,
         3410
       ]
+    ],
+    "refugios": [
+      [
+        580,
+        980,
+        200,
+        120
+      ],
+      [
+        1100,
+        3460,
+        200,
+        120
+      ],
+      [
+        1860,
+        420,
+        200,
+        120
+      ],
+      [
+        400,
+        2720,
+        200,
+        120
+      ],
+      [
+        3320,
+        2420,
+        200,
+        120
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        1120,
+        1780
+      ],
+      [
+        1120,
+        2200
+      ]
+    ],
+    "ronda_fuera": [
+      200,
+      2700
     ]
   },
   "homes": {
@@ -453,5 +499,17 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_sendero.json"
+  "case": "res://data/investigation/case_sendero.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

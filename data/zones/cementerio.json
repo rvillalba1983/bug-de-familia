@@ -359,6 +359,64 @@
         3020,
         3390
       ]
+    ],
+    "refugios": [
+      [
+        3440,
+        1360,
+        200,
+        120
+      ],
+      [
+        1960,
+        2760,
+        200,
+        120
+      ],
+      [
+        1220,
+        720,
+        200,
+        120
+      ],
+      [
+        3120,
+        2520,
+        200,
+        120
+      ],
+      [
+        760,
+        1580,
+        200,
+        120
+      ]
+    ],
+    "minas": [
+      [
+        2740,
+        1960
+      ],
+      [
+        960,
+        2160
+      ],
+      [
+        3160,
+        1400
+      ],
+      [
+        1360,
+        1000
+      ],
+      [
+        2840,
+        820
+      ],
+      [
+        2300,
+        960
+      ]
     ]
   },
   "id": "cementerio",
@@ -484,5 +542,14 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_cementerio.json"
+  "case": "res://data/investigation/case_cementerio.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    }
+  }
 }

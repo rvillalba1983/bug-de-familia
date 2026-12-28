@@ -429,6 +429,24 @@
         920,
         3400
       ]
+    ],
+    "camara_at": [
+      1860,
+      2820
+    ],
+    "ronda_ruta": [
+      [
+        940,
+        1720
+      ],
+      [
+        1360,
+        1720
+      ]
+    ],
+    "ronda_fuera": [
+      2200,
+      1400
     ]
   },
   "id": "gran_mercado",
@@ -563,5 +581,20 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_gran_mercado.json"
+  "case": "res://data/investigation/case_gran_mercado.json",
+  "hazards": {
+    "camera": {
+      "at": "camara_at",
+      "center": 150,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

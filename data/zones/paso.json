@@ -351,6 +351,46 @@
         3720,
         3240
       ]
+    ],
+    "minas": [
+      [
+        2180,
+        1380
+      ],
+      [
+        1920,
+        1300
+      ],
+      [
+        960,
+        1660
+      ],
+      [
+        1800,
+        2980
+      ],
+      [
+        920,
+        2400
+      ],
+      [
+        1360,
+        2540
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        1780,
+        1120
+      ],
+      [
+        2200,
+        1120
+      ]
+    ],
+    "ronda_fuera": [
+      2700,
+      200
     ]
   },
   "id": "paso",
@@ -475,5 +515,18 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_paso.json"
+  "case": "res://data/investigation/case_paso.json",
+  "hazards": {
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

@@ -14,7 +14,6 @@ const LAMPS: Array[Vector2] = [
 	Vector2(1500.0, 1700.0), Vector2(1900.0, 1860.0), Vector2(2120.0, 1560.0),
 	Vector2(1700.0, 1320.0), Vector2(2450.0, 1320.0),
 ]
-const RAIN_AHEAD: float = 700.0
 const FLICKER_LOW: float = 0.35
 ## Provisional. Las farolas son halos sumados: una luz 2D obliga a redibujar lo que toca.
 const LAMP_ALPHA: float = 0.5
@@ -26,7 +25,7 @@ var player: Player
 
 var _tint: CanvasModulate
 var _lamps: Array[Sprite2D] = []
-var _rain: GPUParticles2D
+var _rain: RainView
 var _check_left: float = 0.0
 var _neon_time: float = 0.0
 
@@ -49,7 +48,8 @@ func _ready() -> void:
 		add_child(lamp)
 		_lamps.append(lamp)
 	add_child(_build_spores())
-	_rain = _build_rain()
+	_rain = RainView.new()
+	_rain.follow = player
 	add_child(_rain)
 	_apply_hour()
 
@@ -60,8 +60,6 @@ func _process(delta: float) -> void:
 		_check_left = CHECK_SECONDS
 		_apply_hour()
 	_flicker_neons(delta)
-	if is_instance_valid(player):
-		_rain.global_position = player.global_position + Vector2(80.0, -RAIN_AHEAD)
 
 
 ## Las farolas chisporrotean de vez en cuando.
@@ -124,30 +122,4 @@ func _build_spores() -> GPUParticles2D:
 	particles.preprocess = 9.0
 	particles.visibility_rect = Rect2(-area.size * 0.6, area.size * 1.2)
 	particles.position = area.get_center()
-	return particles
-
-
-func _build_rain() -> GPUParticles2D:
-	var process: ParticleProcessMaterial = ParticleProcessMaterial.new()
-	process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	process.emission_box_extents = Vector3(1200.0, 20.0, 0.0)
-	process.direction = Vector3(-0.22, 1.0, 0.0)
-	process.spread = 2.0
-	process.gravity = Vector3.ZERO
-	process.initial_velocity_min = 1100.0
-	process.initial_velocity_max = 1500.0
-	process.color = Color(Palette.ACIDO, 0.45)
-	process.set_particle_flag(ParticleProcessMaterial.PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY, true)
-	var streak: GradientTexture2D = _radial(32)
-	streak.width = 3
-	streak.height = 30
-	var particles: GPUParticles2D = GPUParticles2D.new()
-	particles.process_material = process
-	particles.texture = streak
-	particles.amount = 100
-	particles.lifetime = 1.1
-	particles.local_coords = true
-	particles.visibility_rect = Rect2(-1400.0, -200.0, 2800.0, 2000.0)
-	particles.emitting = false
-	particles.z_index = 10
 	return particles

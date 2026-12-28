@@ -81,6 +81,42 @@
           "dialogue": "maestro_libre"
         }
       ]
+    },
+    {
+      "id": "ronda",
+      "patient": true,
+      "name": "Medidores a Destajo (Grux)",
+      "race": "grux",
+      "pos": [
+        940,
+        1720
+      ],
+      "dialogue": "ronda_alto",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "ronda_bronca"
+          ],
+          "dialogue": "ronda_enfado"
+        },
+        {
+          "requires": [
+            "ronda_desviada"
+          ],
+          "dialogue": "ronda_lejos"
+        },
+        {
+          "requires": [
+            "ronda_pagada"
+          ],
+          "dialogue": "ronda_luego"
+        }
+      ]
     }
   ],
   "evidence": [
@@ -746,6 +782,92 @@
       "options": [
         {
           "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_alto": {
+      "speaker": "ronda",
+      "text": "Alto. Medimos esquinas y tú tienes varias. ¿Pagas por codo o por rodilla?",
+      "options": [
+        {
+          "text": "Por repuesto: tomad uno.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_pagada"
+          ],
+          "cost_piece": true
+        },
+        {
+          "text": "Hay una esquina sin dueño por allí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_desviada"
+          ]
+        },
+        {
+          "text": "Os voy a medir yo las costillas.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        },
+        {
+          "text": "(Callar)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        }
+      ],
+      "limit": [
+        5.0,
+        10.0
+      ]
+    },
+    "ronda_luego": {
+      "speaker": "ronda",
+      "text": "Medido. Sales a devolver, pero no devolvemos.",
+      "options": [
+        {
+          "text": "Buena ronda.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_enfado": {
+      "speaker": "ronda",
+      "text": "Contigo ya hemos hablado bastante.",
+      "options": [
+        {
+          "text": "Ya veo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_lejos": {
+      "speaker": "ronda",
+      "text": "Aquí no hay nada de lo que dijiste. Seguimos buscando.",
+      "options": [
+        {
+          "text": "Mirad mejor.",
           "next": "",
           "requires": [],
           "forbids": [],

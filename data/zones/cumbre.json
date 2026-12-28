@@ -405,6 +405,42 @@
         2960,
         2540
       ]
+    ],
+    "refugios": [
+      [
+        3240,
+        1380,
+        200,
+        120
+      ],
+      [
+        1020,
+        580,
+        200,
+        120
+      ],
+      [
+        1940,
+        2460,
+        200,
+        120
+      ],
+      [
+        2420,
+        640,
+        200,
+        120
+      ],
+      [
+        160,
+        1820,
+        200,
+        120
+      ]
+    ],
+    "camara_at": [
+      3420,
+      1940
     ]
   },
   "id": "cumbre",
@@ -519,5 +555,16 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_cumbre.json"
+  "case": "res://data/investigation/case_cumbre.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "camera": {
+      "at": "camara_at",
+      "center": 30,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    }
+  }
 }

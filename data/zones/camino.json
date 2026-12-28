@@ -349,6 +349,62 @@
         3000,
         3410
       ]
+    ],
+    "refugios": [
+      [
+        3480,
+        2760,
+        200,
+        120
+      ],
+      [
+        640,
+        2940,
+        200,
+        120
+      ],
+      [
+        2620,
+        460,
+        200,
+        120
+      ],
+      [
+        1160,
+        700,
+        200,
+        120
+      ],
+      [
+        400,
+        960,
+        200,
+        120
+      ]
+    ],
+    "dron_ruta": [
+      [
+        1900,
+        2320
+      ],
+      [
+        2324,
+        2744
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        1120,
+        1780
+      ],
+      [
+        1120,
+        2200
+      ]
+    ],
+    "ronda_fuera": [
+      200,
+      2700
     ]
   },
   "homes": {
@@ -464,5 +520,21 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_camino.json"
+  "case": "res://data/investigation/case_camino.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

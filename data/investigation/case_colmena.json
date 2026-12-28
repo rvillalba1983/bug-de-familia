@@ -81,6 +81,42 @@
           "dialogue": "recuento_libre"
         }
       ]
+    },
+    {
+      "id": "ronda",
+      "patient": true,
+      "name": "Comité de Esporas (Mohócratas)",
+      "race": "mohocrata",
+      "pos": [
+        1720,
+        940
+      ],
+      "dialogue": "ronda_alto",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "ronda_bronca"
+          ],
+          "dialogue": "ronda_enfado"
+        },
+        {
+          "requires": [
+            "ronda_desviada"
+          ],
+          "dialogue": "ronda_lejos"
+        },
+        {
+          "requires": [
+            "ronda_pagada"
+          ],
+          "dialogue": "ronda_luego"
+        }
+      ]
     }
   ],
   "evidence": [
@@ -746,6 +782,92 @@
       "options": [
         {
           "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_alto": {
+      "speaker": "ronda",
+      "text": "¡Alto! Aquí se respira por turnos. ¿Qué número tienes?",
+      "options": [
+        {
+          "text": "El número de este repuesto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_pagada"
+          ],
+          "cost_piece": true
+        },
+        {
+          "text": "Ahí al lado están respirando dos veces.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_desviada"
+          ]
+        },
+        {
+          "text": "Pienso respirar cuando quiera.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        },
+        {
+          "text": "(Callar)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        }
+      ],
+      "limit": [
+        5.0,
+        10.0
+      ]
+    },
+    "ronda_luego": {
+      "speaker": "ronda",
+      "text": "Respira, respira. Pero que conste en acta.",
+      "options": [
+        {
+          "text": "Buena ronda.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_enfado": {
+      "speaker": "ronda",
+      "text": "Contigo ya hemos hablado bastante.",
+      "options": [
+        {
+          "text": "Ya veo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_lejos": {
+      "speaker": "ronda",
+      "text": "Aquí no hay nada de lo que dijiste. Seguimos buscando.",
+      "options": [
+        {
+          "text": "Mirad mejor.",
           "next": "",
           "requires": [],
           "forbids": [],

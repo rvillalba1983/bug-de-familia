@@ -205,5 +205,14 @@ func _all_set(flags: Array) -> bool:
 	return flags.all(func(flag: String) -> bool: return level.investigation.has_flag(flag))
 
 
+## Interiores de la zona: las áreas donde se cumple algún reto.
+func indoor_rects() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for entry: Dictionary in case_data["challenges"]:
+		if (entry["goal"] as Dictionary).has("area"):
+			result.append(_to_rect(entry["goal"]["area"]))
+	return result
+
+
 static func _to_rect(value: Array) -> Rect2:
 	return Rect2(float(value[0]), float(value[1]), float(value[2]), float(value[3]))

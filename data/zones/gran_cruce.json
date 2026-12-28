@@ -395,6 +395,42 @@
         3720,
         3240
       ]
+    ],
+    "minas": [
+      [
+        1140,
+        2820
+      ],
+      [
+        1000,
+        1320
+      ],
+      [
+        940,
+        3160
+      ],
+      [
+        3000,
+        2640
+      ],
+      [
+        3000,
+        2300
+      ],
+      [
+        3160,
+        900
+      ]
+    ],
+    "dron_ruta": [
+      [
+        2680,
+        2140
+      ],
+      [
+        3104,
+        2564
+      ]
     ]
   },
   "id": "gran_cruce",
@@ -530,5 +566,15 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_gran_cruce.json"
+  "case": "res://data/investigation/case_gran_cruce.json",
+  "hazards": {
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    }
+  }
 }

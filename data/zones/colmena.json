@@ -499,6 +499,52 @@
         3720,
         3240
       ]
+    ],
+    "refugios": [
+      [
+        880,
+        300,
+        200,
+        120
+      ],
+      [
+        2000,
+        1200,
+        200,
+        120
+      ],
+      [
+        700,
+        1340,
+        200,
+        120
+      ],
+      [
+        980,
+        3120,
+        200,
+        120
+      ],
+      [
+        1740,
+        100,
+        200,
+        120
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        1720,
+        940
+      ],
+      [
+        1720,
+        1360
+      ]
+    ],
+    "ronda_fuera": [
+      600,
+      1600
     ]
   },
   "id": "colmena",
@@ -683,5 +729,17 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_colmena.json"
+  "case": "res://data/investigation/case_colmena.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

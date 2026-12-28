@@ -355,6 +355,24 @@
         280,
         3240
       ]
+    ],
+    "camara_at": [
+      1220,
+      2660
+    ],
+    "ronda_ruta": [
+      [
+        1780,
+        2680
+      ],
+      [
+        2200,
+        2680
+      ]
+    ],
+    "ronda_fuera": [
+      2700,
+      3600
     ]
   },
   "homes": {
@@ -464,5 +482,20 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_lonja.json"
+  "case": "res://data/investigation/case_lonja.json",
+  "hazards": {
+    "camera": {
+      "at": "camara_at",
+      "center": 150,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

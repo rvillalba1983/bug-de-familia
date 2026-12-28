@@ -341,6 +341,52 @@
         3720,
         3240
       ]
+    ],
+    "refugios": [
+      [
+        1160,
+        580,
+        200,
+        120
+      ],
+      [
+        2520,
+        3760,
+        200,
+        120
+      ],
+      [
+        2640,
+        1740,
+        200,
+        120
+      ],
+      [
+        440,
+        2640,
+        200,
+        120
+      ],
+      [
+        3140,
+        800,
+        200,
+        120
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        1840,
+        1120
+      ],
+      [
+        2260,
+        1120
+      ]
+    ],
+    "ronda_fuera": [
+      3100,
+      800
     ]
   },
   "homes": {
@@ -456,5 +502,17 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_canon.json"
+  "case": "res://data/investigation/case_canon.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

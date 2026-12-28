@@ -10,27 +10,27 @@
   },
   "case_antecamara": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_archivo": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_asamblea": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_atajo": {
     "ambient": 8,
-    "dialogue": 23,
+    "dialogue": 27,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_beta": {
     "ambient": 6,
@@ -40,21 +40,21 @@
   },
   "case_camara": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_camino": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_canon": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_cementerio": {
     "ambient": 8,
@@ -64,9 +64,9 @@
   },
   "case_colmena": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_cumbre": {
     "ambient": 8,
@@ -100,9 +100,9 @@
   },
   "case_gran_mercado": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_instalacion": {
     "ambient": 8,
@@ -112,15 +112,15 @@
   },
   "case_lonja": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_paso": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_poligono": {
     "ambient": 8,
@@ -130,15 +130,15 @@
   },
   "case_sendero": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_taller": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "case_ultima_ruta": {
     "ambient": 8,
@@ -148,9 +148,9 @@
   },
   "case_valle": {
     "ambient": 8,
-    "dialogue": 21,
+    "dialogue": 25,
     "evidence": 3,
-    "npcs": 4
+    "npcs": 5
   },
   "comments_grupos": 41,
   "conversion_actions": 104,

@@ -367,6 +367,20 @@
         3100,
         3410
       ]
+    ],
+    "camara_at": [
+      2420,
+      2860
+    ],
+    "dron_ruta": [
+      [
+        2020,
+        2500
+      ],
+      [
+        2620,
+        2500
+      ]
     ]
   },
   "homes": {
@@ -482,5 +496,17 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_instalacion.json"
+  "case": "res://data/investigation/case_instalacion.json",
+  "hazards": {
+    "camera": {
+      "at": "camara_at",
+      "center": 150,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    }
+  }
 }

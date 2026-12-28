@@ -377,6 +377,46 @@
         3720,
         2740
       ]
+    ],
+    "minas": [
+      [
+        1120,
+        2560
+      ],
+      [
+        1280,
+        2280
+      ],
+      [
+        2400,
+        2420
+      ],
+      [
+        2620,
+        1980
+      ],
+      [
+        1620,
+        2580
+      ],
+      [
+        1880,
+        2820
+      ]
+    ],
+    "ronda_ruta": [
+      [
+        2020,
+        1120
+      ],
+      [
+        2020,
+        1540
+      ]
+    ],
+    "ronda_fuera": [
+      1100,
+      200
     ]
   },
   "id": "taller",
@@ -501,5 +541,18 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_taller.json"
+  "case": "res://data/investigation/case_taller.json",
+  "hazards": {
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    },
+    "encounters": [
+      {
+        "npc": "ronda",
+        "route": "ronda_ruta",
+        "away": "ronda_fuera"
+      }
+    ]
+  }
 }

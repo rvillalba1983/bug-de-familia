@@ -81,6 +81,42 @@
           "dialogue": "cartel_libre"
         }
       ]
+    },
+    {
+      "id": "ronda",
+      "patient": true,
+      "name": "Patrulla de la Frontera (Jubilados)",
+      "race": "jubilado",
+      "pos": [
+        1780,
+        1120
+      ],
+      "dialogue": "ronda_alto",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "ronda_bronca"
+          ],
+          "dialogue": "ronda_enfado"
+        },
+        {
+          "requires": [
+            "ronda_desviada"
+          ],
+          "dialogue": "ronda_lejos"
+        },
+        {
+          "requires": [
+            "ronda_pagada"
+          ],
+          "dialogue": "ronda_luego"
+        }
+      ]
     }
   ],
   "evidence": [
@@ -746,6 +782,92 @@
       "options": [
         {
           "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_alto": {
+      "speaker": "ronda",
+      "text": "¡Alto! En mis tiempos esta frontera estaba más lejos. ¿La has movido tú?",
+      "options": [
+        {
+          "text": "No, señor. Tenga un repuesto por la caminata.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_pagada"
+          ],
+          "cost_piece": true
+        },
+        {
+          "text": "La están moviendo ahora mismo, por allí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_desviada"
+          ]
+        },
+        {
+          "text": "Sí, y pienso llevármela.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        },
+        {
+          "text": "(Callar)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ronda_bronca"
+          ]
+        }
+      ],
+      "limit": [
+        5.0,
+        10.0
+      ]
+    },
+    "ronda_luego": {
+      "speaker": "ronda",
+      "text": "Pasa, pasa. Pero deja la frontera donde está.",
+      "options": [
+        {
+          "text": "Buena ronda.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_enfado": {
+      "speaker": "ronda",
+      "text": "Contigo ya hemos hablado bastante.",
+      "options": [
+        {
+          "text": "Ya veo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ronda_lejos": {
+      "speaker": "ronda",
+      "text": "Aquí no hay nada de lo que dijiste. Seguimos buscando.",
+      "options": [
+        {
+          "text": "Mirad mejor.",
           "next": "",
           "requires": [],
           "forbids": [],

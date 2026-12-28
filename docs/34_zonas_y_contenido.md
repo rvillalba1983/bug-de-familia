@@ -229,6 +229,11 @@ Desde el 28-dic no queda ninguna zona sin contenido: las 24 tienen caso y retos.
 - `tests/simulation/live_dialogue_test.gd`: 2 pruebas nuevas (14-nov) sobre el saludo por oficio.
 - El total de la carpeta `tests/zones` se anota en `docs/03_ESTADO.md` con el resultado de la corrida.
 
+## Peligros por zona (28-dic, ADR 0057)
+
+Cada zona declara los suyos en `hazards` (formato en `scenes/zones/zone_hazards.gd`). La tabla del
+reparto está en `adr/0057-peligros-por-datos-en-cualquier-zona.md`.
+
 ## Identidad visual por zona (26-nov, ADR 0044)
 
 Las 24 zonas tienen cuatro fachadas SVG propias y un suelo repetible con bioma

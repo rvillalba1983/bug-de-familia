@@ -421,6 +421,48 @@
         3720,
         3240
       ]
+    ],
+    "refugios": [
+      [
+        920,
+        1400,
+        200,
+        120
+      ],
+      [
+        2420,
+        380,
+        200,
+        120
+      ],
+      [
+        1500,
+        3460,
+        200,
+        120
+      ],
+      [
+        200,
+        2440,
+        200,
+        120
+      ],
+      [
+        3440,
+        2360,
+        200,
+        120
+      ]
+    ],
+    "dron_ruta": [
+      [
+        2680,
+        2140
+      ],
+      [
+        3104,
+        2564
+      ]
     ]
   },
   "id": "encrucijada",
@@ -556,5 +598,14 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_encrucijada.json"
+  "case": "res://data/investigation/case_encrucijada.json",
+  "hazards": {
+    "rain": {
+      "shelters": "refugios"
+    },
+    "drone": {
+      "route": "dron_ruta",
+      "material": "aleacion_magnetica"
+    }
+  }
 }

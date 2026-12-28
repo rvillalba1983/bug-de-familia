@@ -4,6 +4,11 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Peligros en todas las zonas (28-dic, ADR 0057)
+
+- **Decidido por el director:** los peligros de la primera ciudad (lluvia ácida, minas, cámaras,
+  drones y encuentros con grupos) se llevan a todas las zonas. El reparto es provisional.
+
 ## Batallas en las demás zonas (27-dic, ADR 0055)
 - **Decidido por el director:** solo hay batallas entre razas rivales, en las nueve zonas donde conviven. No se inventan motivos para otras parejas.
 - **Decidido por el director (P-64):** una batalla de misión cortada por cambiar de zona o recargar se puede reintentar.

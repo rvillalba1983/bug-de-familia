@@ -415,6 +415,36 @@
         3720,
         3240
       ]
+    ],
+    "minas": [
+      [
+        2980,
+        880
+      ],
+      [
+        2960,
+        1560
+      ],
+      [
+        1040,
+        1360
+      ],
+      [
+        940,
+        3040
+      ],
+      [
+        3100,
+        2560
+      ],
+      [
+        1000,
+        2660
+      ]
+    ],
+    "camara_at": [
+      2740,
+      2860
     ]
   },
   "homes": {
@@ -548,5 +578,17 @@
     }
   ],
   "changes": {},
-  "case": "res://data/investigation/case_el_enchufe.json"
+  "case": "res://data/investigation/case_el_enchufe.json",
+  "hazards": {
+    "mines": {
+      "at": "minas",
+      "material": "antimateria"
+    },
+    "camera": {
+      "at": "camara_at",
+      "center": 90,
+      "amplitude": 40,
+      "material": "cristal_plasma"
+    }
+  }
 }

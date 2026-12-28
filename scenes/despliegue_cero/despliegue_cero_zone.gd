@@ -308,6 +308,7 @@ func _spawn_actor(actor: Dictionary) -> void:
 				_depot.append(enemy)
 	var progenitor: String = str(actor.get("progenitor", ""))
 	if not progenitor.is_empty():
+		enemy.visual.individual_scale = ProgenitorCatalog.VISUAL_SCALE
 		_attach_progenitor(enemy, progenitor)
 	else:
 		var species: String = str(actor.get("species", ""))
@@ -478,6 +479,8 @@ func _build_investigation() -> void:
 	var contestador_item: Interactable = investigation.npc_nodes[ID_CONTESTADOR]
 	_add_convertible(ID_CONTESTADOR, contestador_item, str(contestador["material"]))
 	contestador_item.art = load("res://art/shared/progenitores/contestador.svg") as Texture2D
+	var tall: float = GuardVisual.ART_HEIGHT * CharacterScale.value * ProgenitorCatalog.VISUAL_SCALE
+	contestador_item.art_size = Vector2(tall * contestador_item.art.get_size().aspect(), tall)
 	var contestador_bubble: SpeechBubble = investigation.bubbles.get(ID_CONTESTADOR) as SpeechBubble
 	_register_progenitor_actor(ID_CONTESTADOR, contestador_item, contestador_bubble)
 	_contestador_at = (entities[ID_CONTESTADOR] as Node2D).global_position

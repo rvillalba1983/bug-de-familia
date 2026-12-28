@@ -1,7 +1,6 @@
 extends GdUnitTestSuite
-## P-58: arte definitivo de los 15 progenitores, cinco vistas cada uno.
-## Los SVG incrustan el raster generado; se comprueba tamaño, transparencia,
-## contenido y que no queden restos del generador geométrico anterior.
+## Arte de los 15 progenitores, cinco vistas cada uno, dibujado con las reglas del
+## protagonista (ADR 0087): tamaño, transparencia, contenido y registro de origen.
 
 const CARPETA: String = "res://art/shared/progenitores/"
 const ORIGEN: String = "res://art/shared/progenitores/ORIGEN.md"
@@ -59,47 +58,45 @@ func test_todas_las_vistas_cargan_al_tamano_y_con_transparencia() -> void:
 			assert_int(transparentes).is_greater(5)
 
 
-func test_el_svg_incrusta_el_raster_y_no_lleva_texto() -> void:
+func test_el_svg_es_dibujo_propio_sin_raster_ni_texto() -> void:
 	for identificador: String in _progenitores():
 		for sufijo: String in SUFIJOS:
-			var texto: String = FileAccess.get_file_as_string(
-				_ruta(identificador, sufijo)
-			)
+			var texto: String = FileAccess.get_file_as_string(_ruta(identificador, sufijo))
 			assert_bool(texto.contains('viewBox="0 0 512 560"')).is_true()
-			assert_bool(texto.contains("data:image/png;base64,")).is_true()
-			assert_bool(texto.contains("<text")).is_false()
-			assert_bool(texto.contains("<title")).is_false()
-			assert_bool(texto.contains("<path")).is_false()
-			assert_bool(texto.contains("<polygon")).is_false()
-			assert_bool(texto.contains("<circle")).is_false()
-			assert_bool(texto.contains("<rect")).is_false()
-			assert_bool(texto.contains("<g ")).is_false()
-			assert_bool(texto.contains('width="256"')).is_true()
-			assert_bool(texto.contains('height="280"')).is_true()
-			assert_int(texto.length()).is_greater(100_000)
-			assert_bool(texto.contains("progenitores_gen.py")).is_false()
+			assert_bool(texto.contains('width="256" height="280"')).is_true()
+			assert_bool(texto.contains("<polygon")).is_true()
+			for prohibido: String in ["base64", "<image", "<text", "<filter"]:
+				assert_bool(texto.contains(prohibido)).override_failure_message(
+					"%s%s lleva %s" % [identificador, sufijo, prohibido]
+				).is_false()
 
 
-func test_cada_vista_tiene_un_raster_distinto() -> void:
-	var globales: Array[String] = []
+## El contorno de lo que los hace familia usa la tinta del protagonista.
+func test_comparten_la_tinta_del_protagonista() -> void:
 	for identificador: String in _progenitores():
-		var locales: Array[String] = []
+		var texto: String = FileAccess.get_file_as_string(_ruta(identificador, ""))
+		assert_int(texto.count('stroke="#120a1e"')).override_failure_message(
+			identificador
+		).is_greater(25)
+
+
+func test_nada_se_sale_del_lienzo() -> void:
+	for identificador: String in _progenitores():
 		for sufijo: String in SUFIJOS:
-			var ruta: String = _ruta(identificador, sufijo)
-			var texto: String = FileAccess.get_file_as_string(ruta)
-			var incrustado: bool = texto.contains("data:image/png;base64,")
-			assert_bool(incrustado).override_failure_message(ruta).is_true()
-			var payload: String = _payload(texto)
-			assert_int(payload.length()).override_failure_message(ruta).is_greater(100_000)
-			var aviso: String = "%s%s repite el raster de otra vista" % [
-				identificador, sufijo
-			]
-			assert_bool(locales.has(payload)).override_failure_message(aviso).is_false()
-			assert_bool(globales.has(payload)).override_failure_message(aviso).is_false()
-			locales.append(payload)
-			globales.append(payload)
-		assert_int(locales.size()).is_equal(SUFIJOS.size())
-	assert_int(globales.size()).is_equal(75)
+			var imagen: Image = (load(_ruta(identificador, sufijo)) as Texture2D).get_image()
+			var dentro: Rect2i = imagen.get_used_rect()
+			assert_bool(dentro.position.x > 0 and dentro.position.y > 0) \
+				.override_failure_message(identificador + sufijo).is_true()
+			assert_bool(dentro.end.x < ANCHO and dentro.end.y < ALTO) \
+				.override_failure_message(identificador + sufijo).is_true()
+
+
+func test_cada_vista_es_un_dibujo_distinto() -> void:
+	var vistos: Dictionary = {}
+	for identificador: String in _progenitores():
+		for sufijo: String in SUFIJOS:
+			vistos[FileAccess.get_file_as_string(_ruta(identificador, sufijo)).hash()] = true
+	assert_int(vistos.size()).is_equal(75)
 
 
 func test_ORIGEN_registra_las_75_vistas() -> void:
@@ -121,7 +118,6 @@ func test_ORIGEN_registra_las_75_vistas() -> void:
 		var referencia: String = columnas[4].strip_edges()
 		assert_str(archivo).is_not_empty()
 		assert_str(modelo).is_not_empty()
-		assert_bool(modelo == "progenitores_gen.py").is_false()
 		assert_str(referencia).is_not_empty()
 		assert_bool(registradas.has(archivo)).is_false()
 		registradas[archivo] = true
@@ -139,16 +135,6 @@ func test_ORIGEN_registra_las_75_vistas() -> void:
 		if not esperadas.has(nombre):
 			huerfanas.append(nombre)
 	assert_array(huerfanas).is_empty()
-
-
-func _payload(texto: String) -> String:
-	var inicio: int = texto.find("base64,")
-	if inicio < 0:
-		return ""
-	var fin: int = texto.find("\"", inicio + 7)
-	if fin < 0:
-		return ""
-	return texto.substr(inicio + 7, fin - inicio - 7)
 
 
 func test_la_ruta_de_arte_sigue_siendo_la_que_usa_guardvisual() -> void:

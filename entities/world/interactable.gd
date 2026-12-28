@@ -44,6 +44,7 @@ var custom_color: Color = Color.TRANSPARENT
 var reusable: bool = false
 ## Si existe, se dibuja en lugar del cuadro de color.
 var art: Texture2D
+var art_size: Vector2 = Vector2(ART_ICON_HEIGHT, ART_ICON_HEIGHT)
 ## Dibujo declarado en los datos: [archivo, ancho, alto]. Vacío: el de `PropArt`.
 var art_entry: Array = []
 ## Para personajes que ya se dibujan solos.
@@ -74,7 +75,7 @@ func _draw() -> void:
 	if is_loose_piece():
 		LoosePiece.draw_fallen(self, piece_kind(), piece_variant)
 	elif art != null:
-		draw_texture_rect(art, Rect2(-28.0, -56.0, 56.0, 56.0), false)
+		draw_texture_rect(art, Rect2(Vector2(-art_size.x * 0.5, -art_size.y), art_size), false)
 	else:
 		PropArt.draw_entry(self, _art_entry())
 
@@ -91,7 +92,7 @@ func art_height() -> float:
 	if is_loose_piece():
 		return LoosePiece.GROUND_HEIGHT
 	if art != null:
-		return ART_ICON_HEIGHT
+		return art_size.y
 	var entry: Array = _art_entry()
 	return float(entry[2]) * PropArt.scale_of(entry)
 

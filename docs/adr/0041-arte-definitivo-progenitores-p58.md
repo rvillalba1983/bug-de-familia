@@ -3,6 +3,8 @@
 Estado: aplicado y fusionado en main (PR #43, merge 1867e68, 23-nov);
 revisión visual aprobada; falta validación en partida.
 
+> Sustituido por el ADR 0087 (28-dic-2026).
+
 Nota de numeración: este ADR era el 0039 hasta el 23-nov. El número 0039
 sigue reservado para `0039-mundo-completo-mapa-y-consecuencias.md`, que es
 el más citado; este documento pasó al 0041 para evitar el doble 0039.

@@ -10,7 +10,7 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - **Decidido por el director (P-65):** ganar la batalla de una misión da una pieza de repuesto del material de la raza ganadora. Sustituye la recompensa solo de reputación.
 
 ## Misiones con batalla visible (27-dic, ADR 0052)
-- **Decidido por el director:** la misión `batalla` lanza la batalla que se ve en la ciudad (`BattleDirector`), con el jugador en el bando de quien se la cuenta. Sustituye el uso de `BattleSystem` descrito abajo; la recompensa (+3 de reputación) no cambia. Ver `adr/0052-misiones-con-batalla-visible.md`.
+- **Decidido por el director:** la misión `batalla` lanza la batalla que se ve en la ciudad (`BattleDirector`), con el jugador en el bando de quien se la cuenta. Sustituye el uso de `BattleSystem` descrito abajo; la recompensa (+3 de reputación) no cambia. Ver `adr/0052-misiones-con-batalla-visible.md`. `BattleSystem` se retiró el 28-dic (`adr/0056-retirada-del-codigo-de-batalla-sin-uso.md`).
 
 ## Integración batallas ↔ misiones (11-dic, ADR 0051)
 - **Decidido por el director (alcance B/A):** cableado completo en escena y recompensa solo de standing. La plantilla de misión `batalla` (desde el suceso `bronca_fronteriza`) lanza `BattleSystem.start_battle` tras contar el suceso y se cierra según `battle_ended`: victoria de la facción apoyada → `change_standing(+3)`; derrota → sin premio. Ver `adr/0051-integracion-batallas-misiones.md` (fusionado en el PR #54, merge `199f8ca`).

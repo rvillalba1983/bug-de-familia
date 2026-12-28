@@ -35,6 +35,8 @@ const COLORS: Dictionary = {
 var kind: Kind = Kind.CRATE
 ## Ranuras de una pieza rara, que depende de cuál sea (ADR 0069).
 var rare_slots: Array[ModularBody.Slot] = []
+## Aspecto de la pieza abandonada: el mismo en el suelo que al ponértela (ADR 0085).
+var piece_variant: int = 0
 var item_id: String = ""
 var used: bool = false
 var custom_label: String = ""
@@ -57,6 +59,8 @@ func setup(new_id: String, new_kind: Kind, at: Vector2) -> void:
 	add_to_group(GROUP)
 	if is_pickup():
 		add_to_group(PICKUP_GROUP)
+	if is_loose_piece():
+		piece_variant = LoosePiece.variant_for(piece_kind(), "%s_%s" % [new_id, at])
 
 
 func _draw() -> void:
@@ -67,7 +71,9 @@ func _draw() -> void:
 		return
 	if used and kind != Kind.TERMINAL and not drawn_when_used:
 		return
-	if art != null:
+	if is_loose_piece():
+		LoosePiece.draw_fallen(self, piece_kind(), piece_variant)
+	elif art != null:
 		draw_texture_rect(art, Rect2(-28.0, -56.0, 56.0, 56.0), false)
 	else:
 		PropArt.draw_entry(self, _art_entry())
@@ -82,6 +88,8 @@ func is_rubble() -> bool:
 func art_height() -> float:
 	if body_hidden:
 		return GuardVisual.ART_HEIGHT * CharacterScale.value
+	if is_loose_piece():
+		return LoosePiece.GROUND_HEIGHT
 	if art != null:
 		return ART_ICON_HEIGHT
 	var entry: Array = _art_entry()
@@ -106,6 +114,15 @@ func pickup_slots() -> Array[ModularBody.Slot]:
 
 func is_pickup() -> bool:
 	return not pickup_slots().is_empty()
+
+
+## Pierna o brazo corrientes, que se dibujan con las formas del protagonista.
+func is_loose_piece() -> bool:
+	return kind == Kind.PICKUP_LEG or kind == Kind.PICKUP_ARM
+
+
+func piece_kind() -> BodyPiece.Kind:
+	return ModularBody.kind_of(pickup_slots()[0])
 
 
 func activate() -> void:

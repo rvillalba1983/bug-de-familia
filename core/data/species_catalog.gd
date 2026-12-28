@@ -16,6 +16,11 @@ static func rival(species: String) -> String:
 	return str(_all()[species]["rival"])
 
 
+## Cuántos puede haber como mucho en una zona.
+static func most(species: String) -> int:
+	return int(_all()[species]["max"])
+
+
 static func color(species: String) -> Color:
 	return Color(str(_actor(species)["color"]))
 

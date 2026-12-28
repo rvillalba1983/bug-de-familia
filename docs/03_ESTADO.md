@@ -3,7 +3,10 @@
 > **TRASPASO (actualizar en cada sesión):**
 > - **Estado (28-dic, versión web):** el juego se exporta a web desde Godot y se abre en el
 >   navegador con `tools/web/JUGAR.bat`. Arreglado el sonido en la web y un silencio de la
->   música que también pasaba en Windows (**ADR 0064**). Falta que el director lo pruebe.
+>   música que también pasaba en Windows (**ADR 0065**). Falta que el director lo pruebe.
+> - **Estado (28-dic, guerras entre zonas):** la zona que acaba en guerra ataca a una vecina
+>   rival y puede quedarse con ella (**ADR 0064**). Falta que el director lo juegue.
+> - **Partidas que no se repiten fusionadas en `main`** (PR #70, merge `6eaae6b`; CI verde).
 > - **Estado (28-dic, partidas que no se repiten):** cada partida nueva reparte de otra forma
 >   testigos, pruebas, objetos, progenitores y minas, y en 12 casos cambia quién sabe el
 >   secreto (**ADR 0063**). Falta que el director lo juegue.

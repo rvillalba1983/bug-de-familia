@@ -23,6 +23,8 @@ var population: Dictionary = {}
 var changes: Dictionary = {}
 ## Reparto sorteado al entrar por primera vez (ADR 0063).
 var layout: Dictionary = {}
+## Límites de población que ha cambiado una guerra entre zonas (ADR 0064): {raza: límites}.
+var people_rules: Dictionary = {}
 var last_seen_day: int = -1
 
 
@@ -43,6 +45,7 @@ static func from_dict(data: Dictionary) -> ZoneRecord:
 	record.population = data.get("population", {})
 	record.changes = data.get("changes", {})
 	record.layout = data.get("layout", {})
+	record.people_rules = data.get("people_rules", {})
 	record.last_seen_day = int(data.get("last_seen_day", -1))
 	return record
 
@@ -58,6 +61,7 @@ func to_dict() -> Dictionary:
 		"population": population,
 		"changes": changes,
 		"layout": layout,
+		"people_rules": people_rules,
 		"last_seen_day": last_seen_day,
 	}
 

@@ -70,7 +70,7 @@ static func bus_for_steps(muffled: bool) -> StringName:
 
 
 ## En la web, Godot reproduce por defecto con el navegador, que no aplica los filtros de los
-## buses (ADR 0064). Los sonidos con filtro los mezcla Godot; en Windows ya era así.
+## buses (ADR 0065). Los sonidos con filtro los mezcla Godot; en Windows ya era así.
 static func playback_for(bus: StringName) -> AudioServer.PlaybackType:
 	if bus in FILTERED_BUSES:
 		return AudioServer.PLAYBACK_TYPE_STREAM
@@ -80,7 +80,7 @@ static func playback_for(bus: StringName) -> AudioServer.PlaybackType:
 static func _ensure_bus(bus: StringName) -> void:
 	if AudioServer.get_bus_index(bus) >= 0:
 		return
-	## No `add_bus()`: en la web de Godot 4.7.2 descoloca los buses y calla la música (ADR 0064).
+	## No `add_bus()`: en la web de Godot 4.7.2 descoloca los buses y calla la música (ADR 0065).
 	AudioServer.bus_count += 1
 	var index: int = AudioServer.bus_count - 1
 	AudioServer.set_bus_name(index, bus)

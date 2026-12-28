@@ -137,3 +137,10 @@ WANDER_BEATEN,«%s» huye en desbandada. Se acordarán de ti.
 WANDER_BEATEN_PIECE,«%s» huye en desbandada y se deja una pieza de repuesto. Se acordarán de ti.
 CHAT_NO_SIGNAL,Sin señal: las IAs no pueden hablar aquí
 CHAT_SIGNAL_BACK,Señal recuperada
+WAR_DECLARED,Los {raza} de «{origen}» marchan contra los {rival} de «{zona}». Su emisario espera junto al paso.
+WAR_COMING,Los {raza} de «{origen}» están al llegar. Su emisario espera junto al paso.
+WAR_ARRIVED,¡Los {raza} de «{origen}» ya están aquí!
+WAR_OFF,Los {raza} se vuelven a casa. No habrá guerra en «{zona}».
+WAR_WON,Los {raza} han tomado «{zona}». Quedan pocos {rival} allí.
+WAR_HELD,Los {rival} de «{zona}» han aguantado. Los {raza} se vuelven a casa.
+WAR_PRIZE,Los tuyos te agradecen la victoria con una pieza: %s

@@ -1,4 +1,4 @@
-# ADR 0064: Versión para navegador exportada desde Godot
+# ADR 0065: Versión para navegador exportada desde Godot
 
 - Estado: aceptada
 - Fecha: 28-dic-2026

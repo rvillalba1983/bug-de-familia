@@ -246,6 +246,8 @@ const FLOOR_ART_BY_ZONE: Dictionary = {
 const NIGHT_START: int = 21
 const NIGHT_END: int = 8
 ## Provisional: distancia a la que un grupo se mete en la pelea de los suyos.
+## Calidad provisional de la pieza que se gana en una batalla, de 0 a 1.
+const BATTLE_PRIZE_SCORE: float = 0.7
 const GROUP_REACT_RADIUS: float = 250.0
 
 var definition: ZoneDefinition = null
@@ -931,6 +933,16 @@ func _build_investigation() -> void:
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
+	_build_battles()
+
+
+## Solo hay batallas donde conviven dos razas rivales.
+func _build_battles() -> void:
+	if BattleDirector.rival_pair(zone_definition().active_species()).is_empty():
+		return
+	battles = BattleDirector.new()
+	battles.level = self
+	add_child(battles)
 
 
 ## Ruta del caso de la zona; vacía si la zona no tiene caso propio.
@@ -1076,6 +1088,8 @@ func on_item_activated(item: Interactable) -> void:
 ## Las zonas con caso enseñan el chat de las IAs, con sus retos conocidos (P-32).
 func _build_interface() -> void:
 	super()
+	if battles != null:
+		conversion.converted.connect(battles.on_converted)
 	if zone_challenges == null:
 		return
 	var irc: IrcChat = IrcChat.new()
@@ -1090,6 +1104,23 @@ func _build_interface() -> void:
 	refresh.call()
 	investigation.known_changed.connect(refresh)
 	investigation.flags_changed.connect(refresh)
+
+
+## Premio de una batalla de misión (P-65): una pieza del material de la raza que gana.
+## Devuelve null si no queda sitio para ninguna.
+func reward_battle_piece(species: String) -> BodyPiece:
+	for slot: int in ModularBody.Slot.values():
+		if not player.body.has_room(slot as ModularBody.Slot):
+			continue
+		var objectives: Array = catalog.objectives.keys()
+		var piece: BodyPiece = PieceForge.forge(
+			catalog, SpeciesCatalog.material(species),
+			str(objectives[rng.randi_range(0, objectives.size() - 1)]),
+			ModularBody.kind_of(slot as ModularBody.Slot), BATTLE_PRIZE_SCORE, rng
+		)
+		player.body.receive(slot as ModularBody.Slot, piece)
+		return piece
+	return null
 
 
 func reward_piece() -> void:
@@ -1214,6 +1245,27 @@ func _all_blockers() -> Array[Rect2]:
 
 func objective_key() -> String:
 	return "ZONE_OBJECTIVE"
+
+
+## Dónde se encuentran los dos bandos: a medio camino entre sus barrios.
+func battle_front() -> Vector2:
+	var center: Vector2 = Vector2.ZERO
+	for side: String in battles.species:
+		center += _definition().home_area(side).get_center() / float(battles.species.size())
+	return center
+
+
+## Edificios que dibuja la vista de estrategia, sin contar las fachadas de corredor.
+func strategy_blocks() -> Array[Rect2]:
+	var result: Array[Rect2] = shape_blocks()
+	for side: String in battles.species:
+		result.append(_definition().home_area(side))
+	return result
+
+
+## Contorno de la ciudad en la vista de estrategia.
+func strategy_outline() -> Rect2:
+	return floor_rect()
 
 
 func chat_topic() -> String:

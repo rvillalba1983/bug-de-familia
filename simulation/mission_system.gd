@@ -120,18 +120,26 @@ func perform(sim: WorldSim, id: int, action: String) -> String:
 func _battle_link(sim: WorldSim, mission: Dictionary) -> bool:
 	if not battle_launcher.is_valid():
 		return false
-	var info: Dictionary = templates[mission["template"]]
-	var battle_id: String = str(info.get("battle_id", ""))
-	if not battle_catalog.has(battle_id):
+	if not sim.npcs.has(mission["target"]):
 		return false
-	var battle_data: Dictionary = battle_catalog[battle_id]
 	var teller: NpcState = sim.npcs[mission["teller"]]
-	if teller.species != str(battle_data.get("faction_a", "")) \
-			and teller.species != str(battle_data.get("faction_b", "")):
+	var battle_id: String = _battle_between(
+		teller.species, (sim.npcs[mission["target"]] as NpcState).species)
+	if battle_id.is_empty():
 		return false
 	mission["battle_id"] = battle_id
 	mission["supported_faction"] = teller.species
 	return true
+
+
+## Batalla del catálogo entre esas dos razas, en cualquier orden; vacío si no la hay.
+func _battle_between(one: String, other: String) -> String:
+	for battle_id: String in battle_catalog:
+		var entry: Dictionary = battle_catalog[battle_id]
+		var factions: Array = [str(entry["faction_a"]), str(entry["faction_b"])]
+		if one != other and factions.has(one) and factions.has(other):
+			return battle_id
+	return ""
 
 
 ## Pide a la escena la batalla visible, con el jugador en el bando del narrador.
@@ -166,6 +174,14 @@ func on_battle_ended(sim: WorldSim, id: int, winner: String) -> String:
 	_finish(sim, mission, "victoria_batalla")
 	sim.change_standing(supported, 3.0)
 	return _fill(str(info["battle_won"]), mission)
+
+
+## P-64: al volver a la zona o recargar, la batalla que estaba en marcha ya no existe.
+## La misión vuelve a estar contada, así que se puede pedir luchar otra vez.
+func reopen_interrupted_battles() -> void:
+	for mission: Dictionary in open_missions():
+		if mission["stage"] == "en_batalla":
+			mission["stage"] = "contada"
 
 
 func item_taken(sim: WorldSim, id: int) -> void:

@@ -42,4 +42,4 @@ Doblez Tercero, un Plegado que hace cola, no estaba en la propuesta: alguien ten
 
 - Validación del director jugando la zona.
 - Textos, nombres, distancias y ruidos son provisionales.
-- La guerra de esta zona solo cambia avisos, tinte y conversaciones: no hay batalla (fase 4).
+- La guerra de esta zona empieza una batalla real desde la fase 4 (ADR 0055).

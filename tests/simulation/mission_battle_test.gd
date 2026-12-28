@@ -164,8 +164,6 @@ func test_old_templates_unchanged() -> void:
 	var sim: WorldSim = _sim()
 	assert_dict(sim.missions.templates).contains_keys(
 		["pertenencia", "aviso", "recado", "batalla"])
-	assert_str(str(sim.missions.templates["batalla"]["battle_id"])).is_equal(
-		"batalla_frontera_norte")
 
 
 func _zone() -> DespliegueCeroZone:
@@ -229,3 +227,22 @@ func test_scene_other_battles_do_not_close_missions() -> void:
 	zone.battles.choose(3)
 	zone.battles._finish(3, 0)
 	assert_str(mission["state"]).is_equal("abierta")
+
+
+func test_every_rival_pair_has_its_battle() -> void:
+	var missions: MissionSystem = MissionSystem.new()
+	var found: Dictionary = {}
+	for side: String in ["jubilado", "mohocrata", "plegado", "grux", "eco", "manada"]:
+		var battle_id: String = missions._battle_between(side, SpeciesCatalog.rival(side))
+		assert_str(battle_id).override_failure_message(side).is_not_empty()
+		assert_str(missions._battle_between(SpeciesCatalog.rival(side), side)).is_equal(battle_id)
+		found[battle_id] = true
+	assert_int(found.size()).is_equal(3)
+	assert_str(missions._battle_between("eco", "grux")).is_empty()
+	assert_str(missions._battle_between("eco", "eco")).is_empty()
+
+
+func test_rival_pair_of_a_zone() -> void:
+	assert_array(BattleDirector.rival_pair(["eco", "grux", "plegado"])).is_equal(["grux", "plegado"])
+	assert_array(BattleDirector.rival_pair(["jubilado", "plegado"])).is_empty()
+	assert_array(BattleDirector.rival_pair([])).is_empty()

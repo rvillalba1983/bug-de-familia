@@ -169,6 +169,23 @@ func _shows_help_labels() -> bool:
 	return false
 
 
+func battle_front() -> Vector2:
+	return DespliegueCeroLayout.battle_front
+
+
+func strategy_blocks() -> Array[Rect2]:
+	return [
+		DespliegueCeroLayout.central_facade,
+		DespliegueCeroLayout.depot_facade,
+		DespliegueCeroLayout.jub_home,
+		DespliegueCeroLayout.moho_home,
+	]
+
+
+func strategy_outline() -> Rect2:
+	return DespliegueCeroLayout.city
+
+
 func objective_key() -> String:
 	return "BETA_OBJECTIVE"
 
@@ -477,9 +494,7 @@ func _build_investigation() -> void:
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
-	battles = BattleDirector.new()
-	battles.level = self
-	add_child(battles)
+	_build_battles()
 
 
 func _connect_systems() -> void:

@@ -1,5 +1,7 @@
 # ADR 0052: las misiones de batalla usan la batalla visible
 
+Ampliado por el ADR 0055 (otras zonas, P-64 y P-65).
+
 Estado: decisión del director del 27-dic-2026 («Arreglar la batalla de la misión»).
 Sustituye los puntos 2 y 3 del ADR 0051 en lo que toca a `BattleSystem`.
 

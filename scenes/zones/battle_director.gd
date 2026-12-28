@@ -1,6 +1,6 @@
 class_name BattleDirector
 extends Node
-## Batallas entre facciones dentro de la zona beta. Todos los valores son provisionales.
+## Batallas entre las dos razas rivales de una zona. Todos los valores son provisionales.
 
 signal started
 signal finished(winner: String)
@@ -8,9 +8,10 @@ signal finished(winner: String)
 enum Phase { NONE, OFFER, RUNNING }
 
 const DATA_PATH: String = "res://data/world/battles.json"
-const FRONT: Vector2 = Vector2(2100.0, 1320.0)
 const MAX_PER_SIDE: int = 8
 const MIN_PER_SIDE: int = 3
+## Parte de cada raza que acude: con todos, una batalla vaciaba las zonas pequeñas.
+const FIGHTING_SHARE: float = 0.5
 const ORDER_INTERVAL: float = 0.5
 const STRIKE_RANGE: float = 95.0
 const STRIKE_COOLDOWN: float = 1.6
@@ -32,11 +33,12 @@ const NATURAL_COOLDOWN: float = 600.0
 ## Las pruebas lo apagan: la oferta espera al jugador y pausa el juego.
 static var auto_start: bool = true
 
-var level: DespliegueCeroZone
+var level: ZoneBase
 var phase: Phase = Phase.NONE
 var joined: String = ""
-var species: Array[String] = DespliegueCeroLayout.zone.species()
-var sides: Dictionary = _empty_sides()
+## Los dos bandos de la zona, en el orden de sus datos.
+var species: Array[String] = []
+var sides: Dictionary = {}
 var fallen: Array[String] = []
 var data: Dictionary = {}
 var speed: float = 1.0
@@ -51,7 +53,17 @@ var _offer: BattleOffer
 var _view: StrategyView
 
 
+## La primera pareja de razas rivales de la lista; vacía si no hay ninguna.
+static func rival_pair(zone_species: Array[String]) -> Array[String]:
+	for side: String in zone_species:
+		if SpeciesCatalog.has(side) and zone_species.has(SpeciesCatalog.rival(side)):
+			return [side, SpeciesCatalog.rival(side)]
+	return []
+
+
 func _ready() -> void:
+	species = rival_pair(level.zone_definition().active_species())
+	sides = _empty_sides()
 	data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	_offer = BattleOffer.new()
 	_offer.chosen.connect(_on_offer_chosen)
@@ -85,8 +97,10 @@ func begin() -> bool:
 	var world: LiveWorld = level.live_world
 	for side: String in species:
 		sides[side] = []
-		for npc: NpcState in world.sim.alive_of(side):
-			if (sides[side] as Array).size() < MAX_PER_SIDE and world.citizens.has(npc.id):
+		var alive: Array[NpcState] = world.sim.alive_of(side)
+		var limit: int = clampi(ceili(alive.size() * FIGHTING_SHARE), MIN_PER_SIDE, MAX_PER_SIDE)
+		for npc: NpcState in alive:
+			if (sides[side] as Array).size() < limit and world.citizens.has(npc.id):
 				(sides[side] as Array).append(npc.id)
 		if (sides[side] as Array).size() < MIN_PER_SIDE:
 			sides = _empty_sides()
@@ -249,7 +263,7 @@ func _shout(delta: float) -> void:
 			var lines: Array = data["orders"][joined]
 			var roles: Array = data["roles"]
 			var text: String = str(lines[level.rng.randi_range(0, lines.size() - 1)]).format({
-				"dir": _compass(FRONT - feet), "rol": roles[level.rng.randi_range(0, roles.size() - 1)]
+				"dir": _compass(level.battle_front() - feet), "rol": roles[level.rng.randi_range(0, roles.size() - 1)]
 			})
 			world.say_from(world.sim.npcs[level.id_of_guard(guard)], text)
 			return
@@ -274,7 +288,7 @@ func _finish(alive_a: int, alive_b: int) -> void:
 	world.sim.change_species_relation(RELATION_AFTER)
 	var text: String = str(data["draw"]) if winner.is_empty() else str(data["won"]) % str(data["names"][winner])
 	level.ai.say_custom(text)
-	world.sim.events.report(world.sim, "batalla_faccion", _any_id(winner), "", FRONT)
+	world.sim.events.report(world.sim, "batalla_faccion", _any_id(winner), "", level.battle_front())
 	phase = Phase.NONE
 	close_view()
 	finished.emit(winner)

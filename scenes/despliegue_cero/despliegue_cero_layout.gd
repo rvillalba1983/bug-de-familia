@@ -58,5 +58,7 @@ static var save_points: Array[Vector2] = zone.points("save_points")
 static var shelters: Array[Rect2] = zone.rects("shelters")
 static var south_quarter: Rect2 = zone.rect("south_quarter")
 static var start: Vector2 = zone.point("start")
+## Tierra de nadie, donde chocan los dos bandos.
+static var battle_front: Vector2 = Vector2(2100.0, 1320.0)
 static var walls: Array[Rect2] = zone.rects("walls")
 static var world_size: Vector2 = zone.point("world_size")

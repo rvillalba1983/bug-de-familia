@@ -18,7 +18,6 @@ static func build(zone: DespliegueCeroZone) -> void:
 	var edges: ThreatEdges = ThreatEdges.new()
 	edges.level = zone
 	layer.add_child(edges)
-	zone.conversion.converted.connect(zone.battles.on_converted)
 	zone.ai.route_hint = zone.challenges.next_route
 	zone.ai.treason_hint = zone.least_friendly_species
 	var controls: ControlsPanel = ControlsPanel.new()

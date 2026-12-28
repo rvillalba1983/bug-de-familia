@@ -25,6 +25,18 @@ func add_polygon(points: PackedVector2Array, colors: PackedColorArray) -> void:
 		_colors.append(colors[index if colors.size() > 1 else 0])
 
 
+## Polígono visto entero desde `center`, sin triangular: mucho más barato que add_polygon.
+func add_fan(center: Vector2, points: PackedVector2Array, color: Color) -> void:
+	for index: int in range(points.size()):
+		add_triangle(center, points[index], points[(index + 1) % points.size()], color, color)
+
+
+## El primer y el tercer punto llevan `base` y el segundo, `tip`.
+func add_triangle(a: Vector2, b: Vector2, c: Vector2, base: Color, tip: Color) -> void:
+	_vertices.append_array(PackedVector2Array([a, b, c]))
+	_colors.append_array(PackedColorArray([base, tip, base]))
+
+
 func add_polyline(points: PackedVector2Array, color: Color, width: float) -> void:
 	if points.size() < 2:
 		return

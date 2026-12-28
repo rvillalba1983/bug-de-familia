@@ -1,65 +1,42 @@
 class_name DespliegueCeroAtmosphere
-extends Node2D
-## Ambiente de la beta: noche por hora real, farolas, esporas y lluvia ácida.
-## Solo es visual: no influye en las reglas del juego.
+extends ZoneAtmosphere
+## Ambiente de la beta: lo común a todas las zonas más farolas, esporas y lluvia ácida.
 
-const DAY_COLOR: Color = Color.WHITE
-## Provisional: lo bastante oscuro para ambientar sin perder de vista a los enemigos.
-const NIGHT_COLOR: Color = Color(0.64, 0.6, 0.88)
-const NIGHT_START: int = 21
-const NIGHT_END: int = 8
-const CHECK_SECONDS: float = 30.0
 const LAMPS: Array[Vector2] = [
 	Vector2(1500.0, 760.0), Vector2(1900.0, 1020.0), Vector2(2200.0, 820.0),
 	Vector2(1500.0, 1700.0), Vector2(1900.0, 1860.0), Vector2(2120.0, 1560.0),
 	Vector2(1700.0, 1320.0), Vector2(2450.0, 1320.0),
 ]
 const FLICKER_LOW: float = 0.35
-## Provisional. Las farolas son halos sumados: una luz 2D obliga a redibujar lo que toca.
 const LAMP_ALPHA: float = 0.5
-const LAMP_SCALE: float = 2.2
-const LAMP_Z: int = 5
+const LAMP_RADIUS: float = 280.0
 
-var hour_source: Callable = func() -> int: return Time.get_time_dict_from_system().hour
 var player: Player
 
-var _tint: CanvasModulate
-var _lamps: Array[Sprite2D] = []
+var _lamps: Array[MeshInstance2D] = []
 var _rain: RainView
-var _check_left: float = 0.0
 var _neon_time: float = 0.0
 
 
 func _ready() -> void:
-	_tint = CanvasModulate.new()
-	add_child(_tint)
-	var glow: GradientTexture2D = _radial(256)
-	var additive: CanvasItemMaterial = CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	super()
 	for index: int in range(LAMPS.size()):
-		var lamp: Sprite2D = Sprite2D.new()
-		lamp.texture = glow
-		lamp.position = LAMPS[index]
-		lamp.modulate = Color(Palette.NEONES[index % Palette.NEONES.size()], LAMP_ALPHA)
-		lamp.scale = Vector2.ONE * LAMP_SCALE
-		lamp.material = additive
-		lamp.z_index = LAMP_Z
-		lamp.z_as_relative = false
-		add_child(lamp)
+		var halo: HaloBatch = HaloBatch.new()
+		halo.add(LAMPS[index], LAMP_RADIUS, Palette.NEONES[index % Palette.NEONES.size()])
+		var lamp: MeshInstance2D = halo.build()
+		lamp.modulate.a = LAMP_ALPHA
+		_halos.add_child(lamp)
 		_lamps.append(lamp)
 	add_child(_build_spores())
 	_rain = RainView.new()
 	_rain.follow = player
 	add_child(_rain)
-	_apply_hour()
 
 
 func _process(delta: float) -> void:
-	_check_left -= delta
-	if _check_left <= 0.0:
-		_check_left = CHECK_SECONDS
-		_apply_hour()
-	_flicker_neons(delta)
+	super(delta)
+	if _halos.visible:
+		_flicker_neons(delta)
 
 
 ## Las farolas chisporrotean de vez en cuando.
@@ -73,32 +50,6 @@ func _flicker_neons(delta: float) -> void:
 
 func set_raining(value: bool) -> void:
 	_rain.emitting = value
-
-
-func is_night() -> bool:
-	var hour: int = hour_source.call()
-	return hour >= NIGHT_START or hour < NIGHT_END
-
-
-func _apply_hour() -> void:
-	var night: bool = is_night()
-	_tint.color = NIGHT_COLOR if night else DAY_COLOR
-	for lamp: Sprite2D in _lamps:
-		lamp.visible = night
-
-
-func _radial(size: int) -> GradientTexture2D:
-	var gradient: Gradient = Gradient.new()
-	gradient.set_color(0, Color.WHITE)
-	gradient.set_color(1, Color(1.0, 1.0, 1.0, 0.0))
-	var texture: GradientTexture2D = GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.width = size
-	texture.height = size
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.5, 0.5)
-	texture.fill_to = Vector2(1.0, 0.5)
-	return texture
 
 
 func _build_spores() -> GPUParticles2D:
@@ -116,7 +67,7 @@ func _build_spores() -> GPUParticles2D:
 	process.color = Palette.ACIDO
 	var particles: GPUParticles2D = GPUParticles2D.new()
 	particles.process_material = process
-	particles.texture = _radial(64)
+	particles.texture = HaloBatch.texture()
 	particles.amount = 45
 	particles.lifetime = 9.0
 	particles.preprocess = 9.0

@@ -14,6 +14,7 @@ const PATCH_SPACING: float = 40.0
 const HAZARD_WIDTH: float = 14.0
 const WINDOW_SPACING: float = 70.0
 const WINDOW_SIZE: Vector2 = Vector2(26.0, 22.0)
+const WINDOW_GLOW: float = 58.0
 const MIN_BLOCK_WIDTH: float = 110.0
 const MAX_BLOCK_WIDTH: float = 240.0
 const MAX_EXTRA_HEIGHT: float = 30.0
@@ -43,6 +44,7 @@ var always_opaque: bool = false
 
 var _collider: CollisionShape2D
 var _mesh: ArrayMesh
+var _lit_windows: Array[Dictionary] = []
 
 
 func setup(new_footprint: Rect2, new_front_height: float, new_kind: Kind = Kind.SOLID) -> void:
@@ -180,17 +182,29 @@ func _add_windows(batch: PolyBatch, front: Rect2, rng: RandomNumberGenerator) ->
 	while x + WINDOW_SIZE.x < front.end.x:
 		var window: Rect2 = Rect2(Vector2(x, front.position.y + 10.0), WINDOW_SIZE)
 		var lit: bool = rng.randf() < 0.4
-		batch.add_rect(window, Palette.NEONES[rng.randi_range(0, 3)] if lit else COLOR_DARK_WINDOW)
+		var color: Color = Palette.NEONES[rng.randi_range(0, 3)] if lit else COLOR_DARK_WINDOW
+		batch.add_rect(window, color)
+		if lit:
+			_lit_windows.append({"at": position + window.get_center(), "radius": WINDOW_GLOW, "color": color})
 		batch.add_rect_outline(window, Palette.INK, 2.0)
 		batch.add_line(window.get_center() + Vector2.UP * 10.0, window.get_center() + Vector2.DOWN * 10.0, Palette.INK, 1.5)
 		x += WINDOW_SPACING
+
+
+## Ventanas encendidas, en coordenadas de la zona, para sus halos de noche.
+func lit_windows() -> Array[Dictionary]:
+	if _mesh == null and not is_tree():
+		_mesh = _build_mesh()
+	return _lit_windows
 
 
 func _draw_tree() -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash(footprint.position)
 	var center: float = footprint.size.x * 0.5
-	CircleDot.draw(self, Vector2(center, 2.0), 30.0, COLOR_SHADOW)
+	draw_set_transform_matrix(LongShadow.blob(38.0, Vector2(center, 0.0)))
+	CircleDot.draw(self, Vector2.ZERO, 38.0, COLOR_SHADOW)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 	draw_rect(Rect2(center - 9.0, -46.0, 18.0, 46.0), Palette.OXIDO_OSCURO)
 	draw_rect(Rect2(center - 9.0, -46.0, 18.0, 46.0), Palette.INK, false, OUTLINE)
 	var mushroom: bool = rng.randf() < 0.3

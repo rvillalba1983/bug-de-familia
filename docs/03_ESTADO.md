@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, aspecto de las 24 zonas):** decoración, noche y color por hora, halos
+>   y sombras alargadas en todas las zonas, y el filtro de pantalla completa solo en la
+>   pausa (**ADR 0058**). Falta que el director lo vea y medirlo en una gráfica real.
 > - **Estado (28-dic, peligros en todas las zonas):** lluvia ácida, minas, cámaras, drones y
 >   rondas que dan el alto en las 23 zonas que no los tenían, por datos (**ADR 0057**).
 >   Es lo primero de lo que faltaba del diseño original. Falta que el director los juegue.

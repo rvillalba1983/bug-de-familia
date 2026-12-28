@@ -151,7 +151,7 @@ Godot 2D (Sprite2D, Skeleton2D, Bone2D, AnimationPlayer, AnimationTree, TileMapL
 Combinar animación esquelética, transformaciones, procedural (colas, tentáculos, vibraciones) y por fotogramas solo donde haga falta. Partículas y shaders para explosiones, humo, salpicaduras, energía, esporas, clima y anomalías.
 
 ## Profundidad e iluminación
-Ordenación por coordenada Y, sombras simples, luces limitadas, CanvasModulate para día y noche, capas de primer plano y oclusión.
+Ordenación por coordenada Y, `CanvasModulate` para día y noche, capas de primer plano y oclusión. Sin luces 2D ni resplandor de pantalla: halos en malla (`HaloBatch`), sombras alargadas dibujadas (`LongShadow`) y decoración del suelo en mallas (`ZoneDecor`). Ver `adr/0058-aspecto-de-las-24-zonas.md`.
 
 ## Objetos, escenarios y organismos
 Objetos con estados visuales (cerrado, abierto, activado, dañado, destruido, oculto, descubierto, recogido). TileMapLayer para terrenos repetitivos y escenas para edificios y estructuras, con piezas reutilizables. Bibliotecas de plantas, hongos y organismos.

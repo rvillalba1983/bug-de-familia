@@ -211,7 +211,7 @@ func _draw_down() -> void:
 ## Sombra aplastada: un disco entero parecía un agujero bajo los pies.
 func _draw_shadow() -> void:
 	var radius: float = 22.0 * CharacterScale.value
-	_guard.draw_set_transform(Vector2(0.0, 2.0 * CharacterScale.value), 0.0, Vector2(1.0, 0.38))
+	_guard.draw_set_transform_matrix(LongShadow.blob(radius))
 	if PieceAtlas.has_entry(PieceAtlas.SHADOW):
 		var side: Vector2 = Vector2(radius, radius)
 		var area: Rect2 = Rect2(-side, side * 2.0)

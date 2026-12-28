@@ -117,7 +117,9 @@ static func draw(
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 	var size: float = CharacterScale.value
 	var total_squash: Vector2 = squash * (pose.get("squash", Vector2.ONE) as Vector2)
-	CircleDot.draw(canvas, Vector2(0.0, 3.0 * size), 22.0 * size, SHADOW_COLOR)
+	canvas.draw_set_transform_matrix(LongShadow.blob(22.0 * size))
+	CircleDot.draw(canvas, Vector2.ZERO, 22.0 * size, SHADOW_COLOR)
+	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 	if not away:
 		_draw_tail(canvas, facing, height_ratio, tail_color, pose)
 	var bob: float = -absf(sin(walk_phase)) * 1.5 * size

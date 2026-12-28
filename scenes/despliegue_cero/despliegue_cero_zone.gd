@@ -18,8 +18,6 @@ static var forced_hour: int = -1
 var challenges: DespliegueCeroChallenges
 var protagonist: ProtagonistVoice
 var rain: AcidRain
-var atmosphere: DespliegueCeroAtmosphere
-var screen_filter: ScreenFilter
 var rain_label: Label
 var cracked_wall: Wall
 var ramon: Guard
@@ -163,6 +161,14 @@ func _draw() -> void:
 func _physics_process(delta: float) -> void:
 	super(delta)
 	player.body.is_night = atmosphere.is_night()
+
+
+## La ciudad ya tiene sus grietas y charcos: aquí solo se decora el bosque de alrededor.
+func _decor_keep_out() -> Array[Rect2]:
+	var result: Array[Rect2] = super()
+	result.append_array(DespliegueCeroLayout.shelters)
+	result.append(DespliegueCeroLayout.city)
+	return result
 
 
 func _shows_help_labels() -> bool:
@@ -484,9 +490,10 @@ func _build_investigation() -> void:
 	protagonist = ProtagonistVoice.new()
 	protagonist.level = self
 	add_child(protagonist)
-	atmosphere = DespliegueCeroAtmosphere.new()
-	atmosphere.player = player
-	atmosphere.hour_source = challenges.hour_source
+	var city_air: DespliegueCeroAtmosphere = DespliegueCeroAtmosphere.new()
+	city_air.player = player
+	city_air.hour_source = challenges.hour_source
+	atmosphere = city_air
 	add_child(atmosphere)
 	var ambient: DespliegueCeroAmbient = DespliegueCeroAmbient.new()
 	ambient.follow = player
@@ -646,7 +653,7 @@ func _on_piece_burst(effects: Dictionary) -> void:
 
 func _on_rain(is_raining: bool) -> void:
 	rain_label.visible = is_raining
-	atmosphere.set_raining(is_raining)
+	(atmosphere as DespliegueCeroAtmosphere).set_raining(is_raining)
 
 
 func snapshot() -> Dictionary:

@@ -245,6 +245,8 @@ const FLOOR_ART_BY_ZONE: Dictionary = {
 ## Umbrales de noche usados también por la música de las 24 zonas.
 const NIGHT_START: int = 21
 const NIGHT_END: int = 8
+const FACADE_GLOW: float = 130.0
+const DECOR_MARGIN: float = 14.0
 ## Provisional: distancia a la que un grupo se mete en la pelea de los suyos.
 ## Calidad provisional de la pieza que se gana en una batalla, de 0 a 1.
 const BATTLE_PRIZE_SCORE: float = 0.7
@@ -258,6 +260,11 @@ var music: MusicDirector = null
 var zone_challenges: ZoneChallenges = null
 ## Solo en las zonas cuyo JSON declara `hazards`. La primera ciudad monta los suyos.
 var zone_hazards: ZoneHazards = null
+
+## Aspecto de la zona: decoración del suelo, ambiente y filtro de pantalla (ADR 0058).
+var decor: ZoneDecor
+var atmosphere: ZoneAtmosphere
+var screen_filter: ScreenFilter
 
 var _case_data: Dictionary = {}
 
@@ -420,6 +427,64 @@ func _build_world() -> void:
 	super()
 	_build_corridors()
 	_build_fast_travel()
+	_build_look()
+
+
+## Decoración, sombras y luces. Va al final: necesita saber dónde está todo lo demás.
+func _build_look() -> void:
+	var biome: String = str(_floor_art()[0])
+	decor = ZoneDecor.new()
+	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), _decor_clear_points())
+	var casters: Array[Dictionary] = []
+	var lights: Array[Dictionary] = []
+	for index: int in range(shape_blocks().size()):
+		decor.add_block(shape_blocks()[index], Palette.NEONES[index % Palette.NEONES.size()])
+	for node: Node in actors.get_children():
+		if node is Wall:
+			var wall: Wall = node
+			if wall.kind != Wall.Kind.BACKDROP and wall.kind != Wall.Kind.DOOR and not wall.is_tree():
+				casters.append({"footprint": wall.footprint, "height": wall.front_height})
+			lights.append_array(wall.lit_windows())
+	for index: int in range(corridor_facades.size()):
+		var facade: CorridorFacade = corridor_facades[index]
+		casters.append({"footprint": facade.footprint, "height": facade.front_height})
+		lights.append({
+			"at": Vector2(facade.footprint.get_center().x, facade.footprint.end.y - facade.front_height * 0.5),
+			"radius": FACADE_GLOW, "color": Palette.NEONES[index % Palette.NEONES.size()],
+		})
+	decor.cast_shadows(casters)
+	decor.finish()
+	ground.add_child(decor)
+	ground.move_child(decor, 0)
+	if atmosphere == null:
+		atmosphere = ZoneAtmosphere.new()
+		atmosphere.hour_source = func() -> float: return float(posmod(WorldCalendar.now_local(), 86400)) / 3600.0
+		atmosphere.grade = ZoneAtmosphere.GRADES[biome]
+		add_child(atmosphere)
+	atmosphere.add_lights(lights + decor.lights)
+	atmosphere.add_eyes(guards)
+	atmosphere.set_shadows(decor.shadows)
+
+
+## Rectángulos donde no va decoración suelta.
+func _decor_keep_out() -> Array[Rect2]:
+	var result: Array[Rect2] = _all_blockers()
+	result.append_array(door_rects())
+	if zone_hazards != null:
+		result.append_array(zone_hazards.awnings)
+	for index: int in range(result.size()):
+		result[index] = result[index].grow(DECOR_MARGIN)
+	return result
+
+
+## Todo lo que se usa, se recoge o explota, para que la decoración no lo tape ni lo imite.
+func _decor_clear_points() -> Array[Vector2]:
+	var result: Array[Vector2] = [start_point()]
+	result.append_array(save_point_positions())
+	for node: Node in actors.get_children():
+		if node is Node2D and not (node is Wall or node is CorridorFacade or node is Guard):
+			result.append((node as Node2D).position)
+	return result
 
 
 func _build_boundaries() -> void:
@@ -1134,6 +1199,9 @@ func on_item_activated(item: Interactable) -> void:
 ## Las zonas con caso enseñan el chat de las IAs, con sus retos conocidos (P-32).
 func _build_interface() -> void:
 	super()
+	screen_filter = ScreenFilter.new()
+	add_child(screen_filter)
+	pause.paused_changed.connect(screen_filter.set_shown)
 	if battles != null:
 		conversion.converted.connect(battles.on_converted)
 	if zone_hazards != null:

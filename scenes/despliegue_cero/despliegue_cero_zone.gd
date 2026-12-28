@@ -155,7 +155,6 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, world_size()), COLOR_BACKGROUND)
 	DespliegueCeroGround.paint(self)
 	for index: int in range(DespliegueCeroLayout.outdoor_shelters):
 		draw_texture_rect(PropArt.texture("toldo"), DespliegueCeroLayout.shelters[index], false)

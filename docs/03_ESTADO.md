@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, lluvia, casas y bordes):** la lluvia ácida se ve, las dos casas grandes
+>   son opacas hasta estar cerca y el borde del mapa ya no enseña el vacío ni esconde la
+>   franja derecha (**ADR 0066**). Falta que el director lo vea jugando.
 > - **Estado (28-dic, versión web):** el juego se exporta a web desde Godot y se abre en el
 >   navegador con `tools/web/JUGAR.bat`. Arreglado el sonido en la web y un silencio de la
 >   música que también pasaba en Windows (**ADR 0065**). Falta que el director lo pruebe.

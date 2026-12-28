@@ -11,16 +11,21 @@ const SHAKE_DECAY: float = 60.0
 ## Píxeles de pantalla que se desplaza el centro: el protagonista queda en el hueco libre.
 var screen_shift: float = 0.0
 var _shake: float = 0.0
+## Final del mapa por la derecha, sin contar el desplazamiento.
+var _map_right: int
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	zoom = Vector2(START_ZOOM, START_ZOOM)
+	_map_right = limit_right
 
 
 func _process(delta: float) -> void:
 	_shake = maxf(_shake - SHAKE_DECAY * delta, 0.0)
 	var centre: Vector2 = Vector2(-screen_shift / zoom.x, 0.0)
+	## El desplazamiento se suma después del límite: sin esto, la franja derecha no se vería nunca.
+	limit_right = _map_right - floori(centre.x)
 	offset = centre if _shake <= 0.0 else centre + Vector2.from_angle(randf() * TAU) * _shake
 
 

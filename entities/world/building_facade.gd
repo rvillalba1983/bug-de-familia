@@ -3,8 +3,9 @@ extends Node2D
 ## Fachada de un edificio transitable. Se vuelve translúcida al acercarse el jugador,
 ## para que se vea el interior y se puedan leer las patrullas.
 
-const FADE_NEAR: float = 160.0
-const FADE_FAR: float = 460.0
+## Distancias al edificio dibujado, no a su interior. Provisionales.
+const FADE_NEAR: float = 60.0
+const FADE_FAR: float = 220.0
 const MIN_ALPHA: float = 0.28
 
 var texture: Texture2D
@@ -22,11 +23,16 @@ var _door_was_open: bool = false
 
 
 func _process(_delta: float) -> void:
-	var distance: float = distance_to_rect(player.global_position, interior)
+	var distance: float = distance_to_rect(player.global_position, covered_rect())
 	modulate.a = remap(clampf(distance, FADE_NEAR, FADE_FAR), FADE_NEAR, FADE_FAR, MIN_ALPHA, 1.0)
 	if door_wall != null and door_wall.is_open != _door_was_open:
 		_door_was_open = door_wall.is_open
 		queue_redraw()
+
+
+## Todo lo que la fachada puede tapar, en coordenadas del mundo.
+func covered_rect() -> Rect2:
+	return interior.merge(Rect2(position + art_rect.position, art_rect.size))
 
 
 func _draw() -> void:

@@ -1523,13 +1523,13 @@ func _floor_art() -> Array:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, world_size()), COLOR_BACKGROUND)
 	var art: Array = _floor_art()
 	var texture: Texture2D = FLOOR_TEXTURES[str(art[0])] as Texture2D
 	if texture == null:
 		push_error("ZoneBase: falta la textura de suelo %s" % str(art[0]))
 		return
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	MapEdge.paint(self, texture, floor_rect(), art[1])
 	draw_texture_rect(texture, floor_rect(), true, art[1])
 	for block: Rect2 in shape_blocks():
 		draw_rect(block, COLOR_BACKGROUND)

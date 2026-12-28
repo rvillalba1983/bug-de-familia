@@ -24,6 +24,7 @@ static func paint(canvas: CanvasItem) -> void:
 	var city: Rect2 = DespliegueCeroLayout.city
 	var strip: Rect2 = DespliegueCeroLayout.no_mans_land
 	canvas.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	MapEdge.paint(canvas, TEXTURE_FOREST, DespliegueCeroLayout.floor_rect)
 	canvas.draw_texture_rect(TEXTURE_FOREST, DespliegueCeroLayout.floor_rect, true)
 	canvas.draw_texture_rect(TEXTURE_CITY, city, true)
 	var under_mud: PolyBatch = PolyBatch.new()

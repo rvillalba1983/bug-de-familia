@@ -8,6 +8,18 @@
     "evidence": 4,
     "npcs": 4
   },
+  "case_archivo": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_asamblea": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_atajo": {
     "ambient": 8,
     "dialogue": 23,
@@ -19,6 +31,12 @@
     "dialogue": 33,
     "evidence": 8,
     "npcs": 9
+  },
+  "case_camara": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
   },
   "case_desguace": {
     "ambient": 8,
@@ -39,6 +57,12 @@
     "npcs": 4
   },
   "case_taller": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_ultima_ruta": {
     "ambient": 8,
     "dialogue": 21,
     "evidence": 3,

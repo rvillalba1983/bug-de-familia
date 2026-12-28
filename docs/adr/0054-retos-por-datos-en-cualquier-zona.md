@@ -53,3 +53,11 @@ Aprobado por el director: `lonja`, `taller`, `desguace` y `atajo`. No ha hecho f
   noche», pero la hora del juego es la real y eso cerraría esa vía durante el día.
 - `desguace`: si la mina explota, ya no se puede firmar la paz; la tregua sí.
 - `tests/zones/zone_cases_test.gd` recorre los nueve caminos y los finales de las cuatro.
+
+## Segundo grupo de la fase 5 (28-dic-2026)
+
+Aprobado por el director: `asamblea`, `archivo`, `ultima_ruta` y `camara`. Tampoco ha hecho falta
+código nuevo.
+
+- Solo `camara` tiene razas rivales: su guerra empieza una batalla.
+- `ultima_ruta`: ningún personaje confiesa que el paquete está vacío, como dice el lore.

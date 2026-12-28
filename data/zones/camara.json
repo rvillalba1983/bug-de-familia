@@ -271,6 +271,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        720,
+        1440,
+        480,
+        40
+      ],
+      [
+        1160,
+        1480,
+        40,
+        320
+      ],
+      [
+        720,
+        1480,
+        40,
+        110
+      ],
+      [
+        720,
+        1670,
+        40,
+        130
+      ],
+      [
+        1020,
+        1800,
+        180,
+        40
+      ],
+      [
+        720,
+        1800,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        1060,
+        1890
+      ],
+      [
+        960,
+        1890
+      ],
+      [
+        1010,
+        1910
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        580,
+        1490
+      ],
+      [
+        200,
+        1490
+      ],
+      [
+        390,
+        1520
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        440,
+        1820
+      ],
+      [
+        120,
+        1820
+      ],
+      [
+        280,
+        1840
+      ]
     ]
   },
   "homes": {
@@ -375,7 +455,25 @@
         "susurro"
       ],
       "route": "susurro_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "eco"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "manada",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "manada",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_camara.json"
 }

@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: algo ha llegado, y mueve el rabo. La entrega sigue en camino.",
+    "tregua": "Tregua: el paquete está envuelto. Nadie pregunta qué hay ni qué hubo.",
+    "guerra": "Ha estallado la guerra del último paquete.",
+    "tension": "El paquete se ha movido. Los dos bandos dicen que ha sido el otro."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Centinela Retorno",
+      "race": "manada",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "tasajo",
+      "patient": true,
+      "name": "Tasajo Premolar (Grux)",
+      "race": "grux",
+      "pos": [
+        1550,
+        2200
+      ],
+      "dialogue": "tasajo_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "lazarilla",
+      "patient": true,
+      "name": "Lazarilla Acuse (Manada)",
+      "race": "manada",
+      "pos": [
+        2350,
+        2650
+      ],
+      "dialogue": "lazarilla_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "cachorro",
+      "patient": true,
+      "name": "El último paquete",
+      "race": "maquina",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "cachorro_start",
+      "art": [
+        "caja",
+        90,
+        90
+      ],
+      "later": [
+        {
+          "requires": [
+            "cachorro_fuera"
+          ],
+          "dialogue": "cachorro_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_tablon",
+      "name": "Tablón de rutas",
+      "pos": [
+        1700,
+        1700
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "text": "«Ruta 101», con letra muy pequeña y torcida. Debajo, tachado con respeto: «110».",
+      "observation": "Todos se equivocan igual. Eso ya es una cultura."
+    },
+    {
+      "id": "e_huellas_cachorro",
+      "name": "Huellas pequeñas",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Patas de cachorro que van hacia el paquete y no vuelven. En una placa caída pone «Pispo».",
+      "observation": "Algo pequeño entró y no salió. Al menos allí le esperan."
+    },
+    {
+      "id": "e_bascula",
+      "name": "Nota de la báscula",
+      "pos": [
+        1500,
+        2500
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Peso de ayer: el de siempre. Peso de hoy: el de siempre y un cachorro. Será la humedad».",
+      "observation": "La báscula lo sabía. A ella tampoco le preguntan."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "tasajo"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "tasajo",
+          "Vendo teoría sobre el paquete. Barata. Falsa."
+        ],
+        [
+          "tasajo",
+          "Un paquete roto es un paquete en rebajas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "tasajo"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "tasajo",
+          "Hoy no cobro. Que no se corra la voz."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "tasajo"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "tasajo",
+          "Buen papel. Mejor silencio."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "tasajo"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "tasajo",
+          "¡Embargo canino!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "lazarilla"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "lazarilla",
+          "Ruta en curso. Generación diecisiete."
+        ],
+        [
+          "lazarilla",
+          "En el ladrido falta alguien. Uno, cero, y un hueco."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "lazarilla"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "lazarilla",
+          "¡Pispo ha llegado! ¡Repetimos la ruta para celebrarlo!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "lazarilla"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "lazarilla",
+          "Papel nuevo. Misma ruta. Todo en orden."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "lazarilla"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "lazarilla",
+          "¡Ladrido oficial de «no venta»! ¡Once minutos!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Puesto de guardia. Número de ruta o media vuelta. A la derecha.",
+      "options": [
+        {
+          "text": "Ruta 110. Está apuntada como 101, pero es 110.",
+          "next": "portero_ruta",
+          "requires": [
+            "e_tablon"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Qué número es?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "No puedo decirlo. Un cachorro lo apuntó mal en el tablón y todos lo repetimos mal, por respeto.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Ruta equivocada confirmada.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_ruta": {
+      "speaker": "portero",
+      "text": "Lo sabes. Y sabes que está mal. Eres de los nuestros, o has leído el tablón. Pasa.",
+      "options": [
+        {
+          "text": "Uno, uno, cero.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cachorro_start": {
+      "speaker": "cachorro",
+      "text": "El último paquete. El papel está rasgado hacia fuera. Dentro, algo ronca en binario.",
+      "options": [
+        {
+          "text": "Pispo. Ya has llegado.",
+          "next": "cachorro_sale",
+          "requires": [
+            "e_huellas_cachorro"
+          ],
+          "forbids": [],
+          "sets": [
+            "cachorro_fuera"
+          ]
+        },
+        {
+          "text": "Volcar el paquete.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "cachorro_fuera",
+            "ladrido"
+          ]
+        },
+        {
+          "text": "Dejarlo en camino.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cachorro_libre": {
+      "speaker": "cachorro",
+      "text": "El paquete está quieto y el papel, roto. Desde aquí no se ve qué más lleva. Mejor.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cachorro_sale": {
+      "speaker": "cachorro",
+      "text": "¿Sí? ¿Es aquí? Es más pequeño de lo que decían. Tengo hambre. ¿Firmas tú?",
+      "options": [
+        {
+          "text": "Firmo yo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tasajo_start": {
+      "speaker": "tasajo",
+      "text": "Mirar el paquete, 1 diente. No mirarlo, 2: es sospechoso.",
+      "options": [
+        {
+          "text": "¿Qué le ha pasado al paquete?",
+          "next": "tasajo_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Se rompió desde dentro. Un cachorro se metió a dormir.",
+          "next": "tasajo_sabe",
+          "requires": [
+            "cachorro_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "tasajo_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si lo volvéis a envolver entre todos?",
+          "next": "tasajo_acepta",
+          "requires": [
+            "oido_tasajo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_tasajo"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién rompió el papel. Celebrad que ha llegado.",
+          "next": "tasajo_paz",
+          "requires": [
+            "tasajo_sabe",
+            "lazarilla_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "entrega_salvada"
+          ]
+        },
+        {
+          "text": "Los dos ayudáis a envolverlo y ya está quieto. Papel nuevo y silencio.",
+          "next": "tasajo_tregua",
+          "requires": [
+            "acepta_tasajo",
+            "acepta_lazarilla",
+            "cachorro_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "entrega_salvada"
+          ]
+        },
+        {
+          "text": "La Manada lo ha roto y os lo quiere cobrar.",
+          "next": "tasajo_guerra",
+          "requires": [
+            "oido_tasajo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tasajo_historia": {
+      "speaker": "tasajo",
+      "text": "Dicen que lo abrimos para tasarlo. ¡Mentira! Nos lo ofrecieron ya abierto, y abierto pierde un cuarenta por ciento.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_tasajo"
+          ]
+        }
+      ]
+    },
+    "tasajo_sabe": {
+      "speaker": "tasajo",
+      "text": "Un cachorro. Tasación: incalculable, y me molesta decirlo. Cuéntaselo a los perros, y no digas que he sonreído.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "tasajo_sabe"
+          ]
+        }
+      ]
+    },
+    "tasajo_acepta": {
+      "speaker": "tasajo",
+      "text": "Envolver. Pongo el papel. El precio del papel, pendiente de tasación.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_tasajo"
+          ]
+        }
+      ]
+    },
+    "tasajo_paz": {
+      "speaker": "tasajo",
+      "text": "Precio de lo que ha llegado: no se vende. Me acaba de doler un diente.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tasajo_tregua": {
+      "speaker": "tasajo",
+      "text": "Está envuelto. No pregunto. Preguntar me saldría gratis y no trabajo así.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tasajo_guerra": {
+      "speaker": "tasajo",
+      "text": "¡Se ejecuta la garantía! ¡Con los dientes!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "lazarilla_start": {
+      "speaker": "lazarilla",
+      "text": "Alto. Guardiana del Paquete. Mira, pero no olfatees.",
+      "options": [
+        {
+          "text": "¿Qué le ha pasado al paquete?",
+          "next": "lazarilla_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Se rompió desde dentro. Un cachorro se metió a dormir.",
+          "next": "lazarilla_sabe",
+          "requires": [
+            "cachorro_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "lazarilla_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si lo volvéis a envolver entre todos?",
+          "next": "lazarilla_acepta",
+          "requires": [
+            "oido_lazarilla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_lazarilla"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién rompió el papel. Celebrad que ha llegado.",
+          "next": "lazarilla_paz",
+          "requires": [
+            "tasajo_sabe",
+            "lazarilla_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "entrega_salvada"
+          ]
+        },
+        {
+          "text": "Los dos ayudáis a envolverlo y ya está quieto. Papel nuevo y silencio.",
+          "next": "lazarilla_tregua",
+          "requires": [
+            "acepta_tasajo",
+            "acepta_lazarilla",
+            "cachorro_fuera"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "entrega_salvada"
+          ]
+        },
+        {
+          "text": "Los Grux lo rasgaron para mirar dentro.",
+          "next": "lazarilla_guerra",
+          "requires": [
+            "oido_lazarilla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "lazarilla_historia": {
+      "speaker": "lazarilla",
+      "text": "Los Grux lo han rasgado para tasarlo. Llevamos generaciones guardándolo entero. Y encima hoy, en el ladrido de ruta, faltaba una voz pequeña.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_lazarilla"
+          ]
+        }
+      ]
+    },
+    "lazarilla_sabe": {
+      "speaker": "lazarilla",
+      "text": "¿Pispo? ¿Dentro? ¿Dormido? Quería saber si llegaba a algún sitio. Díselo a los Grux. Yo tengo algo en el ojo. Es polvo binario.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "lazarilla_sabe"
+          ]
+        }
+      ]
+    },
+    "lazarilla_acepta": {
+      "speaker": "lazarilla",
+      "text": "Lo envolvemos. Con lazo a la derecha.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_lazarilla"
+          ]
+        }
+      ]
+    },
+    "lazarilla_paz": {
+      "speaker": "lazarilla",
+      "text": "Ha llegado. Pispo ha llegado. Uno, uno, uno.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "lazarilla_tregua": {
+      "speaker": "lazarilla",
+      "text": "Está cerrado y en camino. Como debe ser.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "lazarilla_guerra": {
+      "speaker": "lazarilla",
+      "text": "¡Uno! ¡Cero! ¡A por los del bolsillo!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Puesto de guardia"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Pila de paquetes vacíos"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "ladrido",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Retorno suelta la llave del puesto."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del puesto",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Retorno, colgada del collar.",
+      "done": "La llave gira. A la derecha, claro."
+    },
+    {
+      "id": "hueco",
+      "name": "Pila de paquetes vacíos",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "La pila solo deja sitio por debajo. Habría que agacharse.",
+      "done": "Pasas entre los paquetes. Ninguno pesa. Ninguno pregunta."
+    },
+    {
+      "id": "caja_manta",
+      "name": "Caja con manta",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_manta"
+      ],
+      "missing": "",
+      "done": "Una caja más blanda, con manta y sin dirección."
+    },
+    {
+      "id": "cama",
+      "name": "Suelo junto al paquete",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_manta"
+      ],
+      "sets": [
+        "cachorro_fuera"
+      ],
+      "missing": {
+        "tiene_manta": "Ahí dentro está calentito. Haría falta algo mejor. Fuera hay una caja con manta.",
+        "crouch": "De pie pareces un destinatario, y eso impone. Agáchate."
+      },
+      "done": "Dejas la caja y esperas agachado. Un hocico, dos orejas, y el paquete se queda solo.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Rollo de papel de envolver",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "crouch": true,
+      "requires": [
+        "cachorro_fuera"
+      ],
+      "sets": [
+        "entrega_salvada"
+      ],
+      "missing": {
+        "cachorro_fuera": "Con alguien dentro no se envuelve. Se arropa.",
+        "crouch": "De pie te ven los tasadores. Agachado, quizá no."
+      },
+      "done": "Papel nuevo, lazo a la derecha. No has mirado dentro. Bien hecho."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Papel roto, prueba oficial",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "requires": [
+        "cachorro_fuera",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "entrega_salvada"
+      ],
+      "noise": 500,
+      "missing": {
+        "cachorro_fuera": "El papel no se toca mientras el paquete ronque.",
+        "celadora_1_fuera": "Los tasadores no dejan que nadie toque la prueba.",
+        "celadora_2_fuera": "Todavía queda un tasador vigilando la prueba."
+      },
+      "done": "Te llevas el papel roto. Sin prueba no hay rotura: el paquete vuelve a estar en camino."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el puesto de guardia",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el puesto de guardia.",
+      "ai": "Una caja con escolta. Tú, con cabeza y todo, vas solo."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar quién rompió el paquete",
+      "goal": {
+        "flags": [
+          "cachorro_fuera"
+        ]
+      },
+      "done": "El cachorro ha salido del paquete.",
+      "ai": "Se metió donde no debía para saber adónde iba. Familiar, ¿eh?"
+    },
+    {
+      "id": "reto_final",
+      "name": "Salvar la última entrega",
+      "goal": {
+        "flags": [
+          "entrega_salvada"
+        ]
+      },
+      "done": "La última entrega está a salvo.",
+      "ai": "Sigue sin llegar. Pero con qué dignidad."
+    }
+  ]
+}

@@ -978,7 +978,6 @@ func _attach_progenitor(guard: Guard, progenitor: String) -> void:
 	item.setup(PROGENITOR_ITEM_PREFIX + progenitor, Interactable.Kind.NPC, Vector2.ZERO)
 	item.custom_label = str(ProgenitorCatalog.entry(progenitor).get("name", progenitor))
 	item.body_hidden = true
-	item.body_scale = ProgenitorCatalog.VISUAL_SCALE
 	item.reusable = true
 	item.activated.connect(_on_progenitor_activated.bind(progenitor, guard, bubble))
 	guard.add_child(item)

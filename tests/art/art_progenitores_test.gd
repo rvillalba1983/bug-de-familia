@@ -141,3 +141,23 @@ func test_la_ruta_de_arte_sigue_siendo_la_que_usa_guardvisual() -> void:
 	for identificador: String in _progenitores():
 		var datos: Dictionary = _progenitores()[identificador] as Dictionary
 		assert_str(str(datos["art"])).is_equal("progenitores/" + identificador)
+
+
+## Decisión del director (28-dic): un 15 % más altos que el protagonista, sin contar la cola.
+func test_miden_un_quince_por_ciento_mas_que_el_protagonista() -> void:
+	var datos: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ProtagonistArt.DATA_PATH))
+	var arriba: float = 0.0
+	var abajo: float = 0.0
+	var piezas: Dictionary = datos["views"][ProtagonistArt.SILHOUETTE_VIEW]["parts"]
+	for pieza: Dictionary in piezas.values():
+		for trazo: Dictionary in pieza["shapes"]:
+			for punto: Array in trazo.get("p", []):
+				arriba = minf(arriba, float(punto[1]))
+				abajo = maxf(abajo, float(punto[1]))
+	var protagonista: float = (abajo - arriba) * ProtagonistArt.ART_SCALE
+	for identificador: String in _progenitores():
+		var imagen: Image = (load(_ruta(identificador, "")) as Texture2D).get_image()
+		var alto: float = ALTO * GuardVisual.ART_FEET - imagen.get_used_rect().position.y
+		alto *= GuardVisual.ART_HEIGHT * ProgenitorCatalog.VISUAL_SCALE / ALTO
+		assert_float(alto / protagonista).override_failure_message(identificador) \
+			.is_equal_approx(1.15, 0.03)

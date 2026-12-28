@@ -49,6 +49,8 @@ var art_size: Vector2 = Vector2(ART_ICON_HEIGHT, ART_ICON_HEIGHT)
 var art_entry: Array = []
 ## Para personajes que ya se dibujan solos.
 var body_hidden: bool = false
+## Escala de ese personaje, para que el aviso de la tecla no le tape la cara.
+var body_scale: float = 1.0
 ## Ya no se puede usar, pero se sigue viendo: por ejemplo, un grupo que se marcha andando.
 var drawn_when_used: bool = false
 
@@ -88,7 +90,7 @@ func is_rubble() -> bool:
 ## Altura del dibujo, para colocar encima el aviso de la tecla.
 func art_height() -> float:
 	if body_hidden:
-		return GuardVisual.ART_HEIGHT * CharacterScale.value
+		return GuardVisual.ART_HEIGHT * CharacterScale.value * body_scale
 	if is_loose_piece():
 		return LoosePiece.GROUND_HEIGHT
 	if art != null:

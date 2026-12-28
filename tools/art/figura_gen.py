@@ -169,6 +169,10 @@ class Lienzo:
                 k = min(k, (ANCHO / 2 - 4) / max(abs(a) + g, 1.0), (PIES - 4) / max(g - b, 1.0))
         return k
 
+    def alto(self):
+        """De los pies a lo más alto del dibujo, sin escalar."""
+        return max((f["w"] / 2 if "line" in f else f["o"]) - b for capa in self.capas for f in capa[2] for _, b in f["q"])
+
     def svg(self, nota, k=ESCALA):
         formas = [f for _, _, capa in sorted(self.capas, key=lambda c: (c[0], c[1])) for f in capa]
         defs, cuerpo, grados = [], [], {}

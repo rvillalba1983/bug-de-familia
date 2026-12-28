@@ -21,6 +21,9 @@ from protagonist_gen import (  # noqa: E402
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "art" / "shared" / "progenitores"
 NOTA = "Dibujo propio generado con tools/art/progenitores_gen.py (ADR 0087). Registro: art/shared/progenitores/ORIGEN.md"
+## Alto de cada figura dentro del lienzo, de los pies a lo más alto. Lo usa
+## `ProgenitorCatalog.VISUAL_SCALE` para la altura en la partida.
+ALTURA = 466
 BUTANO = "#f08a20"
 PAPEL = "#f6e7c8"
 CUERO = "#5d4a38"
@@ -932,8 +935,10 @@ def main():
         vistas = {sufijo: Lienzo(giro) for sufijo, giro in GIROS.items()}
         for v in vistas.values():
             dibujo(v)
-        ## Misma escala en las cinco: al girar no cambia de tamaño.
-        escala = min(v.escala() for v in vistas.values())
+        ## Los quince miden lo mismo de frente, y cada uno conserva su escala al girar.
+        escala = ALTURA / vistas[""].alto()
+        if escala > min(v.escala() for v in vistas.values()):
+            sys.exit("%s no cabe en el lienzo" % dibujo.__name__)
         for sufijo, v in vistas.items():
             (carpeta / (dibujo.__name__ + sufijo + ".svg")).write_text(v.svg(NOTA, escala), encoding="utf-8", newline="\n")
 

@@ -7,6 +7,9 @@ const FIELDS: Array[String] = [
 	"name", "art", "color", "material", "fixed_property", "deaths", "zone",
 ]
 
+## Un 15 % más altos que el protagonista (decisión del director, 28-dic, ADR 0087). Solo visual.
+const VISUAL_SCALE: float = 1.7
+
 static var _entries: Dictionary = {}
 
 

@@ -105,7 +105,7 @@ func _update_guard(guard: Guard, face: Basis, center: Vector2) -> void:
 		return
 	figure.wake()
 	_add_blob(guard.global_position, guard.visual.individual_scale)
-	var facing: Vector2 = Vector2.from_angle(guard.detector.facing_angle).rotated(-OrbitCamera.yaw)
+	var facing: Vector2 = Vector2.from_angle(guard.detector.facing_angle).rotated(-OrbitCamera.heading())
 	var view: int = GuardVisual.view_for(facing)
 	var mirrored: bool = GuardVisual.is_mirrored(facing)
 	if Figure3D.has_rig(guard):

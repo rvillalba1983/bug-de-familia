@@ -41,4 +41,4 @@ func update(face: Basis) -> void:
 
 
 func _paint() -> void:
-	_zone.player.draw_on(_canvas, _zone.player.facing.rotated(-OrbitCamera.yaw))
+	_zone.player.draw_on(_canvas, _zone.player.facing.rotated(-OrbitCamera.heading()))

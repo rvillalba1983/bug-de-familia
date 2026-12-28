@@ -115,6 +115,8 @@ func flee() -> void:
 	_flee_left = FLEE_TIME
 	player.set_path(level.nav.find_path(player.global_position, goal.clamp(level.floor_rect().position, level.floor_rect().end)))
 	_speak(COWARD)
+	if level.gags != null:
+		level.gags.play(&"huida", player)
 
 
 func _exit_tree() -> void:

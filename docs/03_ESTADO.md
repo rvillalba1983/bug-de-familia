@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, cámara bromista):** doce situaciones se quedan con la cámara unos segundos
+>   (**ADR 0086**, `scenes/zones/view_gags.gd`). Falta que el director las juegue.
 > - **Estado (28-dic, tercera persona):** V cambia entre la vista de siempre y la tercera persona, con la
 >   misma partida (**ADR 0084**, `view3d/`). Falta que el director la juegue. Siguiente: situaciones
 >   que fuerzan la vista.

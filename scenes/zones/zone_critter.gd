@@ -141,6 +141,7 @@ func _grow(delta: float) -> void:
 	if _speak_left <= 0.0:
 		_speak_left = _rng.randf_range(SPEAK_MIN, SPEAK_MAX)
 		_say(_bubble, "sour" if baby.sourness > 0.0 else "sweet")
+		level.gags.play(&"bichito", baby)
 	if float(state["age"]) >= SWEET_TIME and level.zone_fame.is_calm():
 		mutate()
 
@@ -174,6 +175,7 @@ func mutate() -> void:
 	_order_left = 0.0
 	level.show_notice(_fill("mutate"))
 	level.ai.say_custom(str(_data["ai_mutate"]))
+	level.gags.play(&"mutacion", monster)
 
 
 func _rampage(delta: float) -> void:

@@ -73,7 +73,7 @@ func _place(item: CanvasItem) -> void:
 	var spot: Dictionary = _spot_of(item)
 	var ground: Vector2 = spot["at"]
 	var top: Vector3 = WorldView.to_3d(ground, spot["height"])
-	var near: bool = ground.distance_to(_zone.player.global_position) < NOTICE_RANGE
+	var near: bool = ground.distance_to(_camera.center()) < NOTICE_RANGE
 	var shown: bool = item.visible and near and not _camera.is_position_behind(top)
 	RenderingServer.canvas_item_set_visible(rid, shown)
 	if not shown:
@@ -123,7 +123,7 @@ func lay_down(item: Node2D) -> void:
 
 
 func _paint() -> void:
-	var center: Vector2 = _zone.player.global_position
+	var center: Vector2 = _camera.center()
 	for child: Node in _zone.actors.get_children():
 		var guard: Guard = child as Guard
 		if guard == null or guard.is_down() or guard.global_position.distance_to(center) > BAR_RANGE:
@@ -166,7 +166,7 @@ func _paint_windup(guard: Guard) -> void:
 
 func _paint_convertible(mark: Convertible) -> void:
 	_paint_ring(mark.global_position, Convertible.RADIUS, Convertible.COLOR_HIGHLIGHT)
-	var side: Vector2 = Vector2.RIGHT.rotated(OrbitCamera.yaw) * (Convertible.RADIUS + KeyHint.SIZE)
+	var side: Vector2 = Vector2.RIGHT.rotated(OrbitCamera.heading()) * (Convertible.RADIUS + KeyHint.SIZE)
 	var spot: Vector3 = WorldView.to_3d(mark.global_position + side, 20.0)
 	if _camera.is_position_behind(spot):
 		return

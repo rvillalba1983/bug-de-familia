@@ -1,0 +1,14 @@
+{
+ "names": ["Tuerquita", "Pelusín", "Remachito", "Chispi", "Bolunga", "Arandelo", "Mimosín", "Tornillete", "Gotita", "Cuscurro", "Pitufrasco", "Migaja", "Bisagrita", "Churumbel", "Ñoqui", "Virutina"],
+ "born": "Tu cuerpo lleva demasiadas piezas de {raza}. Algo se ha soltado, ha abierto los ojos y te llama «mamá». Se llama {nombre}.",
+ "ai_born": "¿Eso ha salido de nosotros? Yo no firmo nada.",
+ "sweet": ["¡Mamá!", "¿Me das un tornillo?", "Te quiero mucho, montón de piezas.", "¡Mira, sé rodar!", "Cuando sea mayor quiero ser rodilla."],
+ "sour": ["Me pica todo por dentro.", "¿Por qué ese vecino tiene cara de comida?", "Mamá, creo que me está saliendo otra boca.", "No me toques. Bueno, sí. No.", "Oigo dientes. Son míos."],
+ "mutate": "{nombre} ya no es dulce. {nombre} tiene demasiadas bocas.",
+ "ai_mutate": "Te dije que no le dieras de comer. Bueno, no lo dije, pero lo pensé.",
+ "monster": ["¡MAMÁ, MIRA CÓMO MUERDO!", "¡TODOS SABÉIS A METAL!", "¡YO ERA ADORABLE!", "¡DADME UN ABRAZO CON DIENTES!"],
+ "victims": ["¡Que alguien llame a su madre!", "¡Si hace un rato era monísimo!", "¡Me ha mordido un bebé!"],
+ "dead": "{nombre} ha muerto peleando con medio barrio. Al final ha vuelto a decir «mamá».",
+ "left": "{nombre} se quedó atrás, peleando. No ha sobrevivido a la zona.",
+ "epitaph": "AQUÍ YACE {nombre}. FUE DULCE UN RATO."
+}

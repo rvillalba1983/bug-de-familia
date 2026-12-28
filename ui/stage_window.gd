@@ -57,6 +57,12 @@ func set_portrait(art: String, tint: Color = Color.WHITE) -> void:
 	_portrait.texture = load("res://art/shared/%s.svg" % art)
 
 
+## Un personaje que se dibuja solo, en lugar del retrato.
+func add_actor(actor: Node2D) -> void:
+	_room.add_child(actor)
+	_room.move_child(actor, _portrait.get_index() + 1)
+
+
 func build_window() -> void:
 	_root = Control.new()
 	_root.theme = UiStyle.make_theme()

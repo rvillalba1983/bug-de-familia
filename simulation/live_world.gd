@@ -184,6 +184,8 @@ func on_citizen_gone(id: String) -> void:
 		level.zone_fame.on_kill(npc)
 	if level.zone_memories != null:
 		level.zone_memories.on_kill(npc.id)
+	if level.zone_cult != null:
+		level.zone_cult.on_kill(npc)
 	sim.events.report(sim, "el_sobrante_mata", WorldSim.PLAYER_ID, id, npc.pos)
 
 
@@ -261,10 +263,11 @@ func _direct_one(id: String) -> void:
 		_direct(npc, guard, Motivation.choose(sim, npc, _direct_festival))
 
 
-## Está en una broma o en un entierro: esos le dicen a dónde ir.
+## Está en una broma, en un entierro o rezando: esos le dicen a dónde ir.
 func is_borrowed(id: String) -> bool:
 	return (level.zone_pranks != null and level.zone_pranks.victims.has(id)) \
-		or (level.zone_funeral != null and level.zone_funeral.guests.has(id))
+		or (level.zone_funeral != null and level.zone_funeral.guests.has(id)) \
+		or (level.zone_cult != null and level.zone_cult.followers.has(id))
 
 
 ## Vecinos libres a esa distancia, del más cercano al más lejano. Sin raza, los de todas.

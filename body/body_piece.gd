@@ -38,6 +38,11 @@ func _init(new_kind: Kind, new_durability: float = MAX_DURABILITY) -> void:
 	durability = new_durability
 
 
+## De qué raza es, o vacío si no se sabe.
+func race() -> String:
+	return origin if not origin.is_empty() else str(memory.get("race", ""))
+
+
 func to_dict() -> Dictionary:
 	return {
 		"kind": int(kind),

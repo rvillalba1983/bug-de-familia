@@ -71,9 +71,9 @@ y se le comunicó.
 | 10 | Tus IAs votan (hecho, ADR 0077) | En las decisiones importantes opinan y votan. Si se las ignora mucho, huelga; si se les hace caso, deben un favor |
 | 11 | El periódico de la zona (hecho, ADR 0078) | Cuenta cada día lo que ha hecho el jugador, exagerado y mal, y los vecinos lo tratan según lo que han leído |
 | 12 | Final a tu medida (hecho, ADR 0079) | Epílogo que repasa zonas salvadas, enemigos, piezas perdidas y la opinión de cada IA |
-| 13 | Tu sombra va por libre | De noche hace gestos propios: señala secretos, saluda a enemigos y a veces delata |
-| 14 | Culto a tu brazo | Unos vecinos fundan una religión con una pieza tirada: ser su dios, desmentirlo o pedir que la devuelvan |
-| 15 | El vecino que sabe que es un juego | Se queja de los fallos, critica las decisiones y pide que no se cierre la partida |
-| 16 | Bichito de chatarra | Con demasiadas piezas de la misma raza nace un bichito, dulce y con nombre propio. Sigue al jugador y al poco tiempo muta en un monstruo grotesco que se pelea con cualquiera de la zona hasta morir |
+| 13 | Tu sombra va por libre (hecho, ADR 0080) | De noche hace gestos propios: señala secretos, saluda a enemigos y a veces delata |
+| 14 | Culto a tu brazo (hecho, ADR 0081) | Unos vecinos fundan una religión con una pieza tirada: ser su dios, desmentirlo o pedir que la devuelvan |
+| 15 | El vecino que sabe que es un juego (hecho, ADR 0082) | Se queja de los fallos, critica las decisiones y pide que no se cierre la partida |
+| 16 | Bichito de chatarra (hecho, ADR 0083) | Con demasiadas piezas de la misma raza nace un bichito, dulce y con nombre propio. Sigue al jugador y al poco tiempo muta en un monstruo grotesco que se pelea con cualquiera de la zona hasta morir |
 
 No elegidas: sueños prestados, la zona que imita al jugador, vender un recuerdo, el día que no pasó, dejarse piezas a propósito, partida nueva con herencia, una IA que se muda, la hora tonta y la cola infinita. Descartado: comercio entre personajes y cargos sociales.

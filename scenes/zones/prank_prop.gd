@@ -9,7 +9,7 @@ const PAPER: Color = Color("#fff3c4")
 const CLOTHES: Array[Color] = [Color("#ff5fa8"), Color("#35e0ff"), Color("#c6ff00")]
 const LINE: float = 5.0
 
-enum Kind { SIGN, CLOTHES, WANTED, REMAINS, GRAVE, STASH, KIOSK }
+enum Kind { SIGN, CLOTHES, WANTED, REMAINS, GRAVE, STASH, KIOSK, ALTAR }
 
 var kind: Kind = Kind.SIGN
 var faded: bool = false:
@@ -37,6 +37,8 @@ func _draw() -> void:
 			_draw_stash()
 		Kind.KIOSK:
 			_draw_kiosk()
+		Kind.ALTAR:
+			_draw_altar()
 
 
 func _draw_sign() -> void:
@@ -119,6 +121,27 @@ func _draw_kiosk() -> void:
 	draw_rect(Rect2(-30.0, -124.0, 60.0, 22.0).grow(3.0), INK)
 	draw_rect(Rect2(-30.0, -124.0, 60.0, 22.0), PAPER)
 	draw_string(UiStyle.FONT_LOUD, Vector2(-30.0, -107.0), "BULO", HORIZONTAL_ALIGNMENT_CENTER, 60.0, 19, INK)
+
+
+## Una pieza sobre un pedestal, con velas y un resplandor de cartón.
+func _draw_altar() -> void:
+	for ray: int in range(9):
+		var way: Vector2 = Vector2.from_angle(PI + PI * ray / 8.0)
+		draw_line(Vector2(0.0, -76.0) + way * 34.0, Vector2(0.0, -76.0) + way * 62.0, INK, 13.0)
+		draw_line(Vector2(0.0, -76.0) + way * 34.0, Vector2(0.0, -76.0) + way * 60.0, Color("#ffd400"), 6.0)
+	for step: Rect2 in [Rect2(-54.0, -18.0, 108.0, 18.0), Rect2(-36.0, -44.0, 72.0, 26.0)]:
+		draw_rect(step.grow(LINE), INK)
+		draw_rect(step, Color("#a9a7b8"))
+	draw_line(Vector2(0.0, -46.0), Vector2(0.0, -88.0), INK, 22.0)
+	draw_line(Vector2(0.0, -46.0), Vector2(0.0, -88.0), CLOTHES[2], 12.0)
+	for finger: float in [-12.0, 0.0, 12.0]:
+		draw_line(Vector2(finger * 0.5, -88.0), Vector2(finger, -112.0), INK, 12.0)
+		draw_line(Vector2(finger * 0.5, -88.0), Vector2(finger, -111.0), CLOTHES[2], 5.0)
+	for candle: float in [-46.0, 46.0]:
+		draw_line(Vector2(candle, -20.0), Vector2(candle, -46.0), INK, 13.0)
+		draw_line(Vector2(candle, -20.0), Vector2(candle, -44.0), PAPER, 6.0)
+		draw_circle(Vector2(candle, -54.0), 8.0, Color("#ff6a00"))
+		draw_circle(Vector2(candle, -53.0), 4.0, Color("#ffd400"))
 
 
 func _draw_stash() -> void:

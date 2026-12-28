@@ -52,6 +52,8 @@ var deeds: Deeds = Deeds.new()
 var press: Press = Press.new()
 ## Pistas abiertas de los recuerdos de las piezas (ADR 0076).
 var memory_leads: Array = []
+## Rarezas de la partida: sombra, culto, vecino enterado y bichito (ADR 0080 a 0083).
+var oddities: Dictionary = {}
 ## Guerras entre zonas vecinas (ADR 0064).
 var wars: ZoneWars = ZoneWars.new()
 
@@ -265,6 +267,7 @@ func autosave() -> bool:
 	payload["pursuer"] = pursuer.to_dict()
 	payload["deeds"] = deeds.to_dict()
 	payload["memory_leads"] = memory_leads
+	payload["oddities"] = oddities
 	payload["press"] = press.to_dict()
 	return SaveSystem.write(payload)
 
@@ -389,6 +392,7 @@ func _restore(data: Dictionary) -> void:
 	pursuer.restore(data.get("pursuer", {}))
 	deeds.restore(data.get("deeds", {}))
 	memory_leads = data.get("memory_leads", [])
+	oddities = data.get("oddities", {})
 	press.restore(data.get("press", {}))
 	profile = {
 		"body": data.get("body", {}),

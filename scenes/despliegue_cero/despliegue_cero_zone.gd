@@ -714,17 +714,7 @@ func attack_dialogue_speaker(speaker: String) -> void:
 
 ## Quienes están cerca y son de su especie se unen a la pelea.
 func _on_citizen_attacked(victim: Guard, species: String) -> void:
-	for id: String in live_world.citizens:
-		var other: Guard = live_world.citizens[id]
-		if other == victim or not is_instance_valid(other):
-			continue
-		var npc: NpcState = live_world.sim.npcs.get(id) as NpcState
-		if npc == null or npc.species != species:
-			continue
-		if battles != null and battles.is_fighter(id):
-			continue
-		if other.global_position.distance_to(victim.global_position) <= GROUP_REACT_RADIUS:
-			other.join_fight()
+	_rally(victim, species)
 
 
 ## Premio de una misión: una pieza de repuesto.

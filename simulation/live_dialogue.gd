@@ -104,7 +104,9 @@ func open(target: NpcState) -> void:
 		_conversation = {}
 	else:
 		_dialogue_tree = DialogueTrees.tree_for(npc.species)
-		_conversation = ConversationCatalog.pick(npc.species, npc.id + npc.role)
+		_conversation = ConversationCatalog.pick(
+			npc.species, npc.id, world.level.zone_definition().id
+		)
 	_conversation_nodes = (_conversation.get("nodes", {}) as Dictionary) if not _conversation.is_empty() else {}
 	world.level.pause.begin_modal()
 	## P-32: hablar con un NPC descubre los retos de la zona.

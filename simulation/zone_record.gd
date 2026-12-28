@@ -51,12 +51,17 @@ static func from_dict(data: Dictionary) -> ZoneRecord:
 
 
 func to_dict() -> Dictionary:
+	# El mundo vivo ya va aparte; repetirlo dentro del nivel doblaba el archivo.
+	var state: Dictionary = level_state
+	if not world.is_empty() and level_state.has("world"):
+		state = level_state.duplicate()
+		state["world"] = {}
 	return {
 		"zone_id": zone_id,
 		"visited": visited,
 		"rumored": rumored,
 		"level": int(level),
-		"level_state": level_state,
+		"level_state": state,
 		"world": world,
 		"population": population,
 		"changes": changes,

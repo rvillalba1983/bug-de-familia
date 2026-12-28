@@ -22,6 +22,12 @@ const VIEW_HALF_ANGLE: float = 35.0
 const REPATH_TIME: float = 0.4
 const RADIUS: float = 18.0
 const SCREEN_MARGIN: float = 120.0
+## Quien no vigila no enseña cono: basta con lo que ocupan el personaje y su sombra.
+const PASSIVE_MARGIN: float = 200.0
+## Un habitante lejos de la cámara se mueve una de cada tantas veces, con el tiempo junto.
+const FAR_STEPS: int = 6
+## Más lejos de su sitio que esto, vuelve por la rejilla y no en línea recta.
+const RETURN_REACH: float = 120.0
 ## Provisionales. Quedan dentro de HIT_RANGE, y el ángulo reparte bien a cualquier número.
 const FIGHT_SPREAD: float = 34.0
 const FIGHT_ANGLE_STEP: float = 2.4
@@ -63,10 +69,17 @@ var attack: GuardAttack
 var impacts: GuardImpacts
 var death: Dictionary = DeathCatalog.entry(DeathCatalog.DEFAULT_ID)
 var _corpse_time: float = 0.0
+## Tiempo que aún no ha vivido por estar lejos de la cámara (ADR 0067).
+var _pending: float = 0.0
+## Fotograma que le toca a cada uno, para que no se muevan todos en el mismo.
+var _turn: int = 0
+static var _next_turn: int = 0
 var _footsteps: AudioStreamPlayer2D
 
 
 func _init() -> void:
+	_turn = _next_turn
+	_next_turn = (_next_turn + 1) % FAR_STEPS
 	visual = GuardVisual.new(self)
 	attack = GuardAttack.new(self)
 	impacts = GuardImpacts.new(self)
@@ -93,13 +106,17 @@ func setup(points: Array[Vector2], ground: Node2D) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	attack.tick(delta)
 	var seen: bool = _near_screen()
-	if visual.rig != null:
-		visual.rig.player.active = seen
+	_pending += delta
+	if not seen and _can_wait() and (Engine.get_physics_frames() + _turn) % FAR_STEPS != 0:
+		visual.set_seen(false)
+		return
+	delta = _pending
+	_pending = 0.0
+	attack.tick(delta)
 	if seen or visual.rig == null:
 		visual.update_rig()
-	visual.set_visible(seen)
+	visual.set_seen(seen)
 	if state == State.DOWN:
 		_corpse_time -= delta
 		if _footsteps != null:
@@ -125,11 +142,11 @@ func _physics_process(delta: float) -> void:
 			detector.update(global_position, get_world_2d(), target, delta)
 	match state:
 		State.PATROL:
-			_move_toward_point(_patrol[_patrol_index], PATROL_SPEED, _on_patrol_point)
+			_move_toward_point(_patrol[_patrol_index], PATROL_SPEED, delta, _on_patrol_point)
 		State.WAIT:
 			_tick_wait(delta)
 		State.INVESTIGATE:
-			_follow_path(INVESTIGATE_SPEED, _on_investigate_done)
+			_follow_path(INVESTIGATE_SPEED, delta, _on_investigate_done)
 		State.LOOK_AROUND:
 			_tick_look(delta)
 		State.ALERT:
@@ -140,7 +157,8 @@ func _physics_process(delta: float) -> void:
 	if seen:
 		if _view.visible:
 			_view.refresh(global_position, get_world_2d())
-		queue_redraw()
+		if visual.needs_redraw():
+			queue_redraw()
 
 
 ## Fuera de pantalla no se anima ni se calcula el dibujo del cono. Las reglas siguen igual.
@@ -148,7 +166,13 @@ func _near_screen() -> bool:
 	if Engine.get_physics_frames() != _visible_frame:
 		_visible_frame = Engine.get_physics_frames()
 		_visible_rect = get_canvas_transform().affine_inverse() * get_viewport_rect()
-	return _visible_rect.grow(detector.view_range + SCREEN_MARGIN).has_point(global_position)
+	var margin: float = PASSIVE_MARGIN if passive else detector.view_range + SCREEN_MARGIN
+	return _visible_rect.grow(margin).has_point(global_position)
+
+
+## Solo esperan los habitantes que van a lo suyo: una pelea o un golpe se viven enteros.
+func _can_wait() -> bool:
+	return passive and state <= State.LOOK_AROUND and not knockback.is_active()
 
 
 func _draw() -> void:
@@ -222,6 +246,12 @@ func set_passive(value: bool) -> void:
 	passive = value
 	if _view != null:
 		_view.visible = not value and state != State.STUNNED
+
+
+## Cambia el sitio de la ronda sin mandarlo todavía allí.
+func settle_at(points: Array[Vector2]) -> void:
+	_patrol = points
+	_patrol_index = 0
 
 
 ## Solo se puede convertir a quien está inmovilizado o derrotado.
@@ -327,6 +357,8 @@ func _tick_look(delta: float) -> void:
 	detector.facing_angle += delta * 1.6
 	if _timer <= 0.0:
 		state = State.PATROL
+		if passive and global_position.distance_to(_patrol[_patrol_index]) > RETURN_REACH:
+			investigate(_patrol[_patrol_index])
 
 
 func _tick_alert(delta: float) -> void:
@@ -375,14 +407,14 @@ func flee_to(point: Vector2) -> void:
 		alert_ended.emit()
 
 
-func _flee_step(_delta: float) -> void:
+func _flee_step(delta: float) -> void:
 	attack.cancel()
-	_follow_path(CHASE_SPEED, _on_investigate_done)
+	_follow_path(CHASE_SPEED, delta, _on_investigate_done)
 
 
 ## Un paso más de la persecución en curso.
 func chase_step() -> void:
-	_follow_path(CHASE_SPEED, Callable())
+	_follow_path(CHASE_SPEED, get_physics_process_delta_time(), Callable())
 
 
 func _fall() -> void:
@@ -427,11 +459,13 @@ func _set_path_to(point: Vector2) -> void:
 	_path_index = 0
 
 
-func _follow_path(speed: float, on_done: Callable) -> void:
+func _follow_path(speed: float, delta: float, on_done: Callable) -> void:
+	# Quien se mueve a saltos no se para en cada celda que ya deja atrás.
+	var reach: float = maxf(WAYPOINT_TOLERANCE, speed * (delta - get_physics_process_delta_time()))
 	while _path_index < _path.size():
 		var point: Vector2 = _path[_path_index]
-		if global_position.distance_to(point) > WAYPOINT_TOLERANCE:
-			_steer(global_position.direction_to(point), speed)
+		if global_position.distance_to(point) > reach:
+			_steer(point, speed, delta)
 			return
 		_path_index += 1
 	velocity = Vector2.ZERO
@@ -439,15 +473,25 @@ func _follow_path(speed: float, on_done: Callable) -> void:
 		on_done.call()
 
 
-func _move_toward_point(point: Vector2, speed: float, on_arrive: Callable) -> void:
+func _move_toward_point(point: Vector2, speed: float, delta: float, on_arrive: Callable) -> void:
 	if global_position.distance_to(point) <= WAYPOINT_TOLERANCE:
 		velocity = Vector2.ZERO
 		on_arrive.call()
 		return
-	_steer(global_position.direction_to(point), speed)
+	_steer(point, speed, delta)
 
 
-func _steer(direction: Vector2, speed: float) -> void:
+func _steer(point: Vector2, speed: float, delta: float) -> void:
+	var direction: Vector2 = global_position.direction_to(point)
 	velocity = direction * speed * ground_factor
 	detector.facing_angle = direction.angle()
+	var step: float = get_physics_process_delta_time()
+	if delta <= step * 1.5:
+		move_and_slide()
+		return
+	# Varios fotogramas de golpe, sin pasarse del punto. El resto del código lee `velocity`
+	# como velocidad de marcha, así que se deja como estaba.
+	var walking: Vector2 = velocity
+	velocity = (walking * delta).limit_length(global_position.distance_to(point)) / step
 	move_and_slide()
+	velocity = walking

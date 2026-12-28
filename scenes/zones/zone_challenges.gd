@@ -22,6 +22,8 @@ var level: ZoneBase
 var case_data: Dictionary = {}
 var objects: Dictionary = {}
 var doors: Dictionary = {}
+## Los interiores no cambian: se calculan una vez.
+var _indoors: Array[Rect2] = []
 
 var _applying_save: bool = false
 var _noises_done: Dictionary = {}
@@ -207,10 +209,13 @@ func _all_set(flags: Array) -> bool:
 
 ## Interiores de la zona: las áreas donde se cumple algún reto.
 func indoor_rects() -> Array[Rect2]:
+	if not _indoors.is_empty():
+		return _indoors
 	var result: Array[Rect2] = []
 	for entry: Dictionary in case_data["challenges"]:
 		if (entry["goal"] as Dictionary).has("area"):
 			result.append(_to_rect(entry["goal"]["area"]))
+	_indoors = result
 	return result
 
 

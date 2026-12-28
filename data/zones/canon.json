@@ -426,14 +426,14 @@
   "planned_species": [],
   "population": {
     "eco": {
-      "start": 8,
-      "target": 10,
-      "max": 14
+      "start": 40,
+      "target": 44,
+      "max": 50
     },
     "grux": {
-      "start": 8,
-      "target": 10,
-      "max": 14
+      "start": 40,
+      "target": 44,
+      "max": 50
     }
   },
   "props": [

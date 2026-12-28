@@ -244,6 +244,7 @@ const FLOOR_ART_BY_ZONE: Dictionary = {
 }
 ## Umbrales de noche usados también por la música de las 24 zonas.
 const NIGHT_START: int = 21
+const NIGHT_PEACE_FRAMES: int = 10
 const NIGHT_END: int = 8
 const FACADE_GLOW: float = 130.0
 const DECOR_MARGIN: float = 14.0
@@ -251,6 +252,8 @@ const DECOR_MARGIN: float = 14.0
 ## Calidad provisional de la pieza que se gana en una batalla, de 0 a 1.
 const BATTLE_PRIZE_SCORE: float = 0.7
 const GROUP_REACT_RADIUS: float = 250.0
+## Provisional: de un barrio lleno no se te echa encima todo el mundo a la vez.
+const GROUP_REACT_MAX: int = 6
 
 var definition: ZoneDefinition = null
 var live_world: LiveWorld = null
@@ -425,6 +428,8 @@ func is_night() -> bool:
 
 
 func _apply_night_peace() -> void:
+	if Engine.get_physics_frames() % NIGHT_PEACE_FRAMES != 0:
+		return
 	var hour: int = local_hour()
 	var night: bool = hour >= 21 or hour < 8
 	for enemy: Guard in guards():
@@ -1431,19 +1436,20 @@ func _progenitor_id_of(enemy: Guard) -> String:
 
 
 func _on_zone_citizen_attacked(victim: Guard, species: String) -> void:
-	if live_world == null:
-		return
-	for id: String in live_world.citizens:
-		var other: Guard = live_world.citizens[id]
-		if other == victim or not is_instance_valid(other):
+	if live_world != null:
+		_rally(victim, species)
+
+
+## Se unen a la pelea los suyos que estén más cerca, sin pasar del tope.
+func _rally(victim: Guard, species: String) -> void:
+	var joined: int = 0
+	for other: Guard in citizens_near(species, victim.global_position, GROUP_REACT_RADIUS):
+		if other == victim:
 			continue
-		var npc: NpcState = live_world.sim.npcs.get(id) as NpcState
-		if npc == null or npc.species != species:
-			continue
-		if battles != null and battles.is_fighter(id):
-			continue
-		if other.global_position.distance_to(victim.global_position) <= GROUP_REACT_RADIUS:
-			other.join_fight()
+		if joined >= GROUP_REACT_MAX:
+			return
+		other.join_fight()
+		joined += 1
 
 
 ## Con chat, los controles van en su ventana y no en las etiquetas de ayuda.

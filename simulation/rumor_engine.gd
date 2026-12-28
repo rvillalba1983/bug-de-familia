@@ -69,7 +69,8 @@ func step(sim: WorldSim) -> void:
 		if not teller.alive:
 			continue
 		var news: int = fresh_news(sim, teller)
-		if news < 0:
+		# Con el tope alcanzado nadie lo cuenta: sobra buscar a quién tiene al lado.
+		if news < 0 or _limited.has(str(news)):
 			continue
 		for hearer_id: String in sim.npc_ids:
 			var hearer: NpcState = sim.npcs[hearer_id]

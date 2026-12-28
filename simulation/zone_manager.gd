@@ -21,6 +21,8 @@ const MIN_TRANSITION: float = 5.0
 const TRAVEL_SECONDS_PER_HOP: float = 60.0
 ## Provisional: individuos por segundo que una zona estadística se acerca a su objetivo.
 const STATISTICAL_RATE: float = 0.05
+## Turnos en que se reparten las zonas vecinas dentro de cada segundo.
+const SIM_TURNS: int = 5
 
 var registry: ZoneRegistry = ZoneRegistry.load_default()
 var host: Node = null
@@ -454,17 +456,20 @@ func _advance_world(seconds: float) -> void:
 
 
 func _tick_simplified(record: ZoneRecord, seconds: float) -> void:
-	var zone: ZoneDefinition = definition_of(record.zone_id)
-	if zone == null or zone.species().is_empty():
-		return
 	var sim: WorldSim = _sims.get(record.zone_id) as WorldSim
 	if sim == null:
+		var zone: ZoneDefinition = definition_of(record.zone_id)
+		if zone == null or zone.species().is_empty():
+			return
 		sim = WorldSim.new()
 		_configure_sim(sim, zone)
 		sim.start(0, record.world)
+		# Las vecinas no dan su paso en el mismo fotograma (ADR 0067).
+		sim.stagger(float(_sims.size() % SIM_TURNS) / float(SIM_TURNS))
 		_sims[record.zone_id] = sim
-	sim.tick(seconds)
-	record.population = ZoneRecord.aggregate(sim)
+		record.population = ZoneRecord.aggregate(sim)
+	if sim.tick(seconds):
+		record.population = ZoneRecord.aggregate(sim)
 
 
 func _configure_sim(sim: WorldSim, zone: ZoneDefinition) -> void:
@@ -602,6 +607,9 @@ static func _settle(sim: WorldSim, race: String, loser: String, won: bool) -> vo
 func _persist_sims() -> void:
 	for zone_id: String in _sims.keys():
 		_persist_sim(zone_id)
+		# La que ya no es vecina deja de simularse: guardarla otra vez no cambia nada.
+		if _record(zone_id).level != ZoneRecord.Level.SIMPLIFIED:
+			_sims.erase(zone_id)
 
 
 func _persist_sim(zone_id: String) -> void:

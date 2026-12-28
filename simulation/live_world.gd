@@ -3,6 +3,11 @@ extends Node
 ## Une la simulación lógica con la escena: pone a cada habitante en el mapa y le da órdenes.
 
 const DIRECT_INTERVAL: float = 1.0
+## Provisional: suelo que le toca a cada habitante. El barrio crece con su gente.
+const ROOM_PER_PERSON: float = 25000.0
+const ROAM_TRIES: int = 8
+const ROAM_BORDER: float = 80.0
+const STROLL: float = 90.0
 const HEAR_RANGE: float = 620.0
 const BUBBLE_TIME: float = 3.2
 const WANDER_CHANCE: float = 0.08
@@ -30,6 +35,12 @@ var battle_casualty: bool = false
 var _talk_items: Dictionary = {}
 var _bubbles: Dictionary = {}
 var _direct_time: float = 0.0
+## Reparto de las órdenes dentro del segundo: a quién le toca y cuánto se debe.
+var _direct_queue: Array = []
+var _direct_debt: float = 0.0
+var _direct_festival: bool = false
+## Por dónde se mueve cada raza: su barrio, ensanchado según los que son.
+var _roam: Dictionary = {}
 var _call_time: float = 0.0
 var _decor: FestivalDecor
 var _mission_items: Dictionary = {}
@@ -56,8 +67,12 @@ func start(data: Dictionary) -> void:
 	sim.last_seen_day = WorldCalendar.today()
 	sim.festivals.update(sim)
 	for id: String in sim.npc_ids:
-		if (sim.npcs[id] as NpcState).alive:
-			_show_citizen(sim.npcs[id])
+		var npc: NpcState = sim.npcs[id]
+		if not npc.alive:
+			continue
+		if data.is_empty():
+			npc.pos = _roam_point(npc.species)
+		_show_citizen(npc)
 	sim.npc_added.connect(_show_citizen)
 	sim.npc_died.connect(_on_npc_died)
 	sim.npc_left.connect(_on_npc_left)
@@ -82,6 +97,9 @@ func adopt_population(zone: ZoneDefinition) -> void:
 	sim.active_species = active
 	sim.species_declared = true
 	sim.species_limits = zone.population()
+	_roam.clear()
+	for species: String in active:
+		_roam[species] = _grown(zone.home_area(species), sim.limit_of(species, "target"))
 
 
 func _physics_process(delta: float) -> void:
@@ -89,9 +107,11 @@ func _physics_process(delta: float) -> void:
 		return
 	sim.tick(delta)
 	_direct_time -= delta
+	_direct_some(delta)
 	if _direct_time <= 0.0:
 		_direct_time = DIRECT_INTERVAL
-		_direct_all()
+		_direct_some(DIRECT_INTERVAL)
+		_start_round()
 		_check_player_missions()
 		_call_player(delta)
 
@@ -169,7 +189,7 @@ func _sync_positions() -> void:
 
 
 func _show_citizen(npc: NpcState) -> void:
-	var guard: Guard = level.add_citizen(npc.id, npc.species, npc.pos, home_of(npc.species))
+	var guard: Guard = level.add_citizen(npc.id, npc.species, npc.pos, roam_of(npc.species))
 	guard.visual.individual_scale = npc.current_visual_scale(sim.elapsed)
 	citizens[npc.id] = guard
 	var item: Interactable = Interactable.new()
@@ -194,19 +214,31 @@ func _forget_citizen(id: String) -> void:
 	_bubbles.erase(id)
 
 
-func _direct_all() -> void:
+## Cada segundo todos reciben su orden, repartidos entre los fotogramas (ADR 0067).
+func _start_round() -> void:
 	_sync_positions()
-	var festival: bool = _festival_running()
-	for id: String in citizens:
-		if not is_instance_valid(citizens[id]) or not (sim.npcs[id] as NpcState).alive:
-			continue
-		var npc: NpcState = sim.npcs[id]
-		var guard: Guard = citizens[id]
-		_update_growth(npc, guard)
-		if level.battles != null and level.battles.is_fighter(id):
-			continue
-		if guard.state in [Guard.State.PATROL, Guard.State.WAIT, Guard.State.LOOK_AROUND]:
-			_direct(npc, guard, Motivation.choose(sim, npc, festival))
+	_direct_festival = _festival_running()
+	_direct_queue = citizens.keys()
+	_direct_debt = 0.0
+
+
+func _direct_some(delta: float) -> void:
+	_direct_debt += float(citizens.size()) * delta / DIRECT_INTERVAL
+	while _direct_debt > 0.0 and not _direct_queue.is_empty():
+		_direct_debt -= 1.0
+		_direct_one(_direct_queue.pop_back())
+
+
+func _direct_one(id: String) -> void:
+	if not is_instance_valid(citizens.get(id)) or not (sim.npcs[id] as NpcState).alive:
+		return
+	var npc: NpcState = sim.npcs[id]
+	var guard: Guard = citizens[id]
+	_update_growth(npc, guard)
+	if level.battles != null and level.battles.is_fighter(id):
+		return
+	if guard.state in [Guard.State.PATROL, Guard.State.WAIT, Guard.State.LOOK_AROUND]:
+		_direct(npc, guard, Motivation.choose(sim, npc, _direct_festival))
 
 
 func _update_growth(npc: NpcState, guard: Guard) -> void:
@@ -266,9 +298,54 @@ func _direct(npc: NpcState, guard: Guard, activity: String) -> void:
 			var lines: Array = sim.species_data[npc.species]["weird"]
 			_speak(npc, lines[sim.rng.randi_range(0, lines.size() - 1)])
 		"trabajar":
-			var away: bool = not home_of(npc.species).has_point(npc.pos)
+			var away: bool = not roam_of(npc.species).has_point(npc.pos)
 			if away or sim.rng.randf() < WANDER_CHANCE:
-				guard.investigate(_home_point(npc.species))
+				_stroll(guard, _roam_point(npc.species))
+
+
+## Va a otro sitio del barrio y se queda a rondar por allí.
+func _stroll(guard: Guard, point: Vector2) -> void:
+	var aside: Vector2 = point + Vector2(STROLL, 0.0)
+	var round_trip: Array[Vector2] = [point]
+	if _is_open(aside):
+		round_trip.append(aside)
+	guard.settle_at(round_trip)
+	guard.investigate(point)
+
+
+func roam_of(species: String) -> Rect2:
+	return _roam.get(species, home_of(species))
+
+
+## Ensancha un barrio desde su centro hasta que quepan todos, sin salirse de la zona.
+func _grown(area: Rect2, people: int) -> Rect2:
+	var missing: float = float(people) * ROOM_PER_PERSON / maxf(area.get_area(), 1.0)
+	if missing <= 1.0:
+		return area
+	var size: Vector2 = area.size * sqrt(missing)
+	var limits: Rect2 = level.floor_rect().grow(-ROAM_BORDER)
+	size = size.min(limits.size)
+	var from: Vector2 = (area.get_center() - size * 0.5).clamp(limits.position, limits.end - size)
+	return Rect2(from, size)
+
+
+## Un sitio libre del barrio: ni dentro de un muro ni en los interiores de los retos.
+func _roam_point(species: String) -> Vector2:
+	var area: Rect2 = roam_of(species)
+	for _try: int in range(ROAM_TRIES):
+		var point: Vector2 = Vector2(
+			sim.rng.randf_range(area.position.x, area.end.x),
+			sim.rng.randf_range(area.position.y, area.end.y)
+		)
+		if _is_open(point):
+			return point
+	return _home_point(species)
+
+
+func _is_open(point: Vector2) -> bool:
+	if not level.nav.is_walkable(point):
+		return false
+	return not level.indoor_rects().any(func(inside: Rect2) -> bool: return inside.has_point(point))
 
 
 func _home_point(species: String) -> Vector2:

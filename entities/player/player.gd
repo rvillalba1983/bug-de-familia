@@ -514,7 +514,7 @@ func _after_move(moved: float, delta: float) -> void:
 
 ## Los repuestos se recogen al pasar por encima, si queda sitio para ellos.
 func _collect_pickups() -> void:
-	for node: Node in get_tree().get_nodes_in_group(Interactable.GROUP):
+	for node: Node in get_tree().get_nodes_in_group(Interactable.PICKUP_GROUP):
 		var item: Interactable = node as Interactable
 		if item.used or not item.is_pickup() or not body.can_stow_in(item.pickup_slots()):
 			continue

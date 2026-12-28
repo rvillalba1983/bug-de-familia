@@ -5,6 +5,8 @@ extends Node2D
 signal activated(item: Interactable)
 
 const GROUP: StringName = &"interactable"
+## Solo lo que se recoge al pasar: el jugador lo mira en cada fotograma.
+const PICKUP_GROUP: StringName = &"interactable_pickup"
 const RANGE: float = 100.0
 const ART_ICON_HEIGHT: float = 56.0
 const RUBBLE_ART: Array = ["caja_rota", 80.0, 40.0]
@@ -49,6 +51,8 @@ func setup(new_id: String, new_kind: Kind, at: Vector2) -> void:
 	kind = new_kind
 	position = at
 	add_to_group(GROUP)
+	if is_pickup():
+		add_to_group(PICKUP_GROUP)
 
 
 func _draw() -> void:

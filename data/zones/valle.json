@@ -508,19 +508,19 @@
   "planned_species": [],
   "population": {
     "eco": {
-      "start": 6,
-      "target": 8,
-      "max": 12
+      "start": 27,
+      "target": 30,
+      "max": 34
     },
     "grux": {
-      "start": 6,
-      "target": 8,
-      "max": 12
+      "start": 27,
+      "target": 30,
+      "max": 34
     },
     "plegado": {
-      "start": 6,
-      "target": 8,
-      "max": 12
+      "start": 27,
+      "target": 30,
+      "max": 34
     }
   },
   "props": [

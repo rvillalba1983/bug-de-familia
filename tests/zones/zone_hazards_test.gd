@@ -150,9 +150,11 @@ func test_alarms_call_the_wardens_and_nobody_else() -> void:
 	await _mount("instalacion")
 	assert_object(zone.security_camera).is_not_null()
 	assert_object(zone.drone).is_not_null()
+	# Algún habitante puede ir ya de camino a sus cosas.
+	var walking: Array = zone.guards().filter(func(enemy: Guard) -> bool: return enemy.state == Guard.State.INVESTIGATE)
 	zone.security_camera.alarm_raised.emit(zone.start_point())
 	for enemy: Guard in zone.guards():
-		var called: bool = enemy.state == Guard.State.INVESTIGATE
+		var called: bool = enemy.state == Guard.State.INVESTIGATE and not walking.has(enemy)
 		assert_bool(called).is_equal(zone.hostile_actors().has(enemy))
 
 

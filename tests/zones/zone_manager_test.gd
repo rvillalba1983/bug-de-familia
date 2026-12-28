@@ -112,12 +112,12 @@ func test_statistical_zone_moves_toward_target() -> void:
 	manager.enter("el_enchufe")
 	manager.enter("despliegue_cero")
 	var record: ZoneRecord = manager.records.get("el_enchufe") as ZoneRecord
-	record.population = {"jubilado": 8, "mohocrata": 8}
+	record.population = {"jubilado": 40, "mohocrata": 42}
 	manager.enter("archivo")
 	assert_int(manager.level_of("el_enchufe")).is_equal(ZoneRecord.Level.STATISTICAL)
 	manager._advance_world(100.0)
-	assert_int(int(record.population.get("jubilado", 0))).is_equal(10)
-	assert_int(int(record.population.get("mohocrata", 0))).is_equal(10)
+	assert_int(int(record.population.get("jubilado", 0))).is_equal(44)
+	assert_int(int(record.population.get("mohocrata", 0))).is_equal(44)
 
 
 func test_rumored_zone_can_be_fast_travelled() -> void:
@@ -143,10 +143,10 @@ func test_rumor_persists_and_simulates_statistically() -> void:
 	assert_bool(manager.hear_about_zone("cumbre")).is_true()
 	assert_int(manager.level_of("cumbre")).is_equal(ZoneRecord.Level.STATISTICAL)
 	var record: ZoneRecord = manager.records["cumbre"]
-	assert_int(int(record.population.get("plegado", 0))).is_equal(10)
+	assert_int(int(record.population.get("plegado", 0))).is_equal(80)
 	assert_bool(record.world.is_empty()).is_true()
 	manager._advance_world(100.0)
-	assert_int(int(record.population.get("plegado", 0))).is_equal(12)
+	assert_int(int(record.population.get("plegado", 0))).is_equal(85)
 	assert_bool(record.world.is_empty()).is_true()
 	assert_bool(manager.autosave()).is_true()
 	var second: ZoneManager = ZoneManager.new()
@@ -159,7 +159,7 @@ func test_rumor_persists_and_simulates_statistically() -> void:
 	assert_bool(second.start("despliegue_cero")).is_true()
 	assert_bool(second.is_known("cumbre")).is_true()
 	assert_bool(second.can_fast_travel("cumbre")).is_true()
-	assert_int(int(second.records["cumbre"].population.get("plegado", 0))).is_equal(12)
+	assert_int(int(second.records["cumbre"].population.get("plegado", 0))).is_equal(85)
 
 
 func test_visit_supersedes_rumor() -> void:

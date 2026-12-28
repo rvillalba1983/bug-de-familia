@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: han cruzado todos a la vez. Ha habido abrazos y un esguince.",
+    "tregua": "Tregua: se cruza por orden de llegada. Ahora discuten quién llegó.",
+    "guerra": "Ha estallado la guerra del «usted primero».",
+    "tension": "«Usted primero.» «No, usted.» Ya van tres narices."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Caminero Tacón",
+      "race": "jubilado",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "caries",
+      "patient": true,
+      "name": "Caries Portazgo (Grux)",
+      "race": "grux",
+      "pos": [
+        1400,
+        2080
+      ],
+      "dialogue": "caries_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "cortesia",
+      "patient": true,
+      "name": "Cortesía Fuelle (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2600,
+        1920
+      ],
+      "dialogue": "cortesia_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "voz",
+      "patient": true,
+      "name": "Un Eco en su silla",
+      "race": "eco",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "voz_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "voz_hallada"
+          ],
+          "dialogue": "voz_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_voces",
+      "name": "Quejas por cortesía",
+      "pos": [
+        2000,
+        1350
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "Cuatro quejas, una por camino. Todas dicen lo mismo: «Una voz amable no me deja pasar». La misma voz. Con eco.",
+      "observation": "Bloqueados por educación. A ti no te pasaría."
+    },
+    {
+      "id": "e_tes",
+      "name": "Cuatro tés fríos",
+      "pos": [
+        2000,
+        2700
+      ],
+      "art": [
+        "vaso_que_nunca_se_vacia",
+        60,
+        60
+      ],
+      "text": "Cuatro tés en las cuatro esquinas. Todos llevan un papelito: «Beba usted primero».",
+      "observation": "Dos días y nadie bebe. Han inventado la sed cortés."
+    },
+    {
+      "id": "e_caramelos",
+      "name": "Papeles de caramelo",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Caramelos para la garganta. Muchos. Alguien habla más de la cuenta ahí dentro.",
+      "observation": "Gasta la voz en repetir lo de otros. Podría ser influencer."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "caries"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "caries",
+          "No, por favor. Usted. Insisto. Dos dientes."
+        ],
+        [
+          "caries",
+          "Dos días aquí. He puesto un puesto."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "caries"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "caries",
+          "¡Pasen, pasen! ¡Los dos! ¡Todos!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "caries"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "caries",
+          "Yo iba antes que ese. Y que ese otro."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "caries"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "caries",
+          "¡Paso! ¡Paso, que cobro!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cortesia"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "cortesia",
+          "Faltaría más. Usted. Por favor. Faltaría menos."
+        ],
+        [
+          "cortesia",
+          "Mi té está frío. El de enfrente, también."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cortesia"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "cortesia",
+          "Nadie me cede el paso. Qué alivio."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cortesia"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "cortesia",
+          "El martes. Puedo demostrarlo doblada."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cortesia"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "cortesia",
+          "¡Sin modales! ¡Hoy, sin modales!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Garita del cruce. Pase usted primero.",
+      "options": [
+        {
+          "text": "No, usted. Se lo ruego. Insisto. Tres veces.",
+          "next": "portero_cede",
+          "requires": [
+            "oido_cortesia"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Puedo pasar yo?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Poder, puede. Pero sin devolver la cortesía queda feo. Cortesía, la Plegada, le dirá cuántas veces se devuelve.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pase, pase. Yo ya he pasado. Qué sensación.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_cede": {
+      "speaker": "portero",
+      "text": "¿Yo? ¿De verdad? Dos días esperando a que alguien insistiera. Voy a pasar, voy a volver y le dejo la puerta abierta.",
+      "options": [
+        {
+          "text": "Faltaría más.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "voz_start": {
+      "speaker": "voz",
+      "text": "Un Eco sentado, con una bufanda. «…usted primero», dice hacia el norte. «…usted primero», hacia el sur. Nadie se mueve.",
+      "options": [
+        {
+          "text": "Diga «yo primero».",
+          "next": "voz_cambia",
+          "requires": [
+            "e_voces"
+          ],
+          "forbids": [],
+          "sets": [
+            "voz_hallada"
+          ]
+        },
+        {
+          "text": "Tocar la bocina de la garita.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "voz_hallada",
+            "bocinazo"
+          ]
+        },
+        {
+          "text": "Después de usted.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "voz_libre": {
+      "speaker": "voz",
+      "text": "El Eco se ha callado. Mira a los cuatro lados. Es la primera vez que ve el cruce vacío.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "voz_cambia": {
+      "speaker": "voz",
+      "text": "…yo primero. ¿Primero? Primero. Oye, qué bien sienta. ¿Era yo? Alguien lo dijo el martes, y era tan amable que lo repetí. Petí.",
+      "options": [
+        {
+          "text": "Descanse la voz.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "caries_start": {
+      "speaker": "caries",
+      "text": "Usted primero. Son 2 dientes por la cortesía.",
+      "options": [
+        {
+          "text": "¿Por qué no cruza nadie?",
+          "next": "caries_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Nadie os cede el paso. Es un Eco que repite «usted primero».",
+          "next": "caries_sabe",
+          "requires": [
+            "voz_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "caries_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si cruzáis los dos a la vez?",
+          "next": "caries_acepta",
+          "requires": [
+            "oido_caries"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_caries"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién hablaba. Cruzad juntos.",
+          "next": "caries_paz",
+          "requires": [
+            "caries_sabe",
+            "cortesia_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "cruce_libre"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis cruzar a la vez y la voz ya calla. Por orden de llegada.",
+          "next": "caries_tregua",
+          "requires": [
+            "acepta_caries",
+            "acepta_cortesia",
+            "voz_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "cruce_libre"
+          ]
+        },
+        {
+          "text": "Los Plegados no cruzan para no pagaros.",
+          "next": "caries_guerra",
+          "requires": [
+            "oido_caries"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "caries_historia": {
+      "speaker": "caries",
+      "text": "Los Plegados no cruzan para no pagar. Yo iba a cobrarles por cruzar, pero me dicen «usted primero». Si paso yo primero, tengo que cobrarme a mí. Llevo dos días calculando.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_caries"
+          ]
+        }
+      ]
+    },
+    "caries_sabe": {
+      "speaker": "caries",
+      "text": "¿Un Eco? ¿Dos días de cortesía y era un señor repitiendo? No puedo cobrarle, no ha cruzado. Díselo a los Plegados. Tú primero.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "caries_sabe"
+          ]
+        }
+      ]
+    },
+    "caries_acepta": {
+      "speaker": "caries",
+      "text": "A la vez. Cobro a medias. Me cobro a medias.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_caries"
+          ]
+        }
+      ]
+    },
+    "caries_paz": {
+      "speaker": "caries",
+      "text": "He cruzado. Era igual que este lado. Me ha encantado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "caries_tregua": {
+      "speaker": "caries",
+      "text": "Llegué yo antes. Tengo recibo. Lo hice yo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "caries_guerra": {
+      "speaker": "caries",
+      "text": "¡Nosotros primero! ¡A empujones!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cortesia_start": {
+      "speaker": "cortesia",
+      "text": "Después de usted. No, no. Después de usted.",
+      "options": [
+        {
+          "text": "¿Por qué no cruza nadie?",
+          "next": "cortesia_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Nadie os cede el paso. Es un Eco que repite «usted primero».",
+          "next": "cortesia_sabe",
+          "requires": [
+            "voz_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "cortesia_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si cruzáis los dos a la vez?",
+          "next": "cortesia_acepta",
+          "requires": [
+            "oido_cortesia"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_cortesia"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién hablaba. Cruzad juntos.",
+          "next": "cortesia_paz",
+          "requires": [
+            "caries_sabe",
+            "cortesia_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "cruce_libre"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis cruzar a la vez y la voz ya calla. Por orden de llegada.",
+          "next": "cortesia_tregua",
+          "requires": [
+            "acepta_caries",
+            "acepta_cortesia",
+            "voz_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "cruce_libre"
+          ]
+        },
+        {
+          "text": "Los Grux bloquean el paso para cobraros.",
+          "next": "cortesia_guerra",
+          "requires": [
+            "oido_cortesia"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cortesia_historia": {
+      "speaker": "cortesia",
+      "text": "Los Grux bloquean el cruce para cobrarnos. Nos dicen «usted primero», con malicia. Y cuando a un Plegado le ceden el paso, lo devuelve. Tres veces, como mínimo. Es lo educado.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_cortesia"
+          ]
+        }
+      ]
+    },
+    "cortesia_sabe": {
+      "speaker": "cortesia",
+      "text": "¿Una voz? Le he devuelto la cortesía once mil veces a una voz. Me duele la bisagra de tanto inclinarme. Dígaselo al Grux. Después de usted.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "cortesia_sabe"
+          ]
+        }
+      ]
+    },
+    "cortesia_acepta": {
+      "speaker": "cortesia",
+      "text": "A la vez. Sin inclinarnos. Solo un poquito.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_cortesia"
+          ]
+        }
+      ]
+    },
+    "cortesia_paz": {
+      "speaker": "cortesia",
+      "text": "Hemos pasado a la vez. Ha sido muy grosero. Muy bonito.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cortesia_tregua": {
+      "speaker": "cortesia",
+      "text": "Por orden de llegada. Llevo aquí desde el martes, conste.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cortesia_guerra": {
+      "speaker": "cortesia",
+      "text": "¡Después de ustedes! ¡Muy después!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Garita del cruce"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Carro atascado"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "bocinazo",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Tacón suelta la llave de la garita."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la garita",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Tacón, y no se la cede a nadie.",
+      "done": "La llave gira. La puerta se abre después de usted."
+    },
+    {
+      "id": "hueco",
+      "name": "Carro atascado",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Por debajo del carro se puede pasar. Habría que agacharse.",
+      "done": "Pasas bajo el carro. Dentro, alguien susurra «usted primero»."
+    },
+    {
+      "id": "caramelo",
+      "name": "Caramelo pegajoso",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "restos_fiesta",
+        64,
+        56
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_caramelo"
+      ],
+      "missing": "",
+      "done": "Un caramelo de los de tofe. De los que cierran una boca durante una tarde."
+    },
+    {
+      "id": "platito",
+      "name": "Platito del Eco",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_caramelo"
+      ],
+      "sets": [
+        "voz_hallada"
+      ],
+      "missing": {
+        "tiene_caramelo": "Tiene un platito con caramelos. Haría falta uno que durara más. Fuera hay de tofe.",
+        "crouch": "De pie te cede el sitio. Es agotador. Agáchate."
+      },
+      "done": "Cambias su caramelo por el de tofe. «…usted prmmm.» Silencio en los cuatro caminos.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Semáforo de cortesía",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "crouch": true,
+      "requires": [
+        "voz_hallada"
+      ],
+      "sets": [
+        "cruce_libre"
+      ],
+      "missing": {
+        "voz_hallada": "Con esa voz, ni el verde los mueve.",
+        "crouch": "De pie te ven los porteros. Agachado, quizá no."
+      },
+      "done": "Cambias «ceda el paso» por «venga, hombre». Los cuatro caminos arrancan."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Señal de «ceda el paso»",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "requires": [
+        "voz_hallada",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "cruce_libre"
+      ],
+      "noise": 500,
+      "missing": {
+        "voz_hallada": "Con esa voz, la señal es lo de menos.",
+        "celadora_1_fuera": "Los porteros no dejan que nadie toque la señal.",
+        "celadora_2_fuera": "Todavía queda un portero vigilando la señal."
+      },
+      "done": "La señal se rompe. Sin nadie a quien ceder, cruzan todos. Uno pide perdón por la costumbre."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la garita del cruce",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la garita del cruce.",
+      "ai": "Has insistido tres veces y ha funcionado. Conmigo no lo intentes."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar quién cede el paso",
+      "goal": {
+        "flags": [
+          "voz_hallada"
+        ]
+      },
+      "done": "Ya sabes quién cedía el paso.",
+      "ai": "Una voz sin nadie detrás dando órdenes. No me mires así."
+    },
+    {
+      "id": "reto_final",
+      "name": "Desatascar el cruce",
+      "goal": {
+        "flags": [
+          "cruce_libre"
+        ]
+      },
+      "done": "El cruce vuelve a moverse.",
+      "ai": "Has acabado con la educación. Sabía que era cuestión de tiempo."
+    }
+  ]
+}

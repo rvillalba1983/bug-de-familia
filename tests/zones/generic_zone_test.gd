@@ -367,8 +367,8 @@ func test_zone_without_actors_section_mounts_without_errors() -> void:
 ## a los ciudadanos del mundo vivo.
 func test_zone_with_actors_mounts_the_scripted_actors() -> void:
 	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
-	assert_int(zone.zone_definition().list_optional("actors").size()).is_equal(2)
-	assert_int(zone.guards().size()).is_equal(zone.live_world.citizens.size() + 2)
+	assert_int(zone.zone_definition().list_optional("actors").size()).is_equal(5)
+	assert_int(zone.guards().size()).is_equal(zone.live_world.citizens.size() + 5)
 
 
 ## Los habitantes y los actores guionados llevan su bando: sin ÃƒÂ©l, las acciones

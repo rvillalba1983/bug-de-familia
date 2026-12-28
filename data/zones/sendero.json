@@ -249,6 +249,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        2100,
+        3010,
+        480,
+        40
+      ],
+      [
+        2100,
+        3050,
+        40,
+        320
+      ],
+      [
+        2540,
+        3050,
+        40,
+        110
+      ],
+      [
+        2540,
+        3240,
+        40,
+        130
+      ],
+      [
+        2100,
+        3370,
+        180,
+        40
+      ],
+      [
+        2380,
+        3370,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2240,
+        3460
+      ],
+      [
+        2340,
+        3460
+      ],
+      [
+        2290,
+        3480
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        2720,
+        3060
+      ],
+      [
+        3100,
+        3060
+      ],
+      [
+        2910,
+        3090
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        2860,
+        3390
+      ],
+      [
+        3180,
+        3390
+      ],
+      [
+        3020,
+        3410
+      ]
     ]
   },
   "homes": {
@@ -353,7 +433,25 @@
         "cartero"
       ],
       "route": "cartero_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "manada"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "manada",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "manada",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_sendero.json"
 }

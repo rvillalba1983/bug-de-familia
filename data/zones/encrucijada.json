@@ -341,6 +341,86 @@
         2200,
         3100
       ]
+    ],
+    "walls": [
+      [
+        2800,
+        2840,
+        480,
+        40
+      ],
+      [
+        2800,
+        2880,
+        40,
+        320
+      ],
+      [
+        3240,
+        2880,
+        40,
+        110
+      ],
+      [
+        3240,
+        3070,
+        40,
+        130
+      ],
+      [
+        2800,
+        3200,
+        180,
+        40
+      ],
+      [
+        3080,
+        3200,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2940,
+        3290
+      ],
+      [
+        3040,
+        3290
+      ],
+      [
+        2990,
+        3310
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        3420,
+        2890
+      ],
+      [
+        3800,
+        2890
+      ],
+      [
+        3610,
+        2920
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        3560,
+        3220
+      ],
+      [
+        3880,
+        3220
+      ],
+      [
+        3720,
+        3240
+      ]
     ]
   },
   "id": "encrucijada",
@@ -456,7 +536,25 @@
       "id": "grux_tasador",
       "route": "ruta_2",
       "species": "grux"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "jubilado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "grux",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "grux",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_encrucijada.json"
 }

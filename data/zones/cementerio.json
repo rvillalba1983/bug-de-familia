@@ -279,6 +279,86 @@
         1500,
         2900
       ]
+    ],
+    "walls": [
+      [
+        2100,
+        2990,
+        480,
+        40
+      ],
+      [
+        2100,
+        3030,
+        40,
+        320
+      ],
+      [
+        2540,
+        3030,
+        40,
+        110
+      ],
+      [
+        2540,
+        3220,
+        40,
+        130
+      ],
+      [
+        2100,
+        3350,
+        180,
+        40
+      ],
+      [
+        2380,
+        3350,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2240,
+        3440
+      ],
+      [
+        2340,
+        3440
+      ],
+      [
+        2290,
+        3460
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        2720,
+        3040
+      ],
+      [
+        3100,
+        3040
+      ],
+      [
+        2910,
+        3070
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        2860,
+        3370
+      ],
+      [
+        3180,
+        3370
+      ],
+      [
+        3020,
+        3390
+      ]
     ]
   },
   "id": "cementerio",
@@ -384,7 +464,25 @@
       "id": "jubilado_archivista",
       "route": "ruta_2",
       "species": "jubilado"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "jubilado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "jubilado",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "jubilado",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_cementerio.json"
 }

@@ -1,0 +1,1004 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el cañón contesta. Y da las gracias. Gracias.",
+    "tregua": "Tregua: hay eco de nueve a dos. Por la tarde, cita previa.",
+    "guerra": "Ha estallado la guerra del silencio.",
+    "tension": "Alguien ha gritado y no ha contestado nadie. Los dos bandos se han ofendido."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Taquillero Papada",
+      "race": "grux",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "taquillero_eco",
+      "patient": true,
+      "name": "Bemol Encía (Grux)",
+      "race": "grux",
+      "pos": [
+        1650,
+        2550
+      ],
+      "dialogue": "taquillero_eco_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "resonio",
+      "patient": true,
+      "name": "Resonio Doble (Eco)",
+      "race": "eco",
+      "pos": [
+        2050,
+        2500
+      ],
+      "dialogue": "resonio_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "mozo",
+      "patient": true,
+      "name": "El mozo y la pila de cajas",
+      "race": "maquina",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "mozo_start",
+      "art": [
+        "caja",
+        96,
+        96
+      ],
+      "later": [
+        {
+          "requires": [
+            "eco_hallado"
+          ],
+          "dialogue": "mozo_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_devoluciones",
+      "name": "Taco de devoluciones",
+      "pos": [
+        1650,
+        2100
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Motivo: no suena. Destino: al fondo». Quinientas hojas iguales. El fondo no sale en ningún plano.",
+      "observation": "Quinientos clientes engañados y todos guardaron el recibo. Qué optimistas."
+    },
+    {
+      "id": "e_entrada",
+      "name": "Prueba de la entrada",
+      "pos": [
+        2000,
+        700
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "En la entrada das una palmada y vuelve. Tres pasos más adentro, vuelve menos. Al fondo, no vuelve.",
+      "observation": "El eco se queda por el camino. Como tus propósitos."
+    },
+    {
+      "id": "e_caja_fragil",
+      "name": "Caja que pone «suena»",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "«Frágil: suena». La agitas. No suena. Le hablas, y tampoco se oye lo que has dicho.",
+      "observation": "Le has contado tus penas a una caja. Ha sido la que mejor ha escuchado."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "taquillero_eco"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "taquillero_eco",
+          "Eco seminuevo. Un solo dueño. No suena."
+        ],
+        [
+          "taquillero_eco",
+          "Otra devolución. Al fondo con ella."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "taquillero_eco"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "taquillero_eco",
+          "«Caja, caja». Música."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "taquillero_eco"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "taquillero_eco",
+          "Cerrado por eco. Vuelva a las nueve."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "taquillero_eco"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "taquillero_eco",
+          "¡Gritad, que hoy va incluido!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "resonio"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "resonio",
+          "¿Hay alguien? …no contesta ni quien soy."
+        ],
+        [
+          "resonio",
+          "Al fondo suena a mudanza."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "resonio"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "resonio",
+          "¡Hola! Ola. La. Qué compañía."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "resonio"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "resonio",
+          "…son las dos. Dos. Buenas tardes. Hasta mañana."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "resonio"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "resonio",
+          "¡Que se oiga! ¡Oiga! ¡Iga!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Almacén de ecos. Solo personal y devoluciones. Sobre todo devoluciones.",
+      "options": [
+        {
+          "text": "Vengo a devolver un eco. No suena.",
+          "next": "portero_devolucion",
+          "requires": [
+            "tiene_eco"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Qué se puede devolver?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Ecos defectuosos, que son todos. En su caja. Hay alguna tirada por el cañón, la gente es muy cerda.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa, pasa. Al fondo, con las otras. No hay prisa.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_devolucion": {
+      "speaker": "portero",
+      "text": "Otro. ¿Lo has agitado? Da igual. Déjalo al fondo, encima de los demás, y no me hagas rellenar nada.",
+      "options": [
+        {
+          "text": "Pesa sospechosamente poco.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mozo_start": {
+      "speaker": "mozo",
+      "text": "Una pila de cajas llega al techo. «Eco de segunda mano. Frágil: suena». El mozo grita la hora. No se oye la hora.",
+      "options": [
+        {
+          "text": "Grita dentro de una caja.",
+          "next": "mozo_grita",
+          "requires": [
+            "e_devoluciones"
+          ],
+          "forbids": [],
+          "sets": [
+            "eco_hallado"
+          ]
+        },
+        {
+          "text": "Derribar la pila.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "eco_hallado",
+            "derrumbe"
+          ]
+        },
+        {
+          "text": "Callarse también.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mozo_libre": {
+      "speaker": "mozo",
+      "text": "La pila tiembla. Dentro hay cientos de gritos esperando turno.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mozo_grita": {
+      "speaker": "mozo",
+      "text": "¡EH! …Nada. Se lo ha tragado. ¡Se lo ha tragado! Pero entonces, todas estas… Llevo un año gritando la hora a unas cajas.",
+      "options": [
+        {
+          "text": "Eran las cinco.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "taquillero_eco_start": {
+      "speaker": "taquillero_eco",
+      "text": "Oír tu eco, 2 dientes. No oírlo, 3. Hoy solo queda de lo segundo.",
+      "options": [
+        {
+          "text": "¿Por qué no contesta el cañón?",
+          "next": "taquillero_eco_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El fondo está lleno de cajas de eco devueltas. Son de cartón y se tragan el sonido.",
+          "next": "taquillero_eco_sabe",
+          "requires": [
+            "eco_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "taquillero_eco_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si sacáis las cajas entre los dos?",
+          "next": "taquillero_eco_acepta",
+          "requires": [
+            "oido_taquillero_eco"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_taquillero_eco"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de las cajas. Vaciad el fondo y gritad algo bonito.",
+          "next": "taquillero_eco_paz",
+          "requires": [
+            "taquillero_eco_sabe",
+            "resonio_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "eco_devuelto"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis sacar cajas y ya sabemos dónde está el eco. Poned un horario.",
+          "next": "taquillero_eco_tregua",
+          "requires": [
+            "acepta_taquillero_eco",
+            "acepta_resonio",
+            "eco_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "eco_devuelto"
+          ]
+        },
+        {
+          "text": "Los Ecos están en huelga para arruinarte.",
+          "next": "taquillero_eco_guerra",
+          "requires": [
+            "oido_taquillero_eco"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "taquillero_eco_historia": {
+      "speaker": "taquillero_eco",
+      "text": "Los Ecos están en huelga. Vendo ecos de segunda mano y me los devuelven todos: que no suenan. ¿Cómo van a sonar, si se niegan a trabajar?",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_taquillero_eco"
+          ]
+        }
+      ]
+    },
+    "taquillero_eco_sabe": {
+      "speaker": "taquillero_eco",
+      "text": "¿Mis cajas? ¿Las devueltas? Las tiraba al fondo porque el fondo es gratis. Me ha salido carísimo. Díselo a los Ecos y diles que grito yo primero.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "taquillero_eco_sabe"
+          ]
+        }
+      ]
+    },
+    "taquillero_eco_acepta": {
+      "speaker": "taquillero_eco",
+      "text": "Saco cajas. Por peso. Pesan cero. Las saco igual.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_taquillero_eco"
+          ]
+        }
+      ]
+    },
+    "taquillero_eco_paz": {
+      "speaker": "taquillero_eco",
+      "text": "Ha vuelto a decir «caja, caja». Se me saltan los empastes.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "taquillero_eco_tregua": {
+      "speaker": "taquillero_eco",
+      "text": "De nueve a dos. Fuera de hora, el silencio lo cobro yo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "taquillero_eco_guerra": {
+      "speaker": "taquillero_eco",
+      "text": "¡Os vais a oír! ¡Por última vez!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "resonio_start": {
+      "speaker": "resonio",
+      "text": "…hola. ¿Lo ves? Solo una vez. Una.",
+      "options": [
+        {
+          "text": "¿Por qué no contesta el cañón?",
+          "next": "resonio_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El fondo está lleno de cajas de eco devueltas. Son de cartón y se tragan el sonido.",
+          "next": "resonio_sabe",
+          "requires": [
+            "eco_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "resonio_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si sacáis las cajas entre los dos?",
+          "next": "resonio_acepta",
+          "requires": [
+            "oido_resonio"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_resonio"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de las cajas. Vaciad el fondo y gritad algo bonito.",
+          "next": "resonio_paz",
+          "requires": [
+            "taquillero_eco_sabe",
+            "resonio_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "eco_devuelto"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis sacar cajas y ya sabemos dónde está el eco. Poned un horario.",
+          "next": "resonio_tregua",
+          "requires": [
+            "acepta_taquillero_eco",
+            "acepta_resonio",
+            "eco_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "eco_devuelto"
+          ]
+        },
+        {
+          "text": "Los Grux han vendido el eco entero.",
+          "next": "resonio_guerra",
+          "requires": [
+            "oido_resonio"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "resonio_historia": {
+      "speaker": "resonio",
+      "text": "…vendido. Los Grux han vendido el eco entero. Gritamos y no vuelve nada. ¿Sabes lo que es un Eco sin eco? Un señor que habla solo. Solo.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_resonio"
+          ]
+        }
+      ]
+    },
+    "resonio_sabe": {
+      "speaker": "resonio",
+      "text": "…cartón. ¿Se lo comía el cartón? Le contestábamos a una caja. Y ella, tan educada, se lo guardaba todo. Díselo a los Grux. Dos veces.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "resonio_sabe"
+          ]
+        }
+      ]
+    },
+    "resonio_acepta": {
+      "speaker": "resonio",
+      "text": "…cajas. Las sacamos. Camos. Uno, dos, dos.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_resonio"
+          ]
+        }
+      ]
+    },
+    "resonio_paz": {
+      "speaker": "resonio",
+      "text": "…gracias. ¡Gracias! ¡Acias! ¡Ha vuelto! ¡Elto!",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "resonio_tregua": {
+      "speaker": "resonio",
+      "text": "…a las dos cierro. Rro. Mañana más.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "resonio_guerra": {
+      "speaker": "resonio",
+      "text": "…silencio. Os vamos a dejar en silencio.",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Almacén de ecos"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Pared de cajas"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "derrumbe",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Papada suelta la llave del almacén."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del almacén",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Papada, debajo de la que le da nombre.",
+      "done": "La llave gira. No hace ruido. Aquí nada hace ruido."
+    },
+    {
+      "id": "hueco",
+      "name": "Pared de cajas",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Entre las cajas hay un hueco bajo. Habría que agacharse.",
+      "done": "Pasas entre las cajas. Toses. No se oye. Te da un poco de miedo."
+    },
+    {
+      "id": "eco_usado",
+      "name": "Caja abandonada",
+      "pos": [
+        2700,
+        2550
+      ],
+      "art": [
+        "caja",
+        64,
+        64
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_eco"
+      ],
+      "missing": "",
+      "done": "Eco de segunda mano, sin eco. Ideal para devolver."
+    },
+    {
+      "id": "cuter",
+      "name": "Cúter de embalar",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "objeto_perdido",
+        56,
+        56
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_cuter"
+      ],
+      "missing": "",
+      "done": "Un cúter. Corta precinto y, con suerte, nada más."
+    },
+    {
+      "id": "caja_baja",
+      "name": "Caja de abajo",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [
+        "tiene_cuter"
+      ],
+      "sets": [
+        "eco_hallado"
+      ],
+      "missing": {
+        "tiene_cuter": "Tiene más precinto que cartón. Fuera hay un cúter.",
+        "crouch": "De pie, el mozo te confunde con otra devolución. Agáchate."
+      },
+      "done": "Cortas el precinto y acercas la oreja. «…ola», dice la caja, muy bajito. Llevaba meses ahí.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Trampilla del fondo",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "eco_hallado"
+      ],
+      "sets": [
+        "eco_devuelto"
+      ],
+      "missing": {
+        "eco_hallado": "Sin saber dónde está el eco, solo entraría corriente.",
+        "crouch": "De pie te ven los taquilleros. Agachado, quizá no."
+      },
+      "done": "Abres la trampilla y las cajas caen al barranco. El cañón carraspea. «…por fin. Fin.»"
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Taquilla de los ecos",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "caja",
+        90,
+        80
+      ],
+      "requires": [
+        "eco_hallado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "eco_devuelto"
+      ],
+      "noise": 500,
+      "missing": {
+        "eco_hallado": "Sin saber dónde está el eco, venderán más cajas.",
+        "celadora_1_fuera": "Los taquilleros no dejan que nadie toque la taquilla.",
+        "celadora_2_fuera": "Todavía queda un taquillero vigilando la taquilla."
+      },
+      "done": "La taquilla se rompe y cierra el negocio. Sin cajas nuevas, el eco sale solo. Solo."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el almacén de ecos",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el almacén de ecos.",
+      "ai": "Has devuelto algo que no funcionaba. Ojalá tus padres hubieran tenido ticket."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar dónde está el eco",
+      "goal": {
+        "flags": [
+          "eco_hallado"
+        ]
+      },
+      "done": "Has encontrado el eco.",
+      "ai": "Meses gritando a una caja. Yo llevo lo mismo hablando contigo."
+    },
+    {
+      "id": "reto_final",
+      "name": "Devolver el eco al cañón",
+      "goal": {
+        "flags": [
+          "eco_devuelto"
+        ]
+      },
+      "done": "El cañón vuelve a contestar.",
+      "ai": "Ya puede repetirte. No sé si es un avance."
+    }
+  ]
+}

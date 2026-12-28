@@ -70,3 +70,16 @@ Aprobado por el director: `gran_mercado`, `colmena`, `poligono` y `paso`. Sin c�
 - `gran_mercado` y `poligono` usan el molde girado y pegado al borde sur, porque sus manzanas
   ocupan el sitio habitual de la sala.
 - `gran_mercado`: la Manada vive allí, pero no es parte del conflicto.
+
+## Cuarto y quinto grupo de la fase 5 (28-dic-2026)
+
+`cumbre`, `camino`, `valle`, `canon`, `cementerio`, `sendero`, `encrucijada`, `gran_cruce`,
+`antecamara` e `instalacion`. El director pidió hacerlas seguidas, sin aprobar antes las historias.
+Sin código nuevo.
+
+- `camino`, `valle`, `encrucijada` y `gran_cruce` tienen Grux y Plegados: su guerra empieza una batalla.
+- `cumbre`: los dos bandos son Plegados (Archivistas y Desplegadores), así que no hay batalla.
+- `valle`: los Plegados siguen sin saber que los Grux cobran entrada, como dice el lore.
+- `gran_cruce`: no se aclara qué es la farola. `antecamara`: tampoco qué es la esquina.
+- `instalacion`: el botón que lo arregla todo sigue sin existir. El que aparece es de un abrigo.
+- Dos pruebas contaban los actores guionados de `valle`: pasan de 2 a 5 por el portero y las celadoras.

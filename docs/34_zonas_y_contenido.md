@@ -197,31 +197,18 @@ Clima y anomalÃ­as: pueden determinarse al generar la zona o por reglas de la 
 | colmena | eco, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 | poligono | jubilado, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 | paso | jubilado, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| cumbre | plegado | 10/12/16 | Completo, con caso y tres retos (fase 5) | Jugable |
+| camino | grux, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| valle | eco, grux, plegado | 6/8/12 | Completo, con caso y tres retos (fase 5) | Jugable |
+| canon | eco, grux | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| cementerio | grux, jubilado, manada | 6/8/12 | Completo, con caso y tres retos (fase 5) | Jugable |
+| sendero | manada, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| encrucijada | eco, grux, jubilado, plegado | 5/7/10 | Completo, con caso y tres retos (fase 5) | Jugable |
+| gran_cruce | eco, grux, jubilado, plegado | 5/7/10 | Completo, con caso y tres retos (fase 5) | Jugable |
+| antecamara | eco, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| instalacion | eco, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 
-### Zonas con contenido y actores guionados (14-nov)
-
-Las ocho zonas que estaban «solo con especies planificadas» ya tienen población desde la fase de
-infraestructura y, desde el 14-nov, objetos, decorado y dos actores con ruta fija.
-
-| Zona | Especies | Población | Contenido |
-|---|---|---|---|
-| antecamara | eco, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| camino | grux, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| canon | eco, grux | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| instalacion | eco, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| sendero | manada, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| valle | eco, grux, plegado | 6/8/12 | 4 props, 4 objetos, 2 convertibles, 2 actores |
-
-### Zonas pobladas sin contenido (siguiente lote)
-
-Tienen población y vida, pero todavía ni decorado ni objetos ni actores guionados.
-
-| Zona | Especies | Población |
-|---|---|---|
-| cementerio | grux, jubilado, manada | 6/8/12 |
-| cumbre | plegado | 10/12/16 |
-| encrucijada | eco, grux, jubilado, plegado | 5/7/10 |
-| gran_cruce | eco, grux, jubilado, plegado | 5/7/10 |
+Desde el 28-dic no queda ninguna zona sin contenido: las 24 tienen caso y retos.
 
 ### Especies implementadas
 

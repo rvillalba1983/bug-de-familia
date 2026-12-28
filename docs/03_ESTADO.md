@@ -1,6 +1,12 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, fase 5 del plan, completa):** las diez zonas que faltaban (`cumbre`,
+>   `camino`, `valle`, `canon`, `cementerio`, `sendero`, `encrucijada`, `gran_cruce`,
+>   `antecamara` e `instalacion`) tienen caso, retos y finales. El director pidió hacerlas
+>   todas seguidas, sin aprobar antes las historias, y las jugará al final. Las 24 zonas
+>   tienen caso. Sigue la fase 6, cierre.
+> - **Tercer grupo de la fase 5 fusionado en `main`** (PR #61, merge `7514467`; CI verde).
 > - **Estado (28-dic, fase 5 del plan, tercer grupo):** `gran_mercado`, `colmena`,
 >   `poligono` y `paso` tienen caso, retos y finales, aprobados por el director.
 >   Quedan 10 zonas sin caso. Falta que las juegue.

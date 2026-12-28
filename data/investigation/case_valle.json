@@ -1,0 +1,1004 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: vuelven los noventa grados. El aplauso dura noventa segundos.",
+    "tregua": "Tregua: ochenta y nueve pasa a ser «noventa provisional».",
+    "guerra": "Ha estallado la guerra del grado perdido.",
+    "tension": "Otro giro de ochenta y nueve. Alguien ha acabado dentro de un puesto de fruta."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Guardián Cateto",
+      "race": "plegado",
+      "pos": [
+        2940,
+        2570
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "palco",
+      "patient": true,
+      "name": "Palco Incisivo (Grux)",
+      "race": "grux",
+      "pos": [
+        1550,
+        2250
+      ],
+      "dialogue": "palco_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "vertice",
+      "patient": true,
+      "name": "Maestra Vértice (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2450,
+        2250
+      ],
+      "dialogue": "vertice_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "maestro",
+      "patient": true,
+      "name": "El maestro de la escuadra",
+      "race": "plegado",
+      "pos": [
+        3040,
+        2290
+      ],
+      "dialogue": "maestro_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "escuadra_aclarada"
+          ],
+          "dialogue": "maestro_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_marcas",
+      "name": "Marcas viejas del suelo",
+      "pos": [
+        1950,
+        2350
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "Marcas de giros de hace cien años. Todas rectas. Las de al lado, más nuevas, se van torciendo un pelo cada vez.",
+      "observation": "Se empieza por un pelo y se acaba como tú."
+    },
+    {
+      "id": "e_eco",
+      "name": "Transcripción de un Eco",
+      "pos": [
+        1650,
+        2050
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "Un Eco escucha los giros y repite: «noventa». Desde hace años añade, bajito: «casi». Hoy ha dicho «ochenta y nueve».",
+      "observation": "Avisó. Repetidamente. Es lo único que hace."
+    },
+    {
+      "id": "e_punta",
+      "name": "Polvo de metal",
+      "pos": [
+        3370,
+        2420
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Polvo fino y brillante junto a la sala. Huele a escuadra y a cariño.",
+      "observation": "Gastada de tanto quererla. No es tu caso."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "palco"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "palco",
+          "Yo solo vengo a mirar. Con una caja. Y cambio."
+        ],
+        [
+          "palco",
+          "Ochenta y nueve. Lo ha notado hasta el de la última fila."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "palco"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "palco",
+          "Llenazo. De amigos. Amigos que hacen cola."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "palco"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "palco",
+          "Provisional es una palabra preciosa."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "palco"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "palco",
+          "¡Se admiten devoluciones con los puños!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "vertice"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "vertice",
+          "Giro uno. Ochenta y nueve. Nadie se mire."
+        ],
+        [
+          "vertice",
+          "Ese ruido de palmas otra vez. Sin ficha."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "vertice"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "vertice",
+          "Noventa. Noventa. Podría estar así un siglo."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "vertice"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "vertice",
+          "Noventa provisional. Se nota, pero con cariño."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "vertice"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "vertice",
+          "¡Por el flanco! ¡El que quede!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sala de la escuadra. Solo pasa quien sabe saludar.",
+      "options": [
+        {
+          "text": "Buenas tardes. De perfil.",
+          "next": "portero_perfil",
+          "requires": [
+            "oido_vertice"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Cómo se saluda aquí?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "De frente, no. De espaldas, tampoco. Pregunte a la Maestra Vértice, y fíjese en qué lado enseña.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pase. Qué perfil. No diga nada, que lo estropea.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_perfil": {
+      "speaker": "portero",
+      "text": "Un solo ojo. Una sola oreja. Impecable. Pase, y no se gire hasta estar dentro.",
+      "options": [
+        {
+          "text": "No pensaba girarme.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "maestro_start": {
+      "speaker": "maestro",
+      "text": "Un maestro acaricia una escuadra enorme antes de medir. Brilla por una punta. Mide, suspira y la vuelve a acariciar.",
+      "options": [
+        {
+          "text": "Mida la esquina de este libro.",
+          "next": "maestro_mide",
+          "requires": [
+            "tiene_libro"
+          ],
+          "forbids": [],
+          "sets": [
+            "escuadra_aclarada"
+          ]
+        },
+        {
+          "text": "Dejar caer la escuadra.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "escuadra_aclarada",
+            "campanazo"
+          ]
+        },
+        {
+          "text": "No girar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "maestro_libre": {
+      "speaker": "maestro",
+      "text": "El maestro ya no acaricia la escuadra. La mira de lejos, y ella también.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "maestro_mide": {
+      "speaker": "maestro",
+      "text": "Ochenta y nueve. El libro está mal. El otro libro, también. La pared… No puede ser que esté mal todo menos ella.",
+      "options": [
+        {
+          "text": "Deje de acariciarla.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "palco_start": {
+      "speaker": "palco",
+      "text": "Mirar el valle es gratis. Es lo único que me han obligado.",
+      "options": [
+        {
+          "text": "¿Por qué falla el giro?",
+          "next": "palco_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "La escuadra está gastada. Lleváis años perdiendo un pelo de esquina.",
+          "next": "palco_sabe",
+          "requires": [
+            "escuadra_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "palco_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si estrenáis escuadra?",
+          "next": "palco_acepta",
+          "requires": [
+            "oido_palco"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_palco"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la escuadra. Volved a los noventa.",
+          "next": "palco_paz",
+          "requires": [
+            "palco_sabe",
+            "vertice_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "giro_arreglado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis otra escuadra y ya sabemos cuál fallaba. Hasta que llegue, noventa provisional.",
+          "next": "palco_tregua",
+          "requires": [
+            "acepta_palco",
+            "acepta_vertice",
+            "escuadra_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "giro_arreglado"
+          ]
+        },
+        {
+          "text": "La Orden gira mal a propósito para arruinarte.",
+          "next": "palco_guerra",
+          "requires": [
+            "oido_palco"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "palco_historia": {
+      "speaker": "palco",
+      "text": "Giran mal a propósito. Mi gente viene a ver noventa, ve ochenta y nueve y pide que le devuelva la… la ilusión. La ilusión, eso. No le digas a la Orden que he dicho nada.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_palco"
+          ]
+        }
+      ]
+    },
+    "palco_sabe": {
+      "speaker": "palco",
+      "text": "¿La escuadra? O sea, desgaste de material. Eso no lo cubre nadie. Díselo a la Orden, y que siga girando, que tengo la tarde comprometida.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "palco_sabe"
+          ]
+        }
+      ]
+    },
+    "palco_acepta": {
+      "speaker": "palco",
+      "text": "Escuadra nueva. La pago yo. Olvida que he dicho eso.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_palco"
+          ]
+        }
+      ]
+    },
+    "palco_paz": {
+      "speaker": "palco",
+      "text": "Noventa. Clavados. Se me ha escapado un aplauso. Ese no lo cobro. No cobro ninguno.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "palco_tregua": {
+      "speaker": "palco",
+      "text": "Noventa provisional. A mi público le suena a estreno.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "palco_guerra": {
+      "speaker": "palco",
+      "text": "¡Función cancelada! ¡A mordiscos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "vertice_start": {
+      "speaker": "vertice",
+      "text": "Salude como es debido. De perfil. Así solo se ve un lado, y no molesta.",
+      "options": [
+        {
+          "text": "¿Por qué falla el giro?",
+          "next": "vertice_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "La escuadra está gastada. Lleváis años perdiendo un pelo de esquina.",
+          "next": "vertice_sabe",
+          "requires": [
+            "escuadra_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "vertice_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si estrenáis escuadra?",
+          "next": "vertice_acepta",
+          "requires": [
+            "oido_vertice"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_vertice"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la escuadra. Volved a los noventa.",
+          "next": "vertice_paz",
+          "requires": [
+            "palco_sabe",
+            "vertice_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "giro_arreglado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis otra escuadra y ya sabemos cuál fallaba. Hasta que llegue, noventa provisional.",
+          "next": "vertice_tregua",
+          "requires": [
+            "acepta_palco",
+            "acepta_vertice",
+            "escuadra_aclarada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "giro_arreglado"
+          ]
+        },
+        {
+          "text": "Los Grux han movido el suelo.",
+          "next": "vertice_guerra",
+          "requires": [
+            "oido_vertice"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "vertice_historia": {
+      "speaker": "vertice",
+      "text": "Los Grux han movido el suelo. Todos los días están ahí, sentados en filas, mirando. No sé qué miran. Y hoy el giro sale de ochenta y nueve. Un grado, señor. Un grado es un abismo.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_vertice"
+          ]
+        }
+      ]
+    },
+    "vertice_sabe": {
+      "speaker": "vertice",
+      "text": "¿La escuadra de la fundadora? La acariciamos antes de cada giro. Todos. Cien años. Ay. Dígaselo a ese Grux tan atento que viene siempre.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "vertice_sabe"
+          ]
+        }
+      ]
+    },
+    "vertice_acepta": {
+      "speaker": "vertice",
+      "text": "Una escuadra nueva. Que nadie la acaricie. O poco.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_vertice"
+          ]
+        }
+      ]
+    },
+    "vertice_paz": {
+      "speaker": "vertice",
+      "text": "Noventa. He oído ruido de palmas. Será el viento, que es educado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "vertice_tregua": {
+      "speaker": "vertice",
+      "text": "Provisional. En mi idioma, para siempre.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "vertice_guerra": {
+      "speaker": "vertice",
+      "text": "¡La Orden gira! ¡Contra ustedes!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        2480,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala de la escuadra"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2270,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Hueco bajo las gradas"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "campanazo",
+      "at": [
+        3040,
+        2290
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Cateto suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3100,
+        2540
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Cateto, colgada en ángulo.",
+      "done": "La llave gira. Ochenta y nueve grados. Hay que insistir."
+    },
+    {
+      "id": "hueco",
+      "name": "Hueco bajo las gradas",
+      "pos": [
+        3300,
+        2310
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Unas gradas que nadie reconoce haber puesto. Por debajo cabe alguien agachado.",
+      "done": "Pasas bajo las gradas. Hay cáscaras de pipas. Muchas. Cien años de pipas."
+    },
+    {
+      "id": "libro",
+      "name": "Libro de esquinas",
+      "pos": [
+        2650,
+        2350
+      ],
+      "art": [
+        "objeto_perdido",
+        56,
+        56
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_libro"
+      ],
+      "missing": "",
+      "done": "«Mil esquinas famosas». Por fuera, cuatro más, rectas de verdad."
+    },
+    {
+      "id": "calco",
+      "name": "Papel de calco",
+      "pos": [
+        3460,
+        2330
+      ],
+      "art": [
+        "etiqueta",
+        56,
+        56
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_calco"
+      ],
+      "missing": "",
+      "done": "Calcas una marca vieja del suelo. Un noventa de los de antes."
+    },
+    {
+      "id": "escuadra_lado",
+      "name": "Escuadra, por detrás",
+      "pos": [
+        2900,
+        2400
+      ],
+      "art": [
+        "anillo_que_se_agranda_cuando_estas_nervioso",
+        56,
+        56
+      ],
+      "requires": [
+        "tiene_calco"
+      ],
+      "sets": [
+        "escuadra_aclarada"
+      ],
+      "missing": {
+        "tiene_calco": "Parece recta. Haría falta algo recto de verdad para comparar. Fuera hay papel de calco.",
+        "crouch": "De pie, el maestro te mide a ti. Agáchate."
+      },
+      "done": "Pones el calco encima. A la escuadra le falta un pelo en la punta. Justo la que acarician.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Punta gastada",
+      "pos": [
+        3700,
+        2260
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "crouch": true,
+      "requires": [
+        "escuadra_aclarada"
+      ],
+      "sets": [
+        "giro_arreglado"
+      ],
+      "missing": {
+        "escuadra_aclarada": "Sin saber qué falla, corregirán el valle.",
+        "crouch": "De pie te ven los guardianes. Agachado, quizá no."
+      },
+      "done": "Doblas un papel en cuatro y lo pones en la punta. Noventa clavados. La Orden llora en ángulo recto."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Escuadra de la fundadora",
+      "pos": [
+        3700,
+        2390
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "requires": [
+        "escuadra_aclarada",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "giro_arreglado"
+      ],
+      "noise": 500,
+      "missing": {
+        "escuadra_aclarada": "Sin saber qué falla, medirán con otra cosa torcida.",
+        "celadora_1_fuera": "Los guardianes no dejan que nadie toque la escuadra.",
+        "celadora_2_fuera": "Todavía queda un guardián vigilando la escuadra."
+      },
+      "done": "La escuadra se rompe. A partir de hoy giran a ojo. Salen noventa."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala de la escuadra",
+      "goal": {
+        "area": [
+          2840,
+          2160,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala de la escuadra.",
+      "ai": "De perfil se te ve la mitad. Es tu mejor ángulo."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar por qué falla el giro",
+      "goal": {
+        "flags": [
+          "escuadra_aclarada"
+        ]
+      },
+      "done": "Ya sabes por qué falla el giro.",
+      "ai": "Un pelo al año. Así se tuerce cualquiera, y nadie dice nada."
+    },
+    {
+      "id": "reto_final",
+      "name": "Arreglar el giro",
+      "goal": {
+        "flags": [
+          "giro_arreglado"
+        ]
+      },
+      "done": "El giro está arreglado.",
+      "ai": "Un grado más y te creerán imprescindible. No lo eres, pero gira."
+    }
+  ]
+}

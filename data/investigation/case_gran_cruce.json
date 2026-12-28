@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: todos saludan a la farola. La farola contesta a casi todos.",
+    "tregua": "Tregua: se saluda por turnos. Los insultos de la farola no constan.",
+    "guerra": "Ha estallado la guerra de la farola.",
+    "tension": "La farola ha parpadeado. Los dos bandos dicen que les ha guiñado a ellos."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Vecino Tranquilino",
+      "race": "jubilado",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "bombilla",
+      "patient": true,
+      "name": "Bombillo Sarraceno (Grux)",
+      "race": "grux",
+      "pos": [
+        1400,
+        2080
+      ],
+      "dialogue": "bombilla_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "expediente",
+      "patient": true,
+      "name": "Resma Constancia (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2600,
+        1920
+      ],
+      "dialogue": "expediente_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "farola",
+      "patient": true,
+      "name": "La farola",
+      "race": "maquina",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "farola_start",
+      "art": [
+        "antena",
+        80,
+        110
+      ],
+      "later": [
+        {
+          "requires": [
+            "farola_habla"
+          ],
+          "dialogue": "farola_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_ultimo_saludo",
+      "name": "Registro de saludos",
+      "pos": [
+        2000,
+        1350
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Último saludo a la farola: hace doce días. Última respuesta de la farola: hace doce días». Nadie ha subrayado nada.",
+      "observation": "Doce días y nadie ata cabos. Con lo sueltos que están."
+    },
+    {
+      "id": "e_prohibido",
+      "name": "Cartel de prohibido",
+      "pos": [
+        2000,
+        2750
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "«Prohibido hablar con la farola mientras se estudia si habla».",
+      "observation": "El método científico ha pedido la baja."
+    },
+    {
+      "id": "e_parpadeo",
+      "name": "Nota del parpadeo",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "«Parpadea cuando pasa alguien. Parpadea más si se para. Se apaga un poco si se va».",
+      "observation": "Se apaga cuando te vas. Yo hago lo contrario."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "bombilla"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "bombilla",
+          "Pasen y oigan. Hoy, nada. Mañana, ya veremos."
+        ],
+        [
+          "bombilla",
+          "Me devuelven las entradas. El silencio no se devuelve."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "bombilla"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "bombilla",
+          "Buenos días, farola. Chsss, que me contesta."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "bombilla"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "bombilla",
+          "Las cinco. Me toca. ¿Voy bien peinado?"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "bombilla"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "bombilla",
+          "¡Fundid algo! ¡Lo que sea!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "expediente"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "expediente",
+          "Día doce. La farola alumbra. Sospechoso."
+        ],
+        [
+          "expediente",
+          "Prohibido saludar. Prohibido hasta pensarlo fuerte."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "expediente"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "expediente",
+          "Buenos días. Buenos días. No es para usted."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "expediente"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "expediente",
+          "Turno de tarde. La farola está habladora."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "expediente"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "expediente",
+          "¡Archivadlos a todos! ¡A oscuras!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Alto ahí. Farola en estudio. Se entra saludando, y como toca.",
+      "options": [
+        {
+          "text": "Buenos días, chatarra con patas.",
+          "next": "portero_saludo",
+          "requires": [
+            "oido_expediente"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Cómo se saluda aquí?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Como me saludó la farola. Con esas mismas palabras. La Plegada del expediente se las sabe, aunque diga que no constan.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa, chatarra. Con cariño.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_saludo": {
+      "speaker": "portero",
+      "text": "¡Eso! ¡Eso mismo me dijo! ¿Ves como no estoy mayor? Bueno, mayor sí. Pasa, y salúdala de mi parte.",
+      "options": [
+        {
+          "text": "Buenos días también.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "farola_start": {
+      "speaker": "farola",
+      "text": "Una farola. Un cartel: «En estudio. No hablarle». Doce libretas en blanco. Un vigilante contiene la respiración.",
+      "options": [
+        {
+          "text": "Buenos días.",
+          "next": "farola_saluda",
+          "requires": [
+            "e_ultimo_saludo"
+          ],
+          "forbids": [],
+          "sets": [
+            "farola_habla"
+          ]
+        },
+        {
+          "text": "Darle una patada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "farola_habla",
+            "patada"
+          ]
+        },
+        {
+          "text": "No hablarle.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "farola_libre": {
+      "speaker": "farola",
+      "text": "La farola alumbra con otro aire. Las doce libretas ya no están en blanco.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "farola_saluda": {
+      "speaker": "farola",
+      "text": "…buenos días, saco de piezas. Ya era hora. Doce días mirándome y ni un hola. ¿Que quién soy? Una farola. ¿No lo ves?",
+      "options": [
+        {
+          "text": "Se ve, se ve.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "bombilla_start": {
+      "speaker": "bombilla",
+      "text": "Vendo silencio de farola. Auténtico. De hoy.",
+      "options": [
+        {
+          "text": "¿Por qué no habla la farola?",
+          "next": "bombilla_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "La farola solo contesta. Nadie le ha dado los buenos días.",
+          "next": "bombilla_sabe",
+          "requires": [
+            "farola_habla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "bombilla_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si la saludáis por turnos?",
+          "next": "bombilla_acepta",
+          "requires": [
+            "oido_bombilla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_bombilla"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la farola. Dadle los buenos días.",
+          "next": "bombilla_paz",
+          "requires": [
+            "bombilla_sabe",
+            "expediente_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "farola_libre"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis turnos y la farola ya ha hablado. Que no conste lo que ha dicho.",
+          "next": "bombilla_tregua",
+          "requires": [
+            "acepta_bombilla",
+            "acepta_expediente",
+            "farola_habla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "farola_libre"
+          ]
+        },
+        {
+          "text": "Los Plegados la han archivado encendida.",
+          "next": "bombilla_guerra",
+          "requires": [
+            "oido_bombilla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "bombilla_historia": {
+      "speaker": "bombilla",
+      "text": "Vendí treinta entradas para oír hablar a la farola y no abre la boca. Los Plegados la han archivado con la luz puesta. Desde que hay expediente, ni pío.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_bombilla"
+          ]
+        }
+      ]
+    },
+    "bombilla_sabe": {
+      "speaker": "bombilla",
+      "text": "¿Y nadie la ha saludado? Treinta personas pagando por mirarla y ninguna le ha dicho hola. Qué público. Díselo a los del expediente.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "bombilla_sabe"
+          ]
+        }
+      ]
+    },
+    "bombilla_acepta": {
+      "speaker": "bombilla",
+      "text": "Turnos. Cobro el número. Vale, regalo el número. Cobro la cola.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_bombilla"
+          ]
+        }
+      ]
+    },
+    "bombilla_paz": {
+      "speaker": "bombilla",
+      "text": "Me ha llamado estafador. Con qué cariño. No le he cobrado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "bombilla_tregua": {
+      "speaker": "bombilla",
+      "text": "Mi turno es a las cinco. Le llevo flores. Tasadas.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "bombilla_guerra": {
+      "speaker": "bombilla",
+      "text": "¡A por la bombilla! ¡Y a por sus dueños!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "expediente_start": {
+      "speaker": "expediente",
+      "text": "No hable alto. La farola está en estudio.",
+      "options": [
+        {
+          "text": "¿Por qué no habla la farola?",
+          "next": "expediente_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "La farola solo contesta. Nadie le ha dado los buenos días.",
+          "next": "expediente_sabe",
+          "requires": [
+            "farola_habla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "expediente_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si la saludáis por turnos?",
+          "next": "expediente_acepta",
+          "requires": [
+            "oido_expediente"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_expediente"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la farola. Dadle los buenos días.",
+          "next": "expediente_paz",
+          "requires": [
+            "bombilla_sabe",
+            "expediente_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "farola_libre"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis turnos y la farola ya ha hablado. Que no conste lo que ha dicho.",
+          "next": "expediente_tregua",
+          "requires": [
+            "acepta_bombilla",
+            "acepta_expediente",
+            "farola_habla"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "farola_libre"
+          ]
+        },
+        {
+          "text": "Los Grux la han ofendido cobrando por mirarla.",
+          "next": "expediente_guerra",
+          "requires": [
+            "oido_expediente"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "expediente_historia": {
+      "speaker": "expediente",
+      "text": "Un Jubilado dijo que la farola le contestó «buenos días, chatarra con patas». No hay registro. La vigilamos para que conste. Los Grux cobran por verla y la han ofendido.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_expediente"
+          ]
+        }
+      ]
+    },
+    "expediente_sabe": {
+      "speaker": "expediente",
+      "text": "¿Solo contesta? Prohibimos hablarle para no alterar el resultado. Y el resultado era que no le hablaba nadie. Oh. Dígaselo a los Grux.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "expediente_sabe"
+          ]
+        }
+      ]
+    },
+    "expediente_acepta": {
+      "speaker": "expediente",
+      "text": "Por turnos. Con acta. Sin acta. Con un acta pequeña.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_expediente"
+          ]
+        }
+      ]
+    },
+    "expediente_paz": {
+      "speaker": "expediente",
+      "text": "Me ha dicho «buenos días, papel con ínfulas». Consta. Lo he enmarcado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "expediente_tregua": {
+      "speaker": "expediente",
+      "text": "Lo que diga la farola se queda en la farola.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "expediente_guerra": {
+      "speaker": "expediente",
+      "text": "¡Apaguen la luz! ¡Y a ellos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Recinto de la farola"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Valla del estudio"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "patada",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Tranquilino suelta la llave del recinto."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del recinto",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Tranquilino, en la gorra.",
+      "done": "La llave gira. Se enciende una luz. La de siempre."
+    },
+    {
+      "id": "hueco",
+      "name": "Valla del estudio",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "La valla deja un palmo libre abajo. Habría que agacharse.",
+      "done": "Pasas bajo la valla. La farola parpadea. O te ha visto o es la hora."
+    },
+    {
+      "id": "pano",
+      "name": "Paño de cristales",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "bufanda_que_se_calienta_cuando_mientes",
+        64,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_pano"
+      ],
+      "missing": "",
+      "done": "Un paño limpio. Aquí nadie lo ha usado para lo suyo."
+    },
+    {
+      "id": "cristal",
+      "name": "Pie de la farola",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_pano"
+      ],
+      "sets": [
+        "farola_habla"
+      ],
+      "missing": {
+        "tiene_pano": "Está llena de polvo y de miradas. Fuera hay un paño.",
+        "crouch": "De pie te apuntan en las doce libretas. Agáchate."
+      },
+      "done": "Le limpias el pie en silencio. «…gracias, chatarra», dice bajito. El vigilante cree que lo ha soñado.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Cartel de «En estudio»",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "placa",
+        56,
+        56
+      ],
+      "crouch": true,
+      "requires": [
+        "farola_habla"
+      ],
+      "sets": [
+        "farola_libre"
+      ],
+      "missing": {
+        "farola_habla": "Mientras no hable, volverán a colgarlo.",
+        "crouch": "De pie te ven los estudiosos. Agachado, quizá no."
+      },
+      "done": "Le das la vuelta al cartel y escribes «Salude, por favor». A los cinco minutos hay cola."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Grabadora del estudio",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "contestador",
+        80,
+        66
+      ],
+      "requires": [
+        "farola_habla",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "farola_libre"
+      ],
+      "noise": 500,
+      "missing": {
+        "farola_habla": "Mientras no hable, grabarán el silencio.",
+        "celadora_1_fuera": "Los estudiosos no dejan que nadie toque la grabadora.",
+        "celadora_2_fuera": "Todavía queda un estudioso vigilando la grabadora."
+      },
+      "done": "La grabadora se rompe. Sin nadie que grabe, la farola se suelta: conoce vuestros motes."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el recinto de la farola",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el recinto de la farola.",
+      "ai": "Te han abierto por insultar. Has encontrado tu sitio."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Hacer hablar a la farola",
+      "goal": {
+        "flags": [
+          "farola_habla"
+        ]
+      },
+      "done": "La farola ha hablado.",
+      "ai": "Solo quería que la saludaran. Tampoco pedía tanto. Yo sí."
+    },
+    {
+      "id": "reto_final",
+      "name": "Dejar en paz a la farola",
+      "goal": {
+        "flags": [
+          "farola_libre"
+        ]
+      },
+      "done": "La farola está en paz.",
+      "ai": "Tienes una amiga nueva. Es una farola. No la pierdas."
+    }
+  ]
+}

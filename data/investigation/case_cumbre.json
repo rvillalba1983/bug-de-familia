@@ -1,0 +1,1004 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: han desplegado un pliegue. Uno. Resulta que había vistas.",
+    "tregua": "Tregua: la cumbre consta como «documento alto».",
+    "guerra": "Ha estallado la guerra del metro de más.",
+    "tension": "La cumbre ha subido otro dedo. Los dos bandos se han lanzado el metro."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Sellador Matasellos",
+      "race": "plegado",
+      "pos": [
+        3740,
+        2590
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "carpeta",
+      "patient": true,
+      "name": "Carpeta Severa (Archivista)",
+      "race": "plegado",
+      "pos": [
+        1700,
+        2150
+      ],
+      "dialogue": "carpeta_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "solapa",
+      "patient": true,
+      "name": "Solapa Abierta (Desplegadora)",
+      "race": "plegado",
+      "pos": [
+        2300,
+        2150
+      ],
+      "dialogue": "solapa_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "medidor",
+      "patient": true,
+      "name": "El medidor de la cumbre",
+      "race": "plegado",
+      "pos": [
+        3640,
+        2310
+      ],
+      "dialogue": "medidor_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "papel_hallado"
+          ],
+          "dialogue": "medidor_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_esquina",
+      "name": "Esquina que asoma",
+      "pos": [
+        1750,
+        1750
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Del suelo asoma una esquina de papel. Lleva sello, fecha y las palabras «por exceso de altura».",
+      "observation": "La montaña está grapada. Tú tampoco disimulas las costuras."
+    },
+    {
+      "id": "e_medidas_cumbre",
+      "name": "Libro de medidas",
+      "pos": [
+        2300,
+        1750
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Día con reclamaciones: sube. Día sin reclamaciones: no consta». La cumbre nunca ha tenido un día sin reclamaciones.",
+      "observation": "Cuanto más se quejan, más alto llegan. Prueba."
+    },
+    {
+      "id": "e_roca",
+      "name": "Marca en la roca",
+      "pos": [
+        3310,
+        2440
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "Una marca vieja en la roca. De ahí hacia abajo, todo mide lo de siempre. De ahí hacia arriba, cruje.",
+      "observation": "La base es sólida. Lo malo es lo que echan encima. Como tu educación."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "carpeta"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "carpeta",
+          "Reclamación cuatrocientas uno. Me noto en racha."
+        ],
+        [
+          "carpeta",
+          "El suelo cruje. Es buena señal: cruje ordenado."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "carpeta"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "carpeta",
+          "Hoy no he presentado nada. Me tiemblan las esquinas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "carpeta"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "carpeta",
+          "La cumbre está archivada. No la pisen fuerte."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "carpeta"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "carpeta",
+          "¡Sellad las salidas!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "solapa"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "solapa",
+          "Un día abriremos esto. Tengo el permiso pendiente."
+        ],
+        [
+          "solapa",
+          "Suena a hojas. En una montaña sin árboles."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "solapa"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "solapa",
+          "Qué vistas. Qué susto. Qué vistas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "solapa"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "solapa",
+          "Alto sí. Documento, ya veremos."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "solapa"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "solapa",
+          "¡Abajo las dobleces!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sala de medidas. Para entrar, formulario. Para no traer formulario, otro formulario.",
+      "options": [
+        {
+          "text": "Traigo el formulario para no traer formulario.",
+          "next": "portero_impreso",
+          "requires": [
+            "tiene_impreso"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Y si no traigo nada?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Para eso está el impreso de no traer nada. Hay un taco por la cumbre. Nadie lo pide, porque habría que pedirlo.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pase. Su ausencia de papeles está en regla.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_impreso": {
+      "speaker": "portero",
+      "text": "El de no traer. Relleno. Con letra de imprenta. Veinte años esperando a que alguien no trajera nada como es debido. Pase.",
+      "options": [
+        {
+          "text": "No lo llevo encima.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "medidor_start": {
+      "speaker": "medidor",
+      "text": "Un Plegado mide el suelo, apunta, presenta lo apuntado y vuelve a medir. Cada vez sale más.",
+      "options": [
+        {
+          "text": "Lea el suelo. Es papel, y lleva su sello.",
+          "next": "medidor_lee",
+          "requires": [
+            "e_esquina"
+          ],
+          "forbids": [],
+          "sets": [
+            "papel_hallado"
+          ]
+        },
+        {
+          "text": "Dar un pisotón.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "papel_hallado",
+            "alud"
+          ]
+        },
+        {
+          "text": "No reclamar nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "medidor_libre": {
+      "speaker": "medidor",
+      "text": "El medidor lee el suelo por orden de fecha. Va por la primera reclamación. Le está gustando.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "medidor_lee": {
+      "speaker": "medidor",
+      "text": "«Reclamación por exceso de altura». Es mía. Estoy de pie encima de mis quejas. Y crecen porque me quejo de que crecen.",
+      "options": [
+        {
+          "text": "Mida menos.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "carpeta_start": {
+      "speaker": "carpeta",
+      "text": "Diga su asunto. Si no tiene, hay un impreso.",
+      "options": [
+        {
+          "text": "¿Por qué ha crecido la cumbre?",
+          "next": "carpeta_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No crece la montaña. Son vuestros formularios, guardados debajo del suelo.",
+          "next": "carpeta_sabe",
+          "requires": [
+            "papel_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "carpeta_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si os basta un solo formulario?",
+          "next": "carpeta_acepta",
+          "requires": [
+            "oido_carpeta"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_carpeta"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del papel. Desplegad un pliegue y mirad.",
+          "next": "carpeta_paz",
+          "requires": [
+            "carpeta_sabe",
+            "solapa_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "papeleo_parado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis un solo formulario y ya sé qué hay debajo. Archivad la cumbre.",
+          "next": "carpeta_tregua",
+          "requires": [
+            "acepta_carpeta",
+            "acepta_solapa",
+            "papel_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "papeleo_parado"
+          ]
+        },
+        {
+          "text": "Los Desplegadores la abren cuando dormís.",
+          "next": "carpeta_guerra",
+          "requires": [
+            "oido_carpeta"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "carpeta_historia": {
+      "speaker": "carpeta",
+      "text": "Un metro más que ayer. Los Desplegadores la abren de noche, pliegue a pliegue. Hemos presentado cuatrocientas reclamaciones. Hoy, solo hoy.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_carpeta"
+          ]
+        }
+      ]
+    },
+    "carpeta_sabe": {
+      "speaker": "carpeta",
+      "text": "¿Nuestro papel? ¿Ese metro es nuestro? Es el trabajo de mi vida, y mide un metro. No sé si llorar. Dígaselo a los otros mientras busco el impreso.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "carpeta_sabe"
+          ]
+        }
+      ]
+    },
+    "carpeta_acepta": {
+      "speaker": "carpeta",
+      "text": "Uno solo. Por duplicado. No. Uno. Qué vértigo.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_carpeta"
+          ]
+        }
+      ]
+    },
+    "carpeta_paz": {
+      "speaker": "carpeta",
+      "text": "He mirado. Hay un valle entero ahí. No tiene ficha. No pasa nada.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "carpeta_tregua": {
+      "speaker": "carpeta",
+      "text": "Documento alto. Mil trescientos metros. Cabe en la carpeta grande.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "carpeta_guerra": {
+      "speaker": "carpeta",
+      "text": "¡Se deniega todo! ¡Con efecto inmediato!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "solapa_start": {
+      "speaker": "solapa",
+      "text": "¡Hola! Perdone que no me doble. Es por principios.",
+      "options": [
+        {
+          "text": "¿Por qué ha crecido la cumbre?",
+          "next": "solapa_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No crece la montaña. Son vuestros formularios, guardados debajo del suelo.",
+          "next": "solapa_sabe",
+          "requires": [
+            "papel_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "solapa_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si os basta un solo formulario?",
+          "next": "solapa_acepta",
+          "requires": [
+            "oido_solapa"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_solapa"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del papel. Desplegad un pliegue y mirad.",
+          "next": "solapa_paz",
+          "requires": [
+            "carpeta_sabe",
+            "solapa_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "papeleo_parado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis un solo formulario y ya sé qué hay debajo. Archivad la cumbre.",
+          "next": "solapa_tregua",
+          "requires": [
+            "acepta_carpeta",
+            "acepta_solapa",
+            "papel_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "papeleo_parado"
+          ]
+        },
+        {
+          "text": "Los Archivistas falsean la medida.",
+          "next": "solapa_guerra",
+          "requires": [
+            "oido_solapa"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "solapa_historia": {
+      "speaker": "solapa",
+      "text": "Mienten con la medida para que no despleguemos nada. ¡Un metro! Por cada queja suya presentamos dos. Alguien tiene que defender la espontaneidad, por triplicado.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_solapa"
+          ]
+        }
+      ]
+    },
+    "solapa_sabe": {
+      "speaker": "solapa",
+      "text": "¿También los nuestros? ¿Los de la espontaneidad? Hemos enterrado la montaña en protestas por abrirla. Cuénteselo a la Archivista. Con tacto.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "solapa_sabe"
+          ]
+        }
+      ]
+    },
+    "solapa_acepta": {
+      "speaker": "solapa",
+      "text": "Un formulario. Y que se pueda abrir por los dos lados.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_solapa"
+          ]
+        }
+      ]
+    },
+    "solapa_paz": {
+      "speaker": "solapa",
+      "text": "¡Un pliegue! ¡Y hay vistas! Lo sabía. Bueno, no lo sabía.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "solapa_tregua": {
+      "speaker": "solapa",
+      "text": "Documento alto. Al menos no han dicho cerrado.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "solapa_guerra": {
+      "speaker": "solapa",
+      "text": "¡Desplegadlo todo! ¡Ellos primero!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        3600,
+        2500,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala de medidas"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3400,
+        2290,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Mesa de los sellos"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "alud",
+      "at": [
+        3640,
+        2310
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Matasellos suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3580,
+        2560
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Matasellos, entre dos impresos.",
+      "done": "La llave gira. Tampón: «abierto»."
+    },
+    {
+      "id": "hueco",
+      "name": "Mesa de los sellos",
+      "pos": [
+        3380,
+        2330
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Debajo de la mesa cabe alguien doblado. Habría que agacharse.",
+      "done": "Pasas bajo la mesa. Te cae un sello. Ahora eres «copia»."
+    },
+    {
+      "id": "taco_impresos",
+      "name": "Taco de impresos",
+      "pos": [
+        2550,
+        2450
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_impreso"
+      ],
+      "missing": "",
+      "done": "Impreso de no traer nada. Lo rellenas. Ahora ya traes algo, pero en regla."
+    },
+    {
+      "id": "regla",
+      "name": "Regla de pliegues",
+      "pos": [
+        3220,
+        2350
+      ],
+      "art": [
+        "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+        70,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_regla"
+      ],
+      "missing": "",
+      "done": "Una regla larga y plana. Entra por cualquier rendija."
+    },
+    {
+      "id": "rendija",
+      "name": "Rendija del suelo",
+      "pos": [
+        3780,
+        2420
+      ],
+      "art": [
+        "grieta",
+        60,
+        60
+      ],
+      "requires": [
+        "tiene_regla"
+      ],
+      "sets": [
+        "papel_hallado"
+      ],
+      "missing": {
+        "tiene_regla": "Hay algo debajo, pero no entra un dedo. Fuera hay una regla.",
+        "crouch": "De pie te apuntan como relieve. Agáchate."
+      },
+      "done": "Metes la regla y sale una hoja, y otra. Todo el suelo es una reclamación. Lo dejas como estaba.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Cartel de instrucciones",
+      "pos": [
+        2980,
+        2280
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "papel_hallado"
+      ],
+      "sets": [
+        "papeleo_parado"
+      ],
+      "missing": {
+        "papel_hallado": "Sin saber qué crece, presentarán otra queja.",
+        "crouch": "De pie te ven los selladores. Agachado, quizá no."
+      },
+      "done": "Donde ponía «por triplicado» pones «una vez, y flojito». La cumbre suspira."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Sello de entrada",
+      "pos": [
+        2980,
+        2410
+      ],
+      "art": [
+        "generador",
+        90,
+        72
+      ],
+      "requires": [
+        "papel_hallado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "papeleo_parado"
+      ],
+      "noise": 500,
+      "missing": {
+        "papel_hallado": "Sin saber qué crece, sellarán hasta el sello.",
+        "celadora_1_fuera": "Los selladores no dejan que nadie toque el sello.",
+        "celadora_2_fuera": "Todavía queda un sellador vigilando el sello."
+      },
+      "done": "El sello se rompe. Sin sello no hay queja. La montaña deja de subir por primera vez."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala de medidas",
+      "goal": {
+        "area": [
+          3440,
+          2180,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala de medidas.",
+      "ai": "Has demostrado por escrito que no traías nada. Te creo."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar por qué crece la cumbre",
+      "goal": {
+        "flags": [
+          "papel_hallado"
+        ]
+      },
+      "done": "Ya sabes por qué crece la cumbre.",
+      "ai": "Una montaña de quejas. Y yo que creía que ese era nuestro chat."
+    },
+    {
+      "id": "reto_final",
+      "name": "Parar el papeleo",
+      "goal": {
+        "flags": [
+          "papeleo_parado"
+        ]
+      },
+      "done": "El papeleo se ha parado.",
+      "ai": "Has vencido a la burocracia. Tienes diez días para recurrir."
+    }
+  ]
+}

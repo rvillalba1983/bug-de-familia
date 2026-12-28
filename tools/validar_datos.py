@@ -530,6 +530,46 @@ def _comprobar_cambios(zona: dict[str, Any], geometria: dict[str, Any], rel: str
                 informe.error(rel, "%s.stops: la zona no tiene '%s'" % (campo, parte))
 
 
+def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
+    """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
+    rel = "data/world/wanderers.json"
+    grupos = (cargar_json(DATA / "world" / "wanderers.json", informe) or {}).get("groups", {})
+    especies = cargar_json(DATA / "world" / "species.json", informe) or {}
+    inicios: set[str] = set()
+    for nombre, grupo in grupos.items():
+        for clave in ("name", "remark"):
+            if not grupo.get(clave):
+                informe.error(rel, "%s: falta '%s'" % (nombre, clave))
+        if grupo.get("race") not in especies:
+            informe.error(rel, "%s.race: '%s' no existe" % (nombre, grupo.get("race")))
+        rival = grupos.get(grupo.get("rival"), {})
+        if rival.get("rival") != nombre:
+            informe.error(rel, "%s.rival: '%s' no es un rival mutuo" % (nombre, grupo.get("rival")))
+        for clave in ("start", "tip_zone"):
+            if grupo.get(clave) not in zonas:
+                informe.error(rel, "%s.%s: la zona '%s' no existe" % (nombre, clave, grupo.get(clave)))
+        if grupo.get("start") in inicios:
+            informe.error(rel, "%s.start: ya sale otro grupo de '%s'" % (nombre, grupo["start"]))
+        inicios.add(str(grupo.get("start")))
+        dialogo = grupo.get("dialogue", {})
+        for nodo in ("alto", "enfado", "amigo", "vencido"):
+            if nodo not in dialogo:
+                informe.error(rel, "%s.dialogue: falta '%s'" % (nombre, nodo))
+        for nodo, datos in dialogo.items():
+            campo = "%s.dialogue.%s" % (nombre, nodo)
+            opciones = datos.get("options", [])
+            if not 1 <= len(opciones) <= 6:
+                informe.error(rel, "%s: tiene que haber de 1 a 6 opciones" % campo)
+            elif opciones[-1].get("cost_piece"):
+                informe.error(rel, "%s: la ultima opcion es la de callarse y no puede costar nada" % campo)
+            for opcion in opciones:
+                if opcion.get("next") and opcion["next"] not in dialogo:
+                    informe.error(rel, "%s: destino '%s' no existe" % (campo, opcion["next"]))
+                for marca in opcion.get("sets", []):
+                    if marca not in ("amigo", "enfadado", "pelea", "caza", "pista"):
+                        informe.error(rel, "%s: marca '%s' desconocida" % (campo, marca))
+
+
 def _comprobar_pasos_cortados(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Con todos los pasos hundidos a la vez se sigue llegando andando a cualquier zona."""
     cortados = {
@@ -868,6 +908,7 @@ def validar_zonas(informe: Informe) -> None:
         _comprobar_cambios(zona, geometria, rel, informe)
 
     _comprobar_pasos_cortados(zonas_validas, informe)
+    _comprobar_errantes(zonas_validas, informe)
 
     for zona_id, vecinas in grafo.items():
         rel = "data/zones/%s.json" % zona_id

@@ -38,6 +38,8 @@ var answer_time_left: float = 0.0
 var bar: ConversationBar
 var bubbles: Dictionary = {}
 var npc_nodes: Dictionary = {}
+## Personajes de paso, que no forman parte del caso.
+var visitors: Dictionary = {}
 
 ## Repeticiones por opción de diálogo: al agotarlas desaparece y salta la pelea.
 var _option_uses: Dictionary = {}
@@ -426,6 +428,24 @@ func _notice(id: String, default_key: String) -> String:
 	return str((case_data.get("notices", {}) as Dictionary).get(id, tr(default_key)))
 
 
+## Alguien de paso que no es del caso (ADR 0062). Se quita con `remove_visitor`.
+func add_visitor(npc: Dictionary, dialogue: Dictionary) -> Interactable:
+	(case_data["npcs"] as Array).append(npc)
+	(case_data["dialogue"] as Dictionary).merge(dialogue, true)
+	visitors[npc["id"]] = true
+	return _build_npc(npc)
+
+
+func remove_visitor(npc_id: String) -> void:
+	(npc_nodes[npc_id] as Node).queue_free()
+	npc_nodes.erase(npc_id)
+	bubbles.erase(npc_id)
+	visitors.erase(npc_id)
+	case_data["npcs"] = (case_data["npcs"] as Array).filter(
+		func(npc: Dictionary) -> bool: return npc["id"] != npc_id
+	)
+
+
 func _apply_outcome_look() -> void:
 	var tint: Color = Color.WHITE
 	if has_flag("guerra"):
@@ -433,23 +453,28 @@ func _apply_outcome_look() -> void:
 	elif has_flag("paz") or has_flag("tregua"):
 		tint = Color(0.75, 1.0, 0.8)
 	for npc_id: String in npc_nodes:
-		if is_instance_valid(npc_nodes[npc_id]):
+		if is_instance_valid(npc_nodes[npc_id]) and not visitors.has(npc_id):
 			(npc_nodes[npc_id] as Node2D).modulate = tint
 
 
 func _build_world() -> void:
 	for npc: Dictionary in case_data["npcs"]:
-		var race: String = npc["race"]
-		var color: Color = SpeciesCatalog.color(race) if SpeciesCatalog.has(race) else COLOR_OTHER_RACE
-		var item: Interactable = _spawn(npc, Interactable.Kind.NPC, color)
-		npc_nodes[npc["id"]] = item
-		var bubble: SpeechBubble = SpeechBubble.new()
-		bubble.position = Vector2(0.0, -120.0 if npc.get("actor", false) else -60.0)
-		bubble.visible = false
-		item.add_child(bubble)
-		bubbles[npc["id"]] = bubble
+		_build_npc(npc)
 	for evidence: Dictionary in case_data["evidence"]:
 		_spawn(evidence, Interactable.Kind.EVIDENCE, Color.TRANSPARENT)
+
+
+func _build_npc(npc: Dictionary) -> Interactable:
+	var race: String = npc["race"]
+	var color: Color = SpeciesCatalog.color(race) if SpeciesCatalog.has(race) else COLOR_OTHER_RACE
+	var item: Interactable = _spawn(npc, Interactable.Kind.NPC, color)
+	npc_nodes[npc["id"]] = item
+	var bubble: SpeechBubble = SpeechBubble.new()
+	bubble.position = Vector2(0.0, -120.0 if npc.get("actor", false) else -60.0)
+	bubble.visible = false
+	item.add_child(bubble)
+	bubbles[npc["id"]] = bubble
+	return item
 
 
 func _spawn(entry: Dictionary, kind: Interactable.Kind, color: Color) -> Interactable:

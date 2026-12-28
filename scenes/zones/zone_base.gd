@@ -262,6 +262,8 @@ var zone_challenges: ZoneChallenges = null
 var zone_hazards: ZoneHazards = null
 ## Solo en las zonas cuyo JSON declara `climate`: desgastan piezas o callan a las IAs (ADR 0061).
 var zone_climate: ZoneClimate = null
+## Grupos errantes que están de paso (ADR 0062).
+var zone_wanderers: ZoneWanderers = null
 ## Cambios permanentes de la zona (`changes` en su JSON, ADR 0060).
 var zone_changes: ZoneChanges = null
 
@@ -378,6 +380,18 @@ func after_enter(from_zone: String) -> void:
 		var is_cut: bool = zone_changes.cut_to.has(from_zone)
 		player.global_position = start_point() if is_cut else _definition().entry_point(from_zone)
 	freeze_player(false)
+	_build_wanderers()
+
+
+## Hace falta saber dónde está el jugador y tener ya aplicada la partida guardada.
+func _build_wanderers() -> void:
+	if zone_manager == null or not investigation.enabled:
+		return
+	zone_wanderers = ZoneWanderers.new()
+	zone_wanderers.level = self
+	zone_wanderers.wanderers = zone_manager.wanderers
+	add_child(zone_wanderers)
+	zone_wanderers.build()
 
 
 func _ready() -> void:
@@ -1232,7 +1246,8 @@ func on_item_activated(item: Interactable) -> void:
 		if not item.custom_label.is_empty():
 			show_notice(item.custom_label)
 		return
-	if zone_challenges != null and investigation.npc_nodes.has(item.item_id):
+	var id: String = item.item_id
+	if zone_challenges != null and investigation.npc_nodes.has(id) and not investigation.visitors.has(id):
 		discover_challenge()
 	super(item)
 

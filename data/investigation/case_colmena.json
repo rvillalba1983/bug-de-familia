@@ -1122,5 +1122,13 @@
       "done": "La ley se ha derogado.",
       "ai": "Ya puedes ignorar a las paredes. Ellas empezaron."
     }
-  ]
+  ],
+  "secret": {
+    "from": "sordina",
+    "to": "quorum",
+    "texts": {
+      "sordina_historia": "…votos. No los inventamos. Oímos «sí» y decimos «sí». Decimos «sí». Es nuestro trabajo. Los de la urna dicen que hay una forma de callarnos. Callarnos. No la digas.",
+      "quorum_historia": "Cada mañana hay una ley que nadie ha propuesto. Hoy, saludar a las paredes. ¿Doscientos síes, si somos treinta? Lo único que hemos aprobado de verdad es esto: a un Eco se le pide silencio por favor. Por escrito no funciona."
+    }
+  }
 }

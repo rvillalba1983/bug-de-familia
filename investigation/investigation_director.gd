@@ -25,6 +25,8 @@ var case_path: String = CASE_PATH
 ## Las zonas genéricas no montan caso: solo tienen mundo vivo.
 var enabled: bool = true
 var case_data: Dictionary = {}
+## Reparto de esta partida (ADR 0063). Vacío: el caso tal como está escrito.
+var layout: Dictionary = {}
 ## Da el nodo del personaje guionado de una zona, para los `npcs` con `actor`.
 var actor_lookup: Callable
 var flags: Dictionary = {}
@@ -62,6 +64,7 @@ func _ready() -> void:
 		push_error("Datos ilegibles en %s" % case_path)
 		return
 	case_data = data
+	ZoneVariation.apply_to_case(case_data, layout)
 	bar = ConversationBar.new()
 	add_child(bar)
 	_build_world()

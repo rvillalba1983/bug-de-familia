@@ -1103,5 +1103,13 @@
       "done": "La reclamación se ha cerrado.",
       "ai": "Nueve escalones. Has hecho falta tú para llegar a nueve."
     }
-  ]
+  ],
+  "secret": {
+    "from": "anselmo",
+    "to": "trufina",
+    "texts": {
+      "anselmo_historia": "Nueve escalones puse, y ahora el cartel dice seis. Los hongos han reciclado tres. Los llaman «material». Y el de la caseta ya no me abre: dice que mis quejas han perdido fuerza. ¡Mis quejas!",
+      "trufina_historia": "Los Jubilados han escondido tres escalones para cobrar más peaje. Al de la caseta le entran con quejas, y lo hemos votado: las que funcionan llevan fecha, dolor y un cuñado. Falta una de las tres y no abre."
+    }
+  }
 }

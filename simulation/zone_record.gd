@@ -21,6 +21,8 @@ var world: Dictionary = {}
 var population: Dictionary = {}
 ## Cambios persistentes de la zona: puentes, inundaciones, misiones cerradas.
 var changes: Dictionary = {}
+## Reparto sorteado al entrar por primera vez (ADR 0063).
+var layout: Dictionary = {}
 var last_seen_day: int = -1
 
 
@@ -40,6 +42,7 @@ static func from_dict(data: Dictionary) -> ZoneRecord:
 	record.world = data.get("world", {})
 	record.population = data.get("population", {})
 	record.changes = data.get("changes", {})
+	record.layout = data.get("layout", {})
 	record.last_seen_day = int(data.get("last_seen_day", -1))
 	return record
 
@@ -54,6 +57,7 @@ func to_dict() -> Dictionary:
 		"world": world,
 		"population": population,
 		"changes": changes,
+		"layout": layout,
 		"last_seen_day": last_seen_day,
 	}
 

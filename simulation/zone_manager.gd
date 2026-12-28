@@ -45,6 +45,9 @@ var transition_elapsed: float = 0.0
 var wanderers: Wanderers = Wanderers.new()
 
 var _sims: Dictionary = {}
+## Con qué se reparten las zonas; 0 en las partidas anteriores al reparto (ADR 0063).
+var layout_seed: int = 0
+
 var _saved_wanderers: Dictionary = {}
 
 
@@ -67,6 +70,7 @@ func start(start_zone_id: String = "despliegue_cero") -> bool:
 			"seed": Sandbox.forced_seed if Sandbox.forced_seed >= 0 else randi(),
 			"dead": false,
 		}
+		layout_seed = LevelSaveState.layout_seed(profile["seed"])
 	wanderers.setup(registry.graph, is_passage_cut, hash("errantes_%d_%d" % [int(profile["seed"]), int(world_seconds)]))
 	wanderers.restore(_saved_wanderers)
 	var target: String = current_id if not current_id.is_empty() else start_zone_id
@@ -237,6 +241,7 @@ func autosave() -> bool:
 	payload["world_zones"] = {"current": current_id, "records": record_dicts()}
 	payload["world_seconds"] = world_seconds
 	payload["persistent_changes"] = persistent_changes
+	payload["layout_seed"] = layout_seed
 	payload["wanderers"] = wanderers.to_dict()
 	return SaveSystem.write(payload)
 
@@ -270,7 +275,9 @@ func _load_zone(zone_id: String, from_zone: String) -> bool:
 		Sandbox.pending_save = {}
 		push_error("ZoneManager: no se pudo instanciar la zona «%s»" % zone_id)
 		return false
-	zone.set_definition(zone_definition)
+	_ensure_layout(record, zone_definition)
+	zone.layout = record.layout
+	zone.set_definition(ZoneVariation.apply_to_zone(zone_definition, record.layout))
 	zone.zone_manager = self
 	zone.world_mode = true
 	host.add_child(zone)
@@ -288,6 +295,15 @@ func _load_zone(zone_id: String, from_zone: String) -> bool:
 		record.population = zone.population_counts()
 	zone_loaded.emit(zone_id)
 	return true
+
+
+## Sortea el reparto la primera vez que se pisa la zona. Las partidas de antes no cambian.
+func _ensure_layout(record: ZoneRecord, zone_definition: ZoneDefinition) -> void:
+	if layout_seed == 0 or not record.layout.is_empty():
+		return
+	var case_path: String = zone_definition.data.get("case", "")
+	var case_data: Dictionary = {} if case_path.is_empty() else DataFile.load_dictionary(case_path)
+	record.layout = ZoneVariation.generate(zone_definition, case_data, layout_seed)
 
 
 func _factory(zone_id: String) -> ZoneBase:
@@ -344,6 +360,7 @@ func _capture_current() -> void:
 
 func _restore(data: Dictionary) -> void:
 	world_seconds = float(data.get("world_seconds", 0.0))
+	layout_seed = int(data.get("layout_seed", 0))
 	_saved_wanderers = data.get("wanderers", {})
 	profile = {
 		"body": data.get("body", {}),

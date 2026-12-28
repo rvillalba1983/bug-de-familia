@@ -39,7 +39,13 @@ static func fresh(start: Vector2, seed_value: int, body: ModularBody) -> Diction
 		"case": {},
 		"challenge_done": false,
 		"world": {},
+		"layout_seed": layout_seed(seed_value),
 	}
+
+
+## Semilla del reparto de una partida nueva. Nunca es 0, que significa «sin reparto».
+static func layout_seed(seed_value: int) -> int:
+	return 1 + (hash("partida_%d" % seed_value) & 0x3fffffff)
 
 
 ## Devuelve false si el cuerpo guardado no es válido.

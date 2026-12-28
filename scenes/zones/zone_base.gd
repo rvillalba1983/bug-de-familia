@@ -273,6 +273,8 @@ var atmosphere: ZoneAtmosphere
 var screen_filter: ScreenFilter
 
 var _case_data: Dictionary = {}
+## Reparto de esta partida (ADR 0063), que pone el gestor antes de montar la zona.
+var layout: Dictionary = {}
 
 var _zone_enemy_ids: Dictionary = {}
 var _zone_materials: Dictionary = {}
@@ -1005,6 +1007,7 @@ func _build_investigation() -> void:
 	add_child(ai)
 	investigation = InvestigationDirector.new()
 	investigation.level = self
+	investigation.layout = layout
 	investigation.enabled = not case_data().is_empty()
 	if investigation.enabled:
 		investigation.case_path = case_path()
@@ -1119,6 +1122,7 @@ func case_path() -> String:
 func case_data() -> Dictionary:
 	if _case_data.is_empty() and not case_path().is_empty():
 		_case_data = DataFile.load_dictionary(case_path())
+		ZoneVariation.apply_to_case(_case_data, layout)
 	return _case_data
 
 

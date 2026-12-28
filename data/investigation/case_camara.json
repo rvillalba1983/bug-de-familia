@@ -1103,5 +1103,13 @@
       "done": "El timbre se ha callado.",
       "ai": "Silencio. Ahora se me oye mejor. De nada."
     }
-  ]
+  ],
+  "secret": {
+    "from": "reverbero",
+    "to": "galope",
+    "texts": {
+      "reverbero_historia": "…timbre. No somos nosotros. Llevamos días afónicos, y afónicos adelgazamos. En la puerta no nos entienden. No nos tienden. Los de los paquetes sí que entran. Entran.",
+      "galope_historia": "Suena el timbre y hay que entregar. Entramos, chocamos, no hay nadie. Entrar es fácil: al de la puerta le repites lo último que diga y se queda encantado. Lo difícil es frenar."
+    }
+  }
 }

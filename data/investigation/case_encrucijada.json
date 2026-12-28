@@ -981,5 +981,13 @@
       "done": "El cruce vuelve a moverse.",
       "ai": "Has acabado con la educación. Sabía que era cuestión de tiempo."
     }
-  ]
+  ],
+  "secret": {
+    "from": "cortesia",
+    "to": "caries",
+    "texts": {
+      "cortesia_historia": "Los Grux bloquean el cruce para cobrarnos. Nos dicen «usted primero», con malicia. Hay un protocolo para estos casos, con su número exacto de cortesías. Lo tiene apuntado un Grux. Qué vergüenza.",
+      "caries_historia": "Los Plegados no cruzan para no pagar. Llevo dos días tasándoles la educación: si les cedes el paso, te lo devuelven. A la tercera se rinden. Tres. Ese dato vale un diente y te lo acabo de regalar."
+    }
+  }
 }

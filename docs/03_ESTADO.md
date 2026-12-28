@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, partidas que no se repiten):** cada partida nueva reparte de otra forma
+>   testigos, pruebas, objetos, progenitores y minas, y en 12 casos cambia quién sabe el
+>   secreto (**ADR 0063**). Falta que el director lo juegue.
+> - **Grupos errantes fusionados en `main`** (PR #69, merge `38449c6`; CI verde).
 > - **Estado (28-dic, grupos errantes):** seis grupos viajan entre zonas, te dan el alto y
 >   recuerdan lo que les haces (**ADR 0062**). Falta que el director los juegue.
 > - **Zonas que quitan cosas fusionadas en `main`** (PR #68, merge `d2f9970`; CI verde).

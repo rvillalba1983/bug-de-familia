@@ -1103,5 +1103,13 @@
       "done": "La votación se ha cerrado.",
       "ai": "Han terminado algo. Van a necesitar ayuda psicológica."
     }
-  ]
+  ],
+  "secret": {
+    "from": "cartela",
+    "to": "esporina",
+    "texts": {
+      "cartela_historia": "Aprobaron el banco a escondidas. Y nos falta Bisel, nuestro delegado: entró a saludar y no ha vuelto. Saluda de una forma muy suya, pero está clasificada. Pregunte a los hongos, que todo lo cuentan.",
+      "esporina_historia": "Catorce años votando un banco y esta mañana hay un banco. Sin acta. Lo raro es el delegado Plegado que vino antes: saludaba tres veces como un acordeón y no paraba hasta que le devolvías el saludo."
+    }
+  }
 }

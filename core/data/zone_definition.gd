@@ -31,6 +31,19 @@ func species() -> Array[String]:
 	return _strings("species")
 
 
+## Copia con algunas claves de la geometría cambiadas; la original no se toca.
+func with_geometry(changes: Dictionary) -> ZoneDefinition:
+	var copy: ZoneDefinition = ZoneDefinition.new()
+	copy.path = path
+	copy.id = id
+	copy.display_name = display_name
+	copy.data = data.duplicate()
+	copy._geometry = _geometry.duplicate()
+	copy._geometry.merge(changes, true)
+	copy.data["geometry"] = copy._geometry
+	return copy
+
+
 ## Especies asignadas por el lore que todavía no tienen catálogo jugable.
 func planned_species() -> Array[String]:
 	return _strings("planned_species")

@@ -1122,5 +1122,13 @@
       "done": "El giro está arreglado.",
       "ai": "Un grado más y te creerán imprescindible. No lo eres, pero gira."
     }
-  ]
+  ],
+  "secret": {
+    "from": "vertice",
+    "to": "palco",
+    "texts": {
+      "vertice_historia": "Los Grux han movido el suelo. Todos los días están ahí, sentados en filas, mirando. No sé qué miran. En la sala solo se entra saludando con el ángulo correcto, y no voy a decir el ángulo a quien camina así.",
+      "palco_historia": "Giran mal a propósito. Mi gente viene a ver noventa y ve ochenta y nueve. Para colarnos en la sala saludamos de perfil, como ellos: «buenas tardes», y de lado. No le digas a la Orden que he dicho nada."
+    }
+  }
 }

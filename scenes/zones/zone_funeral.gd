@@ -63,6 +63,7 @@ func _on_piece_destroyed(slot: ModularBody.Slot) -> void:
 	_kind = ModularBody.kind_of(slot)
 	_remains_left = REMAINS_TIME
 	remains = level.zone_pranks.add_prop("restos", level.player.global_position, PrankProp.Kind.REMAINS)
+	level.zone_pranks.prop_of(remains).show_piece(_kind, level.player.body.last_broken_variant)
 	remains.custom_label = str(_data["label"]) % _name()
 	remains.activated.connect(start)
 	level.show_notice(str(_data["offer"]) % _name())

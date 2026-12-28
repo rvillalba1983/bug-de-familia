@@ -10,7 +10,7 @@ extends Sandbox
 
 signal transition_requested(to_zone: String)
 
-const RARE_ART: Array = ["pieza_rara", 60.0, 66.0]
+const RARE_ART_SIZE: Vector2 = Vector2(84.0, 74.4)
 const ART_FOLDER: String = "res://art/shared/"
 const FAST_TRAVEL_LABEL: String = "UI_FAST_TRAVEL"
 const FAST_TRAVEL_ITEM: String = "fast_travel_"
@@ -1464,7 +1464,7 @@ func _build_odd_pieces() -> void:
 func add_rare_item(id: String, at: Vector2, slots: Array[ModularBody.Slot]) -> void:
 	var item: Interactable = Interactable.new()
 	item.rare_slots = slots
-	item.art_entry = RARE_ART
+	item.art_entry = [id, RARE_ART_SIZE.x, RARE_ART_SIZE.y]
 	item.setup(id, Interactable.Kind.PICKUP_RARE, at)
 	item.activated.connect(on_item_activated)
 	actors.add_child(item)

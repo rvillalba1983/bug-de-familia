@@ -12,10 +12,19 @@ const LINE: float = 5.0
 enum Kind { SIGN, CLOTHES, WANTED, REMAINS, GRAVE, STASH, KIOSK, ALTAR }
 
 var kind: Kind = Kind.SIGN
+## Qué pieza se ve en los restos y en el altar.
+var piece_kind: BodyPiece.Kind = BodyPiece.Kind.ARM
+var piece_variant: int = 0
 var faded: bool = false:
 	set(value):
 		faded = value
 		queue_redraw()
+
+
+func show_piece(kind_of_piece: BodyPiece.Kind, variant: int) -> void:
+	piece_kind = kind_of_piece
+	piece_variant = variant
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -75,16 +84,9 @@ func _draw_wanted() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## Un montoncito de tornillos y una mano que asoma.
+## Tu pieza rota, tal como la llevabas.
 func _draw_remains() -> void:
-	draw_circle(Vector2(0.0, -8.0), 27.0, INK)
-	draw_circle(Vector2(0.0, -8.0), 22.0, Color("#8c93a6"))
-	for finger: float in [-10.0, 0.0, 10.0]:
-		draw_line(Vector2(finger * 0.6, -22.0), Vector2(finger, -48.0), INK, 13.0)
-		draw_line(Vector2(finger * 0.6, -22.0), Vector2(finger, -47.0), CLOTHES[2], 6.0)
-	for bolt: Vector2 in [Vector2(-30.0, 2.0), Vector2(28.0, 0.0), Vector2(10.0, 8.0)]:
-		draw_circle(bolt, 7.0, INK)
-		draw_circle(bolt, 4.0, PAPER)
+	LoosePiece.draw_fallen(self, piece_kind, piece_variant)
 
 
 func _draw_grave() -> void:
@@ -132,11 +134,7 @@ func _draw_altar() -> void:
 	for step: Rect2 in [Rect2(-54.0, -18.0, 108.0, 18.0), Rect2(-36.0, -44.0, 72.0, 26.0)]:
 		draw_rect(step.grow(LINE), INK)
 		draw_rect(step, Color("#a9a7b8"))
-	draw_line(Vector2(0.0, -46.0), Vector2(0.0, -88.0), INK, 22.0)
-	draw_line(Vector2(0.0, -46.0), Vector2(0.0, -88.0), CLOTHES[2], 12.0)
-	for finger: float in [-12.0, 0.0, 12.0]:
-		draw_line(Vector2(finger * 0.5, -88.0), Vector2(finger, -112.0), INK, 12.0)
-		draw_line(Vector2(finger * 0.5, -88.0), Vector2(finger, -111.0), CLOTHES[2], 5.0)
+	LoosePiece.draw_upright(self, piece_kind, piece_variant, Vector2(0.0, -44.0))
 	for candle: float in [-46.0, 46.0]:
 		draw_line(Vector2(candle, -20.0), Vector2(candle, -46.0), INK, 13.0)
 		draw_line(Vector2(candle, -20.0), Vector2(candle, -44.0), PAPER, 6.0)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4lf4xvjtnbnp"
-path="res://.godot/imported/pieza_rara.svg-48055270b6e3773b5a482198a012bfd9.ctex"
+uid="uid://cepoix6dfm7so"
+path="res://.godot/imported/rara_r02.svg-2edbba7143c701b6399809aa5ebabdb4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/shared/props/pieza_rara.svg"
-dest_files=["res://.godot/imported/pieza_rara.svg-48055270b6e3773b5a482198a012bfd9.ctex"]
+source_file="res://art/shared/props/rara_r02.svg"
+dest_files=["res://.godot/imported/rara_r02.svg-2edbba7143c701b6399809aa5ebabdb4.ctex"]
 
 [params]
 

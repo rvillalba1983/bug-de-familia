@@ -27,4 +27,4 @@ En el panel de piezas llevan la etiqueta RARA u OPINA. Todos los valores son pro
 
 ## Origen del recurso
 
-`art/shared/props/pieza_rara.svg` lo ha escrito Claude a mano, sin herramientas externas.
+El dibujo común de las raras se sustituyó por uno para cada una: ver el ADR 0085.

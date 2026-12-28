@@ -204,12 +204,15 @@ static func draw_silhouette(
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
+## Formas de una pieza vista de frente, con los colores y añadidos de su aspecto.
+static func piece_shapes(slot: ModularBody.Slot, kind: BodyPiece.Kind, variant: int) -> Array:
+	_ensure_loaded()
+	return _shapes_for(SILHOUETTE_VIEW, str(PART_SLOTS.find_key(slot)), VARIANT_GROUPS[kind], variant, false)
+
+
 ## Dibuja una pieza suelta, entera, ajustada al recuadro.
 static func draw_piece(canvas: CanvasItem, box: Rect2, slot: ModularBody.Slot, piece: BodyPiece) -> void:
-	_ensure_loaded()
-	var part_name: String = PART_SLOTS.find_key(slot)
-	var group: String = VARIANT_GROUPS[piece.kind]
-	var shapes: Array = _shapes_for(SILHOUETTE_VIEW, part_name, group, piece.visual_variant, false)
+	var shapes: Array = piece_shapes(slot, piece.kind, piece.visual_variant)
 	var bounds: Rect2 = Rect2()
 	var first: bool = true
 	for shape: Dictionary in shapes:

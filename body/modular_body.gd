@@ -44,6 +44,8 @@ var is_dead: bool = false
 var is_night: bool = false
 ## Segundos que le quedan de burbujeo por lluvia ácida. Solo es visual.
 var acid_time: float = 0.0
+## Aspecto de la última pieza rota, para dibujar sus restos.
+var last_broken_variant: int = 0
 
 ## Combos de piezas (ADR 0072): los activos los calcula `PieceCombos`; lo demás se guarda.
 var combos: Array[String] = []
@@ -364,6 +366,7 @@ func _reduce(slot: Slot, amount: float) -> void:
 func _destroy(slot: Slot) -> void:
 	var broken: BodyPiece = _equipped[slot]
 	_equipped[slot] = null
+	last_broken_variant = broken.visual_variant
 	piece_burst.emit(broken.effects)
 	if broken.effects.has("clingy") and spares(slot).size() < MAX_SPARES:
 		broken.effects.erase("clingy")

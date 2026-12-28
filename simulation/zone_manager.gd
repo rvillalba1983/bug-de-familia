@@ -46,6 +46,8 @@ var transition_elapsed: float = 0.0
 ## Grupos que viajan entre zonas (ADR 0062).
 var wanderers: Wanderers = Wanderers.new()
 var pursuer: Pursuer = Pursuer.new()
+## Lo que ha hecho el protagonista en toda la partida (ADR 0073).
+var deeds: Deeds = Deeds.new()
 ## Guerras entre zonas vecinas (ADR 0064).
 var wars: ZoneWars = ZoneWars.new()
 
@@ -257,6 +259,7 @@ func autosave() -> bool:
 	payload["wanderers"] = wanderers.to_dict()
 	payload["wars"] = wars.to_dict()
 	payload["pursuer"] = pursuer.to_dict()
+	payload["deeds"] = deeds.to_dict()
 	return SaveSystem.write(payload)
 
 
@@ -378,6 +381,7 @@ func _restore(data: Dictionary) -> void:
 	_saved_wanderers = data.get("wanderers", {})
 	_saved_wars = data.get("wars", {})
 	pursuer.restore(data.get("pursuer", {}))
+	deeds.restore(data.get("deeds", {}))
 	profile = {
 		"body": data.get("body", {}),
 		"seed": int(data.get("seed", 0)),

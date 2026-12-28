@@ -124,6 +124,16 @@ func to_dict() -> Dictionary:
 	return sim.to_dict()
 
 
+## El cuerpo de un vecino, o null si no está para nada: muerto, en guardia o en una batalla.
+func free_citizen(id: String) -> Guard:
+	var guard: Variant = citizens.get(id)
+	if not is_instance_valid(guard) or (guard as Guard).is_down() or (guard as Guard).is_alert():
+		return null
+	if level.battles != null and level.battles.is_fighter(id):
+		return null
+	return guard as Guard
+
+
 func bubble_of(id: String) -> SpeechBubble:
 	return _bubbles[id]
 
@@ -153,6 +163,8 @@ func extra_options(npc: NpcState) -> Array:
 		entries.append([tr("LIVE_JOIN_FEST"), _join_festival])
 	if not sim.festivals.traces.is_empty():
 		entries.append([tr("LIVE_ASK_FEST"), _ask_trace])
+	if level.zone_pranks != null:
+		entries.append_array(level.zone_pranks.options_for(npc))
 	return entries
 
 
@@ -166,6 +178,8 @@ func on_citizen_gone(id: String) -> void:
 	sim.kill(id)
 	if battle_casualty:
 		return
+	if level.zone_fame != null:
+		level.zone_fame.on_kill(npc)
 	sim.events.report(sim, "el_sobrante_mata", WorldSim.PLAYER_ID, id, npc.pos)
 
 
@@ -237,8 +251,29 @@ func _direct_one(id: String) -> void:
 	_update_growth(npc, guard)
 	if level.battles != null and level.battles.is_fighter(id):
 		return
+	if is_borrowed(id):
+		return
 	if guard.state in [Guard.State.PATROL, Guard.State.WAIT, Guard.State.LOOK_AROUND]:
 		_direct(npc, guard, Motivation.choose(sim, npc, _direct_festival))
+
+
+## Está en una broma o en un entierro: esos le dicen a dónde ir.
+func is_borrowed(id: String) -> bool:
+	return (level.zone_pranks != null and level.zone_pranks.victims.has(id)) \
+		or (level.zone_funeral != null and level.zone_funeral.guests.has(id))
+
+
+## Vecinos libres a esa distancia, del más cercano al más lejano. Sin raza, los de todas.
+func citizens_near(at: Vector2, distance: float = INF, race: String = "") -> Array[String]:
+	var found: Array[String] = []
+	for id: String in citizens:
+		var guard: Guard = free_citizen(id)
+		if guard != null and (race.is_empty() or sim.npcs[id].species == race) and guard.global_position.distance_to(at) <= distance:
+			found.append(id)
+	found.sort_custom(func(one: String, two: String) -> bool:
+		return free_citizen(one).global_position.distance_squared_to(at) < free_citizen(two).global_position.distance_squared_to(at)
+	)
+	return found
 
 
 func _update_growth(npc: NpcState, guard: Guard) -> void:
@@ -307,7 +342,7 @@ func _direct(npc: NpcState, guard: Guard, activity: String) -> void:
 func _stroll(guard: Guard, point: Vector2) -> void:
 	var aside: Vector2 = point + Vector2(STROLL, 0.0)
 	var round_trip: Array[Vector2] = [point]
-	if _is_open(aside):
+	if is_open(aside):
 		round_trip.append(aside)
 	guard.settle_at(round_trip)
 	guard.investigate(point)
@@ -337,12 +372,12 @@ func _roam_point(species: String) -> Vector2:
 			sim.rng.randf_range(area.position.x, area.end.x),
 			sim.rng.randf_range(area.position.y, area.end.y)
 		)
-		if _is_open(point):
+		if is_open(point):
 			return point
 	return _home_point(species)
 
 
-func _is_open(point: Vector2) -> bool:
+func is_open(point: Vector2) -> bool:
 	if not level.nav.is_walkable(point):
 		return false
 	return not level.indoor_rects().any(func(inside: Rect2) -> bool: return inside.has_point(point))

@@ -86,6 +86,20 @@ func add_spare(slot: Slot, piece: BodyPiece) -> bool:
 	return true
 
 
+## Arregla en parte la pieza puesta más gastada. Falso si están todas nuevas.
+func repair_worst(amount: float) -> bool:
+	var worst: BodyPiece = null
+	for slot: int in Slot.values():
+		var piece: BodyPiece = equipped(slot as Slot)
+		if piece != null and (worst == null or piece.durability < worst.durability):
+			worst = piece
+	if worst == null or worst.durability >= BodyPiece.MAX_DURABILITY:
+		return false
+	worst.durability = minf(worst.durability + amount, BodyPiece.MAX_DURABILITY)
+	changed.emit()
+	return true
+
+
 func discard_spare(slot: Slot, index: int) -> void:
 	var piece: BodyPiece = spares(slot)[index]
 	spares(slot).remove_at(index)

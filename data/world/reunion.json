@@ -1,0 +1,133 @@
+{
+ "title": "REUNIÓN FAMILIAR",
+ "calling": "Suena un teléfono dentro de tu cabeza. Son ellos. Todos. A la vez.",
+ "opening": "Han venido todos sin avisar. Traen táper, reproches y una pizarra para poner nota.",
+ "start": "Hola. ¿Os quedáis mucho?",
+ "judges": {
+  "ramon": {
+   "watch": "muerte",
+   "sign": -1,
+   "high": "No has matado a casi nadie. Eso no me lo hace ni mi propio hijo, que es contable.",
+   "low": "¿Tantos muertos? A tu edad yo ya los enterraba yo mismo, y andando."
+  },
+  "contestador": {
+   "watch": "reto",
+   "sign": 1,
+   "high": "Tiene. Usted. Varios logros. Para volver a oírlos, siéntese.",
+   "low": "No hay mensajes nuevos. No hay logros nuevos. No hay hijo nuevo."
+  },
+  "biela": {
+   "watch": "conversion",
+   "sign": 1,
+   "high": "Veo que coses. Mal, pero coses. Yo a tu edad era una bisagra.",
+   "low": "Ni una pieza hecha por ti. El del quinto se ha hecho una terraza."
+  },
+  "pliegue_oculto": {
+   "watch": "broma",
+   "sign": -1,
+   "high": "No te he visto hacer tonterías. Tampoco existo, pero lo valoro.",
+   "low": "Te he visto con lo de los carteles. Yo, que no existo, he pasado vergüenza."
+  },
+  "papel_cebolla": {
+   "watch": "absuelto",
+   "sign": 1,
+   "high": "Absuelto por escrito. Lo he enmarcado encima de mí mismo.",
+   "low": "Ni un papel que diga algo bueno de ti. Ni uno. Y mira que soy papel."
+  },
+  "susurro": {
+   "watch": "guerra",
+   "sign": -1,
+   "high": "Casi no has hecho ruido. Te lo digo bajito: muy bien.",
+   "low": "Qué de guerras. Qué de voces. Me has dejado afónico y soy un susurro."
+  },
+  "frecuencia": {
+   "watch": "paz",
+   "sign": 1,
+   "high": "¡La paaaaaz! La nota más alta de la familia. Y mira que yo llego al do.",
+   "low": "Ni una paz afinada. El de la vecina ha firmado tres y toca el arpa."
+  },
+  "boletina": {
+   "watch": "paz",
+   "sign": 1,
+   "high": "Mi sombrero vota en contra, pero yo estoy orgullosa. Empate.",
+   "low": "El sombrero y yo hemos votado. Unanimidad. Lo siento, cielo."
+  },
+  "yesquero": {
+   "watch": "jefe",
+   "sign": 1,
+   "high": "Has tratado con jefes. Eso es crecer. Yo crecí en un tronco.",
+   "low": "Ni un jefe te conoce. A mí me conocen hasta las setas."
+  },
+  "fiador": {
+   "watch": "condenado",
+   "sign": -1,
+   "high": "Ni una condena. Tu cabeza sube de precio. Es lo más bonito que sé decir.",
+   "low": "Condenado. En esta familia. Te tasaría, pero me da apuro."
+  },
+  "garantia": {
+   "watch": "pieza_rota",
+   "sign": -1,
+   "high": "Conservas casi todas las piezas. Lástima, habrías estado en garantía hace tres segundos.",
+   "low": "¿Cuántas piezas has roto? La garantía venció al nacer tú."
+  },
+  "avalista": {
+   "watch": "reto_perdido",
+   "sign": -1,
+   "high": "Casi no pierdes apuestas. Te prestaría un brazo. A interés, pero te lo prestaría.",
+   "low": "Pierdes apuestas como quien pierde el pelo. Me debes dos brazos y una disculpa."
+  },
+  "cartero": {
+   "watch": "entierro",
+   "sign": 1,
+   "high": "Entierras tus piezas con respeto. Yo les llevo el correo, y escriben poco.",
+   "low": "Dejas tus piezas tiradas sin entierro. Me devuelven las cartas."
+  },
+  "paquete": {
+   "watch": "guerra_parada",
+   "sign": 1,
+   "high": "Paraste una guerra. Lo he abierto, lo he comprobado y es verdad.",
+   "low": "He abierto tu expediente sin permiso. Dentro no había nada."
+  },
+  "ultimo_mono": {
+   "watch": "doble_vencido",
+   "sign": 1,
+   "high": "Te ganaste a ti mismo. Yo lo intento cada lunes con la peluca.",
+   "low": "Hasta tu doble lo hace mejor que tú. Y se peina."
+  }
+ },
+ "grade": "Nota: %s sobre 10.",
+ "neighbour": [
+  "El de la vecina sacó un %s y encima friega.",
+  "El de la vecina tiene un %s y una moto que paga él.",
+  "El de la vecina, un %s. Y llama los domingos.",
+  "El de la vecina sacó un %s con la cabeza puesta del revés."
+ ],
+ "nod": "Asentir y mirar al suelo.",
+ "talk_back": "Contestarles: «pues haberme hecho mejor».",
+ "cry": "Echarte a llorar con las cuatro manos.",
+ "nod_reply": "Asientes. Se lo toman como una falta de respeto silenciosa.",
+ "talk_good": [
+  "Se hace un silencio. Alguien dice «tiene razón» y se arrepiente al instante.",
+  "Se ríen. Es la primera vez. Da miedo, pero sube nota."
+ ],
+ "talk_bad": [
+  "«¿Qué has dicho?» Lo repites. Error. Bajas nota y pierdes el postre.",
+  "Te señalan los tres a la vez. Uno tiene ocho dedos y los usa todos."
+ ],
+ "cry_reply": "Lloras aceite. Se ablandan un poco y te limpian con un trapo que ya estaba sucio.",
+ "endings": {
+  "orgullo": {
+   "title": "MEDIA: %s. CASI ORGULLOSOS",
+   "text": "Te dan una pieza que tenían guardada «para una ocasión mejor». Es lo más parecido a un abrazo que saben hacer."
+  },
+  "consejo": {
+   "title": "MEDIA: %s. PASABLE",
+   "text": "Te vas con un consejo que no has pedido y con un táper sin tapa. El consejo te lo susurrará una IA."
+  },
+  "bochorno": {
+   "title": "MEDIA: %s. UN BOCHORNO",
+   "text": "Se van dando un portazo a una puerta que no hay. Una de tus IAs se ha puesto de su parte y no te habla."
+  }
+ },
+ "leave": "Cerrar la puerta y apoyarte en ella."
+}

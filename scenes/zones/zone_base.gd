@@ -270,6 +270,10 @@ var zone_climate: ZoneClimate = null
 var zone_wanderers: ZoneWanderers = null
 var zone_double: ZoneDouble = null
 var zone_boss: ZoneBoss = null
+var zone_pranks: ZonePranks = null
+var zone_fame: ZoneFame = null
+var zone_funeral: ZoneFuneral = null
+var zone_reunion: ZoneReunion = null
 var dares: AiDares
 var combos: PieceCombos
 var opinions: PieceOpinions
@@ -410,12 +414,33 @@ func _build_wanderers() -> void:
 	zone_double.level = self
 	zone_double.pursuer = zone_manager.pursuer
 	add_child(zone_double)
+	if live_world != null:
+		zone_pranks = ZonePranks.new()
+		zone_pranks.level = self
+		zone_pranks.deeds = zone_manager.deeds
+		add_child(zone_pranks)
+		zone_pranks.build()
 	_build_boss()
 	zone_front = ZoneFront.new()
 	zone_front.level = self
 	zone_front.wars = zone_manager.wars
 	add_child(zone_front)
 	zone_front.build()
+	if live_world != null:
+		zone_fame = ZoneFame.new()
+		zone_fame.level = self
+		zone_fame.deeds = zone_manager.deeds
+		add_child(zone_fame)
+		zone_fame.build()
+		zone_funeral = ZoneFuneral.new()
+		zone_funeral.level = self
+		zone_funeral.deeds = zone_manager.deeds
+		add_child(zone_funeral)
+		zone_funeral.build()
+		zone_reunion = ZoneReunion.new()
+		zone_reunion.level = self
+		zone_reunion.deeds = zone_manager.deeds
+		add_child(zone_reunion)
 
 
 func _ready() -> void:

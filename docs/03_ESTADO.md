@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, bromas, fama, juicio, funeral y reunión):** carteles y mentiras para los
+>   vecinos (**ADR 0073**), motes y juicio absurdo (**ADR 0074**), entierro de piezas y reunión de
+>   progenitores con notas (**ADR 0075**). Falta que el director las juegue.
+> - **Jefes de zona y combos fusionados en `main`** (PR #78, merge `99c755e`; CI verde).
 > - **Estado (28-dic, combos entre piezas):** catorce combinaciones ocultas con pistas de las IAs
 >   y lista en el panel de piezas (**ADR 0072**). Falta que el director los juegue.
 > - **Estado (28-dic, jefes de zona):** uno por raza, con truco propio y pieza única, al vencerlo

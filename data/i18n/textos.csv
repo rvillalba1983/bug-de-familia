@@ -133,6 +133,22 @@ BETA_NOTICE_BOARD_TEXT,El tablón reúne rumores del barrio: ruidos en el genera
 BETA_REST_BENCH_TEXT,Te sientas un momento. El barrio sigue tenso, pero ahora tienes más claro por dónde moverte.
 ZONE_PASSAGE_CUT,cortado
 WANDER_CLASH,«%s» se ha cruzado con «%s» y los segundos han salido corriendo.
+FAME_TITLE,"Se corre la voz: ahora te llaman «%s»."
+FAME_POSTER,Cartel con tu cara
+TRIAL_COMING,"Alguien viene hacia ti con un papel en la mano. Mala señal."
+TRIAL_RUN,Huyes de la justicia. La justicia se ha quitado los zapatos y va detrás.
+TRIAL_CALL,Que hable %s.
+TRIAL_YOU,Tú
+TRIAL_JUDGE,Juez
+TRIAL_NEXT,Siguiente.
+FUNERAL_NOT_NOW,"Ahora no. Un entierro con golpes es una fiesta."
+FUNERAL_BROKEN,"El entierro se suspende. Los restos lo entienden."
+REUNION_ASK,"Ya está. Tienes nota de todos. Te miran esperando que digas algo. O que no lo digas."
+REUNION_ADVICE,"Consejo de tus mayores: no hagas caso a tus mayores. Y abrígate."
+PRANK_SIGN,Cambiar el cartel
+PRANK_CLOTHES,Ropa tendida
+PRANK_LIE,"¿A que no sabes qué? (Mentirle)"
+PRANK_WAIT,Aún están con la última broma. Dales un rato.
 COMBO_FOUND,"Combo descubierto: %s. %s"
 COMBO_BUTTON,Combos: %d de %d
 COMBO_EMPTY,"Aún no sabes nada de ninguno. Algunas piezas juntas hacen algo más, y las IAs sueltan pistas."

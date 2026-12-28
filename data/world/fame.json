@@ -1,0 +1,203 @@
+{
+ "titles": [
+  {
+   "id": "desguazador",
+   "name": "El Desguazador",
+   "needs": {
+    "muerte": 5
+   },
+   "remark": "Ya te llaman El Desguazador. Tu madre estará orgullosa, si no se entera.",
+   "greet": [
+    "¡El Desguazador! Yo ya vengo desmontado, gracias.",
+    "Nos deja vivir, ¿no? Es que tengo planes."
+   ],
+   "song": [
+    "♪ Venía El Desguazador ♪",
+    "♪ y se llevó a mi tractor ♪",
+    "♪ y a mi primo, que es peor ♪"
+   ]
+  },
+  {
+   "id": "hora_punta",
+   "name": "La Hora Punta del Cementerio",
+   "needs": {
+    "muerte": 25
+   },
+   "remark": "Tienes un mote nuevo y es de cementerio. Literalmente.",
+   "greet": [
+    "Pase, pase. No hay nadie. Ya no queda nadie.",
+    "¿Hoy a cuántos? Es para la porra."
+   ],
+   "song": [
+    "♪ Hay atasco en la otra vida ♪",
+    "♪ por culpa de su salida ♪",
+    "♪ y no validan el tíquet ♪"
+   ]
+  },
+  {
+   "id": "tocapelotas",
+   "name": "El Tocapelotas",
+   "needs": {
+    "broma": 3
+   },
+   "remark": "En el barrio te llaman El Tocapelotas. Con respeto, creo.",
+   "greet": [
+    "Otra vez tú. ¿Hoy a qué cola me mandas?",
+    "No me creo nada de lo que digas. ¿Qué ibas a decir?"
+   ],
+   "song": [
+    "♪ Hice cola todo el día ♪",
+    "♪ para nada, vida mía ♪",
+    "♪ y mañana volvería ♪"
+   ]
+  },
+  {
+   "id": "rey_embuste",
+   "name": "El Rey del Embuste",
+   "needs": {
+    "broma": 10
+   },
+   "remark": "Rey del Embuste. Es tu primer título y es mentira.",
+   "greet": [
+    "¡Majestad! ¿Es verdad lo del martes?",
+    "Mi cuñado sigue siendo una estatua. Por tu culpa."
+   ],
+   "song": [
+    "♪ Dijo el rey: regalan piernas ♪",
+    "♪ y allí fui con las linternas ♪",
+    "♪ y volví con dos cavernas ♪"
+   ]
+  },
+  {
+   "id": "apagafuegos",
+   "name": "El Apagafuegos",
+   "needs": {
+    "paz": 2
+   },
+   "remark": "Te llaman El Apagafuegos. Alguno lo dice llorando de pena.",
+   "greet": [
+    "Desde que hay paz me aburro muchísimo. Gracias, supongo.",
+    "¡El de la paz! ¿Y ahora con quién discuto?"
+   ],
+   "song": [
+    "♪ Nos quitó la guerra entera ♪",
+    "♪ y ahora echo de menos ♪",
+    "♪ insultar por la escalera ♪"
+   ]
+  },
+  {
+   "id": "mechero",
+   "name": "El Mechero",
+   "needs": {
+    "guerra": 2
+   },
+   "remark": "El Mechero. Donde pasas, arde. Qué práctico para el invierno.",
+   "greet": [
+    "No enciendas nada, por favor. Ni la luz.",
+    "¿Vienes a mediar? Pues ya me voy buscando casco."
+   ],
+   "song": [
+    "♪ Vino a poner la cordura ♪",
+    "♪ y ardió hasta la verdura ♪",
+    "♪ y eso que estaba en remojo ♪"
+   ]
+  },
+  {
+   "id": "despiece",
+   "name": "El Costurero Loco",
+   "needs": {
+    "conversion": 12
+   },
+   "remark": "El Costurero Loco. Por fin alguien describe bien lo que haces.",
+   "greet": [
+    "Ese brazo me suena. Me suena MUCHO.",
+    "¿Me coses un botón? No, espera. Déjalo."
+   ],
+   "song": [
+    "♪ Lleva un brazo de mi tía ♪",
+    "♪ y la pierna de un guardia ♪",
+    "♪ y le queda a mediodía ♪"
+   ]
+  },
+  {
+   "id": "apostador",
+   "name": "El de las Apuestas",
+   "needs": {
+    "reto": 4
+   },
+   "remark": "Se ha corrido la voz de tus retos. Ahora eres un espectáculo.",
+   "greet": [
+    "Aposté por ti. En contra, pero por ti.",
+    "¿Hoy qué toca? ¿Quieto o corriendo?"
+   ],
+   "song": [
+    "♪ Se jugó media rodilla ♪",
+    "♪ a cruzar sin zapatilla ♪",
+    "♪ y ganó otra igual de fea ♪"
+   ]
+  },
+  {
+   "id": "matajefes",
+   "name": "El Terror de la Directiva",
+   "needs": {
+    "jefe": 2
+   },
+   "remark": "El Terror de la Directiva. Hay presidentes de escalera que ya no duermen.",
+   "greet": [
+    "¿Tú eres el que habla con los jefes? Pues tengo quejas.",
+    "Aquí no manda nadie, ¿eh? Te lo juro."
+   ],
+   "song": [
+    "♪ Entró sin cita al despacho ♪",
+    "♪ salió con medio despacho ♪",
+    "♪ y con el jefe hecho un gacho ♪"
+   ]
+  },
+  {
+   "id": "reincidente",
+   "name": "El Inocente Reincidente",
+   "needs": {
+    "absuelto": 1
+   },
+   "remark": "Absuelto. Ahora eres El Inocente Reincidente. Suena a banda de versiones.",
+   "greet": [
+    "¡Inocente! ¿Quién te lo iba a decir? Nadie.",
+    "Yo estuve en tu juicio. Aplaudí por error."
+   ],
+   "song": [
+    "♪ Dijo el juez: no hay quien lo entienda ♪",
+    "♪ váyase usted de mi tienda ♪",
+    "♪ y llévese las pruebas ♪"
+   ]
+  },
+  {
+   "id": "condenado",
+   "name": "El Condenado a Ser Él",
+   "needs": {
+    "condenado": 1
+   },
+   "remark": "Condenado a ser tú. No se me ocurre pena más larga.",
+   "greet": [
+    "¿Ya has cumplido? ¿Y sigues siendo tú?",
+    "Mi pésame por lo tuyo. Por lo de ser tú."
+   ],
+   "song": [
+    "♪ Le cayó cadena eterna ♪",
+    "♪ de aguantarse la caverna ♪",
+    "♪ que tiene entre oreja y oreja ♪"
+   ]
+  }
+ ],
+ "poster": {
+  "text": "SE BUSCA: %s. Motivo: %d faltas contra los %s. Recompensa: %s.",
+  "unknown": "El Sobrante",
+  "torn": "Arrancas el cartel. Alguien pierde el interés en ti. Un poco.",
+  "rewards": [
+   "medio bocadillo, a elegir mitad",
+   "un descuento en remordimientos",
+   "las gracias, pero con retintín",
+   "tres tuercas y una disculpa",
+   "una pierna izquierda, usada un domingo"
+  ]
+ }
+}

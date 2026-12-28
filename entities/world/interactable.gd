@@ -49,6 +49,8 @@ var art_size: Vector2 = Vector2(ART_ICON_HEIGHT, ART_ICON_HEIGHT)
 var art_entry: Array = []
 ## Para personajes que ya se dibujan solos.
 var body_hidden: bool = false
+## Alto de ese personaje, si no es hijo suyo (Don Ramón).
+var body_height: float = 0.0
 ## Ya no se puede usar, pero se sigue viendo: por ejemplo, un grupo que se marcha andando.
 var drawn_when_used: bool = false
 
@@ -90,7 +92,7 @@ func art_height() -> float:
 	if body_hidden:
 		## Quien es más alto que la media sube el aviso: no le tapa la cara.
 		var owner_guard: Guard = get_parent() as Guard
-		var tall: float = owner_guard.visual.art_height() if owner_guard != null else 0.0
+		var tall: float = owner_guard.visual.art_height() if owner_guard != null else body_height
 		return maxf(GuardVisual.ART_HEIGHT * CharacterScale.value, tall)
 	if is_loose_piece():
 		return LoosePiece.GROUND_HEIGHT

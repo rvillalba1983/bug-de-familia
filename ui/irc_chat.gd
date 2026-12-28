@@ -100,8 +100,8 @@ func _process(delta: float) -> void:
 	if _refresh <= 0.0 and team != null:
 		_refresh = REFRESH
 		_update_users()
-	_flash = maxf(_flash - delta * 2.0, 0.0)
 	if _flash > 0.0:
+		_flash = maxf(_flash - delta * 2.0, 0.0)
 		queue_redraw()
 
 
@@ -110,10 +110,8 @@ func _draw() -> void:
 	draw_rect(AREA, COLOR_DARK, false, 2.0)
 	var title: Rect2 = Rect2(AREA.position + Vector2(3.0, 3.0), Vector2(AREA.size.x - 6.0, TITLE_HEIGHT - 4.0))
 	draw_rect(title, COLOR_TITLE)
-	draw_string(
-		_mono, title.position + Vector2(6.0, 15.0), CHANNEL_TITLE,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE
-	)
+	# Los textos van al final: mezclados con los rectángulos, cada cambio es otra
+	# llamada de dibujo (ADR 0059).
 	_draw_tabs()
 	_draw_tools()
 	var topic: Rect2 = Rect2(
@@ -121,6 +119,11 @@ func _draw() -> void:
 	)
 	draw_rect(topic, COLOR_TOPIC)
 	draw_rect(_body_rect(), COLOR_BACK)
+	draw_string(
+		_mono, title.position + Vector2(6.0, 15.0), CHANNEL_TITLE,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE
+	)
+	_draw_labels()
 	if _flash > 0.0:
 		var pintura: Dictionary = flash_paint()
 		draw_rect(_body_rect(), pintura["relleno"] as Color)
@@ -129,27 +132,42 @@ func _draw() -> void:
 
 func _draw_tabs() -> void:
 	for index: int in range(TABS.size()):
-		var tab: Rect2 = Rect2(
-			AREA.position + Vector2(5.0 + float(index) * (TAB_WIDTH + 2.0), TITLE_HEIGHT), Vector2(TAB_WIDTH, TABS_HEIGHT - 2.0)
-		)
+		var tab: Rect2 = _tab_rect(index)
 		var active: bool = index == ACTIVE_TAB
 		draw_rect(tab, COLOR_LIGHT if active else COLOR_FRAME)
 		draw_rect(tab, COLOR_DARK, false, 1.0)
-		draw_string(_mono, tab.position + Vector2(6.0, 14.0), TABS[index], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.BLACK)
 
 
 ## Botones con relieve, como los de los scripts de IRC. Son decorativos.
 func _draw_tools() -> void:
 	for index: int in range(TOOLBAR_COLORS.size()):
-		var button: Rect2 = Rect2(
-			AREA.position + Vector2(6.0 + float(index) * 23.0, TITLE_HEIGHT + TABS_HEIGHT + 1.0), Vector2(20.0, 19.0)
-		)
+		var button: Rect2 = _button_rect(index)
 		draw_rect(button, TOOLBAR_COLORS[index])
 		draw_line(button.position, Vector2(button.end.x, button.position.y), COLOR_LIGHT, 2.0)
 		draw_line(button.position, Vector2(button.position.x, button.end.y), COLOR_LIGHT, 2.0)
 		draw_line(Vector2(button.position.x, button.end.y), button.end, COLOR_DARK, 2.0)
 		draw_line(Vector2(button.end.x, button.position.y), button.end, COLOR_DARK, 2.0)
-		draw_string(_mono, button.position + Vector2(5.0, 15.0), TOOL_ICONS[index], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.BLACK)
+
+
+func _draw_labels() -> void:
+	for index: int in range(TOOL_ICONS.size()):
+		var at: Vector2 = _button_rect(index).position + Vector2(5.0, 15.0)
+		draw_string(_mono, at, TOOL_ICONS[index], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.BLACK)
+	for index: int in range(TABS.size()):
+		var at: Vector2 = _tab_rect(index).position + Vector2(6.0, 14.0)
+		draw_string(_mono, at, TABS[index], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.BLACK)
+
+
+func _tab_rect(index: int) -> Rect2:
+	return Rect2(
+		AREA.position + Vector2(5.0 + float(index) * (TAB_WIDTH + 2.0), TITLE_HEIGHT), Vector2(TAB_WIDTH, TABS_HEIGHT - 2.0)
+	)
+
+
+func _button_rect(index: int) -> Rect2:
+	return Rect2(
+		AREA.position + Vector2(6.0 + float(index) * 23.0, TITLE_HEIGHT + TABS_HEIGHT + 1.0), Vector2(20.0, 19.0)
+	)
 
 
 func set_topic(text: String) -> void:
@@ -243,8 +261,9 @@ func _update_users() -> void:
 	if team.active != _last_active:
 		_announce_changes()
 		_last_active = team.active.duplicate()
-	nick_view.text = "\n".join(user_rows())
-	queue_redraw()
+	var rows: String = "\n".join(user_rows())
+	if rows != nick_view.text:
+		nick_view.text = rows
 
 
 ## Activas con @, dormidas con +. Las perdidas ya no están en el canal.

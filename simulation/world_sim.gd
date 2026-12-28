@@ -238,14 +238,10 @@ var stabilized: bool = false
 
 func _step() -> void:
 	_steps += 1
-	# Paralelizar el calm_down de cada NPC: es independiente por NPC y es el
-	# bucle mas largo del paso (36 habitantes x 3 niveles). P-30.
-	var tasks: Array[int] = []
+	# En un bucle: repartir una resta por habitante entre hilos costaba más que hacerla
+	# (ADR 0059).
 	for id: String in npc_ids:
-		var task_id: int = WorkerThreadPool.add_task(_calm_down.bind(id), false, "calm_down %s" % id)
-		tasks.append(task_id)
-	for task_id: int in tasks:
-		WorkerThreadPool.wait_for_task_completion(task_id)
+		(npcs[id] as NpcState).calm_down(CALM_PER_STEP)
 	if stabilized:
 		return
 	rumors.step(self)
@@ -258,10 +254,6 @@ func _step() -> void:
 		rumors.forget_step(self)
 		rumors.drop_old_beliefs(self)
 		rumors.update_collective(self)
-
-
-func _calm_down(id: String) -> void:
-	(npcs[id] as NpcState).calm_down(CALM_PER_STEP)
 
 
 func _pick_name(info: Dictionary) -> String:

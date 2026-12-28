@@ -185,7 +185,10 @@ Clima y anomalÃ­as: pueden determinarse al generar la zona o por reglas de la 
 |---|---|---|---|---|
 | despliegue_cero (Despliegue Cero) | jubilado, mohocrata | 18/20/26 | Completo (escena propia) | Jugable |
 | el_enchufe | jubilado, mohocrata | 8/10/14 | Completo, con caso y tres retos (ADR 0054) | Jugable |
-| lonja | jubilado, grux | 8/10/14 | Completo (items, convertibles, props, actors) | Jugable |
+| lonja | jubilado, grux | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| taller | jubilado, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| desguace | jubilado, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| atajo | manada, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 
 ### Zonas con contenido y actores guionados (14-nov)
 
@@ -211,17 +214,14 @@ Tienen población y vida, pero todavía ni decorado ni objetos ni actores guiona
 |---|---|---|
 | archivo | jubilado, plegado | 8/10/14 |
 | asamblea | mohocrata, plegado | 8/10/14 |
-| atajo | manada, mohocrata | 8/10/14 |
 | cementerio | grux, jubilado, manada | 6/8/12 |
 | colmena | eco, mohocrata | 8/10/14 |
 | cumbre | plegado | 10/12/16 |
-| desguace | jubilado, manada | 8/10/14 |
 | encrucijada | eco, grux, jubilado, plegado | 5/7/10 |
 | gran_cruce | eco, grux, jubilado, plegado | 5/7/10 |
 | gran_mercado | grux, manada, mohocrata | 6/8/12 |
 | paso | jubilado, mohocrata | 8/10/14 |
 | poligono | jubilado, manada | 8/10/14 |
-| taller | jubilado, mohocrata | 8/10/14 |
 
 ### Especies implementadas
 

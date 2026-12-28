@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: era un ronquido. Los empeños vuelven a sus dueños.",
+    "tregua": "Tregua: la bolsa cierra. Nadie explica por qué subía.",
+    "guerra": "Ha estallado la guerra por el Diente de Oro.",
+    "tension": "El índice sube otra vez. Los dos bandos se miran los dientes."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Séptimo Incisivo, tasador de puerta",
+      "race": "grux",
+      "pos": [
+        1060,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "remedios",
+      "patient": true,
+      "name": "Remedios Tuerca (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        1700,
+        1600
+      ],
+      "dialogue": "remedios_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "colmillo",
+      "patient": true,
+      "name": "Colmillo Alzado (Grux)",
+      "race": "grux",
+      "pos": [
+        2600,
+        2150
+      ],
+      "dialogue": "colmillo_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "dormido",
+      "patient": true,
+      "name": "Eustaquio, enganchado al medidor",
+      "race": "jubilado",
+      "pos": [
+        960,
+        3010
+      ],
+      "dialogue": "dormido_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "dormido_libre"
+          ],
+          "dialogue": "dormido_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_indice",
+      "name": "Tablón del índice",
+      "pos": [
+        2850,
+        2350
+      ],
+      "art": [
+        "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+        70,
+        60
+      ],
+      "text": "El Diente de Oro sube a partir de las 21:00 y baja al amanecer. A esa hora los Jubilados están apagados. Casi todos.",
+      "observation": "La bolsa sube cuando todos duermen. Tiene sentido: nadie estorba."
+    },
+    {
+      "id": "e_recibo",
+      "name": "Recibo sin titular",
+      "pos": [
+        2400,
+        2950
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Suspiros nocturnos, tarifa completa. Titular: no consta. Lugar: almacén de empeños».",
+      "observation": "Cobran a alguien que no existe. Como a ti, pero con papeles."
+    },
+    {
+      "id": "e_cable",
+      "name": "Cable que baja al almacén",
+      "pos": [
+        630,
+        3140
+      ],
+      "art": [
+        "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+        70,
+        60
+      ],
+      "text": "Un cable del medidor de suspiros. Se mete por debajo de la lona y vibra a ritmo de ronquido.",
+      "observation": "Un cable que ronca. Ya nada me sorprende."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "remedios"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "remedios",
+          "Mi codo ha subido otro punto."
+        ],
+        [
+          "remedios",
+          "No suspires, que lo cobran."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "remedios"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "remedios",
+          "Mi codo y yo, juntos otra vez."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "remedios"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "remedios",
+          "Hoy no abre. Qué descanso."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "remedios"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "remedios",
+          "¡Ni un tornillo más a esa casa!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colmillo"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "colmillo",
+          "El Diente de Oro sube. Yo no he sido, y me ofende."
+        ],
+        [
+          "colmillo",
+          "Ese suspiro son 3 dientes."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colmillo"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "colmillo",
+          "He devuelto cosas. Necesito sentarme."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colmillo"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "colmillo",
+          "Un día sin cobrar. Me noto pálido."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colmillo"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "colmillo",
+          "¡Embargad a los de la chatarra!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "El almacén no se visita. Se empeña uno y entra.",
+      "options": [
+        {
+          "text": "Traigo una queja: este recibo cobra suspiros sin titular.",
+          "next": "portero_queja",
+          "requires": [
+            "e_recibo"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Qué se oye ahí dentro?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Beneficio. Suena grave, sube de noche y no figura a nombre de nadie. Si alguien trae el recibo, tendré un problema.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Mirar es gratis hasta que lo tase.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_queja": {
+      "speaker": "portero",
+      "text": "Un recibo sin titular. Eso es ilegal hasta aquí. Entra, y no lo leas en voz alta.",
+      "options": [
+        {
+          "text": "Ni una palabra.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dormido_start": {
+      "speaker": "dormido",
+      "text": "Zzz. Un cable le sale del pecho y acaba en el medidor. Cada ronquido, un punto más.",
+      "options": [
+        {
+          "text": "Buenos días, farola.",
+          "next": "dormido_despierta",
+          "requires": [
+            "oido_remedios"
+          ],
+          "forbids": [],
+          "sets": [
+            "dormido_libre"
+          ]
+        },
+        {
+          "text": "Arrancarle el cable.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "dormido_libre",
+            "tiron"
+          ]
+        },
+        {
+          "text": "Dejarle dormir.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dormido_libre": {
+      "speaker": "dormido",
+      "text": "Eustaquio está suelto y mira el medidor con vergüenza. La bolsa sigue abierta por pura inercia.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dormido_despierta": {
+      "speaker": "dormido",
+      "text": "Buenos días. ¿Ya son las nueve? Me había sentado un momento. ¿Qué hago con un cable puesto?",
+      "options": [
+        {
+          "text": "Cotizar, sobre todo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "remedios_start": {
+      "speaker": "remedios",
+      "text": "Vengo a desempeñar mi codo. Ya vale más que yo.",
+      "options": [
+        {
+          "text": "¿Por qué sube tanto el Diente de Oro?",
+          "next": "remedios_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Era un jubilado dormido. El medidor cotizaba sus ronquidos.",
+          "next": "remedios_sabe",
+          "requires": [
+            "dormido_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "remedios_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si cerráis la bolsa un día?",
+          "next": "remedios_acepta",
+          "requires": [
+            "oido_remedios"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_remedios"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos que era un ronquido. Devolved los empeños.",
+          "next": "remedios_paz",
+          "requires": [
+            "remedios_sabe",
+            "colmillo_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "bolsa_parada"
+          ]
+        },
+        {
+          "text": "Los dos habéis aceptado y el medidor está libre. Se cierra la bolsa.",
+          "next": "remedios_tregua",
+          "requires": [
+            "acepta_remedios",
+            "acepta_colmillo",
+            "dormido_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "bolsa_parada"
+          ]
+        },
+        {
+          "text": "Son los Grux. Los he visto soplar en el índice.",
+          "next": "remedios_guerra",
+          "requires": [
+            "oido_remedios"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "remedios_historia": {
+      "speaker": "remedios",
+      "text": "Los Grux lo inflan para quedarse nuestras piezas. Y Eustaquio, que venía conmigo, se durmió hace semanas. Solo despierta si le saludas como a una farola.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_remedios"
+          ]
+        }
+      ]
+    },
+    "remedios_sabe": {
+      "speaker": "remedios",
+      "text": "¿Eustaquio? ¡Si le dije que no se sentara! Pues que se enteren los Grux de quién les ha hecho ricos.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "remedios_sabe"
+          ]
+        }
+      ]
+    },
+    "remedios_acepta": {
+      "speaker": "remedios",
+      "text": "Un día cerrada. Bien. Los jubilados sabemos no hacer nada.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_remedios"
+          ]
+        }
+      ]
+    },
+    "remedios_paz": {
+      "speaker": "remedios",
+      "text": "Me devuelven el codo. Ahora tendré que usarlo.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "remedios_tregua": {
+      "speaker": "remedios",
+      "text": "Cerrado y sin explicaciones. Como en mis tiempos.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "remedios_guerra": {
+      "speaker": "remedios",
+      "text": "¡A por ellos! ¡Despacio, pero a por ellos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colmillo_start": {
+      "speaker": "colmillo",
+      "text": "Preguntar es 1 diente. Dudar, 2.",
+      "options": [
+        {
+          "text": "¿Por qué sube tanto el Diente de Oro?",
+          "next": "colmillo_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Era un jubilado dormido. El medidor cotizaba sus ronquidos.",
+          "next": "colmillo_sabe",
+          "requires": [
+            "dormido_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "colmillo_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si cerráis la bolsa un día?",
+          "next": "colmillo_acepta",
+          "requires": [
+            "oido_colmillo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_colmillo"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos que era un ronquido. Devolved los empeños.",
+          "next": "colmillo_paz",
+          "requires": [
+            "remedios_sabe",
+            "colmillo_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "bolsa_parada"
+          ]
+        },
+        {
+          "text": "Los dos habéis aceptado y el medidor está libre. Se cierra la bolsa.",
+          "next": "colmillo_tregua",
+          "requires": [
+            "acepta_remedios",
+            "acepta_colmillo",
+            "dormido_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "bolsa_parada"
+          ]
+        },
+        {
+          "text": "Son los Jubilados. Ensayan los gemidos en grupo.",
+          "next": "colmillo_guerra",
+          "requires": [
+            "oido_colmillo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colmillo_historia": {
+      "speaker": "colmillo",
+      "text": "Los Jubilados gimen a propósito. Es fraude, y encima lo hacen bien. Tengo el oído asegurado y me sale a perder.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_colmillo"
+          ]
+        }
+      ]
+    },
+    "colmillo_sabe": {
+      "speaker": "colmillo",
+      "text": "¿Un ronquido? Hemos comprado un ronquido a plazos. Esto no lo puede saber nadie más. Díselo a todos, pero cobrando.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "colmillo_sabe"
+          ]
+        }
+      ]
+    },
+    "colmillo_acepta": {
+      "speaker": "colmillo",
+      "text": "Un día cerrada. Lo apunto como vacaciones con intereses.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_colmillo"
+          ]
+        }
+      ]
+    },
+    "colmillo_paz": {
+      "speaker": "colmillo",
+      "text": "Devuelvo los empeños. Con precio pendiente de tasación, pero los devuelvo.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colmillo_tregua": {
+      "speaker": "colmillo",
+      "text": "Cerrado por inventario. El inventario soy yo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colmillo_guerra": {
+      "speaker": "colmillo",
+      "text": "Se abre la temporada de cobros. Todos a la vez.",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        920,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Almacén de empeños"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        720,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Lona suelta tras los toldos"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "tiron",
+      "at": [
+        960,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Séptimo suelta la llave del almacén. No hay recibo."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del almacén",
+      "pos": [
+        900,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Séptimo, colgada de un diente.",
+      "done": "La llave gira. Cobra un diente por el esfuerzo."
+    },
+    {
+      "id": "hueco",
+      "name": "Lona suelta tras los toldos",
+      "pos": [
+        700,
+        3030
+      ],
+      "art": [
+        "toldo",
+        120,
+        60
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "La lona llega casi al suelo. Habría que agacharse.",
+      "done": "La lona se levanta sin un ruido."
+    },
+    {
+      "id": "clavija",
+      "name": "Clavija del medidor",
+      "pos": [
+        540,
+        3050
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "requires": [],
+      "sets": [
+        "clavija_floja"
+      ],
+      "missing": "",
+      "done": "La clavija queda floja. Dentro, el cable ya no tira."
+    },
+    {
+      "id": "cable_suave",
+      "name": "Cable de Eustaquio",
+      "pos": [
+        1100,
+        3120
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "clavija_floja"
+      ],
+      "sets": [
+        "dormido_libre"
+      ],
+      "missing": {
+        "clavija_floja": "Está tirante. Si lo sueltas así, sonará la campana. Hay una clavija fuera.",
+        "crouch": "De pie le tapas la luz y se remueve. Mejor agachado."
+      },
+      "done": "El cable sale sin despertar a nadie. Se despierta solo, del silencio.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Rollo del medidor",
+      "pos": [
+        300,
+        2980
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "crouch": true,
+      "requires": [
+        "dormido_libre"
+      ],
+      "sets": [
+        "bolsa_parada"
+      ],
+      "missing": {
+        "dormido_libre": "El medidor sigue enganchado al dormido.",
+        "crouch": "De pie te ven los cobradores. Agachado, quizá no."
+      },
+      "done": "Cambias el rollo por uno en blanco. El Diente de Oro cotiza a nada y todos disimulan."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Medidor de suspiros",
+      "pos": [
+        300,
+        3110
+      ],
+      "art": [
+        "generador",
+        77,
+        77
+      ],
+      "requires": [
+        "dormido_libre",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "bolsa_parada"
+      ],
+      "noise": 500,
+      "missing": {
+        "dormido_libre": "Si lo rompes con Eustaquio enganchado, lo cotizan entero.",
+        "celadora_1_fuera": "Los cobradores no dejan que nadie toque el medidor.",
+        "celadora_2_fuera": "Todavía queda un cobrador vigilando el medidor."
+      },
+      "done": "El medidor da su último suspiro. No lo cobra nadie."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el almacén de empeños",
+      "goal": {
+        "area": [
+          760,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el almacén de empeños.",
+      "ai": "Un almacén de cosas que nadie quiso perder. Te miran como a un igual."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar qué infla la bolsa y soltarlo",
+      "goal": {
+        "flags": [
+          "dormido_libre"
+        ]
+      },
+      "done": "Has soltado a Eustaquio del medidor.",
+      "ai": "Ganaba más dormido que tú despierto."
+    },
+    {
+      "id": "reto_final",
+      "name": "Parar la bolsa",
+      "goal": {
+        "flags": [
+          "bolsa_parada"
+        ]
+      },
+      "done": "Has parado la bolsa.",
+      "ai": "La economía se ha detenido. No se nota."
+    }
+  ]
+}

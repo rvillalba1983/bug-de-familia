@@ -8,17 +8,41 @@
     "evidence": 4,
     "npcs": 4
   },
+  "case_atajo": {
+    "ambient": 8,
+    "dialogue": 23,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_beta": {
     "ambient": 6,
     "dialogue": 33,
     "evidence": 8,
     "npcs": 9
   },
+  "case_desguace": {
+    "ambient": 8,
+    "dialogue": 24,
+    "evidence": 3,
+    "npcs": 5
+  },
   "case_el_enchufe": {
     "ambient": 9,
     "dialogue": 23,
     "evidence": 3,
     "npcs": 5
+  },
+  "case_lonja": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_taller": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
   },
   "comments_grupos": 41,
   "conversion_actions": 104,

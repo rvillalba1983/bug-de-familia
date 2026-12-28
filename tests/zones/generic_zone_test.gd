@@ -350,6 +350,8 @@ func test_zone_without_actors_section_mounts_without_errors() -> void:
 	var zone: ZoneBase = auto_free(load("res://scenes/zones/zone.tscn").instantiate())
 	var definition: ZoneDefinition = ZoneDefinition.load_from("res://data/zones/taller.json")
 	definition.data.erase("actors")
+	## El caso habla por boca de actores guionados: sin ellos, tampoco hay caso.
+	definition.data.erase("case")
 	zone.set_definition(definition)
 	zone.world_mode = true
 	add_child(zone)

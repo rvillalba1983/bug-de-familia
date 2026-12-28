@@ -275,6 +275,86 @@
         1800,
         2200
       ]
+    ],
+    "walls": [
+      [
+        720,
+        2840,
+        480,
+        40
+      ],
+      [
+        1160,
+        2880,
+        40,
+        320
+      ],
+      [
+        720,
+        2880,
+        40,
+        110
+      ],
+      [
+        720,
+        3070,
+        40,
+        130
+      ],
+      [
+        1020,
+        3200,
+        180,
+        40
+      ],
+      [
+        720,
+        3200,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        1060,
+        3290
+      ],
+      [
+        960,
+        3290
+      ],
+      [
+        1010,
+        3310
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        580,
+        2890
+      ],
+      [
+        200,
+        2890
+      ],
+      [
+        390,
+        2920
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        440,
+        3220
+      ],
+      [
+        120,
+        3220
+      ],
+      [
+        280,
+        3240
+      ]
     ]
   },
   "homes": {
@@ -364,7 +444,25 @@
         "fiador"
       ],
       "route": "fiador_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "grux"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "grux",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "grux",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_lonja.json"
 }

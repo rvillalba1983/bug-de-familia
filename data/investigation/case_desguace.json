@@ -1,0 +1,1054 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: la mina vuelve a la pista. La Manada celebra su primera entrega completada.",
+    "tregua": "Tregua: el paquete queda en depósito. Nadie lo agita.",
+    "guerra": "¡Bum! Ha estallado la guerra de la petanca.",
+    "tension": "Un paquete hace tictac más deprisa. Los dos bandos también."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Benigno Ocho, que no es portero",
+      "race": "jubilado",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "cipriano",
+      "patient": true,
+      "name": "Cipriano Bulón (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        2500,
+        1350
+      ],
+      "dialogue": "cipriano_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "zarpa",
+      "patient": true,
+      "name": "Zarpa Kilómetro (Manada)",
+      "race": "manada",
+      "pos": [
+        1500,
+        2600
+      ],
+      "dialogue": "zarpa_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "repartidora",
+      "patient": true,
+      "name": "Rauda, repartidora con un paquete",
+      "race": "manada",
+      "pos": [
+        2600,
+        3400
+      ],
+      "dialogue": "repartidora_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paquete"
+          ],
+          "dialogue": "repartidora_libre"
+        }
+      ]
+    },
+    {
+      "id": "nueve",
+      "patient": true,
+      "name": "El Nueve, socio fundador",
+      "race": "jubilado",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "nueve_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_marcas",
+      "name": "Ocho marcas en la pista",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "mina_suelta",
+        44,
+        44
+      ],
+      "text": "Ocho hoyos en fila y un noveno vacío. Al lado, el rastro de unas patas que siempre giran a la derecha.",
+      "observation": "Ocho agujeros y un hueco. Como tu currículum."
+    },
+    {
+      "id": "e_etiquetas",
+      "name": "Rollo de etiquetas",
+      "pos": [
+        1500,
+        2300
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Quedan las marcas de la última: «Para: El Nueve. De: El Nueve». La Manada entrega a quien firme.",
+      "observation": "Se escribió a sí mismo. Ni así le ha llegado."
+    },
+    {
+      "id": "e_acta",
+      "name": "Acta del club que no existe",
+      "pos": [
+        2500,
+        1900
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Artículo 1: este club no existe. Artículo 2: solo entran quienes tampoco». Nueve firmas.",
+      "observation": "Un club para gente que no existe. Tienes plaza fija."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "cipriano"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "cipriano",
+          "Ocho minas. Con ocho no hay torneo, hay un susto."
+        ],
+        [
+          "cipriano",
+          "No hay club. Se prohíbe preguntar los jueves."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cipriano"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "cipriano",
+          "Nueve minas y todas en su sitio. Boquiabiertas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cipriano"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "cipriano",
+          "El paquete, en depósito. Yo, a tres metros."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cipriano"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "cipriano",
+          "¡Fuera los perros de la pista!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "zarpa"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "zarpa",
+          "Girar a la derecha. Entregar. Girar a la derecha."
+        ],
+        [
+          "zarpa",
+          "El paquete suena. Los buenos paquetes suenan."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "zarpa"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "zarpa",
+          "¡Entregado! ¡Lo hemos entregado!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "zarpa"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "zarpa",
+          "En depósito. Olfateo la puerta cada hora."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "zarpa"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "zarpa",
+          "¡Devolución violenta!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Esto no es un club. No tiene puerta, y yo no la guardo.",
+      "options": [
+        {
+          "text": "Perfecto, porque yo tampoco existo. Lo dice vuestra acta.",
+          "next": "portero_queja",
+          "requires": [
+            "e_acta"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Quién puede entrar?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Nadie que exista. Es el artículo primero del acta que no hemos escrito ni perdido.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. No te he visto y tú a mí tampoco.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_queja": {
+      "speaker": "portero",
+      "text": "Ah, inexistente. Haberlo dicho. Socios de honor, al fondo.",
+      "options": [
+        {
+          "text": "No he estado aquí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "repartidora_start": {
+      "speaker": "repartidora",
+      "text": "Paquete para «El Nueve». Lleva semanas en camino. Hace tictac, que es buena señal.",
+      "options": [
+        {
+          "text": "Soy yo. ¿Dónde firmo?",
+          "next": "repartidora_firma",
+          "requires": [
+            "e_etiquetas"
+          ],
+          "forbids": [],
+          "sets": [
+            "paquete"
+          ]
+        },
+        {
+          "text": "Quitarle el paquete.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "paquete",
+            "robo"
+          ]
+        },
+        {
+          "text": "Sigue repartiendo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "repartidora_libre": {
+      "speaker": "repartidora",
+      "text": "Manos vacías. Ruta terminada. No sé quién soy.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "repartidora_firma": {
+      "speaker": "repartidora",
+      "text": "¡Firma! ¡Una firma! Tenga, tenga. No lo agite, que se pone nervioso.",
+      "options": [
+        {
+          "text": "Como todos.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cipriano_start": {
+      "speaker": "cipriano",
+      "text": "Aquí no hay ningún club. Y si lo hubiera, jugamos los jueves.",
+      "options": [
+        {
+          "text": "¿Qué ha pasado con la novena mina?",
+          "next": "cipriano_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "La mina iba en un paquete. Alguien del club le pegó una etiqueta.",
+          "next": "cipriano_sabe",
+          "requires": [
+            "paquete"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "cipriano_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si el paquete se queda en depósito?",
+          "next": "cipriano_acepta",
+          "requires": [
+            "oido_cipriano"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_cipriano"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la etiqueta y la mina no estalla. Entregadla.",
+          "next": "cipriano_paz",
+          "requires": [
+            "cipriano_sabe",
+            "zarpa_sabe",
+            "mina_segura"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "mina_explotada"
+          ],
+          "sets": [
+            "paz",
+            "mina_segura"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis el depósito y el paquete ha aparecido. Ahí se queda.",
+          "next": "cipriano_tregua",
+          "requires": [
+            "acepta_cipriano",
+            "acepta_zarpa",
+            "paquete"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "mina_segura"
+          ]
+        },
+        {
+          "text": "La Manada os ha robado la mina.",
+          "next": "cipriano_guerra",
+          "requires": [
+            "oido_cipriano"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cipriano_historia": {
+      "speaker": "cipriano",
+      "text": "Nos falta una mina. Eran nueve, como nosotros. La Manada reparte lo que pilla: la habrá repartido.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_cipriano"
+          ]
+        }
+      ]
+    },
+    "cipriano_sabe": {
+      "speaker": "cipriano",
+      "text": "¿Una etiqueta nuestra? Eso ha sido el Nueve, que rotula hasta la sopa. Cuéntaselo a los perros.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "cipriano_sabe"
+          ]
+        }
+      ]
+    },
+    "cipriano_acepta": {
+      "speaker": "cipriano",
+      "text": "En depósito. Mientras no lo agite nadie joven.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_cipriano"
+          ]
+        }
+      ]
+    },
+    "cipriano_paz": {
+      "speaker": "cipriano",
+      "text": "Nueve minas. Podemos volver a no existir.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cipriano_tregua": {
+      "speaker": "cipriano",
+      "text": "Jugaremos con ocho. El que falle, hace de novena.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cipriano_guerra": {
+      "speaker": "cipriano",
+      "text": "¡Sacad las otras ocho!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "zarpa_start": {
+      "speaker": "zarpa",
+      "text": "¿Eres el destinatario? Todos dicen que no.",
+      "options": [
+        {
+          "text": "¿Qué ha pasado con la novena mina?",
+          "next": "zarpa_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "La mina iba en un paquete. Alguien del club le pegó una etiqueta.",
+          "next": "zarpa_sabe",
+          "requires": [
+            "paquete"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "zarpa_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si el paquete se queda en depósito?",
+          "next": "zarpa_acepta",
+          "requires": [
+            "oido_zarpa"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_zarpa"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la etiqueta y la mina no estalla. Entregadla.",
+          "next": "zarpa_paz",
+          "requires": [
+            "cipriano_sabe",
+            "zarpa_sabe",
+            "mina_segura"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "mina_explotada"
+          ],
+          "sets": [
+            "paz",
+            "mina_segura"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis el depósito y el paquete ha aparecido. Ahí se queda.",
+          "next": "zarpa_tregua",
+          "requires": [
+            "acepta_cipriano",
+            "acepta_zarpa",
+            "paquete"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "mina_segura"
+          ]
+        },
+        {
+          "text": "Los robots dicen que robáis paquetes.",
+          "next": "zarpa_guerra",
+          "requires": [
+            "oido_zarpa"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "zarpa_historia": {
+      "speaker": "zarpa",
+      "text": "Nosotros solo repartimos lo que lleva etiqueta. Si pesa, si suena, si humea: etiqueta. La repartidora no suelta un paquete sin firma.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_zarpa"
+          ]
+        }
+      ]
+    },
+    "zarpa_sabe": {
+      "speaker": "zarpa",
+      "text": "¿Tenía remitente? ¿Y destinatario? ¿El mismo? Es la entrega más corta de la historia. Que lo sepan los robots.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "zarpa_sabe"
+          ]
+        }
+      ]
+    },
+    "zarpa_acepta": {
+      "speaker": "zarpa",
+      "text": "En depósito es casi «en camino». Se acepta.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_zarpa"
+          ]
+        }
+      ]
+    },
+    "zarpa_paz": {
+      "speaker": "zarpa",
+      "text": "Entrega completada. No sabemos qué se hace ahora. Nadie había llegado aquí.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "zarpa_tregua": {
+      "speaker": "zarpa",
+      "text": "Estado del paquete: quieto. Da un poco de miedo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "zarpa_guerra": {
+      "speaker": "zarpa",
+      "text": "¡Reparto urgente! ¡A domicilio!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "nueve_start": {
+      "speaker": "nueve",
+      "text": "Noveno socio de un club de cero. Siéntate donde no haya cables.",
+      "options": [
+        {
+          "text": "¿Etiquetaste tú la mina?",
+          "next": "nueve_etiqueta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Tengo tu mina. ¿Cómo se desactiva?",
+          "next": "nueve_ayuda",
+          "requires": [
+            "paquete"
+          ],
+          "forbids": [
+            "mina_segura",
+            "mina_explotada"
+          ],
+          "sets": [
+            "mina_segura"
+          ]
+        },
+        {
+          "text": "Me voy antes de existir.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "nueve_etiqueta": {
+      "speaker": "nueve",
+      "text": "Para no perderla. Le puse mi nombre y la dejé en la puerta. Al volver, la habían repartido. Qué servicio.",
+      "options": [
+        {
+          "text": "Admirable.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_nueve"
+          ]
+        }
+      ]
+    },
+    "nueve_ayuda": {
+      "speaker": "nueve",
+      "text": "Se le dan dos golpecitos y se le habla de usted. Ya está. Lleva dormida desde el martes.",
+      "options": [
+        {
+          "text": "Gracias, señora mina.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Club que no existe"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Paso entre la chatarra"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "robo",
+      "at": [
+        2600,
+        3400
+      ],
+      "radius": 2600
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "A Benigno se le cae un carné de socio."
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del club",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. Hace falta un carné, y Benigno niega tener uno.",
+      "done": "El carné abre. En la foto no sale nadie."
+    },
+    {
+      "id": "hueco",
+      "name": "Paso entre la chatarra",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "El paso va por debajo de una lavadora. Habría que agacharse.",
+      "done": "Te deslizas y la chatarra ni cruje."
+    },
+    {
+      "id": "paquete_igual",
+      "name": "Caja vacía con lazo",
+      "pos": [
+        1750,
+        2250
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_caja"
+      ],
+      "missing": "",
+      "done": "Te llevas una caja igual que las demás. Vacía, como todas."
+    },
+    {
+      "id": "cambiazo",
+      "name": "Pila de paquetes de Rauda",
+      "pos": [
+        2480,
+        3480
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [
+        "tiene_caja"
+      ],
+      "sets": [
+        "paquete"
+      ],
+      "missing": {
+        "tiene_caja": "Si falta uno, lo nota. Necesitas otra caja igual para dejar en su sitio.",
+        "crouch": "Rauda cuenta cabezas. Agachado no cuentas."
+      },
+      "done": "Cambias una caja por otra. Rauda sigue abrazada a la equivocada.",
+      "crouch": true
+    },
+    {
+      "id": "cubo_arena",
+      "name": "Cubo de arena",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "papelera_que_te_devuelve_lo_que_tiras",
+        70,
+        70
+      ],
+      "requires": [
+        "paquete"
+      ],
+      "sets": [
+        "mina_segura"
+      ],
+      "missing": {
+        "paquete": "Un cubo de arena. Sirve para minas, y no traes ninguna.",
+        "crouch": "De pie te ven, y corriendo estalla. Llévala agachado."
+      },
+      "done": "La posas en la arena, despacio. Tic. Tac. Nada.",
+      "crouch": true
+    },
+    {
+      "id": "pista_vacia",
+      "name": "Pista vacía",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "paquete"
+      ],
+      "sets": [
+        "mina_segura",
+        "mina_explotada"
+      ],
+      "missing": "Una pista vacía. Pide que le tires algo.",
+      "done": "¡BUM! Tanto indiscutible. Vienen a discutirlo.",
+      "noise": 1800
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el club que no existe",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el club que no existe.",
+      "ai": "Un sitio que no existe para alguien que casi tampoco."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Recuperar el paquete que hace tictac",
+      "goal": {
+        "flags": [
+          "paquete"
+        ]
+      },
+      "done": "Tienes el paquete. Hace tictac.",
+      "ai": "Enhorabuena, has recibido algo. Lástima de contenido."
+    },
+    {
+      "id": "reto_final",
+      "name": "Desactivar la mina",
+      "goal": {
+        "flags": [
+          "mina_segura"
+        ]
+      },
+      "done": "La mina ya no es un problema.",
+      "ai": "Sigues entero. Más o menos como antes."
+    }
+  ]
+}

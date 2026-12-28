@@ -112,7 +112,7 @@ func test_una_zona_muda_apaga_los_nombres_y_avisa() -> void:
 	chat.team = team
 	add_child(chat)
 	assert_str(chat.user_rows()[0]).contains("]@")
-	team.silenced = true
+	team.zone_silence = true
 	chat._update_users()
 	assert_str(chat.user_rows()[0]).contains("]-")
 	assert_str(chat.status_view.text).contains(tr("CHAT_NO_SIGNAL"))

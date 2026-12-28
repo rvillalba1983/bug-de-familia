@@ -1,0 +1,255 @@
+{
+ "name": "EL BULO DIARIO",
+ "motto": "Si no es verdad, ya lo será.",
+ "extra": "¡Extra, extra! Ha salido «El Bulo Diario». Hablan de ti. Mal, seguramente.",
+ "kiosk": "Leer El Bulo Diario",
+ "empty": [
+  "HOY NO HA PASADO NADA",
+  "La redacción investiga si alguien lo está ocultando."
+ ],
+ "filler": [
+  [
+   "EL TIEMPO",
+   "Ácido por la mañana. Por la tarde, ácido con ganas."
+  ],
+  [
+   "HORÓSCOPO",
+   "Hoy perderás algo. Si es un brazo, no era tu día. Si son dos, tampoco."
+  ],
+  [
+   "ANUNCIOS",
+   "Se vende pierna izquierda, poco uso. Motivo: siempre iba a la derecha."
+  ],
+  [
+   "CARTAS AL DIRECTOR",
+   "«Señor director: devuélvame el sillón». No publicamos amenazas."
+  ],
+  [
+   "SUCESOS",
+   "Desaparece un vecino. Aparece a los cinco minutos. Decepción general."
+  ],
+  [
+   "CULTURA",
+   "Estrenan una obra de teatro sin actores. «Por fin», dice la crítica."
+  ],
+  [
+   "DEPORTES",
+   "Empate a nada. Los dos equipos se olvidaron de ir."
+  ]
+ ],
+ "articles": {
+  "broma": {
+   "tone": "raro",
+   "texts": [
+    [
+     "OLA DE CARTELES CAMBIADOS",
+     "{n} vecinos hicieron cola ante nada. Repetirán el jueves: había buen ambiente."
+    ],
+    [
+     "UN GRACIOSO ANDA SUELTO",
+     "Mide tres metros, según testigos. Según otros, es un mueble."
+    ]
+   ]
+  },
+  "muerte": {
+   "tone": "malo",
+   "texts": [
+    [
+     "MATANZA EN {zona}",
+     "{n} víctimas. Una de ellas ha llamado para decir que se encuentra bien."
+    ],
+    [
+     "EL CARNICERO DE LOS CUATRO BRAZOS",
+     "«Era simpático, saludaba con todos», dice un vecino al que no saludó."
+    ]
+   ]
+  },
+  "conversion": {
+   "tone": "malo",
+   "texts": [
+    [
+     "ROBAN VECINOS PARA HACER BRAZOS",
+     "Van {n}. La policía busca a alguien con demasiadas manos."
+    ],
+    [
+     "SE DISPARA EL PRECIO DE LA PIERNA",
+     "Un particular acapara el mercado. Y luego se lo pone."
+    ]
+   ]
+  },
+  "reto": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "GANA UNA APUESTA CONTRA SU PROPIA CABEZA",
+     "Las voces se niegan a pagar los {n} millones prometidos."
+    ],
+    [
+     "HAZAÑA O AVERÍA",
+     "Logra lo imposible. Los expertos piden que no lo repita."
+    ]
+   ]
+  },
+  "reto_perdido": {
+   "tone": "raro",
+   "texts": [
+    [
+     "PIERDE CONTRA SU PROPIA CABEZA",
+     "Es la derrota número {n}. La cabeza pide revancha."
+    ]
+   ]
+  },
+  "jefe": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "CAE UN PEZ GORDO EN {zona}",
+     "Pesaba {n} toneladas. Lo dice él, que se tasó antes de caer."
+    ],
+    [
+     "LE PLANTA CARA AL JEFE",
+     "Se la plantó y no hay manera de despegarla."
+    ]
+   ]
+  },
+  "guerra_parada": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "EVITA UNA GUERRA CON UN BRAZO USADO",
+     "{n} soldados vuelven a casa. Sus familias protestan: ya habían alquilado la habitación."
+    ]
+   ]
+  },
+  "pieza_rota": {
+   "tone": "raro",
+   "texts": [
+    [
+     "LLUEVEN TROZOS EN {zona}",
+     "Un vecino ha encontrado un codo en la sopa. Pide otro, para hacer juego."
+    ],
+    [
+     "PIERDE UNA PIEZA Y LA CALMA",
+     "Se gratificará su devolución. La de la pieza, la calma no la quiere nadie."
+    ]
+   ]
+  },
+  "entierro": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "{n} PERSONAS EN EL ENTIERRO DE UNA PIEZA",
+     "Hubo lágrimas, discursos y un robo. «Precioso», resume el ladrón."
+    ]
+   ]
+  },
+  "doble_vencido": {
+   "tone": "raro",
+   "texts": [
+    [
+     "SE PEGA A SÍ MISMO Y GANA",
+     "Los jueces dudan: también perdió. Se reparte el premio."
+    ]
+   ]
+  },
+  "recuerdo": {
+   "tone": "raro",
+   "texts": [
+    [
+     "OYE VOCES DE MUERTOS",
+     "Las habituales protestan: «Aquí ya éramos muchas»."
+    ]
+   ]
+  },
+  "paz": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "ESTALLA LA PAZ EN {zona}",
+     "{n} heridos por abrazos. Las tiendas de armas venden flores, pero con gatillo."
+    ]
+   ]
+  },
+  "tregua": {
+   "tone": "raro",
+   "texts": [
+    [
+     "TREGUA EN {zona}",
+     "Las dos partes han firmado sin leer. En el papel pone «recibí un pollo»."
+    ]
+   ]
+  },
+  "guerra": {
+   "tone": "malo",
+   "texts": [
+    [
+     "GUERRA EN {zona} POR SU CULPA",
+     "Un forastero de cuatro brazos señaló a los dos bandos. A la vez. Podía."
+    ]
+   ]
+  },
+  "absuelto": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "INOCENTE, CONTRA TODO PRONÓSTICO",
+     "El juez pide perdón y {n} bocadillos por las molestias."
+    ]
+   ]
+  },
+  "multa": {
+   "tone": "raro",
+   "texts": [
+    [
+     "MULTADO Y ENCIMA SIN BOLSILLOS",
+     "Paga en piezas. El tribunal ya tiene {n} codos y no sabe qué hacer."
+    ]
+   ]
+  },
+  "condenado": {
+   "tone": "malo",
+   "texts": [
+    [
+     "¡CULPABLE!",
+     "Se le condena a trabajar. Un vecino se desmaya al oír la palabra."
+    ]
+   ]
+  },
+  "reunion": {
+   "tone": "raro",
+   "texts": [
+    [
+     "SU FAMILIA LE PONE NOTA EN PÚBLICO",
+     "Asisten quince padres. Nadie se atribuye al muchacho."
+    ]
+   ]
+  }
+ },
+ "talk": {
+  "bueno": [
+   "¿Tú eres el del periódico? ¡En la foto pareces limpio!",
+   "Fírmame aquí. No, en el brazo no, que es prestado.",
+   "Ya decía yo que tenías cara de primera página."
+  ],
+  "malo": [
+   "¡Es el del periódico! ¡Escondedme los codos!",
+   "Lo he leído todo. Dos veces. Y no sé leer.",
+   "No me hagas nada, que tengo una suscripción."
+  ],
+  "raro": [
+   "Sales en el periódico. No entiendo por qué, pero sales.",
+   "¿Es verdad lo que dicen? No me lo cuentes, prefiero la versión impresa.",
+   "Mi cuñado dice que es todo mentira. Mi cuñado sale en la página tres."
+  ]
+ },
+ "leave": "Doblarlo y hacerte un sombrero.",
+ "demand": "Exigir una rectificación a gritos.",
+ "fixed": [
+  "RECTIFICACIÓN: ERA PEOR DE LO QUE DIJIMOS… PARA BIEN",
+  "El periódico pide perdón. Dice que eres un santo, con {n} milagros. Se lo inventa todo igual."
+ ],
+ "worse": [
+  "AMENAZA A LA PRENSA LIBRE",
+  "El protagonista gritó al quiosquero, que ha perdido el oído, el pelo y {n} revistas."
+ ]
+}

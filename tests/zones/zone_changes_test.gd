@@ -13,6 +13,8 @@ class FakeManager:
 	var wanderers: Wanderers = Wanderers.new()
 	var pursuer: Pursuer = Pursuer.new()
 	var deeds: Deeds = Deeds.new()
+	var memory_leads: Array = []
+	var press: Press = Press.new()
 	var wars: ZoneWars = ZoneWars.new()
 
 	func is_passage_cut(_zone_id: String, other_id: String) -> bool:

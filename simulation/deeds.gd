@@ -15,6 +15,7 @@ const WAR_STOPPED: String = "guerra_parada"
 const PIECE_LOST: String = "pieza_rota"
 const BURIED: String = "entierro"
 const DOUBLE_BEATEN: String = "doble_vencido"
+const MEMORY: String = "recuerdo"
 const REUNION: String = "reunion"
 ## Provisional: hazañas recientes que se recuerdan una a una.
 const MAX_LOG: int = 60

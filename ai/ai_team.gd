@@ -23,7 +23,16 @@ var muted: Dictionary = {}
 var dares_won: int = 0
 var dares_lost: int = 0
 ## La zona calla a todas mientras se está dentro (ADR 0061). No se guarda: lo pone la zona.
-var silenced: bool = false
+var zone_silence: bool = false
+## Votaciones (ADR 0077): veces seguidas que se las ha ignorado o hecho caso, favores que deben y
+## segundos que quedan de huelga.
+var ignored: int = 0
+var heeded: int = 0
+var favours: int = 0
+var strike_left: float = 0.0
+var silenced: bool:
+	get:
+		return zone_silence or strike_left > 0.0
 
 
 func _init() -> void:
@@ -42,6 +51,7 @@ func start(rng: RandomNumberGenerator) -> void:
 	muted.clear()
 	dares_won = 0
 	dares_lost = 0
+	_set_votes({})
 	for id: String in ais:
 		tokens[id] = MAX_TOKENS
 	while active.size() < ACTIVE_COUNT and active.size() < ais.size():
@@ -70,6 +80,7 @@ func spend(id: String, rng: RandomNumberGenerator) -> void:
 
 
 func tick(delta: float) -> void:
+	strike_left = maxf(strike_left - delta, 0.0)
 	for id: String in muted.keys():
 		muted[id] = maxf(float(muted[id]) - delta, 0.0)
 
@@ -110,6 +121,7 @@ func to_dict() -> Dictionary:
 	return {
 		"active": active, "tokens": tokens, "lost": lost, "offenses": offenses,
 		"dares_won": dares_won, "dares_lost": dares_lost,
+		"votes": {"ignored": ignored, "heeded": heeded, "favours": favours, "strike_left": strike_left},
 	}
 
 
@@ -124,6 +136,14 @@ func restore(data: Dictionary, rng: RandomNumberGenerator) -> void:
 	dares_won = int(data.get("dares_won", 0))
 	dares_lost = int(data.get("dares_lost", 0))
 	muted.clear()
+	_set_votes(data.get("votes", {}))
+
+
+func _set_votes(data: Dictionary) -> void:
+	ignored = int(data.get("ignored", 0))
+	heeded = int(data.get("heeded", 0))
+	favours = int(data.get("favours", 0))
+	strike_left = float(data.get("strike_left", 0.0))
 
 
 func count_dare(won: bool) -> void:

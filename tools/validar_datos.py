@@ -698,6 +698,66 @@ def _comprobar_familia(informe: Informe) -> None:
         informe.error(rel, "endings: deben ser orgullo, consejo y bochorno")
 
 
+def _comprobar_recuerdos(informe: Informe) -> None:
+    """Recuerdos de scenes/zones/zone_memories.gd (ADR 0076)."""
+    rel = "data/world/memories.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "memories.json", informe) or {}
+    tipos = datos.get("kinds", {})
+    if set(tipos) != {"secreto", "deuda", "asesino", "tu"} or not all(tipos.values()):
+        informe.error(rel, "kinds: hacen falta textos de secreto, deuda, asesino y tu")
+    for tipo in ("deuda", "asesino"):
+        if any("{objetivo}" not in texto for texto in tipos.get(tipo, [])):
+            informe.error(rel, "%s: cada texto debe nombrar a {objetivo}" % tipo)
+    if len(datos.get("directions", [])) != 8:
+        informe.error(rel, "directions: deben ser ocho rumbos")
+
+
+def _comprobar_votos(informe: Informe) -> None:
+    """Votaciones de las IAs, scenes/zones/zone_votes.gd (ADR 0077)."""
+    rel = "data/ai/votes.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "ai" / "votes.json", informe) or {}
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    votos = {"paz", "tregua", "guerra", "esperar"}
+    if set(datos.get("ais", {})) != set(ias):
+        informe.error(rel, "faltan o sobran IAs: %s" % sorted(set(datos.get("ais", {})) ^ set(ias)))
+    for ia, voto in datos.get("ais", {}).items():
+        if set(voto.get("order", [])) != votos or not voto.get("line"):
+            informe.error(rel, "%s: necesita frase y los cuatro votos en orden" % ia)
+    if set(datos.get("lines", {})) != votos or set(datos.get("names", {})) != votos:
+        informe.error(rel, "lines y names: uno por cada voto")
+
+
+def _comprobar_prensa(informe: Informe) -> None:
+    """El periódico, simulation/press.gd (ADR 0078)."""
+    rel = "data/world/press.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "press.json", informe) or {}
+    tonos = set(datos.get("talk", {}))
+    if tonos != {"bueno", "malo", "raro"}:
+        informe.error(rel, "talk: hacen falta los tonos bueno, malo y raro")
+    for hecho, noticia in datos.get("articles", {}).items():
+        if noticia.get("tone") not in tonos or any(len(t) != 2 for t in noticia.get("texts", [[]])):
+            informe.error(rel, "%s: necesita tono y textos de titular y cuerpo" % hecho)
+    if len(datos.get("filler", [])) < 3:
+        informe.error(rel, "filler: hacen falta al menos tres secciones")
+
+
+def _comprobar_final(informe: Informe) -> None:
+    """El epílogo, simulation/epilogue.gd (ADR 0079)."""
+    rel = "data/world/epilogue.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "epilogue.json", informe) or {}
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    frases = datos.get("ais", {}).get("lines", {})
+    if set(frases) != set(ias) or not all(f.get("good") and f.get("bad") for f in frases.values()):
+        informe.error(rel, "cada IA necesita una opinión buena y una mala")
+    finales = datos.get("endings", [])
+    if not finales or finales[-1].get("min") != 0:
+        informe.error(rel, "endings: el último debe valer para cualquier partida (min 0)")
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -1111,6 +1171,10 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_bromas(informe)
     _comprobar_fama(informe)
     _comprobar_familia(informe)
+    _comprobar_recuerdos(informe)
+    _comprobar_votos(informe)
+    _comprobar_prensa(informe)
+    _comprobar_final(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 

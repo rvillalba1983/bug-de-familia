@@ -12,9 +12,9 @@ const EMOTIONS: Array[String] = [
 const MAX_VALUE: float = 100.0
 
 const CHILD_DURATION: float = 300.0
-const ADULT_SCALE_MIN: float = 0.55
+const ADULT_SCALE_MIN: float = 0.66
 const ADULT_SCALE_MAX: float = 0.8
-const CHILD_SCALE_MIN: float = 0.3
+const CHILD_SCALE_MIN: float = 0.36
 const CHILD_SCALE_MAX: float = 0.5
 const ADULT_CHANCE: float = 0.8
 
@@ -152,9 +152,11 @@ static func from_dict(data: Dictionary) -> NpcState:
 	npc.memories = data.get("memories", [])
 	npc.beliefs = data.get("beliefs", {})
 	npc.lore = data["lore"]
-	npc.visual_scale = float(data.get("visual_scale", data.get("adult_scale", 0.7)))
-	npc.adult_scale = float(data.get("adult_scale", npc.visual_scale))
 	npc.child_grows_at = float(data.get("child_grows_at", -1.0))
+	npc.visual_scale = float(data.get("visual_scale", data.get("adult_scale", 0.7)))
+	# Las partidas de antes de subir los mínimos traen gente más pequeña.
+	npc.adult_scale = maxf(float(data.get("adult_scale", npc.visual_scale)), ADULT_SCALE_MIN)
+	npc.visual_scale = maxf(npc.visual_scale, CHILD_SCALE_MIN if npc.child_grows_at > 0.0 else ADULT_SCALE_MIN)
 	npc.mourn_until = float(data.get("mourn_until", 0.0))
 	npc.mourn_at = Vector2(float(data.get("mourn_x", 0.0)), float(data.get("mourn_y", 0.0)))
 	return npc

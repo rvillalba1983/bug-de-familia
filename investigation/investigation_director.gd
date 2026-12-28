@@ -5,6 +5,8 @@ extends Node
 
 signal outcome_reached(result: String)
 signal flags_changed
+## Se ha elegido esta respuesta en un diálogo.
+signal option_chosen(option: Dictionary)
 signal known_changed
 
 const CASE_PATH: String = "res://data/investigation/case_01.json"
@@ -35,6 +37,8 @@ var flags: Dictionary = {}
 var known: Dictionary = {}
 var neglect_time: float = 0.0
 var zone_entered: bool = false
+## Añade a una respuesta quién la vota (ADR 0077). Recibe las opciones y devuelve una nota por cada una.
+var annotate: Callable = Callable()
 var current_node: String = ""
 var answer_time_left: float = 0.0
 var bar: ConversationBar
@@ -233,6 +237,7 @@ func choose(index: int) -> void:
 		_pay_one_spare()
 	for flag: String in option["sets"]:
 		flags[flag] = true
+	option_chosen.emit(option)
 	flags_changed.emit()
 	_check_outcome()
 	var next_node: String = option["next"]
@@ -377,8 +382,10 @@ func _show_node(node_id: String) -> void:
 	_bubble_for(node["speaker"]).say(text, Color.BLACK, 3600.0)
 	var entries: Array = []
 	var options: Array = available_options(node_id)
+	var notes: Array = annotate.call(options) if annotate.is_valid() else []
 	for index: int in range(options.size()):
-		entries.append([options[index]["text"], choose.bind(index)])
+		var note: String = "" if notes.is_empty() else str(notes[index])
+		entries.append([str(options[index]["text"]) + note, choose.bind(index)])
 	bar.show_options(entries)
 
 

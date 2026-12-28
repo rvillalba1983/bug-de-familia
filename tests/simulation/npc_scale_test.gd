@@ -98,3 +98,17 @@ func test_live_world_propagates_scale_to_citizen_guards() -> void:
 		assert_float(actor_scale).is_greater_equal(NpcState.ADULT_SCALE_MIN)
 		assert_float(actor_scale).is_less_equal(NpcState.ADULT_SCALE_MAX)
 	assert_int(scripted).is_equal(5)
+
+
+## Las partidas de antes de subir el mínimo cargan sin nadie por debajo de él.
+func test_old_saves_grow_to_the_new_minimum() -> void:
+	var npc: NpcState = NpcState.new()
+	var data: Dictionary = npc.to_dict()
+	data["visual_scale"] = 0.55
+	data["adult_scale"] = 0.55
+	assert_float(NpcState.from_dict(data).visual_scale).is_equal(NpcState.ADULT_SCALE_MIN)
+	data["visual_scale"] = 0.3
+	data["child_grows_at"] = 100.0
+	var child: NpcState = NpcState.from_dict(data)
+	assert_float(child.visual_scale).is_equal(NpcState.CHILD_SCALE_MIN)
+	assert_float(child.adult_scale).is_equal(NpcState.ADULT_SCALE_MIN)

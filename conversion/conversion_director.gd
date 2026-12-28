@@ -2,6 +2,8 @@ class_name ConversionDirector
 extends Node2D
 ## Dirige el flujo: elegir objeto, objetivo, ranura, preguntas y resultado.
 
+## La pieza está hecha pero aún no puesta: otros sistemas pueden añadirle algo.
+signal forged(piece: BodyPiece, source: Convertible)
 signal converted(entity_id: String)
 signal answered(correct: bool)
 ## Se emite al terminar las preguntas con todas falladas.
@@ -321,6 +323,7 @@ func _next_question_or_result() -> void:
 	if opinion_giver.is_valid():
 		var source: Guard = _target.get_parent() as Guard
 		opinion_giver.call(piece, "" if source == null else source.detector.faction)
+	forged.emit(piece, _target)
 	player.body.receive(_slot, piece)
 	step = Step.RESULT
 	screen.show_message(tr("UI_CONVERT_RESULT"), "%s\n\n%s" % [piece.label, piece.description])

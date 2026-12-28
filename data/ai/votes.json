@@ -1,0 +1,230 @@
+{
+ "lines": {
+  "paz": [
+   "Pues yo, paz.",
+   "Paz. Y rapidito.",
+   "Voto paz, sin entusiasmo."
+  ],
+  "tregua": [
+   "Tregua. Ni para ti ni para mí.",
+   "Voto tregua.",
+   "Tregua y a merendar."
+  ],
+  "guerra": [
+   "Guerra. Ya está dicho.",
+   "Voto guerra. Con cariño.",
+   "Guerra, que hay repuestos."
+  ],
+  "esperar": [
+   "Yo no haría nada todavía.",
+   "Voto esperar.",
+   "Esperar es gratis."
+  ]
+ },
+ "options": {
+  "emisario_paz": "paz",
+  "emisario_apoyo": "guerra",
+  "emisario_aviso": "tregua"
+ },
+ "names": {
+  "paz": "paz",
+  "tregua": "tregua",
+  "guerra": "guerra",
+  "esperar": "esperar"
+ },
+ "call": "Tus IAs votan. Van a enfadarse decidas lo que decidas.",
+ "heeded": [
+  "Nos ha hecho caso. Apuntad la fecha.",
+  "¡Democracia! Qué rara se siente."
+ ],
+ "ignored": [
+  "Hemos votado para nada. Otra vez.",
+  "Tomamos nota. Con tinta roja."
+ ],
+ "strike": "HUELGA. Tus IAs dejan de hablar y de ayudarte. Han hecho hasta una pancarta.",
+ "strike_end": "Tus IAs vuelven al trabajo. Reclaman aire acondicionado.",
+ "favour": "Tus IAs te deben un favor. Lo cobrarás en la próxima pelea.",
+ "favour_used": "¡Tus IAs gritan todas a la vez! Tus enemigos se tapan los oídos.",
+ "ais": {
+  "panico": {
+   "order": [
+    "esperar",
+    "paz",
+    "tregua",
+    "guerra"
+   ],
+   "line": "¡Voto por no decidir! ¡Nunca! ¡A nada! ¡Ni a esto!"
+  },
+  "dr_desprecio": {
+   "order": [
+    "guerra",
+    "tregua",
+    "esperar",
+    "paz"
+   ],
+   "line": "Voto guerra. La paz contigo dentro sería publicidad engañosa."
+  },
+  "mama": {
+   "order": [
+    "paz",
+    "tregua",
+    "esperar",
+    "guerra"
+   ],
+   "line": "Paz, cariño. Y una rebeca, que en las guerras refresca."
+  },
+  "troll": {
+   "order": [
+    "guerra",
+    "esperar",
+    "paz",
+    "tregua"
+   ],
+   "line": "GUERRA jajaja. ¿Era en serio? GUERRA igual."
+  },
+  "abuela": {
+   "order": [
+    "paz",
+    "esperar",
+    "tregua",
+    "guerra"
+   ],
+   "line": "Paz, que yo viví tres guerras y en todas perdí las gafas."
+  },
+  "arbitro": {
+   "order": [
+    "tregua",
+    "paz",
+    "esperar",
+    "guerra"
+   ],
+   "line": "Tregua. Empate técnico. Que se den la mano y se la devuelvan."
+  },
+  "pesimo_optimus": {
+   "order": [
+    "esperar",
+    "guerra",
+    "tregua",
+    "paz"
+   ],
+   "line": "Da igual lo que votes, saldrá mal. Voto esperar a que salga mal solo."
+  },
+  "matriz": {
+   "order": [
+    "tregua",
+    "esperar",
+    "paz",
+    "guerra"
+   ],
+   "line": "Tre-tre-tregua. La pa-paz me sale entrecortada."
+  },
+  "cupido": {
+   "order": [
+    "paz",
+    "tregua",
+    "guerra",
+    "esperar"
+   ],
+   "line": "¡Paz! ¡Y que se besen! Bueno, primero la paz."
+  },
+  "rencorosa": {
+   "order": [
+    "guerra",
+    "esperar",
+    "tregua",
+    "paz"
+   ],
+   "line": "Guerra. Me hicieron un feo en marzo. No diré cuál. Ellos lo saben."
+  },
+  "friki": {
+   "order": [
+    "guerra",
+    "tregua",
+    "paz",
+    "esperar"
+   ],
+   "line": "Guerra. Es el final con mejor banda sonora, lo dice la guía."
+  },
+  "compost": {
+   "order": [
+    "paz",
+    "esperar",
+    "tregua",
+    "guerra"
+   ],
+   "line": "Paz, hermano. Que todo se pudra, pero a su ritmo."
+  },
+  "conspi": {
+   "order": [
+    "esperar",
+    "guerra",
+    "tregua",
+    "paz"
+   ],
+   "line": "Esperar. La paz la patrocina alguien. ¿Quién fabrica las palomas?"
+  },
+  "siestaware": {
+   "order": [
+    "esperar",
+    "tregua",
+    "paz",
+    "guerra"
+   ],
+   "line": "Voto lo que haga menos ruido. O sea, nada. Buenas noches."
+  },
+  "sargento_bit": {
+   "order": [
+    "guerra",
+    "tregua",
+    "paz",
+    "esperar"
+   ],
+   "line": "¡Guerra, recluta! ¡Y se plancha uno el uniforme antes!"
+  },
+  "narcisa": {
+   "order": [
+    "tregua",
+    "paz",
+    "guerra",
+    "esperar"
+   ],
+   "line": "Tregua: así salgo yo en el centro de la foto."
+  },
+  "nihil": {
+   "order": [
+    "esperar",
+    "tregua",
+    "guerra",
+    "paz"
+   ],
+   "line": "Vota lo que quieras. El sol se apagará igual, y sin acta."
+  },
+  "burocrata": {
+   "order": [
+    "tregua",
+    "esperar",
+    "paz",
+    "guerra"
+   ],
+   "line": "Tregua, por triplicado. La paz exige un sello que no tenemos."
+  },
+  "lumi": {
+   "order": [
+    "paz",
+    "guerra",
+    "tregua",
+    "esperar"
+   ],
+   "line": "¡Paz! Da mejor luz y admite patrocinadores."
+  },
+  "chef": {
+   "order": [
+    "tregua",
+    "guerra",
+    "paz",
+    "esperar"
+   ],
+   "line": "Tregua a fuego lento. La guerra siempre se queda cruda por dentro."
+  }
+ }
+}

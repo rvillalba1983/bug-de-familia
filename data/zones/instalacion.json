@@ -495,6 +495,12 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "wear",
+    "pieces": "all",
+    "label": "Aquí todo caduca: brazos y piernas incluidos.",
+    "remark": "Pone «consumir antes de anteayer». Lo pone en mí."
+  },
   "changes": [
     {
       "id": "inundacion",

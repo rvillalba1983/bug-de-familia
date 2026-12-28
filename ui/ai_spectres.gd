@@ -49,7 +49,7 @@ func _ready() -> void:
 func set_shown(shown: bool) -> void:
 	visible = shown
 	if shown:
-		_ghosts = team.active.filter(func(id: String) -> bool: return not team.lost.has(id))
+		_ghosts = team.active.filter(func(id: String) -> bool: return not team.silenced and not team.lost.has(id))
 		_next_line = 0.0
 		_spoken.clear()
 

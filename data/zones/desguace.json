@@ -536,6 +536,12 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "wear",
+    "pieces": "metal",
+    "label": "Imanes: tiran de tus brazos y piernas de metal.",
+    "remark": "Los imanes me quieren por piezas. Es más de lo que me quiere nadie."
+  },
   "changes": [
     {
       "id": "paso_hundido",

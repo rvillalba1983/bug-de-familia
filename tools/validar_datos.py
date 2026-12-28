@@ -489,6 +489,20 @@ def _comprobar_peligros(
                     informe.error(rel, "%s.npc: '%s' no esta en el caso" % (campo, npc))
 
 
+def _comprobar_clima(zona: dict[str, Any], rel: str, informe: Informe) -> None:
+    """Seccion `climate` de scenes/zones/zone_climate.gd (ADR 0061)."""
+    clima = zona.get("climate")
+    if clima is None:
+        return
+    if clima.get("kind") not in ("wear", "mute"):
+        informe.error(rel, "climate.kind: '%s' desconocido" % clima.get("kind"))
+    if clima.get("kind") == "wear" and clima.get("pieces") not in ("arms", "legs", "metal", "soft", "all"):
+        informe.error(rel, "climate.pieces: '%s' desconocido" % clima.get("pieces"))
+    for clave in ("label", "remark"):
+        if not clima.get(clave):
+            informe.error(rel, "climate: falta '%s'" % clave)
+
+
 def _comprobar_cambios(zona: dict[str, Any], geometria: dict[str, Any], rel: str, informe: Informe) -> None:
     """Seccion `changes` de scenes/zones/zone_changes.gd (ADR 0060)."""
     campos = {"flood": ("liquid", "pools"), "cut": ("to",), "calm": ("stops",)}
@@ -850,6 +864,7 @@ def validar_zonas(informe: Informe) -> None:
         if material_mina is not None:
             comprobar_referencia(material_mina, materiales, rel, "mine_material", informe)
         _comprobar_peligros(zona, geometria, materiales, rel, informe)
+        _comprobar_clima(zona, rel, informe)
         _comprobar_cambios(zona, geometria, rel, informe)
 
     _comprobar_pasos_cortados(zonas_validas, informe)

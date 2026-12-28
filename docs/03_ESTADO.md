@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, zonas que quitan cosas):** seis zonas desgastan piezas y cuatro callan
+>   a las IAs mientras se está dentro (**ADR 0061**, P-04). Falta que el director las juegue.
+> - **Cambios permanentes fusionados en `main`** (PR #67, merge `befa5b4`; CI verde).
 > - **Estado (28-dic, cambios permanentes):** el final del caso de cada zona la cambia para
 >   siempre: la guerra la inunda o hunde un paso, y la paz le quita un peligro
 >   (**ADR 0060**). Falta que el director lo juegue.

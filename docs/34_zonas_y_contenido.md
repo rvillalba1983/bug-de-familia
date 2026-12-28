@@ -239,6 +239,11 @@ reparto está en `adr/0057-peligros-por-datos-en-cualquier-zona.md`.
 Cada zona declara en `changes` lo que le pasa si su caso acaba en guerra o en paz (formato en
 `scenes/zones/zone_changes.gd`). El reparto está en `adr/0060-cambios-permanentes-de-zona.md`.
 
+## Zonas que desgastan o callan (28-dic, ADR 0061)
+
+Diez zonas declaran `climate` (formato en `scenes/zones/zone_climate.gd`). La tabla está en
+`adr/0061-zonas-que-desgastan-o-callan.md`.
+
 ## Identidad visual por zona (26-nov, ADR 0044)
 
 Las 24 zonas tienen cuatro fachadas SVG propias y un suelo repetible con bioma

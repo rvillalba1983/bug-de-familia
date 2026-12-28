@@ -260,6 +260,8 @@ var music: MusicDirector = null
 var zone_challenges: ZoneChallenges = null
 ## Solo en las zonas cuyo JSON declara `hazards`. La primera ciudad monta los suyos.
 var zone_hazards: ZoneHazards = null
+## Solo en las zonas cuyo JSON declara `climate`: desgastan piezas o callan a las IAs (ADR 0061).
+var zone_climate: ZoneClimate = null
 ## Cambios permanentes de la zona (`changes` en su JSON, ADR 0060).
 var zone_changes: ZoneChanges = null
 
@@ -1006,6 +1008,7 @@ func _build_investigation() -> void:
 	add_child(live_world)
 	_build_battles()
 	_build_hazards()
+	_build_climate()
 	_build_changes()
 
 
@@ -1019,6 +1022,17 @@ func _build_hazards() -> void:
 	zone_hazards.spec = spec
 	add_child(zone_hazards)
 	zone_hazards.build()
+
+
+## Va después de los peligros: sus toldos también protegen.
+func _build_climate() -> void:
+	if not _definition().data.has("climate"):
+		return
+	zone_climate = ZoneClimate.new()
+	zone_climate.level = self
+	zone_climate.spec = _definition().data["climate"]
+	add_child(zone_climate)
+	zone_climate.build()
 
 
 func _build_changes() -> void:
@@ -1233,6 +1247,8 @@ func _build_interface() -> void:
 		conversion.converted.connect(battles.on_converted)
 	if zone_hazards != null:
 		zone_hazards.build_interface()
+	if zone_climate != null:
+		zone_climate.build_interface()
 	if zone_challenges == null:
 		return
 	var irc: IrcChat = IrcChat.new()

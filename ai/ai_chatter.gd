@@ -183,7 +183,7 @@ func _push_news(id: String, event: String, values: Dictionary) -> void:
 
 
 func stun_bonus() -> float:
-	return DESPRECIO_STUN_BONUS if team.has_active("dr_desprecio") else 1.0
+	return DESPRECIO_STUN_BONUS if team.has_active("dr_desprecio") and not team.silenced else 1.0
 
 
 ## Ayuda o sabotaje de las IAs activas durante una pregunta.
@@ -417,7 +417,7 @@ func _play_next() -> void:
 	if id == PROTAGONIST:
 		_show_protagonist(entry["text"])
 		return
-	if not team.ais.has(id) or team.lost.has(id):
+	if team.silenced or not team.ais.has(id) or team.lost.has(id):
 		return
 	var info: Dictionary = team.ais[id]
 	var color: Color = Color(info["color"] as String)

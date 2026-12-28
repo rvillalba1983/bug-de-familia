@@ -103,3 +103,16 @@ func test_con_movimiento_reducido_no_hay_destello() -> void:
 	add_child(chat)
 	chat.add_message("panico", "aviso")
 	assert_float(chat.flash_level()).is_equal(0.0)
+
+
+func test_una_zona_muda_apaga_los_nombres_y_avisa() -> void:
+	var team: AiTeam = AiTeam.new()
+	team.active = ["panico"]
+	var chat: IrcChat = auto_free(IrcChat.new())
+	chat.team = team
+	add_child(chat)
+	assert_str(chat.user_rows()[0]).contains("]@")
+	team.silenced = true
+	chat._update_users()
+	assert_str(chat.user_rows()[0]).contains("]-")
+	assert_str(chat.status_view.text).contains(tr("CHAT_NO_SIGNAL"))

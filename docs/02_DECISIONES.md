@@ -147,7 +147,7 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - **Lumi Influencer:** crea señuelos y atrae seguidores curiosos que distraen a los enemigos (P-15).
 - **Publicación:** itch.io, descarga gratuita (P-16).
 - **Ausencias largas:** si una especie cae mucho en una zona sin el jugador, llegan individuos que migran desde otra (P-17).
-- **Zonas que quitan cosas:** hay dos tipos, las que desgastan o rompen piezas de forma permanente y las que silencian a las IAs activas y anulan sus ventajas mientras estés dentro (P-04).
+- **Zonas que quitan cosas:** hay dos tipos, las que desgastan o rompen piezas de forma permanente y las que silencian a las IAs activas y anulan sus ventajas mientras estés dentro (P-04). Programadas en diez zonas el 28-dic (ADR 0061); reparto y ritmo, provisionales.
 - **Misiones emergentes:** las cuentan las IAs activas y los personajes cercanos, sin lista ni marcadores. Pueden dar piezas, información y favores, sin moneda, o no dar premio directo y solo cambiar el mundo (P-11).
 - **Cadenas de consecuencias:** máximo 4 pasos, y el mismo suceso no se repite en una zona hasta pasado un tiempo de enfriamiento (P-13).
 - **Difusión de información:** si pasa algo interesante, quienes lo ven van hacia otros personajes o incluso a otras zonas a contarlo (P-14).

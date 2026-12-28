@@ -1,8 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
-> - **Estado (28-dic, progenitores):** los 15 redibujados con el estilo del protagonista y de su
->   misma altura (**ADR 0087**). Falta que el director los vea jugando.
+> - **Estado (28-dic, progenitores):** los 15 redibujados con el estilo del protagonista
+>   (**ADR 0087**). Falta que el director los vea jugando.
 > - **Estado (28-dic, cámara bromista):** doce situaciones se quedan con la cámara unos segundos
 >   (**ADR 0086**, `scenes/zones/view_gags.gd`). Falta que el director las juegue.
 > - **Estado (28-dic, piezas abandonadas):** dibujos nuevos para brazos, piernas, piezas raras, restos

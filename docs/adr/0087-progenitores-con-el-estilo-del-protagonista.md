@@ -15,9 +15,8 @@ distinto del resto del juego y 43 de las 75 vistas eran la de frente estirada o 
   El Susurro tiene tu cola, El Último Mono tu cara, El Avalista brazos de repuesto.
 - `tools/art/figura_gen.py` describe la figura una vez con volúmenes sencillos y la gira, así que
   las cinco vistas son coherentes. `progenitores_gen.py` contiene los 15.
-- Miden lo mismo que el protagonista (`ProgenitorCatalog.VISUAL_SCALE`); antes, como un vecino.
-  Es solo visual: colisiones y alcances no cambian (ADR 0017). El Contestador deja de salir
-  aplastado: `Interactable.art_size` respeta sus proporciones.
+- No cambian de tamaño: el director dio por buenos los tamaños el 28-dic. El Contestador deja de
+  salir ensanchado: `Interactable.art_size` respeta sus proporciones.
 - Se borran `progenitores_prompts.py`, `progenitores_raster_a_svg.py` y
   `progenitores_derivar_vistas.py`, que solo servían para el arte anterior.
 

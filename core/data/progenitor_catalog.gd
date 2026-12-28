@@ -7,9 +7,6 @@ const FIELDS: Array[String] = [
 	"name", "art", "color", "material", "fixed_property", "deaths", "zone",
 ]
 
-## Tan altos como el protagonista, no como un vecino: son su familia (ADR 0087).
-const VISUAL_SCALE: float = 1.3
-
 static var _entries: Dictionary = {}
 
 

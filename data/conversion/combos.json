@@ -1,0 +1,264 @@
+{
+ "fantasma": {
+  "name": "Fantasma con Prisa",
+  "needs": [
+   {
+    "objective": "velocidad",
+    "kind": "leg"
+   },
+   {
+    "objective": "sigilo",
+    "kind": "head"
+   }
+  ],
+  "effects": {
+   "run_noise": 0.3,
+   "speed": 1.1
+  },
+  "desc": "Corres más y casi no haces ruido.",
+  "hint": "Unas piernas que corran y una cabeza que calle. Lo digo por decir.",
+  "cheer": "Ha pasado corriendo y nadie se ha girado. Qué falta de respeto."
+ },
+ "puercoespin": {
+  "name": "Puercoespín de Guardia",
+  "needs": [
+   {
+    "objective": "defensa",
+    "kind": "arm"
+   },
+   {
+    "objective": "defensa",
+    "kind": "arm"
+   }
+  ],
+  "effects": {
+   "thorns_stun": 2.5
+  },
+  "desc": "Quien te pega se queda aturdido.",
+  "hint": "Un brazo a la defensiva es un complejo. Dos son una estrategia.",
+  "cheer": "Ahora pegarte tiene consecuencias. Ya era hora de que alguien más las tuviera."
+ },
+ "cuatro_manos": {
+  "name": "Cuatro Manos, Ninguna Buena",
+  "needs": [
+   {
+    "objective": "arma",
+    "kind": "arm"
+   },
+   {
+    "objective": "arma",
+    "kind": "arm"
+   },
+   {
+    "objective": "arma",
+    "kind": "arm"
+   },
+   {
+    "objective": "arma",
+    "kind": "arm"
+   }
+  ],
+  "effects": {
+   "melee": 1.5
+  },
+  "desc": "Los golpes hacen mucho más daño.",
+  "hint": "Tienes cuatro brazos. ¿Y si por una vez trabajaran todos en lo mismo?",
+  "cheer": "Cuatro armas y cero planes. Me gusta."
+ },
+ "radio_patio": {
+  "name": "Radio Patio",
+  "needs": [
+   {
+    "objective": "comunicacion",
+    "kind": "head"
+   },
+   {
+    "objective": "senuelo",
+    "kind": "arm"
+   }
+  ],
+  "action": "c01",
+  "desc": "Tecla nueva: cuentas un cotilleo y todos los de alrededor se paran a escucharlo.",
+  "hint": "Una cabeza habladora necesita una mano que sepa distraer. Así funcionan los patios.",
+  "cheer": "Enhorabuena, eres una vecina con megáfono."
+ },
+ "circo": {
+  "name": "Circo de Tres Piezas",
+  "needs": [
+   {
+    "objective": "caos",
+    "kind": "head"
+   },
+   {
+    "objective": "caos",
+    "kind": "arm"
+   },
+   {
+    "objective": "caos",
+    "kind": "leg"
+   }
+  ],
+  "action": "c02",
+  "desc": "Tecla nueva: número final. Aturde a mucha gente y se entera todo el barrio.",
+  "hint": "Caos en la cabeza, caos en el brazo y caos en la pierna. Total, ya vas así.",
+  "cheer": "Señoras y señores, el payaso. Con cariño."
+ },
+ "centralita": {
+  "name": "Centralita Pirata",
+  "needs": [
+   {
+    "objective": "hackeo",
+    "kind": "head"
+   },
+   {
+    "objective": "hackeo",
+    "kind": "arm"
+   }
+  ],
+  "effects": {
+   "jam_radius": 260
+  },
+  "desc": "Las cámaras y los drones cercanos no se enteran de nada.",
+  "hint": "Si la cabeza piratea y el brazo también, los aparatos empiezan a dudar de sí mismos.",
+  "cheer": "Las cámaras de esta calle acaban de pedir la baja."
+ },
+ "cobarde": {
+  "name": "Cobarde Profesional",
+  "needs": [
+   {
+    "opinion": "cobarde"
+   },
+   {
+    "objective": "velocidad",
+    "kind": "leg"
+   }
+  ],
+  "effects": {
+   "dodge": 0.25,
+   "speed": 1.08
+  },
+  "desc": "Esquivas parte de los golpes y corres un poco más.",
+  "hint": "Una pierna cobarde junto a una pierna rápida no es cobardía. Es una carrera.",
+  "cheer": "Huyes tan bien que casi parece valentía."
+ },
+ "blando": {
+  "name": "Ni un Tornillo",
+  "needs": [],
+  "soft": 7,
+  "effects": {
+   "sight": 0.8,
+   "run_noise": 0.6
+  },
+  "desc": "Sin nada de metal cuesta más verte y oírte.",
+  "hint": "Suenas a cajón de cubiertos. ¿Has probado a no llevar nada de metal, pero nada?",
+  "cheer": "Ni un clinc. Te has quitado de encima la chatarra y parte de la personalidad."
+ },
+ "gato": {
+  "name": "Gato de Azotea",
+  "needs": [
+   {
+    "objective": "vision",
+    "kind": "head"
+   },
+   {
+    "objective": "sigilo",
+    "kind": "leg"
+   }
+  ],
+  "effects": {
+   "dark_sight": 0.5,
+   "crouch_speed": 1.3
+  },
+  "desc": "En la oscuridad cuesta la mitad verte, y agachado vas más rápido.",
+  "hint": "Ojos que ven y patas que no suenan. Hay un animal así y no paga alquiler.",
+  "cheer": "Miau. No lo repetiré."
+ },
+ "arana": {
+  "name": "Araña de Barrio",
+  "needs": [
+   {
+    "objective": "movilidad",
+    "kind": "arm"
+   },
+   {
+    "objective": "ancla",
+    "kind": "leg"
+   }
+  ],
+  "action": "c03",
+  "desc": "Tecla nueva: te lanzas muy lejos por encima de los obstáculos bajos.",
+  "hint": "Un brazo inquieto y una pierna que se agarra. Ocho patas no hacen falta.",
+  "cheer": "Ha saltado media calle. Que alguien recoja mi dignidad del suelo."
+ },
+ "secundario": {
+  "name": "Actor Secundario",
+  "needs": [
+   {
+    "objective": "disfraz",
+    "kind": "head"
+   },
+   {
+    "objective": "senuelo",
+    "kind": "arm"
+   }
+  ],
+  "effects": {
+   "still_sight": 0.2,
+   "sight": 0.88
+  },
+  "desc": "Quieto pareces parte del decorado, y en marcha llamas menos la atención.",
+  "hint": "Cara de otro y una mano que distraiga. Ese es todo el teatro que conozco.",
+  "cheer": "Te he mirado y he visto a un extra. Es un cumplido."
+ },
+ "aspiradora": {
+  "name": "Aspiradora Social",
+  "needs": [
+   {
+    "objective": "sentidos",
+    "kind": "head"
+   },
+   {
+    "objective": "movilidad",
+    "kind": "arm"
+   }
+  ],
+  "effects": {
+   "pickup_radius": 90
+  },
+  "desc": "Alcanzas cosas del suelo desde mucho más lejos.",
+  "hint": "Una cabeza que lo huele todo y un brazo que llega a todo. Pobre suelo.",
+  "cheer": "No robas, aspiras. El juez verá la diferencia."
+ },
+ "coleccion": {
+  "name": "Colección Privada",
+  "needs": [
+   {
+    "rare": true
+   },
+   {
+    "rare": true
+   }
+  ],
+  "effects": {
+   "repair_all": 0.12
+  },
+  "desc": "Todas tus piezas se arreglan solas, poco a poco.",
+  "hint": "Las piezas raras se sienten solas. Junta dos y verás cómo se cuidan.",
+  "cheer": "Dos rarezas juntas. Tres, contándote."
+ },
+ "sindicato": {
+  "name": "Sindicato de Jefes",
+  "needs": [
+   {
+    "boss": true
+   },
+   {
+    "boss": true
+   }
+  ],
+  "action": "c04",
+  "desc": "Tecla nueva: despides a todos los de alrededor y se quedan un buen rato sin saber qué hacer.",
+  "hint": "Dos trozos de jefe en el mismo cuerpo acaban formando un comité. Y los comités mandan.",
+  "cheer": "Mandas en dos sitios y no trabajas en ninguno. Felicidades, eres dirección."
+ }
+}

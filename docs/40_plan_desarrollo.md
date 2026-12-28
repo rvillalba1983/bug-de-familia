@@ -54,17 +54,26 @@ En paralelo, cuando el director juegue: P-29, P-42, P-43, P-51, P-52, P-53, P-58
 
 ## Siguientes fases (28-dic-2026, aprobadas por el director)
 
-El director aprobó las once ideas; el orden es de Claude y se le comunicó.
+El director aprobó once ideas (fases 1 a 8) y después otras ocho (9 a 16); el orden es de Claude
+y se le comunicó.
 
 | Orden | Fase | Contenido |
 |---|---|---|
 | 1 | Retos de las IAs (hecho, ADR 0068) | Proponen retos y apuestas sobre la marcha (cruzar sin ser visto, ganar sin brazos), con premio o burla |
 | 2 | Piezas raras y con opinión (hecho, ADR 0069) | Piezas que cambian cómo se juega (brazo gancho, piernas de muelle, cabeza que imita voces) y piezas con voluntad propia (un brazo de Jubilado no pega a los suyos, unas piernas cobardes huyen) |
 | 3 | El doble perseguidor (hecho, ADR 0070) | Se forma con las piezas que tira el jugador, las de los muertos que no recoge y las que deja sin recoger tras pasar cerca. Cada vez más completo y más ofendido |
-| 4 | Jefes de zona | Uno por raza, con truco propio y pieza única, al vencerlo o convencerlo |
-| 5 | Combos entre piezas | Combinaciones ocultas, con pistas de las IAs |
+| 4 | Jefes de zona (hecho, ADR 0071) | Uno por raza, con truco propio y pieza única, al vencerlo o convencerlo |
+| 5 | Combos entre piezas (hecho, ADR 0072) | Combinaciones ocultas, con pistas de las IAs |
 | 6 | Bromas a los vecinos | Disfraz de otra raza, cambio de carteles y rumores falsos |
 | 7 | Fama y juicio | Motes, canciones y carteles de «se busca»; juicio absurdo con las IAs de defensa, y una traiciona |
 | 8 | Funeral y progenitores | Funeral de una pieza y reunión de progenitores que ponen nota |
+| 9 | Memoria de las piezas | Al ponerse la pieza de un muerto se ve un recuerdo suyo: un secreto, una deuda o quién lo mató. Alguno abre una misión y otros mienten |
+| 10 | Tus IAs votan | En las decisiones importantes opinan y votan. Si se las ignora mucho, huelga; si se les hace caso, deben un favor |
+| 11 | El periódico de la zona | Cuenta cada día lo que ha hecho el jugador, exagerado y mal, y los vecinos lo tratan según lo que han leído |
+| 12 | Final a tu medida | Epílogo que repasa zonas salvadas, enemigos, piezas perdidas y la opinión de cada IA |
+| 13 | Tu sombra va por libre | De noche hace gestos propios: señala secretos, saluda a enemigos y a veces delata |
+| 14 | Culto a tu brazo | Unos vecinos fundan una religión con una pieza tirada: ser su dios, desmentirlo o pedir que la devuelvan |
+| 15 | El vecino que sabe que es un juego | Se queja de los fallos, critica las decisiones y pide que no se cierre la partida |
+| 16 | Bichito de chatarra | Con demasiadas piezas de la misma raza nace un bichito, dulce y con nombre propio. Sigue al jugador y al poco tiempo muta en un monstruo grotesco que se pelea con cualquiera de la zona hasta morir |
 
-No elegidas: una IA que se muda, la hora tonta y la cola infinita. Descartado: comercio entre personajes y cargos sociales.
+No elegidas: sueños prestados, la zona que imita al jugador, vender un recuerdo, el día que no pasó, dejarse piezas a propósito, partida nueva con herencia, una IA que se muda, la hora tonta y la cola infinita. Descartado: comercio entre personajes y cargos sociales.

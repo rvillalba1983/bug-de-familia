@@ -45,11 +45,27 @@ static func assignment(registry: ZoneRegistry, seed_value: int) -> Dictionary:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash("raras_%d" % seed_value)
 	var result: Dictionary = {}
-	for id: String in load_all():
+	var pieces: Dictionary = load_all()
+	for id: String in pieces:
 		if zones.is_empty():
 			break
+		if pieces[id].has("boss"):
+			continue
 		result[zones.pop_at(rng.randi_range(0, zones.size() - 1))] = id
 	return result
+
+
+static func is_boss(id: String) -> bool:
+	return load_all().has(id) and load_all()[id].has("boss")
+
+
+## La pieza única que deja el jefe de esa raza (ADR 0071).
+static func boss_piece(race: String) -> String:
+	var pieces: Dictionary = load_all()
+	for id: String in pieces:
+		if pieces[id].get("boss", "") == race:
+			return id
+	return ""
 
 
 static func build_piece(id: String, catalog: ConversionCatalog) -> BodyPiece:

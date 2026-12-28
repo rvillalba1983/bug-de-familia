@@ -2180,7 +2180,17 @@
   "r03": {"name": "Gran salto", "active": true, "desc": "Tecla: salta y aturde al caer.", "do": {"k": "leap", "reach": 340, "r": 130, "t": 2.5}},
   "r04": {"name": "Patinar", "active": false, "desc": "Siempre: rápido y sin freno."},
   "r05": {"name": "Voz del jefe", "active": true, "desc": "Tecla: manda a todos adonde apuntes.", "do": {"k": "mimic", "r": 620}},
-  "r06": {"name": "Hacerse el maniquí", "active": false, "desc": "Siempre: quieto no eres nadie."}
+  "r06": {"name": "Hacerse el maniquí", "active": false, "desc": "Siempre: quieto no eres nadie."},
+  "b01": {"name": "Junta extraordinaria", "active": true, "desc": "Tecla: aturde a todos los de alrededor.", "do": {"k": "stun_all", "r": 240, "t": 3}},
+  "b02": {"name": "Mayoría de arreglos", "active": false, "desc": "Siempre: tus piezas se arreglan solas."},
+  "b03": {"name": "No constar", "active": true, "desc": "Tecla: cuesta mucho verte.", "do": {"k": "hide", "t": 9}},
+  "b04": {"name": "Recargo", "active": false, "desc": "Siempre: pega mucho más fuerte."},
+  "b05": {"name": "Discusión a distancia", "active": true, "desc": "Tecla: deja una voz que atrae a todos.", "do": {"k": "decoy", "t": 12}},
+  "b06": {"name": "Embestida", "active": true, "desc": "Tecla: embiste y aturde al llegar.", "do": {"k": "leap", "reach": 440, "r": 110, "t": 1.5}},
+  "c01": {"name": "Contar un cotilleo", "desc": "Todos los de alrededor se paran a escuchar.", "active": true, "do": {"k": "stun_all", "r": 420, "t": 3}},
+  "c02": {"name": "Número final", "desc": "Aturde a mucha gente y hace muchísimo ruido.", "active": true, "do": {"k": "stun_all", "r": 460, "t": 5, "noise": 900}},
+  "c03": {"name": "Salto de araña", "desc": "Te lanza muy lejos por encima de los obstáculos bajos.", "active": true, "do": {"k": "blink", "reach": 520}},
+  "c04": {"name": "Carta de despido", "desc": "Los de alrededor se quedan un buen rato sin saber qué hacer.", "active": true, "do": {"k": "stun_all", "r": 520, "t": 6}}
  },
  "provisional": "Compatibilidades y efectos provisionales (P-02). El director los revisa jugando."
 }

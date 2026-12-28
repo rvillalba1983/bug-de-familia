@@ -1,6 +1,11 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, combos entre piezas):** catorce combinaciones ocultas con pistas de las IAs
+>   y lista en el panel de piezas (**ADR 0072**). Falta que el director los juegue.
+> - **Estado (28-dic, jefes de zona):** uno por raza, con truco propio y pieza única, al vencerlo
+>   o convencerlo (**ADR 0071**). Falta que el director los juegue.
+> - **Tu doble fusionado en `main`** (PR #77, merge `0b85e05`; CI verde).
 > - **Estado (28-dic, tu doble):** se monta con las piezas que dejas atrás, crece por etapas y
 >   te sigue de zona en zona (**ADR 0070**). Falta que el director lo juegue.
 > - **Piezas raras y con opinión fusionadas en `main`** (PR #76, merge `ebf4e7c`; CI verde).

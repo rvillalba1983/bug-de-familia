@@ -63,6 +63,12 @@ func trigger(index: int) -> bool:
 	return true
 
 
+## Deja todas las acciones sin poder usarse ese tiempo.
+func block_all(duration: float) -> void:
+	for action: Dictionary in level.player.body.active_actions():
+		_cooldowns[action["id"]] = maxf(float(_cooldowns.get(action["id"], 0.0)), duration)
+
+
 func _perform(id: String) -> bool:
 	var player: Player = level.player
 	if WeaponCatalog.has_player_weapon(id):

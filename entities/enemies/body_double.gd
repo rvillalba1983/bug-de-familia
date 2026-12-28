@@ -8,7 +8,6 @@ const WALK_RATE: float = 0.055
 const BAR: Rect2 = Rect2(-32.0, -104.0, 64.0, 7.0)
 
 var body: ModularBody
-var full_health: float = MAX_HEALTH
 
 var _walk: float = 0.0
 var _fallen_for: float = 0.0

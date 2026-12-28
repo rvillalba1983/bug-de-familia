@@ -1,0 +1,1468 @@
+{
+ "groups": {
+  "grupo_excursion": {
+   "name": "La Excursión del Centro de Día",
+   "race": "jubilado",
+   "start": "taller",
+   "rival": "grupo_comision",
+   "tip_zone": "lonja",
+   "remark": "Viene un grupo de Jubilados con gorra. O es una excursión o es una invasión, y con ellos no se distingue.",
+   "dialogue": {
+    "alto": {
+     "text": "¡Alto ahí! ¿Eres el guía? Llevamos nueve años esperando al guía.",
+     "limit": [
+      9,
+      15
+     ],
+     "options": [
+      {
+       "text": "Soy el guía. A su derecha, un muro. Precioso, ¿verdad?",
+       "next": "bien",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "¿Guía de qué, abuelos?",
+       "next": "mal",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      },
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Los de la Comisión Errante dicen que sois viejos",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Se acabó la visita guiada",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "callado",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      }
+     ]
+    },
+    "bien": {
+     "text": "Precioso. Y a la sombra. Este chico sí que sabe, no como el anterior, que explotó.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "mal": {
+     "text": "¿ABUELOS? Jóvenes con antigüedad. Eso lo apuntamos, y tenemos bolígrafo.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "trato": {
+     "text": "Un repuesto, y casi del siglo correcto. Toma un caramelo y un consejo: en la Lonja de los Dientes, Don Fiador tasa órganos. No le enseñes ninguno.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "caza": {
+     "text": "¿Que han dicho QUÉ? ¡Dejad los bocadillos! ¡Ahora sí que es una excursión!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "callado": {
+     "text": "No contesta. O es sordo o es maleducado. Anotad las dos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "pista": {
+     "text": "En la Lonja de los Dientes hay un tal Don Fiador que tasa órganos. A Fermín le ofreció poco por el suyo, y aún está ofendido.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "perdon": {
+     "text": "Sin rencores. A nuestra edad el rencor caduca antes que el yogur.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "huyen": {
+     "text": "(Dan un paso atrás. Luego otro. Uno se tropieza con el tercero.)",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "enfado": {
+     "text": "Mira quién es: el que nos amargó la visita. ¿Pides perdón o traigo el andador de guerra?",
+     "limit": [
+      6,
+      10
+     ],
+     "options": [
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Se acabó la visita guiada",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      }
+     ]
+    },
+    "amigo": {
+     "text": "¡Hombre, el guía! ¿Hoy qué toca? ¿Otro muro?",
+     "options": [
+      {
+       "text": "¿Qué habéis visto por el camino?",
+       "next": "pista",
+       "requires": [],
+       "sets": [
+        "pista"
+       ]
+      },
+      {
+       "text": "Los de la Comisión Errante dicen que sois viejos",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Buen viaje",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "vencido": {
+     "text": "No nos pegues, que venimos con el bocadillo. Coge lo que quieras, menos la gorra.",
+     "options": [
+      {
+       "text": "Lo de la otra vez, sin rencores",
+       "next": "perdon",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Buh",
+       "next": "huyen",
+       "requires": [],
+       "sets": []
+      },
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    }
+   }
+  },
+  "grupo_comision": {
+   "name": "La Comisión Errante",
+   "race": "mohocrata",
+   "start": "colmena",
+   "rival": "grupo_excursion",
+   "tip_zone": "gran_mercado",
+   "remark": "Una comisión de Mohócratas de viaje oficial. Llevan urna portátil. Yo no votaría.",
+   "dialogue": {
+    "alto": {
+     "text": "Ciudadano: se somete a votación si puedes pasar. ¿Algo que alegar?",
+     "limit": [
+      9,
+      15
+     ],
+     "options": [
+      {
+       "text": "Alego que tengo prisa",
+       "next": "mal",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      },
+      {
+       "text": "Alego que la votación me parece preciosa",
+       "next": "bien",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Los de la Excursión dicen que vuestro voto no vale",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Voto en contra. Con el puño",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "callado",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      }
+     ]
+    },
+    "bien": {
+     "text": "Se admite el piropo. Tres votos a favor y una espora emocionada. Pasa.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "mal": {
+     "text": "La prisa es enemiga del quorum. Constas como persona hostil, por triplicado.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "trato": {
+     "text": "Donativo aceptado, que no soborno: el soborno lleva otro impreso. En el Gran Mercado, Doña Garantía te arregla lo que sea durante tres segundos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "caza": {
+     "text": "Moción de urgencia: ir a por ellos. Aprobada. Ratificada. ¿Alguien sabe correr?",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "callado": {
+     "text": "El silencio se cuenta como voto en contra. En tu contra.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "pista": {
+     "text": "Consta en acta que Doña Garantía de Tres Segundos sigue en el Gran Mercado. Lo que tarda en caducar, no consta.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "perdon": {
+     "text": "Se aprueba la reconciliación. El herido se abstiene, pero de buena manera.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "huyen": {
+     "text": "(Dan un paso atrás. Luego otro. Uno se tropieza con el tercero.)",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "enfado": {
+     "text": "Expediente reabierto. Eres el punto único del orden del día.",
+     "limit": [
+      6,
+      10
+     ],
+     "options": [
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Voto en contra. Con el puño",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      }
+     ]
+    },
+    "amigo": {
+     "text": "Amigo de la Comisión: tienes voz, voto y derecho a canapé. El canapé es moho.",
+     "options": [
+      {
+       "text": "¿Qué habéis visto por el camino?",
+       "next": "pista",
+       "requires": [],
+       "sets": [
+        "pista"
+       ]
+      },
+      {
+       "text": "Los de la Excursión dicen que vuestro voto no vale",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Buen viaje",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "vencido": {
+     "text": "Se vota rendirse. Unanimidad. Nunca habíamos tenido unanimidad.",
+     "options": [
+      {
+       "text": "Lo de la otra vez, sin rencores",
+       "next": "perdon",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Buh",
+       "next": "huyen",
+       "requires": [],
+       "sets": []
+      },
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    }
+   }
+  },
+  "grupo_inspeccion": {
+   "name": "La Inspección de Esquinas",
+   "race": "plegado",
+   "start": "sendero",
+   "rival": "grupo_cobradores",
+   "tip_zone": "cumbre",
+   "remark": "Plegados en formación. Vienen midiendo las esquinas del suelo. El suelo no tiene, y eso los pone de mal humor.",
+   "dialogue": {
+    "alto": {
+     "text": "Inspección itinerante. Enseña tus esquinas y la ficha de cada una.",
+     "limit": [
+      9,
+      15
+     ],
+     "options": [
+      {
+       "text": "Aquí tenéis: codo, rodilla y codo suplente",
+       "next": "bien",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "No tengo esquinas, soy de curvas",
+       "next": "mal",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      },
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Los Cobradores os han vuelto a tasar en cero",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Inspeccionad este puño",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "callado",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      }
+     ]
+    },
+    "bien": {
+     "text": "Tres esquinas declaradas y ninguna doblada. Da gusto inspeccionar así.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "mal": {
+     "text": "Curvas. Has dicho curvas. Delante de los pequeños. Quedas fichado.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "trato": {
+     "text": "Se archiva la pieza y se archiva tu multa. Extraoficialmente: en la Cumbre de los Pliegues hay un Pliegue que No Existe. No lo busques de frente.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "caza": {
+     "text": "¿En cero? ¿OTRA VEZ? Compañeros, formato avión. Nos vamos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "callado": {
+     "text": "No declara. Se abre expediente, se pliega y se guarda con rencor.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "pista": {
+     "text": "En la Cumbre de los Pliegues vive alguien que no existe. Tenemos su ficha, y está en blanco: eso lo demuestra.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "perdon": {
+     "text": "Expediente cerrado. Lo hemos cerrado con grapa, que es lo más cariñoso que tenemos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "huyen": {
+     "text": "(Dan un paso atrás. Luego otro. Uno se tropieza con el tercero.)",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "enfado": {
+     "text": "Reincidente localizado. Tu ficha ya no cabe en la carpeta.",
+     "limit": [
+      6,
+      10
+     ],
+     "options": [
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Inspeccionad este puño",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      }
+     ]
+    },
+    "amigo": {
+     "text": "Ah, el de las esquinas en regla. Tu ficha está enmarcada.",
+     "options": [
+      {
+       "text": "¿Qué habéis visto por el camino?",
+       "next": "pista",
+       "requires": [],
+       "sets": [
+        "pista"
+       ]
+      },
+      {
+       "text": "Los Cobradores os han vuelto a tasar en cero",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Buen viaje",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "vencido": {
+     "text": "No dobles a nadie más, por favor. A Cuartilla aún le estamos buscando el derecho.",
+     "options": [
+      {
+       "text": "Lo de la otra vez, sin rencores",
+       "next": "perdon",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Buh",
+       "next": "huyen",
+       "requires": [],
+       "sets": []
+      },
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    }
+   }
+  },
+  "grupo_cobradores": {
+   "name": "Los Cobradores de Paso",
+   "race": "grux",
+   "start": "camino",
+   "rival": "grupo_inspeccion",
+   "tip_zone": "poligono",
+   "remark": "Cobradores Grux a la vista. Si te preguntan qué hora es, cuesta dinero contestar.",
+   "dialogue": {
+    "alto": {
+     "text": "Buenas. Este trozo de suelo que pisas lleva intereses. ¿Cómo lo arreglamos?",
+     "limit": [
+      9,
+      15
+     ],
+     "options": [
+      {
+       "text": "Este suelo no es vuestro",
+       "next": "mal",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      },
+      {
+       "text": "Os lo pago con un cumplido: qué dientes más caros",
+       "next": "bien",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "La Inspección lleva los bolsillos llenos de dientes",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Os pago en golpes, y con propina",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "callado",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      }
+     ]
+    },
+    "bien": {
+     "text": "Caros, dice. Lo tasamos en un diente y medio de alegría. Deuda saldada.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "mal": {
+     "text": "Todo suelo es nuestro hasta que alguien lo pague. Te apuntamos la visita, el suelo y el tonito.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "trato": {
+     "text": "Cobrado. Y como cliente de confianza: en el Polígono de Reparto, El Avalista presta brazos. Devuélvelos, que los cuenta.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "caza": {
+     "text": "¿Llenos? Eso es riqueza sin tasar. Es casi un delito. Vamos a remediarlo.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "callado": {
+     "text": "El silencio también se cobra. Es nuestro producto estrella.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "pista": {
+     "text": "El Avalista está en el Polígono de Reparto y presta brazos a plazos. El plazo es ayer.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "perdon": {
+     "text": "Aceptamos la disculpa como pago. No se lo digas a nadie o nos hunden el mercado.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "huyen": {
+     "text": "(Dan un paso atrás. Luego otro. Uno se tropieza con el tercero.)",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "enfado": {
+     "text": "El moroso. Con los recargos ya nos debes una pierna y dos disculpas.",
+     "limit": [
+      6,
+      10
+     ],
+     "options": [
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Os pago en golpes, y con propina",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      }
+     ]
+    },
+    "amigo": {
+     "text": "Nuestro cliente favorito: el único. ¿Quieres un préstamo? ¿No? Es que me sale solo.",
+     "options": [
+      {
+       "text": "¿Qué habéis visto por el camino?",
+       "next": "pista",
+       "requires": [],
+       "sets": [
+        "pista"
+       ]
+      },
+      {
+       "text": "La Inspección lleva los bolsillos llenos de dientes",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Buen viaje",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "vencido": {
+     "text": "Deuda condonada. No sabíamos ni que supiéramos decir esa palabra.",
+     "options": [
+      {
+       "text": "Lo de la otra vez, sin rencores",
+       "next": "perdon",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Buh",
+       "next": "huyen",
+       "requires": [],
+       "sets": []
+      },
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    }
+   }
+  },
+  "grupo_gira": {
+   "name": "La Gira de Despedida",
+   "race": "eco",
+   "start": "antecamara",
+   "rival": "grupo_reparto",
+   "tip_zone": "camara",
+   "remark": "Oigo Ecos. Oigo Ecos. Perdona, se pega.",
+   "dialogue": {
+    "alto": {
+     "text": "¡Público! ¡Blico! Somos una gira. ¿Has venido a vernos? ¿Vernos?",
+     "limit": [
+      9,
+      15
+     ],
+     "options": [
+      {
+       "text": "¡Bravo! ¡Otra!",
+       "next": "bien",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Bajad la voz, por favor",
+       "next": "mal",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      },
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Los del Reparto dicen que vuestro disco llegó vacío",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Fin del concierto",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "callado",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      }
+     ]
+    },
+    "bien": {
+     "text": "¡Otra! ¡Otra! ¡Otra! Nos has dado de comer para una semana. ¡Mana!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "mal": {
+     "text": "¿Bajar? ¿Bajar? Eso es dejarnos sin cena. ¡Cena! ¡Te vamos a repetir!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "trato": {
+     "text": "Un regalo del público. ¡Blico! En la Cámara de Resonancia canta El Susurro. Bajito. Es un genio incomprendido. ¡Dido!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "caza": {
+     "text": "¿Vacío? ¡Vacío! ¡Era un directo! ¡A por ellos! ¡Ellos!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "callado": {
+     "text": "Silencio. Silencio. Ha hecho silencio. ¡Qué grosería! ¡Ría!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "pista": {
+     "text": "El Susurro está en la Cámara de Resonancia. ¡Ancia! Para oírlo hay que callarse, y por eso nosotros no lo hemos oído nunca.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "perdon": {
+     "text": "¡Perdonado! ¡Nado! Volvemos a la gira de despedida, que ya va por la número ochenta.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "huyen": {
+     "text": "(Dan un paso atrás. Luego otro. Uno se tropieza con el tercero.)",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "enfado": {
+     "text": "¡El crítico! ¡Tico! Hoy la función es contigo.",
+     "limit": [
+      6,
+      10
+     ],
+     "options": [
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Fin del concierto",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      }
+     ]
+    },
+    "amigo": {
+     "text": "¡Nuestro fan! ¡Fan! Te dedicamos la próxima, que es la misma.",
+     "options": [
+      {
+       "text": "¿Qué habéis visto por el camino?",
+       "next": "pista",
+       "requires": [],
+       "sets": [
+        "pista"
+       ]
+      },
+      {
+       "text": "Los del Reparto dicen que vuestro disco llegó vacío",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Buen viaje",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "vencido": {
+     "text": "No nos pegues. Pegues. No, eso no lo repitáis. Repitáis.",
+     "options": [
+      {
+       "text": "Lo de la otra vez, sin rencores",
+       "next": "perdon",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Buh",
+       "next": "huyen",
+       "requires": [],
+       "sets": []
+      },
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    }
+   }
+  },
+  "grupo_reparto": {
+   "name": "El Reparto Perdido",
+   "race": "manada",
+   "start": "cementerio",
+   "rival": "grupo_gira",
+   "tip_zone": "sendero",
+   "remark": "Repartidores de la Manada dando vueltas a la derecha. No están perdidos: están «en camino».",
+   "dialogue": {
+    "alto": {
+     "text": "¡Paquete! ¿Eres tú el destinatario? Llevamos desde antes del colapso buscándote.",
+     "limit": [
+      9,
+      15
+     ],
+     "options": [
+      {
+       "text": "Aquí no vive nadie con ese nombre",
+       "next": "mal",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      },
+      {
+       "text": "Soy yo. ¿Dónde firmo?",
+       "next": "bien",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Los de la Gira os han devuelto el paquete con un grito",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Devolved esto al remitente",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "callado",
+       "requires": [],
+       "sets": [
+        "enfadado"
+       ]
+      }
+     ]
+    },
+    "bien": {
+     "text": "¡Ha firmado! ¡Alguien ha firmado! El paquete está vacío, pero la firma es preciosa.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "mal": {
+     "text": "Dirección incorrecta. Otra vez. Alguien va a pagar los portes, y tienes cara de portes.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "trato": {
+     "text": "Entrega recibida, por una vez al revés. En el Sendero del Pliegue, El Cartero de los Muertos reparte a quien ya no abre. Un maestro.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "caza": {
+     "text": "¿Una devolución? ¡Eso no tiene ni casilla! Todos a la derecha, hasta dar con ellos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "callado": {
+     "text": "No contesta al timbre. Se le deja aviso. El aviso es un gruñido.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "pista": {
+     "text": "El Cartero de los Muertos hace la ruta del Sendero del Pliegue. Nadie se le ha quejado nunca del retraso.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "perdon": {
+     "text": "Incidencia cerrada. Valora la entrega con cinco estrellas, anda.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "huyen": {
+     "text": "(Dan un paso atrás. Luego otro. Uno se tropieza con el tercero.)",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "enfado": {
+     "text": "Segundo intento de entrega. En el segundo ya no llamamos con los nudillos.",
+     "limit": [
+      6,
+      10
+     ],
+     "options": [
+      {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista"
+       ],
+       "cost_piece": true
+      },
+      {
+       "text": "Devolved esto al remitente",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      },
+      {
+       "text": "(No decir nada)",
+       "next": "",
+       "requires": [],
+       "sets": [
+        "pelea"
+       ]
+      }
+     ]
+    },
+    "amigo": {
+     "text": "¡El que firma! Tenemos otro paquete para ti. También está vacío.",
+     "options": [
+      {
+       "text": "¿Qué habéis visto por el camino?",
+       "next": "pista",
+       "requires": [],
+       "sets": [
+        "pista"
+       ]
+      },
+      {
+       "text": "Los de la Gira os han devuelto el paquete con un grito",
+       "next": "caza",
+       "requires": [],
+       "sets": [
+        "caza"
+       ]
+      },
+      {
+       "text": "Buen viaje",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "vencido": {
+     "text": "Marcado como «no molestar». Nos vamos por la derecha, muy despacio, sin mirarte.",
+     "options": [
+      {
+       "text": "Lo de la otra vez, sin rencores",
+       "next": "perdon",
+       "requires": [],
+       "sets": [
+        "amigo"
+       ]
+      },
+      {
+       "text": "Buh",
+       "next": "huyen",
+       "requires": [],
+       "sets": []
+      },
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

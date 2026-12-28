@@ -239,6 +239,10 @@ reparto está en `adr/0057-peligros-por-datos-en-cualquier-zona.md`.
 Cada zona declara en `changes` lo que le pasa si su caso acaba en guerra o en paz (formato en
 `scenes/zones/zone_changes.gd`). El reparto está en `adr/0060-cambios-permanentes-de-zona.md`.
 
+## Grupos errantes (28-dic, ADR 0062)
+
+Seis grupos de `data/world/wanderers.json` viajan por las 24 zonas; no pertenecen a ninguna.
+
 ## Zonas que desgastan o callan (28-dic, ADR 0061)
 
 Diez zonas declaran `climate` (formato en `scenes/zones/zone_climate.gd`). La tabla está en

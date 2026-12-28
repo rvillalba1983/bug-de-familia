@@ -41,7 +41,11 @@ var loading: bool = false
 var transition_target: String = ""
 var transition_elapsed: float = 0.0
 
+## Grupos que viajan entre zonas (ADR 0062).
+var wanderers: Wanderers = Wanderers.new()
+
 var _sims: Dictionary = {}
+var _saved_wanderers: Dictionary = {}
 
 
 func setup(zone_host: Node) -> void:
@@ -63,6 +67,8 @@ func start(start_zone_id: String = "despliegue_cero") -> bool:
 			"seed": Sandbox.forced_seed if Sandbox.forced_seed >= 0 else randi(),
 			"dead": false,
 		}
+	wanderers.setup(registry.graph, is_passage_cut, hash("errantes_%d_%d" % [int(profile["seed"]), int(world_seconds)]))
+	wanderers.restore(_saved_wanderers)
 	var target: String = current_id if not current_id.is_empty() else start_zone_id
 	if not registry.has(target):
 		push_error("ZoneManager: la zona de inicio «%s» no existe" % target)
@@ -76,6 +82,9 @@ func start(start_zone_id: String = "despliegue_cero") -> bool:
 func _process(delta: float) -> void:
 	_advance_world(delta)
 	world_seconds += delta
+	# Con el juego en pausa, por ejemplo hablando con ellos, los grupos esperan.
+	if not loading and not get_tree().paused:
+		wanderers.advance(delta)
 	if not loading:
 		return
 	transition_elapsed += delta
@@ -138,6 +147,7 @@ func fast_travel(zone_id: String) -> bool:
 	var hops: int = int(registry.graph.hops(current_id, zone_id))
 	var seconds: float = TRAVEL_SECONDS_PER_HOP * float(hops)
 	_advance_world(seconds)
+	wanderers.advance(seconds)
 	_persist_sims()
 	world_seconds += seconds
 	## P-14/P-02: el viaje rápido cuesta desgaste de piernas y tokens de las
@@ -227,6 +237,7 @@ func autosave() -> bool:
 	payload["world_zones"] = {"current": current_id, "records": record_dicts()}
 	payload["world_seconds"] = world_seconds
 	payload["persistent_changes"] = persistent_changes
+	payload["wanderers"] = wanderers.to_dict()
 	return SaveSystem.write(payload)
 
 
@@ -333,6 +344,7 @@ func _capture_current() -> void:
 
 func _restore(data: Dictionary) -> void:
 	world_seconds = float(data.get("world_seconds", 0.0))
+	_saved_wanderers = data.get("wanderers", {})
 	profile = {
 		"body": data.get("body", {}),
 		"seed": int(data.get("seed", 0)),

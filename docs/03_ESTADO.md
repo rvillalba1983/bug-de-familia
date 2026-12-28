@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, grupos errantes):** seis grupos viajan entre zonas, te dan el alto y
+>   recuerdan lo que les haces (**ADR 0062**). Falta que el director los juegue.
+> - **Zonas que quitan cosas fusionadas en `main`** (PR #68, merge `d2f9970`; CI verde).
 > - **Estado (28-dic, zonas que quitan cosas):** seis zonas desgastan piezas y cuatro callan
 >   a las IAs mientras se está dentro (**ADR 0061**, P-04). Falta que el director las juegue.
 > - **Cambios permanentes fusionados en `main`** (PR #67, merge `befa5b4`; CI verde).

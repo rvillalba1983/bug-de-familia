@@ -132,5 +132,8 @@ BETA_ITEM_REST_BENCH,Banco de descanso
 BETA_NOTICE_BOARD_TEXT,El tablón reúne rumores del barrio: ruidos en el generador, huellas en el barro y broncas en la tierra de nadie.
 BETA_REST_BENCH_TEXT,Te sientas un momento. El barrio sigue tenso, pero ahora tienes más claro por dónde moverte.
 ZONE_PASSAGE_CUT,cortado
+WANDER_CLASH,«%s» se ha cruzado con «%s» y los segundos han salido corriendo.
+WANDER_BEATEN,«%s» huye en desbandada. Se acordarán de ti.
+WANDER_BEATEN_PIECE,«%s» huye en desbandada y se deja una pieza de repuesto. Se acordarán de ti.
 CHAT_NO_SIGNAL,Sin señal: las IAs no pueden hablar aquí
 CHAT_SIGNAL_BACK,Señal recuperada

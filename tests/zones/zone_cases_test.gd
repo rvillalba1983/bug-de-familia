@@ -138,6 +138,112 @@ const CASES: Dictionary = {
 		"core_loud": [["talk", "cartel", ["Darle un golpe"]]],
 		"locked": [["cartel", "en voz alta"], ["portero", "Vengo del 97"]],
 	},
+	"cumbre": {
+		"free": "papel_hallado", "goal": "papeleo_parado", "sides": ["carpeta", "solapa"],
+		"ask": "¿Por qué ha crecido", "show": "No crece la montaña", "deal": "un solo formulario?",
+		"peace": "Desplegad un pliegue", "truce": "Archivad la cumbre", "blame": "Los Desplegadores la abren",
+		"enter": [["use", "taco_impresos"], ["talk", "portero", ["Traigo el formulario"]]],
+		"core_talk": [["examine", "e_esquina"], ["talk", "medidor", ["Lea el suelo"]]],
+		"core_quiet": [["use", "regla"], ["crouch", "rendija"]],
+		"core_loud": [["talk", "medidor", ["Dar un pisotón"]]],
+		"locked": [["medidor", "Lea el suelo"], ["portero", "Traigo el formulario"]],
+	},
+	"camino": {
+		"free": "diente_hallado", "goal": "camino_abierto", "sides": ["peajero", "escuadrita"],
+		"ask": "¿Dónde está", "show": "Solo había un diente", "deal": "compartís el diente?",
+		"peace": "Hacedlo socio", "truce": "pero con recibo", "blame": "Los Plegados han archivado",
+		"enter": [["examine", "e_tasacion_puesto"], ["talk", "portero", ["tasado en 0"]]],
+		"core_talk": [["examine", "e_libros"], ["talk", "contable", ["Junte los libros"]]],
+		"core_quiet": [["use", "iman"], ["crouch", "grieta_suelo"]],
+		"core_loud": [["talk", "contable", ["Levantar"]]],
+		"locked": [["contable", "Junte los libros"], ["portero", "tasado en 0"]],
+	},
+	"valle": {
+		"free": "escuadra_aclarada", "goal": "giro_arreglado", "sides": ["palco", "vertice"],
+		"ask": "¿Por qué falla", "show": "La escuadra está gastada", "deal": "estrenáis escuadra?",
+		"peace": "Volved a los noventa", "truce": "noventa provisional", "blame": "La Orden gira mal",
+		"enter": [["talk", "vertice", ["¿Por qué falla", "Lo miraré"]], ["talk", "portero", ["De perfil"]]],
+		"core_talk": [["use", "libro"], ["talk", "maestro", ["Mida la esquina"]]],
+		"core_quiet": [["use", "calco"], ["crouch", "escuadra_lado"]],
+		"core_loud": [["talk", "maestro", ["Dejar caer"]]],
+		"locked": [["maestro", "Mida la esquina"], ["portero", "De perfil"]],
+	},
+	"canon": {
+		"free": "eco_hallado", "goal": "eco_devuelto", "sides": ["taquillero_eco", "resonio"],
+		"ask": "¿Por qué no contesta", "show": "El fondo está lleno", "deal": "sacáis las cajas",
+		"peace": "gritad algo bonito", "truce": "Poned un horario", "blame": "Los Ecos están en huelga",
+		"enter": [["use", "eco_usado"], ["talk", "portero", ["Vengo a devolver"]]],
+		"core_talk": [["examine", "e_devoluciones"], ["talk", "mozo", ["Grita dentro"]]],
+		"core_quiet": [["use", "cuter"], ["crouch", "caja_baja"]],
+		"core_loud": [["talk", "mozo", ["Derribar"]]],
+		"locked": [["mozo", "Grita dentro"], ["portero", "Vengo a devolver"]],
+	},
+	"cementerio": {
+		"free": "hoja_hallada", "goal": "entierro_acabado", "sides": ["mortaja", "rosario"],
+		"ask": "¿Por qué no acaba", "show": "le falta la última hoja", "deal": "«descanse»",
+		"peace": "Que la lea", "truce": "por capítulos", "blame": "Los Jubilados lo alargan",
+		"enter": [["talk", "rosario", ["¿Por qué no acaba", "Lo miraré"]], ["talk", "portero", ["Era muy suyo"]]],
+		"core_talk": [["examine", "e_hoja_40"], ["talk", "orador", ["va por la 40"]]],
+		"core_quiet": [["use", "regadera"], ["crouch", "tierra_tumba"]],
+		"core_loud": [["talk", "orador", ["Quitarle"]]],
+		"locked": [["orador", "va por la 40"], ["portero", "Era muy suyo"]],
+	},
+	"sendero": {
+		"free": "doblez_hallado", "goal": "sendero_entero", "sides": ["colleja", "dobladillo"],
+		"ask": "¿Dónde está", "show": "El sendero está entero", "deal": "mapa sin dobleces?",
+		"peace": "pedir perdón a las casas", "truce": "el medio por turnos", "blame": "Los Plegados han plegado",
+		"enter": [["talk", "colleja", ["¿Dónde está", "Lo miraré"]], ["talk", "portero", ["por la derecha"]]],
+		"core_talk": [["examine", "e_cartas"], ["talk", "mapa", ["Cuente las casas"]]],
+		"core_quiet": [["use", "tetera"], ["crouch", "doblez"]],
+		"core_loud": [["talk", "mapa", ["Tirar del papel"]]],
+		"locked": [["mapa", "Cuente las casas"], ["portero", "por la derecha"]],
+	},
+	"encrucijada": {
+		"free": "voz_hallada", "goal": "cruce_libre", "sides": ["caries", "cortesia"],
+		"ask": "¿Por qué no cruza", "show": "Nadie os cede", "deal": "cruzáis los dos",
+		"peace": "Cruzad juntos", "truce": "Por orden de llegada", "blame": "Los Plegados no cruzan",
+		"enter": [
+			["talk", "cortesia", ["¿Por qué no cruza", "Lo miraré"]],
+			["talk", "portero", ["Insisto. Tres veces"]],
+		],
+		"core_talk": [["examine", "e_voces"], ["talk", "voz", ["yo primero"]]],
+		"core_quiet": [["use", "caramelo"], ["crouch", "platito"]],
+		"core_loud": [["talk", "voz", ["Tocar la bocina"]]],
+		"locked": [["voz", "yo primero"], ["portero", "Insisto. Tres veces"]],
+	},
+	"gran_cruce": {
+		"free": "farola_habla", "goal": "farola_libre", "sides": ["bombilla", "expediente"],
+		"ask": "¿Por qué no habla", "show": "La farola solo contesta", "deal": "saludáis por turnos?",
+		"peace": "Dadle los buenos días", "truce": "Que no conste", "blame": "Los Plegados la han archivado",
+		"enter": [
+			["talk", "expediente", ["¿Por qué no habla", "Lo miraré"]],
+			["talk", "portero", ["chatarra con patas"]],
+		],
+		"core_talk": [["examine", "e_ultimo_saludo"], ["talk", "farola", ["Buenos días"]]],
+		"core_quiet": [["use", "pano"], ["crouch", "cristal"]],
+		"core_loud": [["talk", "farola", ["Darle una patada"]]],
+		"locked": [["farola", "Buenos días"], ["portero", "chatarra con patas"]],
+	},
+	"antecamara": {
+		"free": "golpes_aclarados", "goal": "guardia_resuelta", "sides": ["tictoc", "centinel"],
+		"ask": "¿Quién golpea", "show": "Al otro lado hay otro turno", "deal": "os turnáis",
+		"peace": "Presentaos", "truce": "Acordad los golpes", "blame": "Los Plegados golpean dormidos",
+		"enter": [["use", "hoja_relevo"], ["talk", "portero", ["Vengo al relevo"]]],
+		"core_talk": [["examine", "e_cuadrante"], ["talk", "esquina", ["quién vigila"]]],
+		"core_quiet": [["use", "lapiz"], ["crouch", "zocalo"]],
+		"core_loud": [["talk", "esquina", ["Dar un porrazo"]]],
+		"locked": [["esquina", "quién vigila"], ["portero", "Vengo al relevo"]],
+	},
+	"instalacion": {
+		"free": "boton_aclarado", "goal": "cola_disuelta", "sides": ["murmullo", "ojal"],
+		"ask": "¿Qué hace", "show": "No hace nada", "deal": "contáis entre los dos?",
+		"peace": "Devolvedlo a su abrigo", "truce": "conste en mantenimiento", "blame": "Los Plegados saben",
+		"enter": [["talk", "ojal", ["¿Qué hace", "Lo miraré"]], ["talk", "portero", ["No vengo por"]]],
+		"core_talk": [["examine", "e_abrigo"], ["talk", "boton_pared", ["los agujeros"]]],
+		"core_quiet": [["use", "hilo"], ["crouch", "boton_bajo"]],
+		"core_loud": [["talk", "boton_pared", ["Aporrearlo"]]],
+		"locked": [["boton_pared", "los agujeros"], ["portero", "No vengo por"]],
+	},
 }
 
 var zone: ZoneBase
@@ -239,6 +345,8 @@ func _door_open(id: String) -> bool:
 func test_everything_is_reachable(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	await _mount(id)
 	assert_array(zone.investigation.validate()).is_empty()
@@ -260,6 +368,8 @@ func test_everything_is_reachable(id: String, test_parameters := [
 func test_three_ways_in(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	await _mount(id)
 	for lock: Array in CASES[id]["locked"]:
@@ -283,6 +393,8 @@ func test_three_ways_in(id: String, test_parameters := [
 func test_walking_in_completes_the_room(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	await _mount(id)
 	zone.investigation.set_flag("sala_abierta")
@@ -302,6 +414,8 @@ func test_walking_in_completes_the_room(id: String, test_parameters := [
 func test_three_ways_through_the_middle(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	for way: String in ["core_talk", "core_quiet", "core_loud"]:
 		if zone == null or not is_instance_valid(zone) or not zone.is_inside_tree():
@@ -321,6 +435,8 @@ func test_three_ways_through_the_middle(id: String, test_parameters := [
 func test_quiet_and_forced_endings(id: String, test_parameters := [
 	["lonja"], ["taller"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	await _mount(id)
 	_run([["crouch", "atajo_final"]])
@@ -369,6 +485,8 @@ func _tell_both(id: String) -> void:
 func test_peace_truce_and_war(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	var info: Dictionary = CASES[id]
 	var first: String = info["sides"][0]
@@ -401,6 +519,8 @@ func test_peace_truce_and_war(id: String, test_parameters := [
 func test_progress_survives_reload(id: String, test_parameters := [
 	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
 	["gran_mercado"], ["colmena"], ["poligono"], ["paso"],
+	["cumbre"], ["camino"], ["valle"], ["canon"], ["cementerio"],
+	["sendero"], ["encrucijada"], ["gran_cruce"], ["antecamara"], ["instalacion"],
 ]) -> void:
 	await _mount(id)
 	_run([["kill", "portero"], ["use", "cerradura"]] + CASES[id]["core_quiet"])

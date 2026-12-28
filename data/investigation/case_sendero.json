@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: han vuelto las casas del medio. Estaban donde siempre, y algo ofendidas.",
+    "tregua": "Tregua: el tramo del medio existe los días laborables.",
+    "guerra": "Ha estallado la guerra del medio sendero.",
+    "tension": "Otro reparto se ha saltado veinte casas. Los dos bandos se han saltado al cuello."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Guía Collarín",
+      "race": "manada",
+      "pos": [
+        2240,
+        3460
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "colleja",
+      "patient": true,
+      "name": "Colleja Remite (Manada)",
+      "race": "manada",
+      "pos": [
+        1950,
+        2550
+      ],
+      "dialogue": "colleja_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "dobladillo",
+      "patient": true,
+      "name": "Don Entredós (Plegado)",
+      "race": "plegado",
+      "pos": [
+        1950,
+        1950
+      ],
+      "dialogue": "dobladillo_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "mapa",
+      "patient": true,
+      "name": "El mapa y su guía",
+      "race": "maquina",
+      "pos": [
+        2340,
+        3180
+      ],
+      "dialogue": "mapa_start",
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "later": [
+        {
+          "requires": [
+            "doblez_hallado"
+          ],
+          "dialogue": "mapa_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_cartas",
+      "name": "Cartas sin repartir",
+      "pos": [
+        1800,
+        2150
+      ],
+      "art": [
+        "caja",
+        64,
+        64
+      ],
+      "text": "Un montón de cartas para los números 40 a 60. La de arriba, para el 52: «Sobrino, ¿te has enfadado?».",
+      "observation": "Una familia preocupada por alguien. Míralo bien, que no lo verás a menudo."
+    },
+    {
+      "id": "e_huellas_salto",
+      "name": "Huellas que saltan",
+      "pos": [
+        2100,
+        1750
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "Las huellas de la Manada llegan al 39, saltan un seto y siguen en el 61. En medio hay hierba y gente mirando.",
+      "observation": "Han saltado a veinte vecinos por obedecer un papel. Funcionarios de raza."
+    },
+    {
+      "id": "e_mermelada",
+      "name": "Tostada olvidada",
+      "pos": [
+        2670,
+        3310
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Media tostada de mermelada junto a la caseta. La otra media, por la forma, estuvo dentro de un mapa.",
+      "observation": "El desayuno ha borrado una calle. El mío solo borra mi ilusión."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "colleja"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "colleja",
+          "Del 39 al 61 en un paso. Qué zancada."
+        ],
+        [
+          "colleja",
+          "Alguien saluda desde el seto. No sale en el mapa. No saludo."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colleja"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "colleja",
+          "¡Cuarenta y uno! ¡Cuarenta y dos! ¡Qué números tan bonitos!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colleja"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "colleja",
+          "Hoy toca medio. Mañana, extremos."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "colleja"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "colleja",
+          "¡Certificado urgente! ¡A la cara!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "dobladillo"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "dobladillo",
+          "Medio sendero. La otra mitad consta como rumor."
+        ],
+        [
+          "dobladillo",
+          "Ese mapa abulta. Buen papel, supongo."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "dobladillo"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "dobladillo",
+          "Me han dado bizcocho. No tiene código."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "dobladillo"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "dobladillo",
+          "Hoy el centro existe. Aproveche."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "dobladillo"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "dobladillo",
+          "¡Se cierra el sendero! ¡Por la mitad!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Caseta del mapa. Contraseña de ruta.",
+      "options": [
+        {
+          "text": "Siempre por la derecha.",
+          "next": "portero_derecha",
+          "requires": [
+            "oido_colleja"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Qué contraseña?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "La norma de toda la vida. Pregunta a Colleja, que la ladra dormida.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Por la derecha. Tu otra derecha.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_derecha": {
+      "speaker": "portero",
+      "text": "Siempre. Por. La derecha. Qué bien suena. Pasa, y si te pierdes, gira a la derecha cuatro veces.",
+      "options": [
+        {
+          "text": "Volveré aquí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mapa_start": {
+      "speaker": "mapa",
+      "text": "El mapa del sendero, enmarcado. Un guía recorre las casas con la pata: «39, 61». En el centro, el papel abulta.",
+      "options": [
+        {
+          "text": "Cuente las casas. Hay cartas para el 52.",
+          "next": "mapa_cuenta",
+          "requires": [
+            "e_cartas"
+          ],
+          "forbids": [],
+          "sets": [
+            "doblez_hallado"
+          ]
+        },
+        {
+          "text": "Tirar del papel.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "doblez_hallado",
+            "rasgon"
+          ]
+        },
+        {
+          "text": "Seguir el mapa.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mapa_libre": {
+      "speaker": "mapa",
+      "text": "El mapa está abierto. En medio hay veinte casas y una mancha de mermelada.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mapa_cuenta": {
+      "speaker": "mapa",
+      "text": "Treinta y nueve, sesenta y… ¿Cincuenta y dos? Aquí no… Espera, hay papel debajo del papel. ¡Hay calle debajo de la calle!",
+      "options": [
+        {
+          "text": "Tiene mermelada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colleja_start": {
+      "speaker": "colleja",
+      "text": "¿Vas al 39? Bien. ¿Al 61? Bien. ¿A otro? No existe.",
+      "options": [
+        {
+          "text": "¿Dónde está medio sendero?",
+          "next": "colleja_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El sendero está entero. Lo que está doblado es el mapa.",
+          "next": "colleja_sabe",
+          "requires": [
+            "doblez_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "colleja_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si estrenáis un mapa sin dobleces?",
+          "next": "colleja_acepta",
+          "requires": [
+            "oido_colleja"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_colleja"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del doblez. Id a pedir perdón a las casas.",
+          "next": "colleja_paz",
+          "requires": [
+            "colleja_sabe",
+            "dobladillo_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "sendero_entero"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis otro mapa y ya sabemos qué falta. Repartid el medio por turnos.",
+          "next": "colleja_tregua",
+          "requires": [
+            "acepta_colleja",
+            "acepta_dobladillo",
+            "doblez_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "sendero_entero"
+          ]
+        },
+        {
+          "text": "Los Plegados han plegado el tramo con la gente dentro.",
+          "next": "colleja_guerra",
+          "requires": [
+            "oido_colleja"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colleja_historia": {
+      "speaker": "colleja",
+      "text": "Falta el tramo del 40 al 60. Los Plegados lo han plegado con la gente dentro. Seguimos el mapa al milímetro: del 39 se pasa al 61. Siempre por la derecha, como dice la norma de la caseta.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_colleja"
+          ]
+        }
+      ]
+    },
+    "colleja_sabe": {
+      "speaker": "colleja",
+      "text": "¿El mapa? ¿El mapa miente? El mapa es el mapa. Si el mapa está doblado… hemos saltado por encima de mi tía, que vive en el 52. Díselo a los Plegados.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "colleja_sabe"
+          ]
+        }
+      ]
+    },
+    "colleja_acepta": {
+      "speaker": "colleja",
+      "text": "Mapa nuevo. Que huela a nuevo. Que lo podamos morder un poco.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_colleja"
+          ]
+        }
+      ]
+    },
+    "colleja_paz": {
+      "speaker": "colleja",
+      "text": "Mi tía ha firmado. Mal, pero ha firmado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colleja_tregua": {
+      "speaker": "colleja",
+      "text": "Lunes, miércoles y viernes, mi tía existe.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "colleja_guerra": {
+      "speaker": "colleja",
+      "text": "¡Reparto a domicilio! ¡De mordiscos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dobladillo_start": {
+      "speaker": "dobladillo",
+      "text": "Camine por el margen, se lo ruego. El centro está en revisión.",
+      "options": [
+        {
+          "text": "¿Dónde está medio sendero?",
+          "next": "dobladillo_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El sendero está entero. Lo que está doblado es el mapa.",
+          "next": "dobladillo_sabe",
+          "requires": [
+            "doblez_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "dobladillo_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si estrenáis un mapa sin dobleces?",
+          "next": "dobladillo_acepta",
+          "requires": [
+            "oido_dobladillo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_dobladillo"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del doblez. Id a pedir perdón a las casas.",
+          "next": "dobladillo_paz",
+          "requires": [
+            "colleja_sabe",
+            "dobladillo_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "sendero_entero"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis otro mapa y ya sabemos qué falta. Repartid el medio por turnos.",
+          "next": "dobladillo_tregua",
+          "requires": [
+            "acepta_colleja",
+            "acepta_dobladillo",
+            "doblez_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "sendero_entero"
+          ]
+        },
+        {
+          "text": "La Manada os ha borrado del reparto por pereza.",
+          "next": "dobladillo_guerra",
+          "requires": [
+            "oido_dobladillo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dobladillo_historia": {
+      "speaker": "dobladillo",
+      "text": "La Manada ha borrado veinte casas de su ruta por comodidad. Nosotros no plegamos caminos. Mapas sí, claro. Los mapas se guardan doblados, somos personas civilizadas.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_dobladillo"
+          ]
+        }
+      ]
+    },
+    "dobladillo_sabe": {
+      "speaker": "dobladillo",
+      "text": "¿Un doblez? ¿Pegado? ¿Y no lo he visto yo? Era un pliegue precioso, lo admiré esta mañana. Dígaselo a la Manada. Sin decir lo de admirarlo.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "dobladillo_sabe"
+          ]
+        }
+      ]
+    },
+    "dobladillo_acepta": {
+      "speaker": "dobladillo",
+      "text": "Un mapa liso. Enrollado, si acaso. Me duele, pero acepto.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_dobladillo"
+          ]
+        }
+      ]
+    },
+    "dobladillo_paz": {
+      "speaker": "dobladillo",
+      "text": "Veinte casas halladas. Las he fichado y me han dado bizcocho.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dobladillo_tregua": {
+      "speaker": "dobladillo",
+      "text": "El medio, en días hábiles. Es más de lo que tiene mucha gente.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "dobladillo_guerra": {
+      "speaker": "dobladillo",
+      "text": "¡Doblad el camino! ¡Ahora sí!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2280,
+        3370,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Caseta del mapa"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        2540,
+        3160,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Seto recortado"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "rasgon",
+      "at": [
+        2340,
+        3180
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Collarín suelta la llave de la caseta."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la caseta",
+      "pos": [
+        2400,
+        3430
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Collarín, en el collar, claro.",
+      "done": "La llave gira. A la derecha. Hay un ladrido de aprobación."
+    },
+    {
+      "id": "hueco",
+      "name": "Seto recortado",
+      "pos": [
+        2600,
+        3200
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "El seto tiene un hueco por abajo. Habría que agacharse.",
+      "done": "Pasas por el seto. Alguien del número 48 te da los buenos días."
+    },
+    {
+      "id": "tetera",
+      "name": "Tetera humeante",
+      "pos": [
+        2760,
+        3220
+      ],
+      "art": [
+        "cafetera_que_solo_hace_te",
+        64,
+        70
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_vapor"
+      ],
+      "missing": "",
+      "done": "Una tetera en plena forma. El vapor despega casi todo, menos a los pesados."
+    },
+    {
+      "id": "doblez",
+      "name": "Bulto del mapa",
+      "pos": [
+        2200,
+        3290
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_vapor"
+      ],
+      "sets": [
+        "doblez_hallado"
+      ],
+      "missing": {
+        "tiene_vapor": "El papel está pegado. Si tiras, se rasga. Fuera hay una tetera.",
+        "crouch": "De pie tapas el 61. El guía se pone nervioso. Agáchate."
+      },
+      "done": "Acercas el vapor. La mermelada cede y el mapa se abre. Aparecen veinte casas con las luces encendidas.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Mapa de repuesto",
+      "pos": [
+        3000,
+        3150
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "crouch": true,
+      "requires": [
+        "doblez_hallado"
+      ],
+      "sets": [
+        "sendero_entero"
+      ],
+      "missing": {
+        "doblez_hallado": "Sin saber qué falla, colgarías otro igual de mal.",
+        "crouch": "De pie te ven los guías. Agachado, quizá no."
+      },
+      "done": "Cambias el mapa por uno liso. El siguiente reparto para en el 40. El del 40 llora."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Marco del mapa",
+      "pos": [
+        3000,
+        3280
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "requires": [
+        "doblez_hallado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "sendero_entero"
+      ],
+      "noise": 500,
+      "missing": {
+        "doblez_hallado": "Sin saber qué falla, enmarcarán otro.",
+        "celadora_1_fuera": "Los guías no dejan que nadie toque el marco.",
+        "celadora_2_fuera": "Todavía queda un guía vigilando el marco."
+      },
+      "done": "El marco se rompe. Sin mapa, la Manada mira el camino. Descubre que tiene casas."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la caseta del mapa",
+      "goal": {
+        "area": [
+          2140,
+          3050,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la caseta del mapa.",
+      "ai": "Gira siempre a la derecha y acabarás donde empezaste. Tu biografía."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar qué le pasa al sendero",
+      "goal": {
+        "flags": [
+          "doblez_hallado"
+        ]
+      },
+      "done": "El sendero nunca se fue.",
+      "ai": "El mundo estaba bien. Lo que fallaba era la versión oficial. Qué raro."
+    },
+    {
+      "id": "reto_final",
+      "name": "Devolver medio sendero",
+      "goal": {
+        "flags": [
+          "sendero_entero"
+        ]
+      },
+      "done": "El sendero vuelve a estar entero.",
+      "ai": "Veinte casas recuperadas. Ninguna te ha invitado a entrar."
+    }
+  ]
+}

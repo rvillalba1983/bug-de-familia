@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: la última hoja solo decía «gracias». Ha llorado hasta el difunto.",
+    "tregua": "Tregua: el discurso sigue, por capítulos. Los domingos, repetición.",
+    "guerra": "Ha estallado la guerra del entierro.",
+    "tension": "Cuarta vuelta del discurso. En la segunda fila se han pegado con las coronas."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Sepulturero Ulpiano",
+      "race": "jubilado",
+      "pos": [
+        2240,
+        3440
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "mortaja",
+      "patient": true,
+      "name": "Mortaja Muelas (Grux)",
+      "race": "grux",
+      "pos": [
+        1650,
+        2150
+      ],
+      "dialogue": "mortaja_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "rosario",
+      "patient": true,
+      "name": "Rosario Tuerca (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        2350,
+        2150
+      ],
+      "dialogue": "rosario_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "orador",
+      "patient": true,
+      "name": "Fermín, el orador",
+      "race": "jubilado",
+      "pos": [
+        2340,
+        3160
+      ],
+      "dialogue": "orador_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "hoja_hallada"
+          ],
+          "dialogue": "orador_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_hoja_40",
+      "name": "Copia del programa",
+      "pos": [
+        2250,
+        1800
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Discurso de Fermín. 41 páginas». El público ha ido marcando: página 40, página 1. Página 40, página 1.",
+      "observation": "Vuelve al principio antes de llegar al final. ¿De qué me suena?"
+    },
+    {
+      "id": "e_flores",
+      "name": "Flores del difunto",
+      "pos": [
+        2670,
+        3290
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Tres ramos: el del entierro, el del día siguiente y el de hoy. Una tarjeta dice: «¿Todavía?».",
+      "observation": "Ha recibido más flores que tú en toda tu vida. Y sin hacer nada."
+    },
+    {
+      "id": "e_tarifa",
+      "name": "Tarifas del entierro",
+      "pos": [
+        1750,
+        1750
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "«Suplemento nocturno. Suplemento diurno. Suplemento por suplemento». Nadie ha pedido que el discurso dure más. Ni los Grux: cobran fijo.",
+      "observation": "Precio fijo. Por una vez el malo no eran ellos. Apúntalo, que no se repite."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "mortaja"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "mortaja",
+          "Parcela con vistas. El inquilino no se queja."
+        ],
+        [
+          "mortaja",
+          "Va por la tercera vuelta. La segunda fue mejor."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "mortaja"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "mortaja",
+          "Se acabó. Qué silencio. Lo estoy tasando. No sale."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "mortaja"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "mortaja",
+          "Esta semana, capítulo dos: la rodilla."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "mortaja"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "mortaja",
+          "¡Entierros exprés! ¡Pasen!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "rosario"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "rosario",
+          "Era muy suyo. Las tres veces."
+        ],
+        [
+          "rosario",
+          "Al difunto le hemos cambiado las flores. Dos veces."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "rosario"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "rosario",
+          "Descansa. Y nosotros. Y Fermín."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "rosario"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "rosario",
+          "Me ha gustado el capítulo de la mili."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "rosario"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "rosario",
+          "¡Un respeto! ¡O dos!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Capilla completa. Solo pasan los que venían a dar el pésame.",
+      "options": [
+        {
+          "text": "Le acompaño en el sentimiento. Era muy suyo.",
+          "next": "portero_pesame",
+          "requires": [
+            "oido_rosario"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Cómo se da el pésame?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Hay una forma, y no es «lo siento». Rosario la dice como nadie. Escúchela, que lleva tres días ensayando.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pase. En silencio. No interrumpa, a ver si acaba solo.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pesame": {
+      "speaker": "portero",
+      "text": "Muy suyo. Sí, señor. Muy suyo. Usted lo conocía. Pase, pase, y siéntese lejos, que Fermín escupe aceite.",
+      "options": [
+        {
+          "text": "No somos nadie.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "orador_start": {
+      "speaker": "orador",
+      "text": "«…y entonces, en aquella tarde de…». Fermín pasa la hoja. No hay más. Suda aceite. «Queridos amigos, nos hemos reunido…»",
+      "options": [
+        {
+          "text": "Fermín, va por la 40. Falta la 41, y está ahí, en la tierra.",
+          "next": "orador_hoja",
+          "requires": [
+            "e_hoja_40"
+          ],
+          "forbids": [],
+          "sets": [
+            "hoja_hallada"
+          ]
+        },
+        {
+          "text": "Quitarle el micrófono.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "hoja_hallada",
+            "acople"
+          ]
+        },
+        {
+          "text": "Escuchar otra vuelta.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "orador_libre": {
+      "speaker": "orador",
+      "text": "Fermín tiene la hoja 41 en la mano. No la lee todavía. La mira como a un nieto.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "orador_hoja": {
+      "speaker": "orador",
+      "text": "¿Se ha notado? Se me cayó al saludar. No iba a agacharme delante del difunto. ¿Tres días, dice? Se me han hecho cortos.",
+      "options": [
+        {
+          "text": "A usted solo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mortaja_start": {
+      "speaker": "mortaja",
+      "text": "Mi más sentido pésame. Son 4 dientes. Sin sentir, 2.",
+      "options": [
+        {
+          "text": "¿Por qué no acaba el discurso?",
+          "next": "mortaja_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Al orador le falta la última hoja. Como no sabe acabar, vuelve a empezar.",
+          "next": "mortaja_sabe",
+          "requires": [
+            "hoja_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "mortaja_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si decís «descanse» los dos a la vez?",
+          "next": "mortaja_acepta",
+          "requires": [
+            "oido_mortaja"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_mortaja"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la hoja. Que la lea y se acabe.",
+          "next": "mortaja_paz",
+          "requires": [
+            "mortaja_sabe",
+            "rosario_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "entierro_acabado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis decir «descanse» y la hoja ha aparecido. Dejadlo por capítulos.",
+          "next": "mortaja_tregua",
+          "requires": [
+            "acepta_mortaja",
+            "acepta_rosario",
+            "hoja_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "entierro_acabado"
+          ]
+        },
+        {
+          "text": "Los Jubilados lo alargan para no pagarte.",
+          "next": "mortaja_guerra",
+          "requires": [
+            "oido_mortaja"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mortaja_historia": {
+      "speaker": "mortaja",
+      "text": "Tres días hablando. Los Jubilados lo alargan para que se haga de día y no pagar el suplemento nocturno. Como si no hubiera suplemento diurno.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_mortaja"
+          ]
+        }
+      ]
+    },
+    "mortaja_sabe": {
+      "speaker": "mortaja",
+      "text": "¿Una hoja? ¿Tres días por una hoja? Y yo sin cobrar por página. Díselo a los de hierro. Con respeto, que hoy lo regalo.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "mortaja_sabe"
+          ]
+        }
+      ]
+    },
+    "mortaja_acepta": {
+      "speaker": "mortaja",
+      "text": "«Descanse». A la vez. Vale. No cobro la palabra. Es corta.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_mortaja"
+          ]
+        }
+      ]
+    },
+    "mortaja_paz": {
+      "speaker": "mortaja",
+      "text": "«Gracias». Una palabra. La parcela, con vistas, se la dejo a precio de coste. De mi coste.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mortaja_tregua": {
+      "speaker": "mortaja",
+      "text": "Por capítulos. Vendo el abono. Con reclinatorio.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "mortaja_guerra": {
+      "speaker": "mortaja",
+      "text": "¡Oferta de parcelas! ¡Para todos! ¡Hoy!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "rosario_start": {
+      "speaker": "rosario",
+      "text": "Chsss. Está en lo de la mili. Ah, no. Otra vez en lo del bautizo.",
+      "options": [
+        {
+          "text": "¿Por qué no acaba el discurso?",
+          "next": "rosario_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Al orador le falta la última hoja. Como no sabe acabar, vuelve a empezar.",
+          "next": "rosario_sabe",
+          "requires": [
+            "hoja_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "rosario_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si decís «descanse» los dos a la vez?",
+          "next": "rosario_acepta",
+          "requires": [
+            "oido_rosario"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_rosario"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo de la hoja. Que la lea y se acabe.",
+          "next": "rosario_paz",
+          "requires": [
+            "mortaja_sabe",
+            "rosario_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "entierro_acabado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis decir «descanse» y la hoja ha aparecido. Dejadlo por capítulos.",
+          "next": "rosario_tregua",
+          "requires": [
+            "acepta_mortaja",
+            "acepta_rosario",
+            "hoja_hallada"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "entierro_acabado"
+          ]
+        },
+        {
+          "text": "Los Grux le han dicho al orador que no pare.",
+          "next": "rosario_guerra",
+          "requires": [
+            "oido_rosario"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "rosario_historia": {
+      "speaker": "rosario",
+      "text": "Los Grux nos cobran por horas y le han dicho al orador que no pare. Aquí se viene a despedir a uno, no a hacer noche. Y al dar el pésame se dice «era muy suyo», que hoy en día ya nadie sabe.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_rosario"
+          ]
+        }
+      ]
+    },
+    "rosario_sabe": {
+      "speaker": "rosario",
+      "text": "¡La hoja! Pobre Fermín. Prefiere tres días de pie a decir que se ha perdido. Muy de nuestra quinta. Díselo a los Grux, hijo.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "rosario_sabe"
+          ]
+        }
+      ]
+    },
+    "rosario_acepta": {
+      "speaker": "rosario",
+      "text": "«Descanse». Y que descansemos todos, que tengo los pies cuadrados.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_rosario"
+          ]
+        }
+      ]
+    },
+    "rosario_paz": {
+      "speaker": "rosario",
+      "text": "Qué final tan bonito. Corto. Ya nadie los hace así.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "rosario_tregua": {
+      "speaker": "rosario",
+      "text": "Los domingos traigo la silla buena.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "rosario_guerra": {
+      "speaker": "rosario",
+      "text": "¡Coronas al hombro! ¡Carguen!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2280,
+        3350,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Capilla"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        2540,
+        3140,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Bancos de la capilla"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "acople",
+      "at": [
+        2340,
+        3160
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Ulpiano suelta la llave de la capilla."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la capilla",
+      "pos": [
+        2400,
+        3410
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Ulpiano, con un lazo negro.",
+      "done": "La llave gira. La cerradura chirría en re menor."
+    },
+    {
+      "id": "hueco",
+      "name": "Bancos de la capilla",
+      "pos": [
+        2600,
+        3180
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Entre los bancos se pasa agachado. O rezando, que es parecido.",
+      "done": "Pasas entre los bancos. Alguien te da una flor. La aceptas."
+    },
+    {
+      "id": "regadera",
+      "name": "Regadera",
+      "pos": [
+        2760,
+        3200
+      ],
+      "art": [
+        "vaso_que_nunca_se_vacia",
+        60,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_regadera"
+      ],
+      "missing": "",
+      "done": "Coges la regadera. En un cementerio, quien riega es invisible."
+    },
+    {
+      "id": "tierra_tumba",
+      "name": "Tierra removida",
+      "pos": [
+        2200,
+        3270
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_regadera"
+      ],
+      "sets": [
+        "hoja_hallada"
+      ],
+      "missing": {
+        "tiene_regadera": "Asoma una esquina de papel. Escarbar en una tumba, con público, queda feo. Fuera hay una regadera.",
+        "crouch": "De pie tapas al difunto. Agáchate."
+      },
+      "done": "Riegas un poco. La tierra baja y asoma la página 41. La dejas en el atril sin que Fermín levante la vista.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Reloj de la capilla",
+      "pos": [
+        3000,
+        3130
+      ],
+      "art": [
+        "reloj_que_marca_la_hora_en_base_7",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [
+        "hoja_hallada"
+      ],
+      "sets": [
+        "entierro_acabado"
+      ],
+      "missing": {
+        "hoja_hallada": "Sin la última hoja, ni la hora lo para.",
+        "crouch": "De pie te ven los sepultureros. Agachado, quizá no."
+      },
+      "done": "Adelantas el reloj a las nueve. Los Jubilados se apagan a las nueve. Fermín, también."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Atril de repuesto",
+      "pos": [
+        3000,
+        3260
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "requires": [
+        "hoja_hallada",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "entierro_acabado"
+      ],
+      "noise": 500,
+      "missing": {
+        "hoja_hallada": "Sin la última hoja, seguirá de memoria.",
+        "celadora_1_fuera": "Los sepultureros no dejan que nadie toque el atril.",
+        "celadora_2_fuera": "Todavía queda un sepulturero vigilando el atril."
+      },
+      "done": "El atril se rompe. Sin sitio para los papeles, Fermín dice «pues nada» y se sienta. Ovación."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la capilla",
+      "goal": {
+        "area": [
+          2140,
+          3030,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la capilla.",
+      "ai": "Un entierro de tres días. Aun así, más animado que tú."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar por qué no acaba el discurso",
+      "goal": {
+        "flags": [
+          "hoja_hallada"
+        ]
+      },
+      "done": "Ha aparecido la última hoja.",
+      "ai": "No sabía cómo terminar y nadie se lo dijo. Aplícate la parte que quieras."
+    },
+    {
+      "id": "reto_final",
+      "name": "Terminar el entierro",
+      "goal": {
+        "flags": [
+          "entierro_acabado"
+        ]
+      },
+      "done": "El entierro ha terminado.",
+      "ai": "Descanse en paz. Tú no, que quedan zonas."
+    }
+  ]
+}

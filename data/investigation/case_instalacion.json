@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el botón vuelve a su abrigo. No ha arreglado nada, pero abriga.",
+    "tregua": "Tregua: el botón está «en mantenimiento». Indefinido.",
+    "guerra": "Ha estallado la guerra del botón.",
+    "tension": "Alguien se ha colado en la cola del botón. La cola se ha vuelto un círculo, con puños."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Bedel Runrún",
+      "race": "eco",
+      "pos": [
+        2320,
+        3460
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "murmullo",
+      "patient": true,
+      "name": "Murmullo Cuarto (Eco)",
+      "race": "eco",
+      "pos": [
+        1700,
+        2050
+      ],
+      "dialogue": "murmullo_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "ojal",
+      "patient": true,
+      "name": "Registrador Ojal (Plegado)",
+      "race": "plegado",
+      "pos": [
+        2250,
+        2060
+      ],
+      "dialogue": "ojal_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "boton_pared",
+      "patient": true,
+      "name": "El botón y su custodio",
+      "race": "maquina",
+      "pos": [
+        2420,
+        3180
+      ],
+      "dialogue": "boton_pared_start",
+      "art": [
+        "objeto_perdido",
+        72,
+        72
+      ],
+      "later": [
+        {
+          "requires": [
+            "boton_aclarado"
+          ],
+          "dialogue": "boton_pared_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_abrigo",
+      "name": "Abrigo de la cola",
+      "pos": [
+        1950,
+        1700
+      ],
+      "art": [
+        "corbata_que_se_anuda_sola",
+        56,
+        64
+      ],
+      "text": "Un abrigo olvidado en la cola. Le falta un botón. Queda el hilo, azul. En el bolsillo, una nota: «Buscar el botón».",
+      "observation": "Vino a buscar un botón y perdió uno. Saldo: cero. Como tú."
+    },
+    {
+      "id": "e_inventario",
+      "name": "Inventario de la sala",
+      "pos": [
+        1700,
+        2450
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Botones: 0. Cables: 0. Remedios para todo: 0». Revisado cada año. Firmado cada año.",
+      "observation": "Cero remedios. Lo pone claro. Y siguen haciendo cola."
+    },
+    {
+      "id": "e_sin_cable",
+      "name": "Pared por detrás",
+      "pos": [
+        2750,
+        3310
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "Por este lado de la pared no sale ningún cable. Hay un trozo de chicle. De menta.",
+      "observation": "La gran máquina que lo arregla todo funciona con menta."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "murmullo"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "murmullo",
+          "…lo arregla todo. Todo. Odo. O no."
+        ],
+        [
+          "murmullo",
+          "La cola da la vuelta. Creo que voy detrás de mí."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "murmullo"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "murmullo",
+          "…abrigo. Qué calentito. Ito."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "murmullo"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "murmullo",
+          "Vuelva mañana. Ñana."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "murmullo"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "murmullo",
+          "¡Botonazo! ¡Azo!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "ojal"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "ojal",
+          "Botones: cero. Más ese. Cero."
+        ],
+        [
+          "ojal",
+          "Se ruega a la cola que no tenga esperanza en voz alta."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "ojal"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "ojal",
+          "Cero botones. Qué cifra tan redonda."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "ojal"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "ojal",
+          "En mantenimiento. Como todo lo demás."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "ojal"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "ojal",
+          "¡Cerramos la cola! ¡Por las malas!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "…botón. ¿Vienes por el botón? La cola es esa. Y esa. Y esa.",
+      "options": [
+        {
+          "text": "No vengo por el botón.",
+          "next": "portero_no",
+          "requires": [
+            "oido_ojal"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Cuánto se tarda?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "…años. Todos vienen por el botón. El que no viniera por eso, pasaría directo. Pregunta a Ojal, que lo tiene estudiado. Ado.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "…pasa. Tú que no vienes a nada. Nada.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_no": {
+      "speaker": "portero",
+      "text": "…¿no? ¿No vienes por el botón? ¿A nada? Nada. Entonces no hay cola para ti. Pasa. Asa.",
+      "options": [
+        {
+          "text": "Solo miro.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boton_pared_start": {
+      "speaker": "boton_pared",
+      "text": "Un botón redondo, pegado a la pared. Un custodio lo mira con fe. Nadie se atreve. Tiene cuatro agujeros.",
+      "options": [
+        {
+          "text": "Cuéntele los agujeros. Es de abrigo.",
+          "next": "boton_cuenta",
+          "requires": [
+            "e_abrigo"
+          ],
+          "forbids": [],
+          "sets": [
+            "boton_aclarado"
+          ]
+        },
+        {
+          "text": "Aporrearlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "boton_aclarado",
+            "alarma"
+          ]
+        },
+        {
+          "text": "No pulsar nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boton_pared_libre": {
+      "speaker": "boton_pared",
+      "text": "En la pared queda un redondel de chicle. El custodio le sigue teniendo un poco de fe.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boton_cuenta": {
+      "speaker": "boton_pared",
+      "text": "Uno, dos, tres, cuatro. Y un hilo. Azul. Mi abuela tenía uno así. Mi abuela no lo arreglaba todo. Bueno. Casi.",
+      "options": [
+        {
+          "text": "Las abuelas, sí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "murmullo_start": {
+      "speaker": "murmullo",
+      "text": "…botón. ¿Vienes por el botón? Tón.",
+      "options": [
+        {
+          "text": "¿Qué hace el botón?",
+          "next": "murmullo_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No hace nada. Es de un abrigo. Se le cayó a alguien que buscaba el botón.",
+          "next": "murmullo_sabe",
+          "requires": [
+            "boton_aclarado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "murmullo_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si lo contáis entre los dos?",
+          "next": "murmullo_acepta",
+          "requires": [
+            "oido_murmullo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_murmullo"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del botón. Devolvedlo a su abrigo.",
+          "next": "murmullo_paz",
+          "requires": [
+            "murmullo_sabe",
+            "ojal_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "cola_disuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis contarlo juntos y ya sabemos qué es. Que conste en mantenimiento.",
+          "next": "murmullo_tregua",
+          "requires": [
+            "acepta_murmullo",
+            "acepta_ojal",
+            "boton_aclarado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "cola_disuelta"
+          ]
+        },
+        {
+          "text": "Los Plegados saben qué hace y lo esconden.",
+          "next": "murmullo_guerra",
+          "requires": [
+            "oido_murmullo"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "murmullo_historia": {
+      "speaker": "murmullo",
+      "text": "…arregla. El botón que lo arregla todo. Decían que no existía y ahí está, en la pared. Los Plegados saben qué hace y no lo dicen. No lo icen.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_murmullo"
+          ]
+        }
+      ]
+    },
+    "murmullo_sabe": {
+      "speaker": "murmullo",
+      "text": "…abrigo. ¿De un abrigo? Llevamos generaciones repitiendo lo del botón. Alguien vino a buscarlo y dejó el suyo. Suyo. Díselo a los Plegados.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "murmullo_sabe"
+          ]
+        }
+      ]
+    },
+    "murmullo_acepta": {
+      "speaker": "murmullo",
+      "text": "…contarlo. Lo contamos juntos. Una vez. Dos.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_murmullo"
+          ]
+        }
+      ]
+    },
+    "murmullo_paz": {
+      "speaker": "murmullo",
+      "text": "…abrocha. No arregla nada. Pero abrocha. Rocha.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "murmullo_tregua": {
+      "speaker": "murmullo",
+      "text": "…mantenimiento. Qué palabra tan larga. Me la quedo. Edo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "murmullo_guerra": {
+      "speaker": "murmullo",
+      "text": "…botón. ¡Pulsadlos a ellos! ¡Ellos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ojal_start": {
+      "speaker": "ojal",
+      "text": "Número. Si no tiene número, el siguiente es ese.",
+      "options": [
+        {
+          "text": "¿Qué hace el botón?",
+          "next": "ojal_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No hace nada. Es de un abrigo. Se le cayó a alguien que buscaba el botón.",
+          "next": "ojal_sabe",
+          "requires": [
+            "boton_aclarado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "ojal_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si lo contáis entre los dos?",
+          "next": "ojal_acepta",
+          "requires": [
+            "oido_ojal"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_ojal"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del botón. Devolvedlo a su abrigo.",
+          "next": "ojal_paz",
+          "requires": [
+            "murmullo_sabe",
+            "ojal_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "cola_disuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis contarlo juntos y ya sabemos qué es. Que conste en mantenimiento.",
+          "next": "ojal_tregua",
+          "requires": [
+            "acepta_murmullo",
+            "acepta_ojal",
+            "boton_aclarado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "cola_disuelta"
+          ]
+        },
+        {
+          "text": "Los Ecos lo han pintado para tener razón.",
+          "next": "ojal_guerra",
+          "requires": [
+            "oido_ojal"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ojal_historia": {
+      "speaker": "ojal",
+      "text": "En esta instalación no hay ningún botón. Está inventariado: botones, cero. Y hoy hay uno. Lo han pintado los Ecos para tener razón. Si pregunta en la puerta, diga que no viene por el botón. Todos dicen que sí.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_ojal"
+          ]
+        }
+      ]
+    },
+    "ojal_sabe": {
+      "speaker": "ojal",
+      "text": "¿Un botón de abrigo? Entonces el inventario… sigue siendo correcto. Botones de máquina, cero. ¡Cero! Perdone, es la emoción. Dígaselo a los Ecos.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "ojal_sabe"
+          ]
+        }
+      ]
+    },
+    "ojal_acepta": {
+      "speaker": "ojal",
+      "text": "Contarlo los dos. Yo pongo los datos. Ellos, el volumen.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_ojal"
+          ]
+        }
+      ]
+    },
+    "ojal_paz": {
+      "speaker": "ojal",
+      "text": "Inventario: botones, cero. Abrigos, uno, contento.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ojal_tregua": {
+      "speaker": "ojal",
+      "text": "En mantenimiento. Es la mentira más ordenada que he firmado.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "ojal_guerra": {
+      "speaker": "ojal",
+      "text": "¡Desinventariad a los Ecos!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2360,
+        3370,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala del botón"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        2620,
+        3160,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Conducto de la pared"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "alarma",
+      "at": [
+        2420,
+        3180
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Runrún suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        2480,
+        3430
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Runrún, y suena por duplicado.",
+      "done": "La llave gira. No se arregla nada. Todavía."
+    },
+    {
+      "id": "hueco",
+      "name": "Conducto de la pared",
+      "pos": [
+        2680,
+        3200
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Un conducto viejo, a ras de suelo. Habría que agacharse.",
+      "done": "Pasas por el conducto. Una etiqueta antigua dice «no». Solo «no»."
+    },
+    {
+      "id": "hilo",
+      "name": "Aguja e hilo",
+      "pos": [
+        2840,
+        3220
+      ],
+      "art": [
+        "objeto_perdido",
+        56,
+        56
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_hilo"
+      ],
+      "missing": "",
+      "done": "Aguja e hilo azul. Alguien los trajo por si el botón no era ese."
+    },
+    {
+      "id": "boton_bajo",
+      "name": "Borde del botón",
+      "pos": [
+        2280,
+        3290
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_hilo"
+      ],
+      "sets": [
+        "boton_aclarado"
+      ],
+      "missing": {
+        "tiene_hilo": "Está pegado con algo. Con los dedos no sale. Fuera hay aguja e hilo.",
+        "crouch": "De pie parece que vas a pulsarlo, y la cola grita. Agáchate."
+      },
+      "done": "Pasas el hilo por los agujeros y tiras, muy suave. El botón se despega. Detrás, chicle. El universo sigue igual.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Cartel de la cola",
+      "pos": [
+        3080,
+        3150
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "boton_aclarado"
+      ],
+      "sets": [
+        "cola_disuelta"
+      ],
+      "missing": {
+        "boton_aclarado": "Mientras crean en el botón, harán cola delante de cualquier cartel.",
+        "crouch": "De pie te ven los custodios. Agachado, quizá no."
+      },
+      "done": "Escribes «Fuera de servicio». La cola suspira, aliviada, y se va a casa."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Expositor del botón",
+      "pos": [
+        3080,
+        3280
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "requires": [
+        "boton_aclarado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "cola_disuelta"
+      ],
+      "noise": 500,
+      "missing": {
+        "boton_aclarado": "Mientras crean en el botón, montarán otro expositor.",
+        "celadora_1_fuera": "Los custodios no dejan que nadie toque el expositor.",
+        "celadora_2_fuera": "Todavía queda un custodio vigilando el expositor."
+      },
+      "done": "El expositor se rompe. Nadie se arregla. Nadie se estropea más. La cola se disuelve."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala del botón",
+      "goal": {
+        "area": [
+          2220,
+          3050,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala del botón.",
+      "ai": "Has entrado por no querer nada. Ni ambición te exigen."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar qué hace el botón",
+      "goal": {
+        "flags": [
+          "boton_aclarado"
+        ]
+      },
+      "done": "Ya sabes qué hace el botón.",
+      "ai": "Lo arregla todo, si todo es un abrigo."
+    },
+    {
+      "id": "reto_final",
+      "name": "Acabar con la cola",
+      "goal": {
+        "flags": [
+          "cola_disuelta"
+        ]
+      },
+      "done": "La cola se ha disuelto.",
+      "ai": "Nadie viene a arreglarlo todo. Ni siquiera tú. Sobre todo tú."
+    }
+  ]
+}

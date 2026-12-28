@@ -97,4 +97,4 @@ func test_live_world_propagates_scale_to_citizen_guards() -> void:
 		var actor_scale: float = (child as Guard).visual.individual_scale
 		assert_float(actor_scale).is_greater_equal(NpcState.ADULT_SCALE_MIN)
 		assert_float(actor_scale).is_less_equal(NpcState.ADULT_SCALE_MAX)
-	assert_int(scripted).is_equal(2)
+	assert_int(scripted).is_equal(5)

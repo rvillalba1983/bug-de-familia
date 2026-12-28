@@ -339,6 +339,86 @@
         1300,
         300
       ]
+    ],
+    "walls": [
+      [
+        2800,
+        2120,
+        480,
+        40
+      ],
+      [
+        2800,
+        2160,
+        40,
+        320
+      ],
+      [
+        3240,
+        2160,
+        40,
+        110
+      ],
+      [
+        3240,
+        2350,
+        40,
+        130
+      ],
+      [
+        2800,
+        2480,
+        180,
+        40
+      ],
+      [
+        3080,
+        2480,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2940,
+        2570
+      ],
+      [
+        3040,
+        2570
+      ],
+      [
+        2990,
+        2590
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        3420,
+        2170
+      ],
+      [
+        3800,
+        2170
+      ],
+      [
+        3610,
+        2200
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        3560,
+        2500
+      ],
+      [
+        3880,
+        2500
+      ],
+      [
+        3720,
+        2520
+      ]
     ]
   },
   "homes": {
@@ -454,7 +534,25 @@
       "id": "grux_del_puesto",
       "route": "grux_route",
       "species": "grux"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "plegado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "plegado",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "plegado",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_valle.json"
 }

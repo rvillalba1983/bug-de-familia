@@ -8,6 +8,12 @@
     "evidence": 4,
     "npcs": 4
   },
+  "case_antecamara": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_archivo": {
     "ambient": 8,
     "dialogue": 21,
@@ -38,7 +44,31 @@
     "evidence": 3,
     "npcs": 4
   },
+  "case_camino": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_canon": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_cementerio": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_colmena": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_cumbre": {
     "ambient": 8,
     "dialogue": 21,
     "evidence": 3,
@@ -56,7 +86,25 @@
     "evidence": 3,
     "npcs": 5
   },
+  "case_encrucijada": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_gran_cruce": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_gran_mercado": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_instalacion": {
     "ambient": 8,
     "dialogue": 21,
     "evidence": 3,
@@ -80,6 +128,12 @@
     "evidence": 3,
     "npcs": 4
   },
+  "case_sendero": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
   "case_taller": {
     "ambient": 8,
     "dialogue": 21,
@@ -87,6 +141,12 @@
     "npcs": 4
   },
   "case_ultima_ruta": {
+    "ambient": 8,
+    "dialogue": 21,
+    "evidence": 3,
+    "npcs": 4
+  },
+  "case_valle": {
     "ambient": 8,
     "dialogue": 21,
     "evidence": 3,

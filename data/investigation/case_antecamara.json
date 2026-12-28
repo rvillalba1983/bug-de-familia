@@ -1,0 +1,1004 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: los dos turnos se han presentado. La esquina sigue sin explicación, pero con café.",
+    "tregua": "Tregua: un golpe, todo bien. Dos golpes, también.",
+    "guerra": "Ha estallado la guerra de la esquina.",
+    "tension": "Toc, toc. Los dos bandos se han acusado con la mirada. Y con una silla."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Cabo Quicio",
+      "race": "plegado",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "tictoc",
+      "patient": true,
+      "name": "Tictoc Tercero (Eco)",
+      "race": "eco",
+      "pos": [
+        1800,
+        2350
+      ],
+      "dialogue": "tictoc_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "centinel",
+      "patient": true,
+      "name": "Doña Vela Arista (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2300,
+        2100
+      ],
+      "dialogue": "centinel_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "esquina",
+      "patient": true,
+      "name": "La esquina y su vigía",
+      "race": "plegado",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "esquina_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "golpes_aclarados"
+          ],
+          "dialogue": "esquina_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_cuadrante",
+      "name": "Cuadrante de guardias",
+      "pos": [
+        2350,
+        1750
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "El cuadrante está escrito por los dos lados. Mismas horas, mismos nombres. La letra del otro lado va al revés.",
+      "observation": "Dos turnos para vigilar nada. Pleno empleo."
+    },
+    {
+      "id": "e_hora_golpes",
+      "name": "Hora de los golpes",
+      "pos": [
+        1500,
+        2350
+      ],
+      "art": [
+        "reloj_que_marca_la_hora_en_base_7",
+        56,
+        56
+      ],
+      "text": "«Toc, toc: a las seis, a las dos y a las diez». Son las horas del cambio de guardia.",
+      "observation": "Un fantasma con convenio. Mejor que el tuyo."
+    },
+    {
+      "id": "e_cafe",
+      "name": "Olor a café",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Junto a la pared huele a café recién hecho. En este lado hace años que no queda.",
+      "observation": "Al otro lado viven mejor. Es lo que tienen los otros lados."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "tictoc"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "tictoc",
+          "…toc, toc. Ese no era mío. Mío no."
+        ],
+        [
+          "tictoc",
+          "Vigilan una esquina. Yo vigilo que la vigilen."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "tictoc"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "tictoc",
+          "…café. Afé. Trae dos tazas. Azas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "tictoc"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "tictoc",
+          "Un golpe. Todo bien. En."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "tictoc"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "tictoc",
+          "¡A la esquina! ¡Ina! ¡Todos!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "centinel"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "centinel",
+          "Sin novedad. Sin novedad. Toc. Sin… Sin novedad."
+        ],
+        [
+          "centinel",
+          "Diecinueve años de guardia. Se me ha doblado la espalda. Más."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "centinel"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "centinel",
+          "Hoy libro. No sé qué hace la gente cuando libra."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "centinel"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "centinel",
+          "Toc. Qué bien. Todo bien."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "centinel"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "centinel",
+          "¡A sus esquinas! ¡Y a la otra!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Puesto de la esquina. No se entra ni se sale. Sobre todo, no se sale.",
+      "options": [
+        {
+          "text": "Vengo al relevo. Aquí está la hoja.",
+          "next": "portero_relevo",
+          "requires": [
+            "tiene_relevo"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿No se cansa?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Desde el primer día. Pero sin hoja de relevo no hay relevo. Debió de caerse por la antecámara hace años. Nadie pudo ir a buscarla.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pase. Yo me quedo un rato más. Por si acaso existo fuera.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_relevo": {
+      "speaker": "portero",
+      "text": "¿La hoja? ¿La de verdad? Con su sello. Diecinueve años. No sé si abrazarle o pedirle otra copia. Pase, por favor.",
+      "options": [
+        {
+          "text": "Descanse, cabo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esquina_start": {
+      "speaker": "esquina",
+      "text": "Una esquina que no sale en ningún mapa. Un vigía no parpadea. Toc, toc. El vigía tampoco respira.",
+      "options": [
+        {
+          "text": "Pregunte quién vigila ahí.",
+          "next": "esquina_pregunta",
+          "requires": [
+            "e_cuadrante"
+          ],
+          "forbids": [],
+          "sets": [
+            "golpes_aclarados"
+          ]
+        },
+        {
+          "text": "Dar un porrazo a la pared.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "golpes_aclarados",
+            "porrazo"
+          ]
+        },
+        {
+          "text": "No mirar mucho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esquina_libre": {
+      "speaker": "esquina",
+      "text": "Toc, toc. El vigía contesta: toc. Sonríe hacia una esquina que nadie entiende.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esquina_pregunta": {
+      "speaker": "esquina",
+      "text": "¿Quién vigila ahí? …Dice que él. Que quién vigila aquí. Le he dicho que yo. Hemos coincidido en casi todo.",
+      "options": [
+        {
+          "text": "Pregúntele si tiene café.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tictoc_start": {
+      "speaker": "tictoc",
+      "text": "…toc. Perdón. Es la costumbre. Umbre.",
+      "options": [
+        {
+          "text": "¿Quién golpea en la esquina?",
+          "next": "tictoc_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Al otro lado hay otro turno. Vigila la misma esquina, por el otro lado.",
+          "next": "tictoc_sabe",
+          "requires": [
+            "golpes_aclarados"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "tictoc_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si os turnáis los de un lado y los del otro?",
+          "next": "tictoc_acepta",
+          "requires": [
+            "oido_tictoc"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_tictoc"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del otro turno. Presentaos.",
+          "next": "tictoc_paz",
+          "requires": [
+            "tictoc_sabe",
+            "centinel_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "guardia_resuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis turnos y ya sabemos quién golpea. Acordad los golpes.",
+          "next": "tictoc_tregua",
+          "requires": [
+            "acepta_tictoc",
+            "acepta_centinel",
+            "golpes_aclarados"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "guardia_resuelta"
+          ]
+        },
+        {
+          "text": "Los Plegados golpean dormidos y os culpan.",
+          "next": "tictoc_guerra",
+          "requires": [
+            "oido_tictoc"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tictoc_historia": {
+      "speaker": "tictoc",
+      "text": "…golpes. Toc, toc, en la esquina que no sale en ningún mapa. Los Plegados dicen que somos nosotros. Nosotros repetimos golpes. No los empezamos. Pezamos.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_tictoc"
+          ]
+        }
+      ]
+    },
+    "tictoc_sabe": {
+      "speaker": "tictoc",
+      "text": "…otro turno. ¿Y contestaban? ¿Alguien nos contestaba a nosotros? Me tengo que sentar. Tar. Cuéntaselo a los Plegados.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "tictoc_sabe"
+          ]
+        }
+      ]
+    },
+    "tictoc_acepta": {
+      "speaker": "tictoc",
+      "text": "…turnos. Un rato ellos, un rato nosotros. Otros.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_tictoc"
+          ]
+        }
+      ]
+    },
+    "tictoc_paz": {
+      "speaker": "tictoc",
+      "text": "…hola. ¡Hola! Han dicho hola ellos primero. Mero.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tictoc_tregua": {
+      "speaker": "tictoc",
+      "text": "…toc. Todo bien. Toc, toc. Todo bien, bien.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "tictoc_guerra": {
+      "speaker": "tictoc",
+      "text": "…toc. ¡TOC! ¡Con la cabeza! ¡Eza!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "centinel_start": {
+      "speaker": "centinel",
+      "text": "No se apoye. No sabemos en qué se estaría apoyando.",
+      "options": [
+        {
+          "text": "¿Quién golpea en la esquina?",
+          "next": "centinel_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Al otro lado hay otro turno. Vigila la misma esquina, por el otro lado.",
+          "next": "centinel_sabe",
+          "requires": [
+            "golpes_aclarados"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "centinel_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si os turnáis los de un lado y los del otro?",
+          "next": "centinel_acepta",
+          "requires": [
+            "oido_centinel"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_centinel"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del otro turno. Presentaos.",
+          "next": "centinel_paz",
+          "requires": [
+            "tictoc_sabe",
+            "centinel_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "guardia_resuelta"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis turnos y ya sabemos quién golpea. Acordad los golpes.",
+          "next": "centinel_tregua",
+          "requires": [
+            "acepta_tictoc",
+            "acepta_centinel",
+            "golpes_aclarados"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "guardia_resuelta"
+          ]
+        },
+        {
+          "text": "Los Ecos golpean para reírse de vosotros.",
+          "next": "centinel_guerra",
+          "requires": [
+            "oido_centinel"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "centinel_historia": {
+      "speaker": "centinel",
+      "text": "Vigilamos la esquina día y noche. Nunca ha pasado nada, y anoche dio dos golpes. Los Ecos se burlan de nosotros. Y no puedo irme: abandonar el turno exige archivar el abandono. Solo se sale con la hoja de relevo.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_centinel"
+          ]
+        }
+      ]
+    },
+    "centinel_sabe": {
+      "speaker": "centinel",
+      "text": "¿Otro turno? ¿Con otra Vela? ¿Tampoco pueden irse? Pobre mujer. Dígaselo a los Ecos. Yo no puedo, estoy de guardia.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "centinel_sabe"
+          ]
+        }
+      ]
+    },
+    "centinel_acepta": {
+      "speaker": "centinel",
+      "text": "Turnarnos. Con los del otro lado. Podría dormir. Voy a llorar en horizontal.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_centinel"
+          ]
+        }
+      ]
+    },
+    "centinel_paz": {
+      "speaker": "centinel",
+      "text": "Se llama Vela. También. Hemos quedado a las seis, cada una en su lado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "centinel_tregua": {
+      "speaker": "centinel",
+      "text": "Un golpe, bien. Dos golpes, bien. Es un código muy tranquilizador.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "centinel_guerra": {
+      "speaker": "centinel",
+      "text": "¡Que nadie abandone el puesto! ¡Que se lo lleve!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Puesto de la esquina"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Rincón de los bártulos"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "porrazo",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Quicio suelta la llave del puesto."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura del puesto",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Quicio, y Quicio no se mueve.",
+      "done": "La llave gira. Alguien, al otro lado, dice «¿ya?»."
+    },
+    {
+      "id": "hueco",
+      "name": "Rincón de los bártulos",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Entre mantas y termos se pasa a gatas. Habría que agacharse.",
+      "done": "Pasas entre diecinueve años de termos. Uno aún está templado."
+    },
+    {
+      "id": "hoja_relevo",
+      "name": "Papel arrugado",
+      "pos": [
+        2550,
+        2300
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_relevo"
+      ],
+      "missing": "",
+      "done": "«Hoja de relevo. Válida para una persona y diecinueve años»."
+    },
+    {
+      "id": "lapiz",
+      "name": "Lápiz y papel",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "boligrafo_que_solo_escribe_en_invisible",
+        60,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_nota"
+      ],
+      "missing": "",
+      "done": "Escribes una nota: «Hola. ¿Vigiláis también?». Letra regular. Intención, buena."
+    },
+    {
+      "id": "zocalo",
+      "name": "Rendija de la esquina",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "grieta",
+        60,
+        60
+      ],
+      "requires": [
+        "tiene_nota"
+      ],
+      "sets": [
+        "golpes_aclarados"
+      ],
+      "missing": {
+        "tiene_nota": "Hay una rendija abajo. Cabría un papel. Fuera hay lápiz.",
+        "crouch": "De pie haces sombra a la esquina, y eso consta. Agáchate."
+      },
+      "done": "Pasas la nota. Vuelve otra: «Sí. ¿Vosotros habéis visto algo? Nosotros, nada. ¿Azúcar?».",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Cuadrante oficial",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "golpes_aclarados"
+      ],
+      "sets": [
+        "guardia_resuelta"
+      ],
+      "missing": {
+        "golpes_aclarados": "Sin saber quién golpea, doblarán la guardia.",
+        "crouch": "De pie te ven los centinelas. Agachado, quizá no."
+      },
+      "done": "Escribes «relevo: los del otro lado». Al otro lado alguien escribe lo mismo. Todos a dormir."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Campana de alarma",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "generador",
+        90,
+        72
+      ],
+      "requires": [
+        "golpes_aclarados",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "guardia_resuelta"
+      ],
+      "noise": 500,
+      "missing": {
+        "golpes_aclarados": "Sin saber quién golpea, pondrán otra campana.",
+        "celadora_1_fuera": "Los centinelas no dejan que nadie toque la campana.",
+        "celadora_2_fuera": "Todavía queda un centinela vigilando la campana."
+      },
+      "done": "La campana se rompe. Sin alarma no hay alarma. Al otro lado se oye un aplauso."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en el puesto de la esquina",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en el puesto de la esquina.",
+      "ai": "Una esquina vigilada por si acaso. Más atención de la que recibes tú."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar quién golpea",
+      "goal": {
+        "flags": [
+          "golpes_aclarados"
+        ]
+      },
+      "done": "Ya sabes quién golpea.",
+      "ai": "Dos grupos vigilándose sin saberlo. Lo llaman seguridad."
+    },
+    {
+      "id": "reto_final",
+      "name": "Resolver la guardia",
+      "goal": {
+        "flags": [
+          "guardia_resuelta"
+        ]
+      },
+      "done": "La guardia está resuelta.",
+      "ai": "Nadie sabe qué es la esquina. Tampoco sé qué eres tú, y aquí seguimos."
+    }
+  ]
+}

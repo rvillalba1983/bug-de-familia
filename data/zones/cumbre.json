@@ -325,6 +325,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        3400,
+        2140,
+        480,
+        40
+      ],
+      [
+        3840,
+        2180,
+        40,
+        320
+      ],
+      [
+        3400,
+        2180,
+        40,
+        110
+      ],
+      [
+        3400,
+        2370,
+        40,
+        130
+      ],
+      [
+        3700,
+        2500,
+        180,
+        40
+      ],
+      [
+        3400,
+        2500,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        3740,
+        2590
+      ],
+      [
+        3640,
+        2590
+      ],
+      [
+        3690,
+        2610
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        3260,
+        2190
+      ],
+      [
+        2880,
+        2190
+      ],
+      [
+        3070,
+        2220
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        3120,
+        2520
+      ],
+      [
+        2800,
+        2520
+      ],
+      [
+        2960,
+        2540
+      ]
     ]
   },
   "id": "cumbre",
@@ -419,7 +499,25 @@
         "pliegue_oculto"
       ],
       "route": "pliegue_oculto_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "plegado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "plegado",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "plegado",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_cumbre.json"
 }

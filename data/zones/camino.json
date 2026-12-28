@@ -269,6 +269,86 @@
         2400,
         1100
       ]
+    ],
+    "walls": [
+      [
+        2080,
+        3010,
+        480,
+        40
+      ],
+      [
+        2080,
+        3050,
+        40,
+        320
+      ],
+      [
+        2520,
+        3050,
+        40,
+        110
+      ],
+      [
+        2520,
+        3240,
+        40,
+        130
+      ],
+      [
+        2080,
+        3370,
+        180,
+        40
+      ],
+      [
+        2360,
+        3370,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2220,
+        3460
+      ],
+      [
+        2320,
+        3460
+      ],
+      [
+        2270,
+        3480
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        2700,
+        3060
+      ],
+      [
+        3080,
+        3060
+      ],
+      [
+        2890,
+        3090
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        2840,
+        3390
+      ],
+      [
+        3160,
+        3390
+      ],
+      [
+        3000,
+        3410
+      ]
     ]
   },
   "homes": {
@@ -364,7 +444,25 @@
       "id": "plegado_archivista",
       "route": "plegado_route",
       "species": "plegado"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "grux"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "grux",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "grux",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_camino.json"
 }

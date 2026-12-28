@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el diente mellado ya es socio de los dos peajes.",
+    "tregua": "Tregua: se siguen cobrando el uno al otro, ahora con recibo.",
+    "guerra": "Ha estallado la guerra de los peajes.",
+    "tension": "Los dos cobradores se han cobrado a la vez. Nadie ha pagado."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Cobrador Muelón",
+      "race": "grux",
+      "pos": [
+        2220,
+        3460
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "peajero",
+      "patient": true,
+      "name": "Molar Barrera (Grux)",
+      "race": "grux",
+      "pos": [
+        1500,
+        2200
+      ],
+      "dialogue": "peajero_start",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "escuadrita",
+      "patient": true,
+      "name": "Bisagra Tarifa (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2500,
+        2200
+      ],
+      "dialogue": "escuadrita_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "contable",
+      "patient": true,
+      "name": "El contable y los dos libros",
+      "race": "maquina",
+      "pos": [
+        2320,
+        3180
+      ],
+      "dialogue": "contable_start",
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "later": [
+        {
+          "requires": [
+            "diente_hallado"
+          ],
+          "dialogue": "contable_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_tasacion_puesto",
+      "name": "Ofensa histórica",
+      "pos": [
+        2100,
+        2050
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Tasación del puesto: 0 dientes». Encima, un sello: «Ofensa histórica, categoría provisional». Del siglo pasado.",
+      "observation": "Guardan las ofensas mejor que el dinero. Gente organizada."
+    },
+    {
+      "id": "e_libros",
+      "name": "Copia de los libros",
+      "pos": [
+        1600,
+        1750
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "Libro Grux: «entra un diente mellado». Libro Plegado: «sale un diente mellado». Así todos los días, y al revés.",
+      "observation": "Un diente trabajando por miles. Al menos uno en este sitio trabaja."
+    },
+    {
+      "id": "e_transito",
+      "name": "Contador de viajeros",
+      "pos": [
+        2650,
+        3310
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "«Viajeros este año: 2». Son los dos cobradores, de camino a comer.",
+      "observation": "Dos personas. Más que en tu cumpleaños."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "peajero"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "peajero",
+          "Un diente al día. Un imperio lento."
+        ],
+        [
+          "peajero",
+          "Cruzo a comer y me cobran. Vuelven y les cobro. Negocio redondo."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "peajero"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "peajero",
+          "El socio está enmarcado. No habla. Perfecto."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "peajero"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "peajero",
+          "Recibo número uno. Mañana, el dos."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "peajero"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "peajero",
+          "¡Barrera abajo! ¡Dientes fuera!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "escuadrita"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "escuadrita",
+          "Ingreso de hoy: ninguno. Categoría: histórica."
+        ],
+        [
+          "escuadrita",
+          "No pasa nadie. El tráfico está muy ordenado."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "escuadrita"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "escuadrita",
+          "Catorce mil fichas a la basura. Casi todas."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "escuadrita"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "escuadrita",
+          "Recibo doblado. En ocho, por cortesía."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "escuadrita"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "escuadrita",
+          "¡Esquinas en ristre!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Caja común. Se entra pagando exactamente lo que vale el puesto. Ni más ni menos.",
+      "options": [
+        {
+          "text": "El puesto está tasado en 0 dientes. Aquí tienes: nada.",
+          "next": "portero_cero",
+          "requires": [
+            "e_tasacion_puesto"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Y cuánto vale?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Lo tasamos nosotros y no se lo creen. El papel sigue por ahí. Los Plegados lo guardan como ofensa.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Pagado. No me lo recuerdes.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_cero": {
+      "speaker": "portero",
+      "text": "Cero. A ver. Uno, ninguno. Está justo. Odio cuando está justo. Pasa.",
+      "options": [
+        {
+          "text": "Quédate la vuelta.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "contable_start": {
+      "speaker": "contable",
+      "text": "Un contable con un libro en cada mano. Suma uno, suma el otro, llora un poco. En el suelo hay una grieta.",
+      "options": [
+        {
+          "text": "Junte los libros. Es el mismo diente mellado.",
+          "next": "contable_junta",
+          "requires": [
+            "e_libros"
+          ],
+          "forbids": [],
+          "sets": [
+            "diente_hallado"
+          ]
+        },
+        {
+          "text": "Levantar el suelo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "diente_hallado",
+            "temblor"
+          ]
+        },
+        {
+          "text": "No sumar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "contable_libre": {
+      "speaker": "contable",
+      "text": "El contable tiene un diente y un solo libro. Dice que es la primera vez que le cuadra algo.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "contable_junta": {
+      "speaker": "contable",
+      "text": "Entra aquí, sale allí. Entra allí… Es el mismo. Y hoy no entró en ninguno. ¡La grieta! Está ahí, le veo la mella.",
+      "options": [
+        {
+          "text": "Ya tiene la recaudación.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "peajero_start": {
+      "speaker": "peajero",
+      "text": "Peaje. Por pasar, por pararte y por la duda.",
+      "options": [
+        {
+          "text": "¿Dónde está la recaudación?",
+          "next": "peajero_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Solo había un diente. Os lo pagabais el uno al otro, y se ha caído por una grieta.",
+          "next": "peajero_sabe",
+          "requires": [
+            "diente_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "peajero_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si compartís el diente?",
+          "next": "peajero_acepta",
+          "requires": [
+            "oido_peajero"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_peajero"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del diente. Hacedlo socio.",
+          "next": "peajero_paz",
+          "requires": [
+            "peajero_sabe",
+            "escuadrita_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "camino_abierto"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis compartirlo y ya ha aparecido. Seguid, pero con recibo.",
+          "next": "peajero_tregua",
+          "requires": [
+            "acepta_peajero",
+            "acepta_escuadrita",
+            "diente_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "camino_abierto"
+          ]
+        },
+        {
+          "text": "Los Plegados han archivado la caja.",
+          "next": "peajero_guerra",
+          "requires": [
+            "oido_peajero"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "peajero_historia": {
+      "speaker": "peajero",
+      "text": "Cuarenta años cobrando y hoy la caja está vacía. La han archivado los de las esquinas. Ingresaba un diente diario. Diario. Eso son miles.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_peajero"
+          ]
+        }
+      ]
+    },
+    "peajero_sabe": {
+      "speaker": "peajero",
+      "text": "¿Uno? ¿El mismo? Espera, que rehago la cuenta. Uno. Me da uno. Díselo al de enfrente, que yo voy a sentarme en la barrera.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "peajero_sabe"
+          ]
+        }
+      ]
+    },
+    "peajero_acepta": {
+      "speaker": "peajero",
+      "text": "Compartirlo. Los días pares lo quiero yo. Los impares, lo echo de menos.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_peajero"
+          ]
+        }
+      ]
+    },
+    "peajero_paz": {
+      "speaker": "peajero",
+      "text": "Tengo un socio con caries. Es el mejor socio que he tenido.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "peajero_tregua": {
+      "speaker": "peajero",
+      "text": "Hoy me toca pagar. Con recibo duele igual.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "peajero_guerra": {
+      "speaker": "peajero",
+      "text": "¡Peaje de guerra! ¡Se paga al salir! ¡Si sales!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "escuadrita_start": {
+      "speaker": "escuadrita",
+      "text": "Usa usted esquinas ajenas. Esa la ha usado. Y esa.",
+      "options": [
+        {
+          "text": "¿Dónde está la recaudación?",
+          "next": "escuadrita_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Solo había un diente. Os lo pagabais el uno al otro, y se ha caído por una grieta.",
+          "next": "escuadrita_sabe",
+          "requires": [
+            "diente_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "escuadrita_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si compartís el diente?",
+          "next": "escuadrita_acepta",
+          "requires": [
+            "oido_escuadrita"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_escuadrita"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del diente. Hacedlo socio.",
+          "next": "escuadrita_paz",
+          "requires": [
+            "peajero_sabe",
+            "escuadrita_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "camino_abierto"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis compartirlo y ya ha aparecido. Seguid, pero con recibo.",
+          "next": "escuadrita_tregua",
+          "requires": [
+            "acepta_peajero",
+            "acepta_escuadrita",
+            "diente_hallado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "camino_abierto"
+          ]
+        },
+        {
+          "text": "Los Grux han tasado vuestra caja y se la han quedado.",
+          "next": "escuadrita_guerra",
+          "requires": [
+            "oido_escuadrita"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "escuadrita_historia": {
+      "speaker": "escuadrita",
+      "text": "Los Grux han tasado nuestra caja. Tasado. Era un diente diario, puntualísimo, algo mellado. Y encima nos valoraron el puesto: 0 dientes. Conservo la ofensa, por si la quiere ver.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_escuadrita"
+          ]
+        }
+      ]
+    },
+    "escuadrita_sabe": {
+      "speaker": "escuadrita",
+      "text": "¿El mellado era siempre el mismo? Lo teníamos fichado catorce mil veces. Con catorce mil nombres. Cuénteselo al Grux. Despacio, que está mayor.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "escuadrita_sabe"
+          ]
+        }
+      ]
+    },
+    "escuadrita_acepta": {
+      "speaker": "escuadrita",
+      "text": "Compartido. Ficha única, doble titular, una bisagra.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_escuadrita"
+          ]
+        }
+      ]
+    },
+    "escuadrita_paz": {
+      "speaker": "escuadrita",
+      "text": "Socio de honor. Le hemos puesto nombre. Uno solo.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "escuadrita_tregua": {
+      "speaker": "escuadrita",
+      "text": "Le cobro, me cobra. Pero ahora consta.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "escuadrita_guerra": {
+      "speaker": "escuadrita",
+      "text": "¡Se retira la esquina! ¡Todas!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2260,
+        3370,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Caja común"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        2520,
+        3160,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Barrera caída"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "temblor",
+      "at": [
+        2320,
+        3180
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Muelón suelta la llave de la caja."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la caja",
+      "pos": [
+        2380,
+        3430
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Muelón, en el cinturón de las propinas.",
+      "done": "La llave gira. No te cobran. Sospechas."
+    },
+    {
+      "id": "hueco",
+      "name": "Barrera caída",
+      "pos": [
+        2580,
+        3200
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Por debajo de la barrera se pasa a cuatro patas. Habría que agacharse.",
+      "done": "Pasas por debajo. Un cartel cobra 1 diente por pasar por debajo. No lo has visto."
+    },
+    {
+      "id": "iman",
+      "name": "Imán con cuerda",
+      "pos": [
+        2740,
+        3220
+      ],
+      "art": [
+        "objeto_perdido",
+        60,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_iman"
+      ],
+      "missing": "",
+      "done": "Un imán atado a una cuerda. Alguien ya pensó en esto y le dio pereza."
+    },
+    {
+      "id": "grieta_suelo",
+      "name": "Grieta del suelo",
+      "pos": [
+        2180,
+        3290
+      ],
+      "art": [
+        "grieta",
+        60,
+        60
+      ],
+      "requires": [
+        "tiene_iman"
+      ],
+      "sets": [
+        "diente_hallado"
+      ],
+      "missing": {
+        "tiene_iman": "Algo brilla al fondo. No llega el brazo, ninguno de los tuyos. Fuera hay un imán.",
+        "crouch": "De pie parece que vas a pagar. Agáchate."
+      },
+      "done": "Bajas el imán. Clic. Sube un diente mellado con empaste. Toda la fortuna del camino.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Contrapeso de la barrera",
+      "pos": [
+        2980,
+        3150
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "diente_hallado"
+      ],
+      "sets": [
+        "camino_abierto"
+      ],
+      "missing": {
+        "diente_hallado": "Sin recaudación, no la suben ni pagando.",
+        "crouch": "De pie te ven los cobradores. Agachado, quizá no."
+      },
+      "done": "Quitas el contrapeso. La barrera sube sola. Los cobradores la multan."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Barrera del peaje",
+      "pos": [
+        2980,
+        3280
+      ],
+      "art": [
+        "caja",
+        90,
+        80
+      ],
+      "requires": [
+        "diente_hallado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "camino_abierto"
+      ],
+      "noise": 500,
+      "missing": {
+        "diente_hallado": "Sin recaudación, pondrán otra barrera.",
+        "celadora_1_fuera": "Los cobradores no dejan que nadie toque la barrera.",
+        "celadora_2_fuera": "Todavía queda un cobrador vigilando la barrera."
+      },
+      "done": "La barrera se rompe. El camino vuelve a ser un camino. Nadie sabe qué hacer con eso."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la caja común",
+      "goal": {
+        "area": [
+          2120,
+          3050,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la caja común.",
+      "ai": "Has pagado con nada y ha colado. Tu divisa natural."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Encontrar la recaudación",
+      "goal": {
+        "flags": [
+          "diente_hallado"
+        ]
+      },
+      "done": "Has encontrado la recaudación entera.",
+      "ai": "Cuarenta años de economía y cabe en una encía."
+    },
+    {
+      "id": "reto_final",
+      "name": "Reabrir el camino",
+      "goal": {
+        "flags": [
+          "camino_abierto"
+        ]
+      },
+      "done": "El camino vuelve a estar abierto.",
+      "ai": "Por fin puede pasar la gente. Cuando haya gente."
+    }
+  ]
+}

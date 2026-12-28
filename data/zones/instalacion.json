@@ -287,6 +287,86 @@
         2650,
         1100
       ]
+    ],
+    "walls": [
+      [
+        2180,
+        3010,
+        480,
+        40
+      ],
+      [
+        2180,
+        3050,
+        40,
+        320
+      ],
+      [
+        2620,
+        3050,
+        40,
+        110
+      ],
+      [
+        2620,
+        3240,
+        40,
+        130
+      ],
+      [
+        2180,
+        3370,
+        180,
+        40
+      ],
+      [
+        2460,
+        3370,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        2320,
+        3460
+      ],
+      [
+        2420,
+        3460
+      ],
+      [
+        2370,
+        3480
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        2800,
+        3060
+      ],
+      [
+        3180,
+        3060
+      ],
+      [
+        2990,
+        3090
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        2940,
+        3390
+      ],
+      [
+        3260,
+        3390
+      ],
+      [
+        3100,
+        3410
+      ]
     ]
   },
   "homes": {
@@ -382,7 +462,25 @@
       "id": "plegado_registrador",
       "route": "plegado_route",
       "species": "plegado"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "eco"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "eco",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "eco",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_instalacion.json"
 }

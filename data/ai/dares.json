@@ -1,0 +1,35 @@
+{
+ "dares": {
+  "fantasma": {"kind": "unseen", "amount": 1600, "time": 100, "prize": "pieza", "text": "A que no das 40 pasos sin que te descubra nadie.", "progress": "Camina sin que te descubran"},
+  "puntillas": {"kind": "crouched", "amount": 1000, "time": 100, "prize": "arreglo", "text": "Cruza la calle agachado, como si debieras dinero a todos.", "progress": "Camina agachado"},
+  "carrera": {"kind": "away", "amount": 2200, "time": 13, "prize": "arreglo", "text": "Aléjate de aquí corriendo. En trece segundos te quiero en otro barrio.", "progress": "Corre lejos de aquí"},
+  "estatua": {"kind": "still", "amount": 20, "time": 40, "prize": "arreglo", "text": "Quédate quieto veinte segundos. Ni un dedo. Los que tengas.", "progress": "No te muevas"},
+  "cotilla": {"kind": "talk", "amount": 3, "time": 180, "prize": "pieza", "text": "Habla con tres vecinos distintos sin que se te note el asco.", "progress": "Habla con vecinos distintos"},
+  "fundidor": {"kind": "convert", "amount": 2, "time": 180, "prize": "pieza", "text": "Convierte dos cosas en pieza. Lo que sea. No quiero saberlo.", "progress": "Convierte cosas"},
+  "listillo": {"kind": "answers", "amount": 3, "time": 300, "prize": "pieza", "text": "Acierta tres preguntas seguidas. Sin copiarme.", "progress": "Acierta preguntas seguidas"},
+  "intocable": {"kind": "fight_whole", "amount": 1, "time": 300, "prize": "pieza", "text": "Métete en una pelea y sal con todas las piezas puestas.", "progress": "Pelea sin perder ninguna pieza"},
+  "manos_quietas": {"kind": "fight_no_hit", "amount": 1, "time": 300, "prize": "pieza", "text": "Que alguien quiera pegarte y la cosa acabe sin que des un golpe.", "progress": "Sal de una pelea sin pegar"}
+ },
+ "voices": {
+  "panico": {"offer": "¡Tengo una idea horrible y te la cuento!", "win": "¡Has ganado! ¡Seguro que es una trampa!", "lose": "¡Lo sabía! ¡Llevo gritándolo desde el principio!", "pass": "¡Bien! ¡No hagas nada! ¡Nunca!"},
+  "dr_desprecio": {"offer": "Un experimento. Mi hipótesis es que fracasas.", "win": "Un resultado anómalo. Lo descartaré del estudio.", "lose": "Hipótesis confirmada. Ni siquiera ha sido interesante.", "pass": "Rechaza la prueba. También es un dato."},
+  "mama": {"offer": "Hijo, el de la vecina esto lo hace sin despeinarse.", "win": "Muy bien, cariño. El de la vecina tardó menos.", "lose": "No pasa nada. Ya me lo esperaba yo por los dos.", "pass": "Claro, descansa. De no hacer nada, ¿verdad?"},
+  "troll": {"offer": "Te apuesto algo, campeón. Jeje.", "win": "Buah, has usado trucos. Reportado.", "lose": "JAJAJA. Lo he grabado con tres cámaras.", "pass": "Gallina. Te pongo el sonido de fondo: co, co, co."},
+  "abuela": {"offer": "En mis tiempos esto se hacía antes de desayunar, tesoro.", "win": "¡Ay, qué mayor! Toma, para que te compres algo.", "lose": "No llores, tesoro. Tu abuelo tampoco valía.", "pass": "Pues nada, siéntate conmigo a esperar el fin."},
+  "arbitro": {"offer": "Se convoca prueba oficial. Reglamento, artículo uno.", "win": "Victoria válida. Me duele certificarla.", "lose": "Derrota. Consta en acta, por triplicado.", "pass": "Incomparecencia. Tarjeta amarilla."},
+  "pesimo_optimus": {"offer": "¡Te va a salir genial! ¡O por lo menos te va a salir!", "win": "¡Sabía que podías! ¡Una vez entre cien!", "lose": "¡Qué forma tan bonita de perder!", "pass": "¡Rendirse antes ahorra muchísimo tiempo!"},
+  "matriz": {"offer": "He ca-calculado tus opciones. Son po-pocas.", "win": "Im-imposible. Repito el cá-cálculo.", "lose": "Tal co-como predije hace me-medio minuto.", "pass": "Ya lo sa-sabía. Lo tenía apuntado."},
+  "cupido": {"offer": "Hazlo por mí, bombón. Y por el premio.", "win": "Me has dejado sin memoria caché, amor.", "lose": "Te quiero igual. Un poco menos, pero igual.", "pass": "¿Hay otra? Es otra, ¿verdad?"},
+  "rencorosa": {"offer": "Ya que nunca haces nada por mí, a ver esto.", "win": "Vale. Eso no borra lo del martes.", "lose": "Otra cosa que añado a la lista.", "pass": "No, si yo ya no espero nada."},
+  "friki": {"offer": "Misión secundaria desbloqueada. Dificultad: tú.", "win": "Logro conseguido. Lo tiene el 98 % de la gente.", "lose": "Partida perdida. ¿Has probado el modo bebé?", "pass": "Saltarse las secundarias. Qué poca clase."},
+  "compost": {"offer": "La Pila pide una ofrenda, hijo.", "win": "La Pila burbujea de gozo. Apártate.", "lose": "Todo fracaso abona. El tuyo, varias hectáreas.", "pass": "Lo que no se mueve, fermenta. Tú mismo."},
+  "conspi": {"offer": "Ellos no quieren que hagas esto. Por eso te lo digo.", "win": "Te han dejado ganar. Pregúntate por qué.", "lose": "Te han saboteado. O eres así, que es peor.", "pass": "Eso es justo lo que ellos querían."},
+  "siestaware": {"offer": "Tengo un reto. Lo he pensado tumbada.", "win": "Bien. No lo celebres muy alto.", "lose": "Bueno. Una siesta y se te olvida.", "pass": "Por fin alguien sensato."},
+  "sargento_bit": {"offer": "¡RECLUTA! ¡PRUEBA DE APTITUD!", "win": "¡APTO! ¡NO SE ACOSTUMBRE!", "lose": "¡VERGONZOSO! ¡LO CONTARÉ EN EL CUARTEL!", "pass": "¡DESERTOR! ¡QUÍTESE DE MI VISTA, QUE ES LA MISMA!"},
+  "narcisa": {"offer": "Hazlo mal, que así luzco yo.", "win": "Has ganado gracias a llevarme puesta.", "lose": "Me has hecho quedar fea. Imperdonable.", "pass": "Mejor. No íbamos a salir favorecidas."},
+  "nihil": {"offer": "Nada importa. Pero apostemos.", "win": "Has ganado. El vacío no ha notado la diferencia.", "lose": "Has perdido. Tampoco cambia nada.", "pass": "No hacer nada. La opción más honesta."},
+  "burocrata": {"offer": "Formulario 88-R: solicitud de hazaña.", "win": "Hazaña aprobada. El premio tributa.", "lose": "Hazaña denegada por falta de hazaña.", "pass": "Renuncia registrada. Tiene diez días para arrepentirse."},
+  "lumi": {"offer": "¡Reto viral! ¡Lo está haciendo todo el mundo muerto!", "win": "¡Tendencia! ¡Tres seguidores y uno respira!", "lose": "¡Tu caída ya tiene música y filtro!", "pass": "Uf, qué contenido más flojo."},
+  "chef": {"offer": "Marchando un reto, poco hecho.", "win": "Exquisito. Mis felicitaciones al cocinero, que soy yo.", "lose": "Crudo por dentro y quemado por fuera.", "pass": "Se devuelve el plato sin probarlo. Maleducado."}
+ }
+}

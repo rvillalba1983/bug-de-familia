@@ -998,6 +998,35 @@ def validar_zonas(informe: Informe) -> None:
                 )
 
 
+def _comprobar_retos_ia(ids_ia: list[str], informe: Informe) -> None:
+    """Retos que proponen las IAs, de ai/ai_dares.gd (ADR 0068)."""
+    rel = "data/ai/dares.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "ai" / "dares.json", informe) or {}
+    tipos = (
+        "unseen", "crouched", "away", "still", "talk", "convert", "answers",
+        "fight_whole", "fight_no_hit",
+    )
+    for nombre, reto in datos.get("dares", {}).items():
+        if reto.get("kind") not in tipos:
+            informe.error(rel, "%s.kind: '%s' desconocido" % (nombre, reto.get("kind")))
+        if reto.get("prize") not in ("pieza", "arreglo"):
+            informe.error(rel, "%s.prize: '%s' desconocido" % (nombre, reto.get("prize")))
+        for clave in ("amount", "time"):
+            if not isinstance(reto.get(clave), (int, float)) or reto[clave] <= 0:
+                informe.error(rel, "%s.%s: tiene que ser mayor que cero" % (nombre, clave))
+        for clave in ("text", "progress"):
+            if not reto.get(clave):
+                informe.error(rel, "%s: falta '%s'" % (nombre, clave))
+    voces = datos.get("voices", {})
+    if set(voces) != set(ids_ia):
+        informe.error(rel, "voices: no coincide con las IAs de personalities.json")
+    for nombre, voz in voces.items():
+        for clave in ("offer", "win", "lose", "pass"):
+            if not voz.get(clave):
+                informe.error(rel, "voices.%s: falta '%s'" % (nombre, clave))
+
+
 def validar_ia(informe: Informe) -> dict[str, Any]:
     """Personalidades, apodos y caras: misma lista de IAs en los tres."""
     conteos: dict[str, Any] = {}
@@ -1066,6 +1095,8 @@ def validar_ia(informe: Informe) -> dict[str, Any]:
         informe.error(rel_ni, "raices: se esperaba un objeto")
     conteos["nicknames_grupos"] = total_grupos
     conteos["nicknames_motes"] = total_motes
+
+    _comprobar_retos_ia(ids_ia, informe)
 
     # Alineacion de IAs entre los tres catalogos.
     conjunto_ia = set(ids_ia)

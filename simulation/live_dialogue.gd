@@ -2,6 +2,9 @@ class_name LiveDialogue
 extends Node
 ## Conversación contextual con un habitante: las opciones salen de su estado.
 
+## Se ha empezado a hablar con un habitante.
+signal opened(npc_id: String)
+
 const REFUSE_STANDING: float = -12.0
 const INSULT_STANDING: float = -4.0
 const PRAISE_STANDING: float = 1.0
@@ -111,6 +114,7 @@ func open(target: NpcState) -> void:
 	world.level.pause.begin_modal()
 	## P-32: hablar con un NPC descubre los retos de la zona.
 	world.level.discover_challenge()
+	opened.emit(target.id)
 	if not is_progenitor() and not is_external() and \
 			float(world.sim.player_standing.get(npc.species, 0.0)) <= REFUSE_STANDING:
 		_say(tr("LIVE_REFUSE"))

@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, retos de las IAs):** nueve retos que proponen las IAs activas, con premio
+>   o burla (**ADR 0068**). Falta que el director los juegue.
+> - **Habitantes por zona fusionados en `main`** (PR #74, merge `ba1ac78`; CI verde).
 > - **Estado (28-dic, habitantes):** las 24 zonas empiezan con unos 80 habitantes, y cada uno
 >   cuesta menos (**ADR 0067**). Falta que el director lo juegue y medirlo en su equipo.
 > - **Lo siguiente:** las once ideas aprobadas, en el orden de `40_plan_desarrollo.md`.

@@ -2,6 +2,9 @@ class_name CombatSystem
 extends Node
 ## Ataques del jugador: cuerpo a cuerpo automático y lanzamientos.
 
+## El jugador ha dado un golpe, ha lanzado algo o ha disparado.
+signal struck
+
 ## Valores provisionales: ver docs/adr/0005-combate.md.
 const BASE_DAMAGE: float = 12.0
 const BASE_INTERVAL: float = 0.8
@@ -99,6 +102,7 @@ func strike(enemy: Guard) -> bool:
 	_mark_action("ataque")
 	level.player.break_disguise()
 	var silent: bool = body.has_action("a002") and not enemy.is_alert()
+	struck.emit()
 	enemy.take_damage(attack_damage(enemy))
 	if body.has_action("a001"):
 		_hit_neighbours(enemy)
@@ -139,6 +143,7 @@ func _mark_action(base: String, weapon_id: String = "") -> void:
 
 
 func _shoot(weapon: Dictionary, point: Vector2) -> void:
+	struck.emit()
 	var origin: Vector2 = level.player.global_position
 	var offset: Vector2 = point - origin
 	var direction: Vector2 = level.player.facing if offset.is_zero_approx() else offset.normalized()

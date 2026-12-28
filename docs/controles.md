@@ -23,6 +23,8 @@ Basados en los de World of Warcraft, adaptados a una cámara de ángulo fijo. Ap
 | Recoger repuestos | Pasar por encima |
 | Abrir piezas | C |
 | Abrir la ayuda con teclado y ratón dibujados | F1 |
+| Aceptar el reto de una IA | Y |
+| Rechazarlo, o rendirse a mitad | N |
 | Vista de estrategia durante una batalla | M |
 | **Salir de cualquier panel y de la pausa táctica** (también empieza la pelea tras la pausa previa) | Esc |
 

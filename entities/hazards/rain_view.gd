@@ -3,6 +3,7 @@ extends GPUParticles2D
 ## Cortina de lluvia ácida que acompaña a la cámara. Solo es visual (`AcidRain` pone la regla).
 
 ## Nace justo por encima de la pantalla con el zoom más alejado, para no gastar gotas fuera.
+const GROUP: StringName = &"rain_view"
 const AHEAD: float = 430.0
 const DRIFT: float = 90.0
 const HALF_WIDTH: float = 780.0
@@ -31,6 +32,7 @@ func _init() -> void:
 	visibility_rect = Rect2(-1100.0, -100.0, 2200.0, 1400.0)
 	emitting = false
 	z_index = 10
+	add_to_group(GROUP)
 
 
 func _process(_delta: float) -> void:

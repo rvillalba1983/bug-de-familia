@@ -34,6 +34,10 @@ func shake(strength: float) -> void:
 	_shake = maxf(_shake, strength)
 
 
+func shaking() -> float:
+	return _shake
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"zoom_in"):
 		apply_zoom_step(1.0)

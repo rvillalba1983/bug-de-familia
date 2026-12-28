@@ -15,6 +15,8 @@ Basados en los de World of Warcraft, adaptados a una cámara de ángulo fijo. Ap
 | Avance automático | Bloq Num |
 | Pausa táctica | Espacio |
 | Zoom | Rueda del ratón |
+| Cambiar entre la vista de siempre y la tercera persona | V |
+| Girar la cámara (solo en tercera persona) | Arrastrar con el botón derecho |
 | Agacharse | X |
 | Lanzar chatarra | F, hacia el ratón |
 | Acciones de piezas y respuestas | 1 a 6 |
@@ -33,6 +35,7 @@ Al estallar una batalla, la opción «solo mirar» abre la vista de estrategia d
 Regla del director (9-nov): cada tecla hace una sola acción y cada acción se hace con una sola tecla. Excepciones aprobadas: 1-6 para acciones y respuestas, y E convive con el clic derecho.
 
 ## Diferencias con WoW
-- La cámara no orbita, así que arrastrar con el ratón no la gira y A/D desplazan en lugar de girar.
+- En la vista de siempre la cámara no orbita. En tercera persona sí, arrastrando con el botón derecho.
+- A/D desplazan en lugar de girar, en las dos vistas.
 - Espacio es la pausa táctica. Saltar solo será posible con una pieza de movilidad y tendrá su propia tecla.
 - Se anda por defecto, porque correr hace ruido.

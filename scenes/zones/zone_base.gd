@@ -295,6 +295,8 @@ var zone_changes: ZoneChanges = null
 var decor: ZoneDecor
 var atmosphere: ZoneAtmosphere
 var screen_filter: ScreenFilter
+## Vista de siempre o tercera persona (ADR 0084).
+var views: ViewSwitcher
 
 var _case_data: Dictionary = {}
 ## Reparto de esta partida (ADR 0063), que pone el gestor antes de montar la zona.
@@ -479,6 +481,9 @@ func _ready() -> void:
 	music = MusicDirector.new()
 	music.level = self
 	add_child(music)
+	views = ViewSwitcher.new()
+	views.zone = self
+	add_child(views)
 
 
 func _physics_process(delta: float) -> void:
@@ -795,6 +800,7 @@ func _add_corridor_sign_name(corridor: Dictionary) -> void:
 		0.0, SIGN_NAME_DROP
 	) - label.size * 0.5
 	label.z_index = SIGN_NAME_Z
+	label.add_to_group(Overlay3D.FLOATING)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	actors.add_child(label)
 	_zone_signs[to_zone] = label

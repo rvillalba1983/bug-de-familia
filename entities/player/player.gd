@@ -156,9 +156,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	draw_on(self, facing)
+
+
+## Se dibuja en otro lienzo mirando hacia `toward`; lo usa la tercera persona.
+func draw_on(canvas: CanvasItem, toward: Vector2) -> void:
 	var pose: Dictionary = ProtagonistArt.pose_for(pose_state())
 	ProtagonistArt.draw(
-		self, facing, current_height() / BODY_HEIGHT, body, tail_color, tail_speaking,
+		canvas, toward, current_height() / BODY_HEIGHT, body, tail_color, tail_speaking,
 		_walk_phase, _squash, action_frames.current_key(), pose
 	)
 
@@ -576,7 +581,7 @@ func _resolve_direction() -> Vector2:
 		_autorun = false
 		_path = PackedVector2Array()
 		_path_index = 0
-		return input
+		return WorldView.steer(input)
 	if _autorun:
 		return facing
 	return _next_path_direction()

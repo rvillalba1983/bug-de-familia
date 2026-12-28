@@ -72,7 +72,7 @@ func block_all(duration: float) -> void:
 func _perform(id: String) -> bool:
 	var player: Player = level.player
 	if WeaponCatalog.has_player_weapon(id):
-		return level.combat.fire_weapon(id, player.get_global_mouse_position())
+		return level.combat.fire_weapon(id, WorldView.mouse(player))
 	var stun_factor: float = player.body.multiplier("stun") * level.ai.stun_bonus()
 	match id:
 		"a003":
@@ -108,7 +108,7 @@ func _perform(id: String) -> bool:
 			level.ai.on_hacked()
 			return true
 		"a062":
-			level.noise_bus.emit_noise(player.get_global_mouse_position(), LURE_NOISE_RADIUS)
+			level.noise_bus.emit_noise(WorldView.mouse(player), LURE_NOISE_RADIUS)
 			return true
 	var spec: Dictionary = level.catalog.actions.get(id, {}).get("do", {})
 	return false if spec.is_empty() else _perform_generic(spec)
@@ -117,7 +117,7 @@ func _perform(id: String) -> bool:
 ## Acciones del catálogo descritas por datos. Valores provisionales (P-02).
 func _perform_generic(spec: Dictionary) -> bool:
 	var player: Player = level.player
-	var mouse: Vector2 = player.get_global_mouse_position()
+	var mouse: Vector2 = WorldView.mouse(player)
 	var time: float = float(spec.get("t", 0.0))
 	var faction: String = str(spec.get("faction", ""))
 	var reach: float = float(spec.get("reach", MELEE_RANGE))

@@ -41,7 +41,7 @@ jobs:
             carpetas: '-a res://tests/core -a res://tests/entities -a res://tests/body'
             minimo: 35
           - grupo: 'combate'
-            carpetas: '-a res://tests/combat -a res://tests/conversion -a res://tests/stealth'
+            carpetas: '-a res://tests/combat -a res://tests/conversion -a res://tests/stealth -a res://tests/view3d'
             minimo: 52
           - grupo: 'simulacion'
             carpetas: '-a res://tests/ai -a res://tests/investigation -a res://tests/simulation -a res://tests/zones'

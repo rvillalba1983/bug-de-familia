@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, tercera persona):** V cambia entre la vista de siempre y la tercera persona, con la
+>   misma partida (**ADR 0084**, `view3d/`). Falta que el director la juegue. Siguiente: situaciones
+>   que fuerzan la vista.
 > - **Estado (28-dic, rarezas):** tu sombra va por libre (**ADR 0080**), unos vecinos adoran lo que
 >   tiras (**ADR 0081**), Nemesio sabe que es un juego (**ADR 0082**) y nace un bichito que acaba
 >   mal (**ADR 0083**). Con esto están las dieciséis ideas. Falta que el director las juegue.

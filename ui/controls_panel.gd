@@ -93,7 +93,7 @@ func _build_options() -> void:
 	_options.position = Vector2(OPTIONS_X, 96.0)
 	_options.custom_minimum_size = Vector2(430.0, 0.0)
 	_options.theme = UiStyle.make_theme()
-	_options.add_theme_constant_override(&"separation", 12)
+	_options.add_theme_constant_override(&"separation", 5)
 	_plate.add_child(_options)
 	_refresh_options()
 
@@ -104,6 +104,7 @@ func _refresh_options() -> void:
 	_add_option("Texto: %d %%" % roundi(GameSettings.text_scale * 100.0), _cycle_text)
 	_add_option("Reducir temblores y destellos: %s" % ("sí" if GameSettings.reduce_motion else "no"), _toggle_motion)
 	_add_option("Alto contraste: %s" % ("sí" if GameSettings.high_contrast else "no"), _toggle_contrast)
+	_add_option("Sombras en tercera persona: %s" % ("sí" if GameSettings.shadows_3d else "no"), _toggle_shadows)
 	_add_option("Limitar a 30 imágenes por segundo: %s" % ("sí" if GameSettings.limit_30_fps else "no"), _toggle_frame_limit)
 	_add_option("Música: %d %%" % roundi(GameSettings.music_volume * 100.0), _cycle_music)
 	_add_option("Voces: %d %%" % roundi(GameSettings.voice_volume * 100.0), _cycle_voice)
@@ -136,6 +137,11 @@ func _toggle_motion() -> void:
 
 func _toggle_contrast() -> void:
 	GameSettings.high_contrast = not GameSettings.high_contrast
+	_changed()
+
+
+func _toggle_shadows() -> void:
+	GameSettings.shadows_3d = not GameSettings.shadows_3d
 	_changed()
 
 

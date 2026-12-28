@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	_attack_timer = maxf(_attack_timer - delta, 0.0)
 	_throw_timer = maxf(_throw_timer - delta, 0.0)
 	if Input.is_action_just_pressed(&"throw"):
-		throw_at(level.player.get_global_mouse_position())
+		throw_at(WorldView.mouse(level.player))
 	if target == null:
 		return
 	if not is_instance_valid(target) or target.is_down():

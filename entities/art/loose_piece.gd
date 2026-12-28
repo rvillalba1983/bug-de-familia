@@ -11,8 +11,11 @@ const COLOR_OIL: Color = Color(0.07, 0.03, 0.12, 0.4)
 const COLOR_SOCKET: Color = Color("#8894b5")
 const COLOR_COPPER: Color = Color("#ff9a3c")
 const CABLES: Array[Color] = [Color("#00e5ff"), Color("#ff1f8f"), Color("#ffd400")]
-## Largo de la pieza en el suelo, en unidades de mundo.
+## Largo de la pieza en el altar, en unidades de mundo.
 const LENGTH: float = 74.0
+## En el suelo se ven a la mitad (decisión del director del 28-dic).
+const GROUND_SCALE: float = 0.5
+const GROUND_HEIGHT: float = 28.0
 const RIM: float = 1.7
 const OUTLINE: float = 1.8
 ## Lo tumbado se ve algo aplastado desde la cámara del juego.
@@ -43,7 +46,7 @@ static func variant_for(kind: BodyPiece.Kind, source: String) -> int:
 
 ## Tumbada, con el origen del nodo en el suelo, justo debajo.
 static func draw_fallen(canvas: CanvasItem, kind: BodyPiece.Kind, variant: int) -> void:
-	canvas.draw_mesh(_mesh(kind, variant, false), null)
+	canvas.draw_mesh(_mesh(kind, variant, false), null, Transform2D(0.0, Vector2.ONE * GROUND_SCALE, 0.0, Vector2.ZERO))
 
 
 ## De pie y limpia, con la base en `base`.

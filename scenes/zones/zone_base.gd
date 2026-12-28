@@ -10,7 +10,7 @@ extends Sandbox
 
 signal transition_requested(to_zone: String)
 
-const RARE_ART_SIZE: Vector2 = Vector2(84.0, 74.4)
+const RARE_ART_SIZE: Vector2 = Vector2(42.0, 37.2)
 const ART_FOLDER: String = "res://art/shared/"
 const FAST_TRAVEL_LABEL: String = "UI_FAST_TRAVEL"
 const FAST_TRAVEL_ITEM: String = "fast_travel_"

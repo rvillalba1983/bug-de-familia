@@ -88,7 +88,9 @@ func is_rubble() -> bool:
 func art_height() -> float:
 	if body_hidden:
 		return GuardVisual.ART_HEIGHT * CharacterScale.value
-	if art != null or is_loose_piece():
+	if is_loose_piece():
+		return LoosePiece.GROUND_HEIGHT
+	if art != null:
 		return ART_ICON_HEIGHT
 	var entry: Array = _art_entry()
 	return float(entry[2]) * PropArt.scale_of(entry)

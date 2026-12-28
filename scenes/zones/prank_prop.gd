@@ -28,9 +28,11 @@ func show_piece(kind_of_piece: BodyPiece.Kind, variant: int) -> void:
 
 
 func _draw() -> void:
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.35))
-	draw_circle(Vector2.ZERO, 44.0, Color(0.0, 0.0, 0.0, 0.28))
-	draw_set_transform(Vector2.ZERO)
+	# Los restos ya traen su propia sombra.
+	if kind != Kind.REMAINS:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.35))
+		draw_circle(Vector2.ZERO, 44.0, Color(0.0, 0.0, 0.0, 0.28))
+		draw_set_transform(Vector2.ZERO)
 	match kind:
 		Kind.SIGN:
 			_draw_sign()

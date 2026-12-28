@@ -11,11 +11,14 @@ Estado: pedido por el director el 28-dic-2026 («son muy toscos»). Falta que lo
 - **Cada una de las seis piezas raras tiene su propio dibujo**, en lugar de un cubo con una estrella.
 - **Los restos de una pieza rota y el altar del culto** enseñan la pieza de verdad: su tipo y su aspecto.
 
+**Tamaño en el suelo:** 37 unidades de largo y 42 de ancho las raras. El director vio la primera versión y
+pidió la mitad (28-dic).
+
 Cada aspecto se calcula una sola vez y se pinta en una llamada de dibujo.
 
 ## Provisional
 
-Tamaño en el suelo (74 unidades de largo; 84 de ancho las raras) y grosor del borde claro.
+Grosor del borde claro y tamaño en el altar (74 unidades de largo).
 
 ## Origen del recurso
 

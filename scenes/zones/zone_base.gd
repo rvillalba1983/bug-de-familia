@@ -264,6 +264,8 @@ var zone_hazards: ZoneHazards = null
 var zone_climate: ZoneClimate = null
 ## Grupos errantes que están de paso (ADR 0062).
 var zone_wanderers: ZoneWanderers = null
+## Guerras con las zonas vecinas; null sin gestor o sin caso.
+var zone_front: ZoneFront = null
 ## Cambios permanentes de la zona (`changes` en su JSON, ADR 0060).
 var zone_changes: ZoneChanges = null
 
@@ -394,6 +396,11 @@ func _build_wanderers() -> void:
 	zone_wanderers.wanderers = zone_manager.wanderers
 	add_child(zone_wanderers)
 	zone_wanderers.build()
+	zone_front = ZoneFront.new()
+	zone_front.level = self
+	zone_front.wars = zone_manager.wars
+	add_child(zone_front)
+	zone_front.build()
 
 
 func _ready() -> void:
@@ -1112,6 +1119,41 @@ func _build_battles() -> void:
 	battles = BattleDirector.new()
 	battles.level = self
 	add_child(battles)
+
+
+## Una zona sin razas rivales también puede acabar en batalla si vienen de fuera.
+func ensure_battles() -> BattleDirector:
+	if battles == null:
+		battles = BattleDirector.new()
+		battles.level = self
+		add_child(battles)
+		conversion.converted.connect(battles.on_converted)
+	return battles
+
+
+## Deja sitio a una raza que llega de otra zona, sin que nadie más se mude todavía.
+func host_guest_race(race: String) -> void:
+	if zone_definition().active_species().has(race):
+		return
+	var limits: Dictionary = {race: {"start": 0, "target": 0, "max": 0}}
+	adopt_population(zone_definition().with_population(limits))
+
+
+## La zona pasa a tener otra población.
+func adopt_population(zone: ZoneDefinition) -> void:
+	set_definition(zone)
+	live_world.adopt_population(zone_definition())
+	if battles != null and battles.phase == BattleDirector.Phase.NONE:
+		battles.refresh_locals()
+
+
+func nearest_exit(from: Vector2) -> Vector2:
+	var best: Vector2 = start_point()
+	for corridor: Dictionary in _definition().corridors():
+		var at: Vector2 = _definition().entry_point_of(corridor)
+		if best == start_point() or at.distance_to(from) < best.distance_to(from):
+			best = at
+	return best
 
 
 ## Ruta del caso de la zona; vacía si la zona no tiene caso propio.

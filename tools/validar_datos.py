@@ -606,6 +606,23 @@ def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> N
                         informe.error(rel, "%s: marca '%s' desconocida" % (campo, marca))
 
 
+def _comprobar_guerras(informe: Informe) -> None:
+    """Emisarios de scenes/zones/zone_front.gd (ADR 0064)."""
+    rel = "data/world/zone_wars.json"
+    datos = cargar_json(DATA / "world" / "zone_wars.json", informe) or {}
+    especies = cargar_json(DATA / "world" / "species.json", informe) or {}
+    for clave in ("pay", "join", "warn", "nothing", "bye"):
+        if not datos.get(clave):
+            informe.error(rel, "falta '%s'" % clave)
+    razas = datos.get("races", {})
+    if set(razas) != set(especies):
+        informe.error(rel, "races: tiene que haber una entrada por raza")
+    for raza, textos in razas.items():
+        for clave in ("name", "remark", "offer", "paid", "joined", "warned"):
+            if not textos.get(clave):
+                informe.error(rel, "%s: falta '%s'" % (raza, clave))
+
+
 def _comprobar_pasos_cortados(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Con todos los pasos hundidos a la vez se sigue llegando andando a cualquier zona."""
     cortados = {
@@ -946,6 +963,7 @@ def validar_zonas(informe: Informe) -> None:
 
     _comprobar_pasos_cortados(zonas_validas, informe)
     _comprobar_errantes(zonas_validas, informe)
+    _comprobar_guerras(informe)
 
     for zona_id, vecinas in grafo.items():
         rel = "data/zones/%s.json" % zona_id

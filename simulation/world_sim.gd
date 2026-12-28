@@ -4,6 +4,8 @@ extends RefCounted
 
 signal npc_added(npc: NpcState)
 signal npc_died(npc: NpcState)
+## Se marcha de la zona por su pie: deja de contar, pero no ha muerto.
+signal npc_left(npc: NpcState)
 signal event_happened(record: Dictionary)
 signal mission_changed(mission: Dictionary)
 signal event_staged(entry: Dictionary)
@@ -181,6 +183,14 @@ func kill(npc_id: String) -> void:
 		npc.alive = false
 		npc.activity = "muerto"
 		npc_died.emit(npc)
+
+
+func leave(npc_id: String) -> void:
+	var npc: NpcState = npcs[npc_id]
+	if npc.alive:
+		npc.alive = false
+		npc.activity = "marchado"
+		npc_left.emit(npc)
 
 
 func change_standing(species: String, amount: float) -> void:

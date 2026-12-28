@@ -12,6 +12,8 @@ const MAX_PER_SIDE: int = 8
 const MIN_PER_SIDE: int = 3
 ## Parte de cada raza que acude: con todos, una batalla vaciaba las zonas pequeñas.
 const FIGHTING_SHARE: float = 0.5
+## Los de casa están repartidos y llegan de uno en uno: hacen falta más para igualar.
+const HOME_EXTRA: int = 2
 const ORDER_INTERVAL: float = 0.5
 const STRIKE_RANGE: float = 95.0
 const STRIKE_COOLDOWN: float = 1.6
@@ -38,6 +40,8 @@ var phase: Phase = Phase.NONE
 var joined: String = ""
 ## Los dos bandos de la zona, en el orden de sus datos.
 var species: Array[String] = []
+## Las razas rivales que viven aquí; vacío si no las hay.
+var locals: Array[String] = []
 var sides: Dictionary = {}
 var fallen: Array[String] = []
 var data: Dictionary = {}
@@ -62,8 +66,7 @@ static func rival_pair(zone_species: Array[String]) -> Array[String]:
 
 
 func _ready() -> void:
-	species = rival_pair(level.zone_definition().active_species())
-	sides = _empty_sides()
+	refresh_locals()
 	data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
 	_offer = BattleOffer.new()
 	_offer.chosen.connect(_on_offer_chosen)
@@ -71,6 +74,13 @@ func _ready() -> void:
 	_view = StrategyView.new()
 	_view.director = self
 	add_child(_view)
+
+
+## Quién vive aquí puede cambiar tras una guerra entre zonas.
+func refresh_locals() -> void:
+	locals = rival_pair(level.zone_definition().active_species())
+	species = locals.duplicate()
+	sides = _empty_sides()
 
 
 func _exit_tree() -> void:
@@ -92,8 +102,9 @@ func strategy_view() -> StrategyView:
 
 ## Devuelve si la batalla ha podido empezar.
 func begin() -> bool:
-	if phase != Phase.NONE:
+	if phase != Phase.NONE or locals.is_empty():
 		return false
+	species = locals.duplicate()
 	var world: LiveWorld = level.live_world
 	for side: String in species:
 		sides[side] = []
@@ -105,13 +116,37 @@ func begin() -> bool:
 		if (sides[side] as Array).size() < MIN_PER_SIDE:
 			sides = _empty_sides()
 			return false
+	_open_offer()
+	return true
+
+
+## Los que llegan de otra zona contra la raza rival de esta (ADR 0064). Con `side` vacío se
+## pregunta al jugador. Falso si aquí no queda nadie que plante cara.
+func begin_war(race: String, party: Array, side: String) -> bool:
+	if phase != Phase.NONE or party.is_empty():
+		return false
+	species = [race, _rival(race)]
+	sides = {race: party, _rival(race): []}
+	var home: Array = sides[_rival(race)]
+	for npc: NpcState in level.live_world.sim.alive_of(_rival(race)):
+		if home.size() < party.size() + HOME_EXTRA and level.live_world.citizens.has(npc.id):
+			home.append(npc.id)
+	if home.is_empty():
+		refresh_locals()
+		return false
+	_open_offer()
+	if not side.is_empty():
+		_on_offer_chosen(species.find(side))
+	return true
+
+
+func _open_offer() -> void:
 	phase = Phase.OFFER
 	joined = ""
 	fallen.clear()
 	_strike_ready.clear()
 	_clock = 0.0
 	_since_last = 0.0
-	return true
 
 
 ## Empieza ya con el jugador en ese bando, sin preguntar: lo ha decidido hablando.

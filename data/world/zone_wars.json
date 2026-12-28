@@ -1,0 +1,57 @@
+{
+  "pay": "Os doy una pieza de repuesto y lo dejáis",
+  "join": "Voy con vosotros",
+  "warn": "Voy a avisar a los {rival}",
+  "nothing": "No es asunto mío",
+  "bye": "Seguir andando",
+  "races": {
+    "jubilado": {
+      "name": "Sargento Hilario",
+      "remark": "Los {raza} se están poniendo las rodilleras. Van a «{zona}» y no es una excursión.",
+      "offer": "Marchamos sobre «{zona}» en cuanto encuentre las gafas. Los {rival} nos han votado en contra sin avisar. ¿Qué dices tú?",
+      "paid": "¿De titanio? Compañía, media vuelta. Mi rodilla dice que hoy hay paz.",
+      "joined": "Bien. Ponte detrás de Fermín, que es el que sabe dónde se para el autobús.",
+      "warned": "Avísales, avísales. Si están despiertos, más mérito tendrá."
+    },
+    "mohocrata": {
+      "name": "Portavoz Micelia",
+      "remark": "Los {raza} han votado tres veces. Ha salido que sí. Nadie recuerda la pregunta, pero van a «{zona}».",
+      "offer": "La colonia ha aprobado ir a «{zona}» y quitarles el sol a los {rival}. Hay turno de alegaciones. Es este.",
+      "paid": "Se admite la enmienda. Votación, votación, votación. Aprobado: nos quedamos en casa.",
+      "joined": "Queda usted inscrito como voluntario. La baja se solicita después de morir.",
+      "warned": "Está en su derecho. Constará como traición, apartado simpático."
+    },
+    "plegado": {
+      "name": "Vocal Doblez Mayor",
+      "remark": "Los {raza} han presentado una guerra por triplicado contra «{zona}». Les falta un sello y ya está.",
+      "offer": "Se comunica a los {rival} de «{zona}» que serán invadidos en horario de oficina. ¿Alguna objeción por escrito?",
+      "paid": "Pieza recibida, expediente cerrado. La guerra queda archivada en la letra N, de nunca.",
+      "joined": "Firme aquí, aquí y donde le duela. Ya es usted parte interesada.",
+      "warned": "Notificarles es lo correcto. Nos quita trabajo, de hecho."
+    },
+    "grux": {
+      "name": "Cobrador Muelas",
+      "remark": "Los {raza} van a cobrarle una deuda a «{zona}». Con intereses. Los intereses son puñetazos.",
+      "offer": "Los {rival} de «{zona}» nos deben un barrio. Vamos a cobrarlo. ¿Pagas tú o miras?",
+      "paid": "Anda, pues con esto queda saldado. Un placer no pegar a nadie. Bueno, un placer no, pero sale a cuenta.",
+      "joined": "Socio. Te llevas el cuatro por ciento de lo que quede en pie.",
+      "warned": "Diles que vamos. Si salen corriendo, la persecución se factura aparte."
+    },
+    "eco": {
+      "name": "Heraldo Retumbo",
+      "remark": "Los {raza} van a «{zona}». Zona, zona. Lo han gritado tanto que ya vuelve de allí.",
+      "offer": "¡Vamos a «{zona}»! ¡Zona! Los {rival} nos ladran encima y no se oye el estribillo. ¿Vienes? ¿Enes?",
+      "paid": "Suena bien. Bien. Bien. Vale, no vamos. Vamos. No, no vamos.",
+      "joined": "¡Contigo somos el doble! ¡Oble! Y con el eco, el cuádruple.",
+      "warned": "Avísales bajito, que si no se enteran dos veces."
+    },
+    "manada": {
+      "name": "Jefe de Ruta Colmillo",
+      "remark": "Los {raza} han marcado «{zona}» como destino. Tiempo estimado de mordisco: poco.",
+      "offer": "«{zona}» huele a {rival} y ese reparto era nuestro. Vamos a morder. ¿Corres con la manada?",
+      "paid": "Hueso aceptado. Ruta cancelada. La manada se tumba.",
+      "joined": "Bien. Corre donde corramos y muerde a quien no huela a nosotros.",
+      "warned": "Avisa. Correrán. Nos gusta que corran."
+    }
+  }
+}

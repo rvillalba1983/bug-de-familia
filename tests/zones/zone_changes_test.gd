@@ -11,6 +11,7 @@ class FakeManager:
 	extends Node
 	var cut: Array[String] = []
 	var wanderers: Wanderers = Wanderers.new()
+	var wars: ZoneWars = ZoneWars.new()
 
 	func is_passage_cut(_zone_id: String, other_id: String) -> bool:
 		return cut.has(other_id)

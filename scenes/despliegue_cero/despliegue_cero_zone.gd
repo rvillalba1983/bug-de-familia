@@ -39,13 +39,18 @@ func world_size() -> Vector2:
 
 
 func zone_definition() -> ZoneDefinition:
-	return DespliegueCeroLayout.zone
+	return _definition()
+
+
+## La geometría es la de siempre; del gestor solo se toma quién vive aquí (ADR 0064).
+func set_definition(zone: ZoneDefinition) -> void:
+	definition = DespliegueCeroLayout.zone.with_population(zone.population())
 
 
 ## La zona de despliegue cero trae su propia definición: no espera a que el
 ## gestor se la asigne antes de montarse.
 func _definition() -> ZoneDefinition:
-	return DespliegueCeroLayout.zone
+	return DespliegueCeroLayout.zone if definition == null else definition
 
 
 func open_spots() -> Array[Vector2]:

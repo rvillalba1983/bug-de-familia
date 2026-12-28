@@ -468,6 +468,7 @@ func _build_investigation() -> void:
 	investigation = InvestigationDirector.new()
 	investigation.level = self
 	investigation.case_path = CASE_PATH
+	investigation.layout = layout
 	add_child(investigation)
 	var contestador: Dictionary = ProgenitorCatalog.entry(ID_CONTESTADOR)
 	var contestador_item: Interactable = investigation.npc_nodes[ID_CONTESTADOR]

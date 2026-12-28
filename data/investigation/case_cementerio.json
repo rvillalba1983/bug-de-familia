@@ -981,5 +981,13 @@
       "done": "El entierro ha terminado.",
       "ai": "Descanse en paz. Tú no, que quedan zonas."
     }
-  ]
+  ],
+  "secret": {
+    "from": "rosario",
+    "to": "mortaja",
+    "texts": {
+      "rosario_historia": "Los Grux nos cobran por horas y le han dicho al orador que no pare. Aquí se viene a despedir a uno, no a hacer noche. Y el de la puerta, exigiendo el pésame bueno. A mí ya se me ha olvidado cuál era.",
+      "mortaja_historia": "Tres días hablando. Los Jubilados lo alargan para no pagar el suplemento nocturno. Y para entrar, pésame obligatorio: «era muy suyo». Lo vendemos impreso, pero a usted se lo digo gratis. No se acostumbre."
+    }
+  }
 }

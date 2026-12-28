@@ -1103,5 +1103,13 @@
       "done": "Has parado la bolsa.",
       "ai": "La economía se ha detenido. No se nota."
     }
-  ]
+  ],
+  "secret": {
+    "from": "remedios",
+    "to": "colmillo",
+    "texts": {
+      "remedios_historia": "Los Grux lo inflan para quedarse nuestras piezas. Y Eustaquio, que venía conmigo, se durmió hace semanas. Para despertarlo hay que decirle no sé qué de una nevera. O de un buzón. Era un aparato.",
+      "colmillo_historia": "Los Jubilados gimen a propósito. Es fraude, y encima lo hacen bien. A uno dormido lo oí despertar una vez: le dieron los buenos días como si fuera una farola. Se levantó y dio las gracias. Ese dato es 1 diente."
+    }
+  }
 }

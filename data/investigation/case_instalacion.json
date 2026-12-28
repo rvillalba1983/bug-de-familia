@@ -981,5 +981,13 @@
       "done": "La cola se ha disuelto.",
       "ai": "Nadie viene a arreglarlo todo. Ni siquiera tú. Sobre todo tú."
     }
-  ]
+  ],
+  "secret": {
+    "from": "ojal",
+    "to": "murmullo",
+    "texts": {
+      "ojal_historia": "En esta instalación no hay ningún botón. Está inventariado: botones, cero. Y hoy hay uno. Lo han pintado los Ecos para tener razón. En la puerta hacen una pregunta con trampa. No puedo decirle cuál es la trampa.",
+      "murmullo_historia": "…arregla. El botón que lo arregla todo. Decían que no existía y ahí está, en la pared. En la puerta no digas que vienes por el botón. Di que no vienes por el botón. Todos decimos que no. Que no."
+    }
+  }
 }

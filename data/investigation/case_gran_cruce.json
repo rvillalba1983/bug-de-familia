@@ -981,5 +981,13 @@
       "done": "La farola está en paz.",
       "ai": "Tienes una amiga nueva. Es una farola. No la pierdas."
     }
-  ]
+  ],
+  "secret": {
+    "from": "expediente",
+    "to": "bombilla",
+    "texts": {
+      "expediente_historia": "Un Jubilado dijo que la farola le contestó. No hay registro. Consta que fue un saludo, y consta que era ofensivo; el texto está tachado por respeto. Los Grux lo vocean en la taquilla.",
+      "bombilla_historia": "Vendí treinta entradas para oír a la farola y no abre la boca. Antes decía «buenos días, chatarra con patas», y la gente lloraba de emoción. En la puerta aún se saludan así, para que vuelva."
+    }
+  }
 }

@@ -262,8 +262,9 @@ func after_test() -> void:
 	get_tree().paused = false
 
 
-func _mount(id: String) -> void:
+func _mount(id: String, layout: Dictionary = {}) -> void:
 	zone = auto_free(load("res://scenes/zones/zone.tscn").instantiate())
+	zone.layout = layout
 	zone.set_definition(ZoneDefinition.load_from("res://data/zones/%s.json" % id))
 	zone.world_mode = true
 	add_child(zone)
@@ -387,6 +388,39 @@ func test_three_ways_in(id: String, test_parameters := [
 	assert_bool(_door_open("puerta_sala")).is_false()
 	_run([["kill", "portero"], ["use", "cerradura"]])
 	assert_bool(_door_open("puerta_sala")).is_true()
+
+
+## Con el secreto en el otro testigo (ADR 0063), los mismos caminos salen preguntándole a él.
+@warning_ignore("unused_parameter")
+func test_the_other_witness_can_hold_the_secret(id: String, test_parameters := [
+	["lonja"], ["atajo"], ["asamblea"], ["camara"], ["colmena"], ["paso"], ["valle"],
+	["cementerio"], ["sendero"], ["encrucijada"], ["gran_cruce"], ["instalacion"],
+]) -> void:
+	await _mount(id, {"swap_secret": true})
+	var secret: Dictionary = zone.case_data()["secret"]
+	var asked: int = 0
+	for way: String in ["enter", "core_talk"]:
+		for step: Array in CASES[id][way]:
+			if step[0] == "talk" and step[1] == secret["from"]:
+				_talk(step[1], step[2])
+				_talk(secret["to"], step[2])
+				asked += 1
+			else:
+				_run([step])
+	assert_int(asked).is_greater(0)
+	assert_bool(_door_open("puerta_sala")).is_true()
+	assert_bool(_done("reto_centro")).is_true()
+	# Quien ya no lo sabe no sirve: sin hablar con el otro, la respuesta no aparece.
+	await _remount(id)
+	await _mount(id, {"swap_secret": true})
+	zone.investigation.set_flag("oido_" + str(secret["from"]))
+	var offered: int = 0
+	for node: Dictionary in zone.investigation.case_data["dialogue"].values():
+		if node["speaker"] in [secret["from"], secret["to"]]:
+			continue
+		for option: Dictionary in node["options"]:
+			offered += int((option["requires"] as Array).has("oido_" + str(secret["from"])))
+	assert_int(offered).is_equal(0)
 
 
 @warning_ignore("unused_parameter")

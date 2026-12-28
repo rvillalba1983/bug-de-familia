@@ -1103,5 +1103,13 @@
       "done": "El sendero vuelve a estar entero.",
       "ai": "Veinte casas recuperadas. Ninguna te ha invitado a entrar."
     }
-  ]
+  ],
+  "secret": {
+    "from": "colleja",
+    "to": "dobladillo",
+    "texts": {
+      "colleja_historia": "Falta el tramo del 40 al 60. Los Plegados lo han plegado con la gente dentro. Seguimos el mapa al milímetro: del 39 se pasa al 61. En la caseta preguntan la norma. La norma no se dice, se cumple.",
+      "dobladillo_historia": "La Manada ha borrado veinte casas de su ruta por comodidad. Nosotros no plegamos caminos. En su caseta solo dejan pasar a quien se sabe la norma: «siempre por la derecha». Está archivada en la L, de limitada."
+    }
+  }
 }

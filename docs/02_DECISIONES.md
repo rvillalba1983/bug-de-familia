@@ -383,7 +383,7 @@ Progenitores y su origen, personalidades de las IA, reglas de tokens, mapa, barr
 - Al recibir daño, protagonista y enemigos retroceden 4,5 metros (80 unidades, provisional), sin atravesar paredes. No se aplica en las batallas de la vista de estrategia.
 
 ## Rejugabilidad, información y pruebas (9-nov)
-- **Segunda partida:** la historia base es fija y una parte de los detalles varía entre partidas (por ejemplo, quién miente o dónde están los progenitores). Qué varía exactamente está por definir.
+- **Segunda partida:** la historia base es fija y una parte de los detalles varía entre partidas (por ejemplo, quién miente o dónde están los progenitores). Primera versión programada el 28-dic (provisional hasta que el director la juegue): `adr/0063-reparto-distinto-en-cada-partida.md`.
 - **Muertes de personajes clave:** la misma información se puede obtener de pistas, de NPC o de progenitores, para que ninguna muerte deje la partida sin salida.
 - **Hora real:** se acepta como gracia del juego que quien juegue siempre a la misma hora no vea parte del mundo. No se añade forma de saltar el tiempo.
 - **Pruebas finales de la beta:** incluyen observar a una o dos personas ajenas jugando sin explicarles nada.

@@ -1143,5 +1143,13 @@
       "done": "El giro a la derecha está abierto.",
       "ai": "Ya pueden girar. Seguirán sin llegar, pero con ilusión."
     }
-  ]
+  ],
+  "secret": {
+    "from": "papeleta_moho",
+    "to": "brujula",
+    "texts": {
+      "papeleta_moho_historia": "Se votó cerrar el giro. Es legal: hay acta y tres recuentos, todos distintos. Para entrar en la sala hay que decir la palabra correcta. La palabra correcta está pendiente de votación.",
+      "brujula_historia": "Nos cerraron la derecha. Solo giramos a la derecha. Entrar en la sala, sí, entramos una vez: dijimos que nos absteníamos y abrieron. Luego había que salir por la izquierda."
+    }
+  }
 }

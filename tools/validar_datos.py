@@ -530,6 +530,42 @@ def _comprobar_cambios(zona: dict[str, Any], geometria: dict[str, Any], rel: str
                 informe.error(rel, "%s.stops: la zona no tiene '%s'" % (campo, parte))
 
 
+def _comprobar_reparto(zona: dict[str, Any], geometria: dict[str, Any], rel: str, informe: Informe) -> None:
+    """Seccion `variation` y `secret` del caso, de core/data/zone_variation.gd (ADR 0063)."""
+    ruta = str(zona.get("case", ""))
+    caso = (cargar_json(RAIZ / ruta.replace("res://", ""), informe) or {}) if ruta else {}
+    dialogo = caso.get("dialogue", {})
+    secreto = caso.get("secret")
+    if secreto:
+        for clave in ("from", "to"):
+            if "oido_%s" % secreto.get(clave) not in [
+                marca for nodo in dialogo.values() for o in nodo["options"] for marca in o.get("sets", [])
+            ]:
+                informe.error(ruta, "secret.%s: nadie pone 'oido_%s'" % (clave, secreto.get(clave)))
+        for nodo in secreto.get("texts", {}):
+            if nodo not in dialogo:
+                informe.error(ruta, "secret.texts: no existe la conversacion '%s'" % nodo)
+    reparto = zona.get("variation")
+    if reparto is None:
+        return
+    movidos = 0
+    for grupo, validos in (
+        ("npcs", [n.get("id") for n in caso.get("npcs", [])]),
+        ("evidence", [e.get("id") for e in caso.get("evidence", [])]),
+        ("points", list(geometria)),
+        ("routes", list(geometria)),
+    ):
+        movidos += len(reparto.get(grupo, []))
+        for clave in reparto.get(grupo, []):
+            if validos and clave not in validos:
+                informe.error(rel, "variation.%s: '%s' no existe" % (grupo, clave))
+    if len(reparto.get("spots", [])) <= movidos:
+        informe.error(rel, "variation.spots: hacen falta mas puntos que cosas que mover (%d)" % movidos)
+    minas = zona.get("hazards", {}).get("mines", {}).get("at")
+    if "mine_spots" in reparto and len(reparto["mine_spots"]) <= len(geometria.get(minas, [])):
+        informe.error(rel, "variation.mine_spots: hacen falta mas puntos que minas")
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -906,6 +942,7 @@ def validar_zonas(informe: Informe) -> None:
         _comprobar_peligros(zona, geometria, materiales, rel, informe)
         _comprobar_clima(zona, rel, informe)
         _comprobar_cambios(zona, geometria, rel, informe)
+        _comprobar_reparto(zona, geometria, rel, informe)
 
     _comprobar_pasos_cortados(zonas_validas, informe)
     _comprobar_errantes(zonas_validas, informe)

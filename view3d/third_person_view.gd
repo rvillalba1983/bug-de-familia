@@ -168,8 +168,8 @@ func _process(delta: float) -> void:
 		return
 	_check_tone(delta)
 	camera.follow(delta)
-	var center: Vector2 = zone.player.global_position
-	var face: Basis = Basis(Vector3.UP, -OrbitCamera.yaw)
+	var center: Vector2 = camera.center()
+	var face: Basis = Basis(Vector3.UP, -OrbitCamera.heading())
 	_ground.follow(center)
 	_buildings.update_doors()
 	_hero.update(face)

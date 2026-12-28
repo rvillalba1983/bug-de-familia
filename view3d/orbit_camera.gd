@@ -26,6 +26,8 @@ const SHAKE_SCALE: float = 0.012
 static var yaw: float = 0.0
 static var pitch: float = 0.3
 static var distance: float = 8.5
+## Plano prestado, o null cuando la cámara es del jugador (ADR 0086).
+static var shot: CameraShot = null
 
 var zone: ZoneBase
 var dragging: bool = false
@@ -49,6 +51,21 @@ func _center_on_free_side() -> void:
 	var shift: float = _flat_camera.screen_shift if _flat_camera != null else 0.0
 	var height: float = zone.get_viewport_rect().size.y
 	set_frustum(FRUSTUM, Vector2(-shift / height * FRUSTUM, 0.0), NEAR_PLANE, FAR_PLANE)
+
+
+## Giro con el que se está viendo la escena, sea del jugador o de un plano prestado.
+static func heading() -> float:
+	return yaw if shot == null else shot.yaw
+
+
+## Sitio de la zona que se está mirando.
+func center() -> Vector2:
+	return zone.player.global_position if shot == null or not shot.is_valid() else shot.center()
+
+
+## Píxeles que tapan los paneles de la izquierda.
+func covered_left() -> float:
+	return 0.0 if _flat_camera == null else absf(_flat_camera.screen_shift) * 2.0
 
 
 ## Devuelve si el suceso era para la cámara.
@@ -77,6 +94,8 @@ func _drag(motion: InputEventMouseMotion) -> void:
 	if not dragging and motion.position.distance_to(_pressed_at) < DRAG_START:
 		return
 	dragging = true
+	if shot != null:
+		return
 	yaw = wrapf(yaw + motion.relative.x * TURN_SPEED, -PI, PI)
 	pitch = clampf(pitch + motion.relative.y * TURN_SPEED, PITCH_MIN, PITCH_MAX)
 
@@ -96,6 +115,12 @@ func release() -> void:
 
 
 func follow(delta: float) -> void:
+	if shot != null and shot.is_valid():
+		shot.advance(delta)
+		shot.aim(self, _free_reach)
+		_reach = -1.0
+		_shake()
+		return
 	var player: Player = zone.player
 	## Si anda solo hacia donde se le ha mandado, la cámara se va poniendo detrás.
 	if player.has_path() and not dragging and player.velocity != Vector2.ZERO:

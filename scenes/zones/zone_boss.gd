@@ -156,6 +156,7 @@ func start_fight() -> void:
 	_calm = 0.0
 	_trick_left = FIRST_TRICK
 	fighter.join_fight()
+	level.gags.play(&"jefe", fighter)
 
 
 func _follow_fight(delta: float) -> void:

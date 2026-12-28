@@ -84,6 +84,8 @@ func _physics_process(delta: float) -> void:
 		level.ai.say_custom(str(_data["remark"]))
 		state["met"] = true
 		get_tree().auto_accept_quit = false
+	elif node.global_position.distance_to(level.player.global_position) <= REMARK_RANGE:
+		level.gags.play(&"enterado", node)
 
 
 func _dialogue() -> Dictionary:

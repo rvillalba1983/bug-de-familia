@@ -24,6 +24,7 @@ var _active: int = 0
 var _check: float = 0.0
 var _pending: String = ""
 var _combat_left: float = 0.0
+var _fade: Tween = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -125,10 +126,13 @@ func _start_pending() -> void:
 	new.volume_db = -40.0
 	new.play()
 	var fade: float = float(current_track["crossfade"])
-	var tween: Tween = create_tween()
-	tween.tween_property(new, "volume_db", 0.0, fade)
-	tween.parallel().tween_property(old, "volume_db", -60.0, fade)
-	tween.tween_callback(old.stop)
+	# Un fundido a medias pararía al acabar la pista que acaba de entrar.
+	if _fade != null:
+		_fade.kill()
+	_fade = create_tween()
+	_fade.tween_property(new, "volume_db", 0.0, fade)
+	_fade.parallel().tween_property(old, "volume_db", -60.0, fade)
+	_fade.tween_callback(old.stop)
 
 
 func _on_finished(index: int) -> void:

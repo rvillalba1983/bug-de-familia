@@ -13,6 +13,10 @@ const BUS_STEPS_MUFFLED: StringName = &"PasosTapados"
 const BUS_VOICE_RADIO: StringName = &"VocesRadio"
 const BUS_VOICE_ECHO: StringName = &"VocesEco"
 const BUS_VOICE_DISTORTED: StringName = &"VocesDistorsionada"
+## Buses que llevan algún filtro.
+const FILTERED_BUSES: Array[StringName] = [
+	BUS_STEPS_MUFFLED, BUS_VOICE_RADIO, BUS_VOICE_ECHO, BUS_VOICE_DISTORTED,
+]
 const SILENT_DB: float = -80.0
 
 ## Timbres que puede tener una IA. El bus decide cómo suena.
@@ -65,10 +69,19 @@ static func bus_for_steps(muffled: bool) -> StringName:
 	return BUS_STEPS_MUFFLED if muffled else BUS_STEPS
 
 
+## En la web, Godot reproduce por defecto con el navegador, que no aplica los filtros de los
+## buses (ADR 0064). Los sonidos con filtro los mezcla Godot; en Windows ya era así.
+static func playback_for(bus: StringName) -> AudioServer.PlaybackType:
+	if bus in FILTERED_BUSES:
+		return AudioServer.PLAYBACK_TYPE_STREAM
+	return AudioServer.PLAYBACK_TYPE_DEFAULT
+
+
 static func _ensure_bus(bus: StringName) -> void:
 	if AudioServer.get_bus_index(bus) >= 0:
 		return
-	AudioServer.add_bus()
+	## No `add_bus()`: en la web de Godot 4.7.2 descoloca los buses y calla la música (ADR 0064).
+	AudioServer.bus_count += 1
 	var index: int = AudioServer.bus_count - 1
 	AudioServer.set_bus_name(index, bus)
 	AudioServer.set_bus_send(index, &"Master")

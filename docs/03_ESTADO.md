@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, versión web):** el juego se exporta a web desde Godot y se abre en el
+>   navegador con `tools/web/JUGAR.bat`. Arreglado el sonido en la web y un silencio de la
+>   música que también pasaba en Windows (**ADR 0064**). Falta que el director lo pruebe.
 > - **Estado (28-dic, partidas que no se repiten):** cada partida nueva reparte de otra forma
 >   testigos, pruebas, objetos, progenitores y minas, y en 12 casos cambia quién sabe el
 >   secreto (**ADR 0063**). Falta que el director lo juegue.

@@ -82,6 +82,7 @@ func tick(delta: float, speed: float, running: bool, crouching: bool) -> void:
 	pitch_scale = base_pitch
 	volume_db = base_volume
 	bus = AudioMixer.bus_for_steps(muffled)
+	playback_type = AudioMixer.playback_for(bus)
 	play()
 
 

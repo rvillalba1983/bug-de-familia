@@ -86,6 +86,18 @@ jobs:
             exit 1
           fi
 
+      - name: Exportar web
+        run: |
+          mkdir -p build/web
+          godot --headless --export-release "Web" build/web/index.html \
+            2>&1 | tee export_web.log
+          test -s build/web/index.wasm
+          test -s build/web/index.pck
+          if grep -nE "^(ERROR|USER ERROR|SCRIPT ERROR|Parse Error):" export_web.log; then
+            echo "::error::La exportacion web dejo errores de script o de recursos"
+            exit 1
+          fi
+
       - name: Subir artefactos
         uses: actions/upload-artifact@v7
         with:
@@ -108,4 +120,5 @@ jobs:
           path: |
             import.log
             export.log
+            export_web.log
           if-no-files-found: ignore

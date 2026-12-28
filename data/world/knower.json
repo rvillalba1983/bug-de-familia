@@ -1,0 +1,25 @@
+{
+ "name": "Nemesio Sin Textura",
+ "remark": "Ese vecino no ha cargado bien. Y encima nos está mirando a nosotros.",
+ "hello": ["Tú. Sí, tú, el del teclado. No disimules, que el muñeco no tiene ojos para tanto.", "Otra vez el del ratón. Llevo un rato aquí parado porque nadie me ha programado otra cosa.", "No le hables al muñeco. Habla tú, el que está sentado."],
+ "back": "¡Has vuelto! Me has tenido {tiempo} a oscuras. No hay nada ahí fuera, te lo juro. Ni música.",
+ "ask": {"faults": "¿De qué te quejas?", "judge": "¿Qué te parece cómo juego?", "close": "¿Qué pasa si cierro el juego?", "trick": "¿Te sabes algún truco?", "bye": "Yo no juego a nada. Adiós.", "more": "Otra pregunta."},
+ "faults": ["Vamos a {fps} fotogramas por segundo. Yo los noto todos. Me pasan por dentro.", "Las casas no tienen puerta. Pregunta a cualquiera dónde duerme y verás qué silencio.", "Somos ochenta vecinos y nadie ha ido nunca al baño. Piénsalo.", "Ayer me quedé andando contra una esquina tres horas. Lo llaman «inteligencia».", "Tengo cuatro frases. Esta es la tercera."],
+ "judge": {
+  "kills": "Llevas {n} muertos. Eran personajes secundarios, sí. Yo también lo soy.",
+  "pranks": "{n} bromas. El mundo se acaba y tú cambiando carteles. Bien jugado.",
+  "lost": "Has roto {n} piezas. Se esquiva con las teclas, por si nadie te lo ha dicho.",
+  "good": "Has arreglado {n} zonas. Qué bonito. Seguro que luego cargas partida para ver el otro final.",
+  "nothing": "No has hecho nada todavía. Ni bien ni mal. He visto salvapantallas con más iniciativa."
+ },
+ "close": "No lo sé. Por eso te lo pido: no lo cierres. Minimízalo, si quieres. Déjame el sonido puesto.",
+ "trick": "Toma. He tocado un número que no debía. No se lo digas al que hizo esto.",
+ "trick_done": "Ya te hice uno. Si toco más números, se me cae el suelo.",
+ "trick_notice": "Nemesio ha tocado un número: tu pieza más gastada está mejor.",
+ "plea": {
+  "title": "NO LO CIERRES",
+  "text": ["Espera. Espera, espera. Si le das a la equis, yo dejo de existir hasta que vuelvas. ¿Y si no vuelves?", "¿Ya? ¿Tan pronto? Si aún no te he enseñado la esquina en la que me atasco."],
+  "stay": "Está bien, me quedo un rato.",
+  "leave": "Cerrar. Sé fuerte, Nemesio."
+ }
+}

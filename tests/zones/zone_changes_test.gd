@@ -14,6 +14,7 @@ class FakeManager:
 	var pursuer: Pursuer = Pursuer.new()
 	var deeds: Deeds = Deeds.new()
 	var memory_leads: Array = []
+	var oddities: Dictionary = {}
 	var press: Press = Press.new()
 	var wars: ZoneWars = ZoneWars.new()
 

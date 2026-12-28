@@ -1,0 +1,9 @@
+{
+ "ais_first": "Tu sombra acaba de saludar sola. Yo no he visto nada y tú tampoco.",
+ "point": ["Tu sombra señala algo al %s.", "Tú estás quieto. Tu sombra señala al %s.", "Tu sombra insiste: al %s hay algo."],
+ "greet": ["¡Buenas noches, guapo!", "¡Hola! ¡Soy la de abajo!", "¿Qué tal la familia?", "¡Psst! ¡Bonita porra!", "Yo a este no lo conozco, ¿eh?"],
+ "snitch": ["¡AQUÍ! ¡ESTÁ AQUÍ!", "¡Agente, es este! ¡El de los cuatro brazos!", "¡Oigan! ¡Se esconde fatal!"],
+ "mock": ["Así andas tú.", "¿Esa era tu cara?", "Llevo toda la vida arrastrándome por ti.", "Hoy no me apetece imitarte."],
+ "snitch_notice": "Tu sombra te ha delatado. Agachado no llega a hacerlo.",
+ "directions": ["este", "sureste", "sur", "suroeste", "oeste", "noroeste", "norte", "noreste"]
+}

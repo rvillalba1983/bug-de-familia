@@ -758,6 +758,30 @@ def _comprobar_final(informe: Informe) -> None:
         informe.error(rel, "endings: el último debe valer para cualquier partida (min 0)")
 
 
+def _comprobar_rarezas(informe: Informe) -> None:
+    """Sombra, culto, vecino enterado y bichito (ADR 0080 a 0083)."""
+    listas = {
+        "shadow": ("point", "greet", "snitch", "mock", "directions"),
+        "cult": ("chants", "god_chants", "heresy"),
+        "knower": ("hello", "faults"),
+        "critter": ("names", "sweet", "sour", "monster", "victims"),
+    }
+    for nombre, claves in listas.items():
+        rel = "data/world/%s.json" % nombre
+        informe.cuenta(rel)
+        datos = cargar_json(DATA / "world" / ("%s.json" % nombre), informe) or {}
+        for clave in claves:
+            if not datos.get(clave):
+                informe.error(rel, "%s: hace falta al menos un texto" % clave)
+        if nombre == "shadow" and len(datos.get("directions", [])) != 8:
+            informe.error(rel, "directions: deben ser ocho rumbos")
+        if nombre == "shadow" and any("%s" not in texto for texto in datos.get("point", [])):
+            informe.error(rel, "point: cada texto debe decir hacia dónde (%s)")
+        nombres = datos.get("names", [])
+        if nombre == "critter" and len(set(nombres)) != len(nombres):
+            informe.error(rel, "names: hay nombres repetidos")
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -1175,6 +1199,7 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_votos(informe)
     _comprobar_prensa(informe)
     _comprobar_final(informe)
+    _comprobar_rarezas(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 

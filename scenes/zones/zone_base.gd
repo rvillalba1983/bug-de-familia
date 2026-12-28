@@ -277,6 +277,11 @@ var zone_reunion: ZoneReunion = null
 var zone_memories: ZoneMemories = null
 var zone_votes: ZoneVotes = null
 var zone_press: ZonePress = null
+## Rarezas de la partida (ADR 0080 a 0083).
+var zone_shadow: ZoneShadow
+var zone_cult: ZoneCult
+var zone_knower: ZoneKnower
+var zone_critter: ZoneCritter
 var dares: AiDares
 var combos: PieceCombos
 var opinions: PieceOpinions
@@ -454,6 +459,15 @@ func _build_wanderers() -> void:
 		zone_press.manager = zone_manager
 		add_child(zone_press)
 		zone_press.build()
+		zone_shadow = ZoneShadow.new()
+		zone_cult = ZoneCult.new()
+		zone_knower = ZoneKnower.new()
+		zone_critter = ZoneCritter.new()
+		for oddity: Node in [zone_shadow, zone_cult, zone_knower, zone_critter]:
+			oddity.set("level", self)
+			oddity.set("manager", zone_manager)
+			add_child(oddity)
+			oddity.call("build")
 	zone_votes = ZoneVotes.new()
 	zone_votes.level = self
 	add_child(zone_votes)
@@ -1327,7 +1341,7 @@ func add_boss(id: String, species: String, at: Vector2) -> Guard:
 
 
 ## Tu doble (ADR 0070). No se anota entre los caídos: siempre puede volver.
-func add_double(id: String, enemy: BodyDouble, at: Vector2) -> void:
+func add_double(id: String, enemy: Guard, at: Vector2) -> void:
 	enemy.target = player
 	enemy.nav = nav
 	enemy.rng = rng
@@ -1469,6 +1483,7 @@ func reward_battle_piece(species: String) -> BodyPiece:
 			str(objectives[rng.randi_range(0, objectives.size() - 1)]),
 			ModularBody.kind_of(slot as ModularBody.Slot), BATTLE_PRIZE_SCORE, rng
 		)
+		piece.origin = species
 		opinions.maybe_give(piece, species)
 		player.body.receive(slot as ModularBody.Slot, piece)
 		return piece

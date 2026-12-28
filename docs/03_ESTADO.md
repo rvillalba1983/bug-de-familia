@@ -1,6 +1,11 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, rarezas):** tu sombra va por libre (**ADR 0080**), unos vecinos adoran lo que
+>   tiras (**ADR 0081**), Nemesio sabe que es un juego (**ADR 0082**) y nace un bichito que acaba
+>   mal (**ADR 0083**). Con esto están las dieciséis ideas. Falta que el director las juegue.
+> - **El tamaño mínimo de los habitantes sube un 20 %** (decisión del director del 28-dic).
+> - **Recuerdos, votos, periódico y final fusionados en `main`** (PR #80, merge `e2e6daa`; CI verde).
 > - **Estado (28-dic, recuerdos, votos, periódico y final):** las piezas de los muertos recuerdan
 >   (**ADR 0076**), tus IAs votan y hacen huelga (**ADR 0077**), un periódico cuenta mal lo que
 >   haces (**ADR 0078**) y se puede ver un final a medida sin cerrar la partida (**ADR 0079**).

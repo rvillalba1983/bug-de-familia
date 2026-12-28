@@ -17,6 +17,8 @@ const BURIED: String = "entierro"
 const DOUBLE_BEATEN: String = "doble_vencido"
 const MEMORY: String = "recuerdo"
 const REUNION: String = "reunion"
+const CULT: String = "culto"
+const CRITTER: String = "bichito"
 ## Provisional: hazañas recientes que se recuerdan una a una.
 const MAX_LOG: int = 60
 

@@ -11,6 +11,9 @@ static func reset_session() -> void:
 	PieceCombos.auto_hint = false
 	ZoneFame.auto_trial = false
 	ZoneReunion.auto_call = false
+	ZoneCult.auto_found = false
+	ZoneKnower.auto_show = false
+	ZoneCritter.auto_birth = false
 	GameSettings.reset()
 	SaveSystem.path = SAVE_PATH
 	SaveSystem.delete_all()

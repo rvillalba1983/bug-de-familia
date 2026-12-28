@@ -1,0 +1,32 @@
+{
+ "label": "Altar de la Pieza Caída",
+ "born": "Unos vecinos se han arrodillado ante algo que tiraste a la basura.",
+ "title": "LA SANTA PIEZA DE ABAJO",
+ "names": {"head": "cabeza", "arm": "brazo", "leg": "pierna"},
+ "faith": "«Cayó del cielo. Bueno, cayó de alguien. Es {articulo} {pieza} que nos guía. ¿Vienes a rezar o a mirar?»",
+ "god": "«¡Oh, Dueño Original! Hemos barrido el altar dos veces y discutido tres sobre cómo se barre.»",
+ "options": {
+  "be_god": "Arrodillaos. Esa pieza es mía y yo soy vuestro dios.",
+  "deny": "Es basura. La tiré yo.",
+  "resign": "Dimito como dios.",
+  "ask": "Devolvédmela.",
+  "offer": "¿Y mi ofrenda?",
+  "swap": "Os la cambio por otra pieza que me sobra.",
+  "force": "Me la llevo y punto.",
+  "leave": "Seguid, seguid."
+ },
+ "became_god": "Ya eres dios. Viene sin sueldo, pero con ofrendas.",
+ "denied": "«¡Eso es justo lo que diría un dios humilde!» Ahora creen más.",
+ "dissolved": "El culto se disuelve con mucha vergüenza. Tiran la pieza, y alguien que se te parece la recoge.",
+ "ask_text": "«¿Devolverla? Tenemos camisetas hechas. Tendrás que darnos otra cosa que adorar.»",
+ "swapped": "Recuperas tu pieza. Adoran la nueva y dicen que siempre fue esa.",
+ "forced": "Te llevas la pieza entre gritos de «hereje».",
+ "no_room": "No te cabe. Un dios debería viajar con menos equipaje.",
+ "no_spare": "No te sobra ninguna pieza para cambiar.",
+ "offering": "Te entregan una ofrenda: una pieza con olor a incienso.",
+ "offering_wait": "«La ofrenda está en trámite, oh Dios. Vuelve en un rato.»",
+ "betrayed": "Has matado a uno de tus fieles. Dejas de ser dios con efecto inmediato.",
+ "chants": ["¡Oh, tornillo que estás en el suelo!", "Amén y apriétese.", "Bendita sea la rosca.", "Yo vi la pieza moverse. O fui yo.", "Hermano, me estás pisando la fe.", "¡Cayó por nuestros pecados!"],
+ "god_chants": ["¡Es Él! ¡Y viene sin duchar!", "¡Mirad cómo camina! ¡Divinamente mal!", "¡Señor, bendíceme esta gotera!", "¡Nuestro dios ha dicho «ay»!"],
+ "heresy": ["¡HEREJE!", "¡Nos roba a Dios!", "¡Y las camisetas, quién las paga!"]
+}

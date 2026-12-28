@@ -220,6 +220,14 @@ func has_room(slot: Slot) -> bool:
 	return equipped(slot) == null or spares(slot).size() < MAX_SPARES
 
 
+## Se queda la pieza en la primera ranura de su tipo con sitio. Devuelve si le cabía.
+func keep(piece: BodyPiece) -> bool:
+	for slot: int in Slot.values():
+		if kind_of(slot as Slot) == piece.kind and has_room(slot as Slot):
+			return receive(slot as Slot, piece)
+	return false
+
+
 ## Pone la pieza si la ranura está vacía; si no, la guarda como repuesto.
 func receive(slot: Slot, piece: BodyPiece) -> bool:
 	if piece.kind != kind_of(slot):

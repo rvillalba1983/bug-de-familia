@@ -86,6 +86,11 @@ func _is_calm() -> bool:
 
 
 func _on_thrown_away(piece: BodyPiece) -> void:
+	if level.zone_cult == null or not level.zone_cult.claims(piece):
+		receive_scrap(piece)
+
+
+func receive_scrap(piece: BodyPiece) -> void:
 	pursuer.take_yours(piece)
 	_remark()
 
@@ -226,7 +231,7 @@ func _on_fell(_who: Guard) -> void:
 	level.zone_manager.deeds.note(Deeds.DOUBLE_BEATEN, level.zone_definition().id)
 	var returned: int = 0
 	for piece: BodyPiece in pursuer.fall_apart():
-		if _give_back(piece):
+		if level.player.body.keep(piece):
 			returned += 1
 		elif not piece.rare.is_empty():
 			pursuer.take_yours(piece)
@@ -234,10 +239,3 @@ func _on_fell(_who: Guard) -> void:
 		level.show_notice(tr("DOUBLE_BEATEN"))
 	else:
 		level.show_notice(tr("DOUBLE_BEATEN_PIECES") % returned)
-
-
-func _give_back(piece: BodyPiece) -> bool:
-	for slot: int in ModularBody.Slot.values():
-		if ModularBody.kind_of(slot as ModularBody.Slot) == piece.kind and level.player.body.has_room(slot as ModularBody.Slot):
-			return level.player.body.receive(slot as ModularBody.Slot, piece)
-	return false

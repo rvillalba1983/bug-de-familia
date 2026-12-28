@@ -1,0 +1,57 @@
+{
+ "offer": "Se te ha roto %s. Si quieres despedirte, sus restos siguen ahí.",
+ "label": "Enterrar %s",
+ "names": {
+  "head": "la cabeza",
+  "arm": "un brazo",
+  "leg": "una pierna"
+ },
+ "start": "Empieza el entierro. Viene gente. Nadie sabe quién la ha avisado.",
+ "speeches": {
+  "arm": [
+   "Fue un gran brazo. Señalaba cosas. A veces, las correctas.",
+   "Una vez me saludó. O me pegó. Fue bonito igualmente.",
+   "Nunca pidió nada, salvo aceite, tornillos y atención constante.",
+   "Deja un hueco enorme. Aquí, a la altura del hombro.",
+   "Aún me debe una partida de cartas y tres dedos."
+  ],
+  "leg": [
+   "Fue una pierna de las que ya no hacen. Por ley, creo.",
+   "Pisó muchos charcos. Todos queriendo.",
+   "Siempre iba un paso por delante de la otra. Se llevaban fatal.",
+   "Me dio una patada una vez. Guardo la marca y el recuerdo.",
+   "Se ha ido como vivió: cojeando."
+  ],
+  "head": [
+   "Fue una cabeza con ideas. Ninguna buena, pero con ideas.",
+   "Asentía muy bien. Es de lo que más se va a echar de menos.",
+   "Me miró una vez y supe que no me escuchaba.",
+   "Decía cosas. Yo decía que sí. Éramos amigos."
+  ]
+ },
+ "sobs": [
+  "*se suena con un manual de instrucciones*",
+  "Yo no la conocía, pero hay canapés, ¿no?",
+  "Era tan joven. Tenía dos semanas.",
+  "¿Heredamos algo?"
+ ],
+ "thief_grab": "¡Alguien se lleva los restos! ¡Alcánzalo!",
+ "thief_lines": [
+  "¡Es para mi colección!",
+  "¡El muerto no se ha quejado!",
+  "¡Lo tengo ya vendido!"
+ ],
+ "caught": "Le quitas los restos. Pide perdón, llora y pregunta si puede quedarse un dedo.",
+ "stolen": "Se ha escapado con los restos. Tu doble te lo agradece.",
+ "done": "Descanse en piezas. Al recogerte, notas que algo suyo sigue contigo: ya tienes un repuesto de luto.",
+ "done_full": "Descanse en piezas. Querías quedarte un recuerdo, pero no te cabe ni la pena.",
+ "relic": "De luto",
+ "relic_desc": "Viene de una despedida bonita. Aguanta mejor los golpes por pura tristeza.",
+ "epitaphs": [
+  "AQUÍ YACE %s. YA NO SEÑALA A NADIE.",
+  "%s. SE ROMPIÓ HACIENDO LO QUE MÁS ODIABA: TRABAJAR.",
+  "%s. VUELVO EN CINCO MINUTOS.",
+  "%s. SE ADMITEN FLORES Y TORNILLOS."
+ ],
+ "grave_label": "Leer la lápida"
+}

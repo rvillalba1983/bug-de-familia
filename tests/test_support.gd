@@ -9,6 +9,8 @@ static func reset_session() -> void:
 	BattleDirector.auto_start = false
 	AiDares.auto_offer = false
 	PieceCombos.auto_hint = false
+	ZoneFame.auto_trial = false
+	ZoneReunion.auto_call = false
 	GameSettings.reset()
 	SaveSystem.path = SAVE_PATH
 	SaveSystem.delete_all()

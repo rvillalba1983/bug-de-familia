@@ -636,6 +636,68 @@ def _comprobar_combos(informe: Informe) -> None:
                 informe.error(rel, "%s: la manía '%s' no existe" % (clave, pide["opinion"]))
 
 
+def _comprobar_bromas(informe: Informe) -> None:
+    """Bromas de scenes/zones/zone_pranks.gd (ADR 0073)."""
+    rel = "data/world/pranks.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "pranks.json", informe) or {}
+    efectos = {"crowd", "queue", "flee", "freeze", "feud"}
+    for grupo, texto in (("signs", "text"), ("lies", "label")):
+        for broma in datos.get(grupo, []):
+            if not broma.get(texto) or not broma.get("lines") or broma.get("effect") not in efectos:
+                informe.error(rel, "%s: falta '%s', las frases o un efecto conocido" % (grupo, texto))
+    if not any(mentira.get("effect") == "feud" for mentira in datos.get("lies", [])):
+        informe.error(rel, "lies: hace falta un pique ('feud') para el disfraz")
+
+
+def _comprobar_fama(informe: Informe) -> None:
+    """Motes de scenes/zones/zone_fame.gd y juicio de simulation/trial.gd (ADR 0074)."""
+    rel = "data/world/fame.json"
+    informe.cuenta(rel)
+    fama = cargar_json(DATA / "world" / "fame.json", informe) or {}
+    vistos: set[str] = set()
+    for mote in fama.get("titles", []):
+        if mote.get("id") in vistos or not mote.get("needs"):
+            informe.error(rel, "mote '%s' repetido o sin condición" % mote.get("id"))
+        vistos.add(str(mote.get("id")))
+        for campo in ("name", "remark", "greet", "song"):
+            if not mote.get(campo):
+                informe.error(rel, "%s: falta '%s'" % (mote.get("id"), campo))
+    rel = "data/world/trial.json"
+    informe.cuenta(rel)
+    juicio = cargar_json(DATA / "world" / "trial.json", informe) or {}
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    for ia in ias:
+        if not juicio.get("defence", {}).get(ia) or not juicio.get("betrayal", {}).get(ia):
+            informe.error(rel, "la IA '%s' necesita alegato y traición" % ia)
+    razas = cargar_json(DATA / "world" / "species.json", informe) or {}
+    for raza in razas.get("species", razas):
+        if raza not in juicio.get("judges", {}):
+            informe.error(rel, "falta juez de la raza '%s'" % raza)
+
+
+def _comprobar_familia(informe: Informe) -> None:
+    """Entierros y reunión de progenitores (ADR 0075)."""
+    rel = "data/world/funeral.json"
+    informe.cuenta(rel)
+    entierro = cargar_json(DATA / "world" / "funeral.json", informe) or {}
+    for tipo in ("head", "arm", "leg"):
+        if len(entierro.get("speeches", {}).get(tipo, [])) < 3 or tipo not in entierro.get("names", {}):
+            informe.error(rel, "'%s' necesita nombre y tres discursos" % tipo)
+    rel = "data/world/reunion.json"
+    informe.cuenta(rel)
+    reunion = cargar_json(DATA / "world" / "reunion.json", informe) or {}
+    jueces = reunion.get("judges", {})
+    familia = cargar_json(DATA / "world" / "progenitors.json", informe) or {}
+    if set(jueces) != set(familia):
+        informe.error(rel, "faltan o sobran progenitores: %s" % sorted(set(jueces) ^ set(familia)))
+    for nombre, juez in jueces.items():
+        if juez.get("sign") not in (1, -1) or not all(juez.get(c) for c in ("watch", "high", "low")):
+            informe.error(rel, "%s: necesita watch, sign, high y low" % nombre)
+    if set(reunion.get("endings", {})) != {"orgullo", "consejo", "bochorno"}:
+        informe.error(rel, "endings: deben ser orgullo, consejo y bochorno")
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -1046,6 +1108,9 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_doble(informe)
     _comprobar_jefes(zonas_validas, informe)
     _comprobar_combos(informe)
+    _comprobar_bromas(informe)
+    _comprobar_fama(informe)
+    _comprobar_familia(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 

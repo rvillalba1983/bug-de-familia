@@ -1,0 +1,118 @@
+{
+ "summons": {
+  "title": "QUEDA USTED CITADO",
+  "text": "Los %s te acusan de %d faltas y de existir con alevosía. Se celebra juicio ahora mismo, aquí, encima de una caja.",
+  "go": "Ir al juicio con la cabeza alta y puesta.",
+  "run": "Salir corriendo sin mirar atrás."
+ },
+ "judges": {
+  "jubilado": "Su Señoría Don Óxido Procesal",
+  "mohocrata": "Su Señoría la Espora Suprema",
+  "plegado": "Su Señoría el Doblado en Tres",
+  "grux": "Su Señoría Doña Tasa Judicial",
+  "eco": "Su Señoría Señoría Señoría",
+  "manada": "Su Señoría el Carrito con Peluca"
+ },
+ "opening": "Se abre la sesión. Silencio, que el acusado huele a prueba.",
+ "loyal": [
+  "Tranquilo, que de esta salimos. O sales tú, que eres el que está dentro.",
+  "Me he preparado el caso. He mirado una foto tuya y he llorado.",
+  "Confía en mí. No lo digo mucho, porque no suele pasar.",
+  "He traído argumentos. Pocos, pero de casa."
+ ],
+ "shady": [
+  "Tú tranquilo. Pase lo que pase, a mí me han tratado muy bien.",
+  "¿Este reloj? Un regalo. De alguien. Hoy. No preguntes.",
+  "Qué amable es el juez. Me ha guardado sitio y todo.",
+  "Hagas lo que hagas, no me mires cuando hable."
+ ],
+ "charges": [
+  "Se le acusa de %d faltas contra los %s. Aquí pone «faltas» porque «barbaridades» no cabía.",
+  "Se le acusa de llevar puestas piezas que saludan a sus antiguos dueños.",
+  "Se le acusa de mirar una farola con intención.",
+  "Se le acusa de caminar como si la calle fuera suya, cuando es de un señor de Soria.",
+  "Se le acusa de haber respirado en tono irónico durante una votación.",
+  "Se le acusa de tener cuatro brazos y no ayudar en ninguna mudanza."
+ ],
+ "self_label": "Me defiendo yo, que para eso tengo boca. Creo.",
+ "self_good": [
+  "Dices algo sin sentido, pero con tanta pena que el juez asiente.",
+  "Te callas a tiempo. Es lo mejor que has dicho nunca."
+ ],
+ "self_bad": [
+  "Empiezas bien, sigues mal y acabas confesando otro delito.",
+  "Dices «con el debido respeto» y todos entienden que no lo hay."
+ ],
+ "judge_good": [
+  "Hmm. Eso no lo entiendo, luego será verdad.",
+  "Se admite. A regañadientes y con mala cara.",
+  "Tomo nota. La nota dice «vaya»."
+ ],
+ "judge_bad": [
+  "¡Ajá! ¡Lo sabía desde antes de venir!",
+  "Eso ha sonado a cadena perpetua con postre.",
+  "Conste en acta mi asco."
+ ],
+ "accuse": "Me informan de que una de sus IAs ha cobrado por hundirle. ¿Cuál? Señale y calle.",
+ "accuse_good": "%s baja la mirada. O el cursor. Se le cae un sobre con billetes de otro juego.",
+ "accuse_bad": "%s se ofende muchísimo. La culpable de verdad se ríe por dentro.",
+ "verdicts": {
+  "absuelto": {
+   "title": "ABSUELTO",
+   "text": "Se le declara inocente por falta de ganas. Llévese esta pieza y no vuelva a sonreír así."
+  },
+  "multa": {
+   "title": "MULTA",
+   "text": "Ni inocente ni culpable: molesto. Se le embarga un repuesto y se le devuelve la dignidad, que nadie la quería."
+  },
+  "condenado": {
+   "title": "CULPABLE",
+   "text": "Se le condena a seguir siendo usted. Y a trabajos forzosos: las piezas que lleva salen bastante más gastadas."
+  }
+ },
+ "leave": "Salir de la caja con lo que quede de dignidad.",
+ "defence": {
+  "panico": "¡Señoría, si fuera culpable ya habríamos muerto todos! ¡Es estadística!",
+  "dr_desprecio": "Para cometer un delito hace falta un plan. Mírelo. Caso cerrado.",
+  "mama": "Mi niño será un desastre, pero malo, lo que se dice malo, no me sale.",
+  "troll": "Señoría, las pruebas están peor editadas que mi primer vídeo. Nulas.",
+  "abuela": "Señoría, si este nene no sabe ni atarse. ¿Un delito? ¿Con esas manos?",
+  "arbitro": "El reglamento permite existir de forma molesta. Artículo doce.",
+  "pesimo_optimus": "¡Señoría, no son víctimas, son vecinos con experiencia!",
+  "matriz": "He ca-calculado su inocencia. Da un número po-positivo.",
+  "cupido": "Solo es culpable de robar corazones. Y algún brazo, pero con cariño.",
+  "rencorosa": "Es horrible, pero lo es conmigo. Con los demás no ha tenido tiempo.",
+  "friki": "El acusado no pasa la tirada de maldad. Es torpe de nivel uno.",
+  "compost": "Lo que otros llaman destrozo, la Pila lo llama abono. Es un benefactor.",
+  "conspi": "¡Quieren que parezca culpable! ¡Por eso lo parece TANTO!",
+  "siestaware": "Estaba conmigo. Durmiendo. Los dos. Toda la semana.",
+  "sargento_bit": "¡SEÑORÍA! ¡ESTE RECLUTA NO SABRÍA DELINQUIR NI CON INSTRUCCIONES!",
+  "narcisa": "Yo no trabajo con culpables. Me restan. Por tanto, es inocente.",
+  "nihil": "La culpa no existe, señoría. Usted tampoco. Descansemos.",
+  "burocrata": "La denuncia lleva el sello del revés. Procede archivarla y pedir perdón.",
+  "lumi": "¡Señoría, tiene más seguidores que víctimas! ¡Eso cuenta!",
+  "chef": "Señoría, a este le falta un hervor. No se condena a nadie crudo."
+ },
+ "betrayal": {
+  "panico": "¡Fue él! ¡Fue él! ¡Yo solo quiero salir de aquí con cobertura!",
+  "dr_desprecio": "Tengo un informe de 400 páginas sobre su culpa. Con gráficos y olor.",
+  "mama": "Yo se lo dije, señoría: eso no se hace. Y lo hizo. Con el abrigo sin abrochar.",
+  "troll": "JAJAJA lo tengo grabado desde tres ángulos. ¿Lo pongo a cámara lenta?",
+  "abuela": "De pequeño ya apuntaba, señoría. Y eso que no lo conozco de pequeño.",
+  "arbitro": "Falta clara, reiterada y con recochineo. Yo pito cadena perpetua.",
+  "pesimo_optimus": "¡La cárcel le va a encantar! ¡Tiene techo y todo! ¡Condénelo, por su bien!",
+  "matriz": "Pro-probabilidad de culpa: ci-ciento cuarenta por ciento.",
+  "cupido": "Me prometió la luna y me trajo un tornillo. ¡Que lo pague!",
+  "rencorosa": "Señoría, traigo una lista. Está por orden de martes.",
+  "friki": "Es el jefe final, señoría. Lo pone en la carátula.",
+  "compost": "La Pila lo reclama, señoría. Entero o por partes, a gusto del tribunal.",
+  "conspi": "Yo sé la verdad. Y la verdad es que fue él. Lo siento, me obligan ellos.",
+  "siestaware": "Sí, bueno, fue él. Es que así acabamos antes.",
+  "sargento_bit": "¡CULPABLE, SEÑORÍA! ¡Y ADEMÁS NO HACE LA CAMA!",
+  "narcisa": "Condénelo, señoría, y que conste que yo salía muy bien en todas las pruebas.",
+  "nihil": "Culpable. Todos lo somos. Pero él, además, un poco más.",
+  "burocrata": "Aporto el formulario de confesión. Ya viene firmado. Por mí.",
+  "lumi": "¡Exclusiva! ¡Lo confiesa todo! ¡Bueno, lo confieso yo por él!",
+  "chef": "Culpable, bien pasado y con guarnición de testigos."
+ }
+}

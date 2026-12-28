@@ -275,18 +275,4 @@ func _give_prize() -> String:
 		var piece: BodyPiece = level.reward_battle_piece(races[_rng.randi_range(0, races.size() - 1)])
 		if piece != null:
 			return "Te llevas una pieza: %s." % piece.label
-	return "Te arreglan la pieza más gastada." if _repair_worst() else "El premio es la gloria."
-
-
-func _repair_worst() -> bool:
-	var body: ModularBody = level.player.body
-	var worst: BodyPiece = null
-	for slot: int in ModularBody.Slot.values():
-		var piece: BodyPiece = body.equipped(slot as ModularBody.Slot)
-		if piece != null and (worst == null or piece.durability < worst.durability):
-			worst = piece
-	if worst == null or worst.durability >= BodyPiece.MAX_DURABILITY:
-		return false
-	worst.durability = minf(worst.durability + REPAIR, BodyPiece.MAX_DURABILITY)
-	body.changed.emit()
-	return true
+	return "Te arreglan la pieza más gastada." if level.player.body.repair_worst(REPAIR) else "El premio es la gloria."

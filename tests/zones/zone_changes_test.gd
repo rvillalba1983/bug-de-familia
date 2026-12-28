@@ -12,6 +12,7 @@ class FakeManager:
 	var cut: Array[String] = []
 	var wanderers: Wanderers = Wanderers.new()
 	var pursuer: Pursuer = Pursuer.new()
+	var deeds: Deeds = Deeds.new()
 	var wars: ZoneWars = ZoneWars.new()
 
 	func is_passage_cut(_zone_id: String, other_id: String) -> bool:

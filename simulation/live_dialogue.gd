@@ -349,6 +349,11 @@ func reply(text: String) -> void:
 	_refresh()
 
 
+## Abre un submenú de otro sistema, con vuelta a las opciones de siempre.
+func ask(entries: Array) -> void:
+	_set_options(entries + [["Volver", _back_to_root]])
+
+
 func _random_line(who: NpcState, key: String) -> String:
 	var info: Dictionary = world.sim.species_data.get(who.species, {})
 	var lines: Array = info.get(key, info.get("angry", ["..."]))

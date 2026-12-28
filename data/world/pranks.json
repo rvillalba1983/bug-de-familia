@@ -1,0 +1,30 @@
+{
+ "signs": [
+  {"text": "HOY SE REGALAN PIERNAS. SOLO IZQUIERDAS.", "effect": "crowd", "lines": ["¿Izquierda mirando desde dónde?", "Yo vengo por mi cuñado, que cojea.", "¡No empujen, que hay para todos!", "¿Y si ya tengo dos izquierdas?"]},
+  {"text": "COLA OFICIAL. NO SE INFORMA DE PARA QUÉ.", "effect": "queue", "lines": ["¿Es usted el último?", "No sé qué dan, pero me toca a mí.", "Llevo aquí toda la vida y me encanta.", "¡Eh, se está colando!"]},
+  {"text": "PELIGRO: SUELO CON OPINIONES.", "effect": "flee", "lines": ["¡Me ha criticado el andar!", "¡Corred, que juzga!", "A mí el suelo no me habla así.", "¡Pisad flojito!"]},
+  {"text": "INSPECCIÓN DE HACIENDA EN CINCO MINUTOS.", "effect": "flee", "lines": ["¡Yo no vivo aquí!", "¡Esconded el óxido bueno!", "No me habéis visto.", "¡Que alguien se coma las facturas!"]},
+  {"text": "ZONA DE ESTATUAS. MOVERSE ES DE MALA EDUCACIÓN.", "effect": "freeze", "lines": ["...", "Me pica la nariz y no tengo nariz.", "Soy mármol. Soy mármol.", "¿Cuánto cobra una estatua?"]},
+  {"text": "CONCURSO DE GRITOS. GANA EL MÁS TRISTE.", "effect": "crowd", "lines": ["¡AAAH, MI JUVENTUD!", "¡UUUH, LOS LUNES!", "¡OOOH, MI HERMANO TIENE PISO!", "Eso no ha sido triste, ha sido afinado."]},
+  {"text": "AQUÍ NO PASÓ NADA EL MARTES.", "effect": "crowd", "lines": ["¿Qué pasó el martes?", "Yo el martes no estaba, y lo puedo demostrar.", "Si lo niegan tanto, algo hubo.", "El martes fue horrible. Bueno, eso dicen."]},
+  {"text": "SE BUSCA VOLUNTARIO. YA SABE QUIÉN ES.", "effect": "flee", "lines": ["¡Yo no soy!", "¿Y cómo saben que soy yo?", "Me mira a mí. El cartel me mira a mí.", "Tengo la rodilla mal desde ahora mismo."]}
+ ],
+ "lies": [
+  {"label": "Están repartiendo repuestos gratis ahí al lado.", "effect": "crowd", "reply": "¿Gratis? ¡Voy! Y no se lo digo a nadie. Bueno, a todos.", "lines": ["¡Repuestos gratis!", "¿Dónde? ¿Dónde?", "Yo vi a uno salir con tres brazos.", "¡Que me quedo sin nada!"]},
+  {"label": "Viene un inspector a medir la felicidad.", "effect": "flee", "reply": "¿A medir la mía? ¡Pero si la tengo sin barrer!", "lines": ["¡Sonreíd, que viene!", "¡Yo hoy no he sido feliz!", "¡Escondeos!", "Que no vea mi casa por dentro."]},
+  {"label": "Quien se mueva pierde. Es un juego.", "effect": "freeze", "reply": "¿Desde ya? Pues ya.", "lines": ["...", "¿Respirar cuenta?", "Voy ganando.", "No me hagas reír."]},
+  {"label": "Tu vecino va diciendo que hueles a nuevo.", "effect": "feud", "reply": "¿A nuevo? ¿YO? Ahora mismo vamos a hablar.", "lines": ["¡Repítemelo a la cara!", "¡A nuevo olerás tú!", "¡Yo no he dicho nada! Todavía.", "¡Con lo que me ha costado este óxido!"]},
+  {"label": "Al fondo hay una cola, y dicen que merece la pena.", "effect": "queue", "reply": "¿Una cola? Haber empezado por ahí.", "lines": ["¿Quién da la vez?", "Detrás de mí iba una señora.", "Merece la pena. No sé el qué, pero merece.", "Esta cola es mejor que la de ayer."]}
+ ],
+ "disguise": {
+  "worn": "Te pones la ropa tendida. Desde lejos podrías pasar por uno de los %s.",
+  "taken": "En la cuerda solo quedan calcetines. Vuelve luego.",
+  "family_label": "Soy tu primo, el del pueblo.",
+  "family": ["¡Primo! ¡Qué mal te veo! Igualito que tu madre.", "¿Primo? Claro, claro. ¿Cuánto me debías?", "¡El del pueblo! Pasa, que hay sobras y rencor."],
+  "blame_label": "Los %s opinamos que vuestra casa es un trastero.",
+  "blame": ["¿Eso decís los %s? Pues que se preparen.", "Típico de los %s. Esto no se queda así.", "Los %s, siempre tan simpáticos. Voy a hablar con uno."],
+  "caught": ["Un momento. Ese brazo no es de los vuestros. ¡Eres EL SOBRANTE!", "¿Y esa costura? ¡Tú no eres de aquí ni de ninguna parte!"]
+ },
+ "found_out": ["¡Ha sido EL SOBRANTE! ¡Nos ha tomado el pelo, y no tengo pelo!", "¡Era mentira! ¡Todo mentira! Con lo contento que estaba.", "¿Tú? ¿Has sido tú? Me lo apunto."],
+ "cheers": ["Ha picado medio barrio. Me das vergüenza y un poco de orgullo.", "Tu mayor talento es que la gente pierda la tarde.", "Han hecho cola para nada. Es lo más bonito que he visto hoy.", "Esto no resuelve ningún caso, pero sigue."]
+}

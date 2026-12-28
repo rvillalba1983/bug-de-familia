@@ -64,9 +64,9 @@ y se le comunicó.
 | 3 | El doble perseguidor (hecho, ADR 0070) | Se forma con las piezas que tira el jugador, las de los muertos que no recoge y las que deja sin recoger tras pasar cerca. Cada vez más completo y más ofendido |
 | 4 | Jefes de zona (hecho, ADR 0071) | Uno por raza, con truco propio y pieza única, al vencerlo o convencerlo |
 | 5 | Combos entre piezas (hecho, ADR 0072) | Combinaciones ocultas, con pistas de las IAs |
-| 6 | Bromas a los vecinos | Disfraz de otra raza, cambio de carteles y rumores falsos |
-| 7 | Fama y juicio | Motes, canciones y carteles de «se busca»; juicio absurdo con las IAs de defensa, y una traiciona |
-| 8 | Funeral y progenitores | Funeral de una pieza y reunión de progenitores que ponen nota |
+| 6 | Bromas a los vecinos (hecho, ADR 0073) | Disfraz de otra raza, cambio de carteles y rumores falsos |
+| 7 | Fama y juicio (hecho, ADR 0074) | Motes, canciones y carteles de «se busca»; juicio absurdo con las IAs de defensa, y una traiciona |
+| 8 | Funeral y progenitores (hecho, ADR 0075) | Funeral de una pieza y reunión de progenitores que ponen nota |
 | 9 | Memoria de las piezas | Al ponerse la pieza de un muerto se ve un recuerdo suyo: un secreto, una deuda o quién lo mató. Alguno abre una misión y otros mienten |
 | 10 | Tus IAs votan | En las decisiones importantes opinan y votan. Si se las ignora mucho, huelga; si se les hace caso, deben un favor |
 | 11 | El periódico de la zona | Cuenta cada día lo que ha hecho el jugador, exagerado y mal, y los vecinos lo tratan según lo que han leído |

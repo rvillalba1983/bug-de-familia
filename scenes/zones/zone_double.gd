@@ -223,6 +223,7 @@ func _pick(key: String) -> String:
 ## Recuperas lo que te quepa, primero lo mejor. Lo raro no se pierde: se lo queda él.
 func _on_fell(_who: Guard) -> void:
 	_bubble.clear()
+	level.zone_manager.deeds.note(Deeds.DOUBLE_BEATEN, level.zone_definition().id)
 	var returned: int = 0
 	for piece: BodyPiece in pursuer.fall_apart():
 		if _give_back(piece):

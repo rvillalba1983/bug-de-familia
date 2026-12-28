@@ -518,6 +518,11 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "mute",
+    "label": "Silencio, por favor: las IAs no pueden hablar aquí.",
+    "remark": "Se han callado todas. Es como tener la cabeza vacía. Me gusta y me da miedo."
+  },
   "changes": [
     {
       "id": "inundacion",

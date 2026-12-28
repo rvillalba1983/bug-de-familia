@@ -570,6 +570,12 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "wear",
+    "pieces": "legs",
+    "label": "Asfalto de lija: te gasta las piernas.",
+    "remark": "Este suelo me está dejando más bajito a cada paso."
+  },
   "changes": [
     {
       "id": "inundacion",

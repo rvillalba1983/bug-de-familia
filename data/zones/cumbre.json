@@ -554,6 +554,11 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "mute",
+    "label": "Sin cobertura: las IAs no pueden hablar aquí.",
+    "remark": "A esta altura no llega ni Mamá Ansiosa. Voy a comer sin masticar."
+  },
   "changes": [
     {
       "id": "inundacion",

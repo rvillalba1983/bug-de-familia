@@ -540,6 +540,12 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "wear",
+    "pieces": "arms",
+    "label": "Aire con virutas: te lija los brazos.",
+    "remark": "Las virutas me están afilando los codos. No lo había pedido."
+  },
   "changes": [
     {
       "id": "inundacion",

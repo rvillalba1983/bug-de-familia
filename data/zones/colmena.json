@@ -728,6 +728,12 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "wear",
+    "pieces": "soft",
+    "label": "Esporas: pudren los brazos y piernas que no son de metal.",
+    "remark": "Huele a mí, pero más. Las esporas se comen lo blando."
+  },
   "changes": [
     {
       "id": "inundacion",

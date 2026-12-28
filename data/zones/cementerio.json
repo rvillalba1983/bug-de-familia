@@ -541,6 +541,11 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "mute",
+    "label": "Minuto de silencio permanente: las IAs no pueden hablar aquí.",
+    "remark": "Ni una voz. Hasta las mías respetan a los muertos. A mí, nunca."
+  },
   "changes": [
     {
       "id": "inundacion",

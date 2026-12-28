@@ -33,4 +33,4 @@ Algunos guardias dan pasadas rápidas y apenas detectan a quien anda: reaccionan
 
 Los golpes y disparos se anuncian antes de llegar y se pueden esquivar. Los enemigos caídos quedan en el suelo un rato y se pueden convertir; una vez caídos no reaparecen.
 
-Pendiente: reglas de daño definitivas, catálogo de enemigos y zonas que quitan habilidades (P-04).
+Pendiente: reglas de daño definitivas, catálogo de enemigos. Las zonas que quitan habilidades (P-04) están en el ADR 0061.

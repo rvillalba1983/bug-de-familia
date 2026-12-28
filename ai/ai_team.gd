@@ -19,6 +19,8 @@ var tokens: Dictionary = {}
 var lost: Array = []
 var offenses: Dictionary = {}
 var muted: Dictionary = {}
+## La zona calla a todas mientras se está dentro (ADR 0061). No se guarda: lo pone la zona.
+var silenced: bool = false
 
 
 func _init() -> void:
@@ -46,7 +48,7 @@ func has_active(id: String) -> bool:
 
 
 func can_speak(id: String) -> bool:
-	return active.has(id) and float(muted.get(id, 0.0)) <= 0.0
+	return not silenced and active.has(id) and float(muted.get(id, 0.0)) <= 0.0
 
 
 func speakers() -> Array:

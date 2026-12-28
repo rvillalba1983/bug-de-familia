@@ -501,6 +501,12 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "wear",
+    "pieces": "arms",
+    "label": "Viento con arena: te lija los brazos.",
+    "remark": "El viento me lima los brazos. Me limará los brazos. Brazos."
+  },
   "changes": [
     {
       "id": "paso_hundido",

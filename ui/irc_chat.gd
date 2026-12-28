@@ -52,6 +52,7 @@ var status_view: Label
 
 var _mono: SystemFont
 var _last_active: Array = []
+var _was_silenced: bool = false
 var _refresh: float = 0.0
 var _lines: Array[String] = []
 var _flash: float = 0.0
@@ -261,17 +262,21 @@ func _update_users() -> void:
 	if team.active != _last_active:
 		_announce_changes()
 		_last_active = team.active.duplicate()
+	if team.silenced != _was_silenced:
+		_was_silenced = team.silenced
+		add_system(tr("CHAT_NO_SIGNAL") if team.silenced else tr("CHAT_SIGNAL_BACK"))
 	var rows: String = "\n".join(user_rows())
 	if rows != nick_view.text:
 		nick_view.text = rows
 
 
-## Activas con @, dormidas con +. Las perdidas ya no están en el canal.
+## Activas con @, dormidas con + y calladas por la zona con -. Las perdidas ya no están.
 func user_rows() -> PackedStringArray:
 	var rows: PackedStringArray = PackedStringArray()
 	for id: String in team.active:
 		var info: Dictionary = team.ais[id]
-		rows.append("[color=%s]@%s[/color]" % [info["color"], _safe(str(info["name"]))])
+		var color: String = COLOR_SLEEPING if team.silenced else str(info["color"])
+		rows.append("[color=%s]%s%s[/color]" % [color, "-" if team.silenced else "@", _safe(str(info["name"]))])
 	for id: String in team.ais:
 		if not team.active.has(id) and not team.lost.has(id):
 			rows.append("[color=%s]+%s[/color]" % [COLOR_SLEEPING, _safe(str(team.ais[id]["name"]))])

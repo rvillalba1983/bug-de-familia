@@ -484,6 +484,11 @@
       "hostile": true
     }
   ],
+  "climate": {
+    "kind": "mute",
+    "label": "Inhibidor encendido: las IAs no pueden hablar aquí.",
+    "remark": "¿Hola? ¿Cabeza? Vale. Ahora las tonterías las tengo que pensar yo."
+  },
   "changes": [
     {
       "id": "inundacion",

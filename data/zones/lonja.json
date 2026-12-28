@@ -481,7 +481,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#7fe3d0",
+      "pools": [
+        [
+          2020,
+          1040,
+          900,
+          520
+        ],
+        [
+          1930,
+          2220,
+          900,
+          520
+        ],
+        [
+          710,
+          850,
+          760,
+          460
+        ],
+        [
+          2130,
+          2860,
+          760,
+          460
+        ]
+      ],
+      "notice": "Han volcado el depósito de enjuague bucal. La lonja huele a menta para siempre.",
+      "ai": "Es el primer desastre que deja la boca fresca."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "Los dientes ya no se empeñan, se saludan. Han quitado la cámara.",
+      "ai": "Sin cámara. Ahora la lonja se fía. Veremos lo que dura."
+    }
+  ],
   "case": "res://data/investigation/case_lonja.json",
   "hazards": {
     "camera": {

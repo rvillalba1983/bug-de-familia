@@ -602,7 +602,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#8bdc4a",
+      "pools": [
+        [
+          950,
+          1810,
+          900,
+          520
+        ],
+        [
+          2610,
+          1130,
+          900,
+          520
+        ],
+        [
+          750,
+          640,
+          760,
+          460
+        ],
+        [
+          2330,
+          1940,
+          760,
+          460
+        ]
+      ],
+      "notice": "La moción ha acabado a cubos. La asamblea queda bajo un palmo de zumo de espora.",
+      "ai": "Se ha aprobado la inundación por mayoría. Los demás bucean."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "El delegado Bisel ha votado contra la lluvia. Ha ganado. Ya no llueve ácido.",
+      "ai": "Un banco ha derogado el mal tiempo. Yo me siento con respeto."
+    }
+  ],
   "case": "res://data/investigation/case_asamblea.json",
   "hazards": {
     "rain": {

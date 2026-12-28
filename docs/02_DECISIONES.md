@@ -4,6 +4,11 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Zonas que cambian para siempre (28-dic, ADR 0060)
+
+- **Decidido por el director:** lo que haces deja huella en la zona y se queda así en la partida,
+  con puentes que se rompen o zonas que se inundan. El reparto y los valores son provisionales.
+
 ## Peligros en todas las zonas (28-dic, ADR 0057)
 
 - **Decidido por el director:** los peligros de la primera ciudad (lluvia ácida, minas, cámaras,

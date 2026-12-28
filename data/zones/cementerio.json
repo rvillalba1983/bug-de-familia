@@ -541,7 +541,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#7d8f7a",
+      "pools": [
+        [
+          800,
+          1640,
+          900,
+          520
+        ],
+        [
+          1560,
+          920,
+          900,
+          520
+        ],
+        [
+          2260,
+          1780,
+          760,
+          460
+        ],
+        [
+          1660,
+          2450,
+          760,
+          460
+        ]
+      ],
+      "notice": "Han llorado y han peleado a la vez. El cementerio queda encharcado para siempre.",
+      "ai": "Lágrimas de robot. Llevan aceite. Resbalan y dan pena."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "mines"
+      ],
+      "notice": "Han dado sepultura a las minas. Discurso corto: «gracias».",
+      "ai": "Aquí yacen las minas. No pises por si acaso."
+    }
+  ],
   "case": "res://data/investigation/case_cementerio.json",
   "hazards": {
     "rain": {

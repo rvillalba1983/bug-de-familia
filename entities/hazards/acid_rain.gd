@@ -40,6 +40,13 @@ func _physics_process(delta: float) -> void:
 		wear(delta)
 
 
+## Deja de llover para siempre.
+func retire() -> void:
+	if raining:
+		_set_raining(false)
+	set_physics_process(false)
+
+
 func is_sheltered() -> bool:
 	for shelter: Rect2 in shelters:
 		if shelter.has_point(player.global_position):

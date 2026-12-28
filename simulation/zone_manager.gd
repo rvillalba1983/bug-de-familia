@@ -173,6 +173,21 @@ func level_of(zone_id: String) -> int:
 	return _record(zone_id).level
 
 
+## Un paso hundido corta los dos lados, lo haya provocado la zona que lo haya provocado.
+func is_passage_cut(zone_id: String, other_id: String) -> bool:
+	return _has_cut(zone_id, other_id) or _has_cut(other_id, zone_id)
+
+
+func _has_cut(zone_id: String, to_zone: String) -> bool:
+	var record: ZoneRecord = records.get(zone_id) as ZoneRecord
+	if record == null or not registry.has(zone_id):
+		return false
+	for entry: Dictionary in registry.zone(zone_id).data.get("changes", []):
+		if entry["kind"] == ZoneChanges.CUT and entry["to"] == to_zone and record.changes.has(entry["id"]):
+			return true
+	return false
+
+
 func is_known(zone_id: String) -> bool:
 	var record: ZoneRecord = records.get(zone_id) as ZoneRecord
 	return record != null and record.is_known()

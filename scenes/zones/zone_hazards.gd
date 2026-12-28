@@ -94,6 +94,21 @@ func apply_flags() -> void:
 			_start_brawl(id)
 
 
+## Un peligro que desaparece para siempre, por un cambio de la zona (ADR 0060).
+func retire(part: String) -> void:
+	match part:
+		"rain":
+			rain.retire()
+		"mines":
+			for id: String in mines.keys():
+				level.remove_entity(id)
+			mines.clear()
+		"camera":
+			level.remove_entity(Sandbox.ID_CAMERA)
+		"drone":
+			level.remove_entity(Sandbox.ID_DRONE)
+
+
 func on_converted(entity_id: String) -> void:
 	mines.erase(entity_id)
 

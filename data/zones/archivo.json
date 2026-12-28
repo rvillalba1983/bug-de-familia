@@ -518,7 +518,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#5566c8",
+      "pools": [
+        [
+          2330,
+          2300,
+          900,
+          520
+        ],
+        [
+          960,
+          630,
+          900,
+          520
+        ],
+        [
+          900,
+          2570,
+          760,
+          460
+        ],
+        [
+          1160,
+          1960,
+          760,
+          460
+        ]
+      ],
+      "notice": "Han reventado los tinteros. El archivo es un lago de tinta con tres copias.",
+      "ai": "La tinta lo cubre todo. Está archivado, pero muy mal."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "La cámara queda archivada en el cajón X. Nadie la vigila a ella.",
+      "ai": "Han archivado la cámara. Tamaño de la ficha: cámara."
+    }
+  ],
   "case": "res://data/investigation/case_archivo.json",
   "hazards": {
     "camera": {

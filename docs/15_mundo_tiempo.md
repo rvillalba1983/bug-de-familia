@@ -5,7 +5,7 @@
 - Diseño mayoritariamente manual; lo procedural es para elementos dinámicos. Detalle técnico en `34_zonas_y_contenido.md`.
 - Se puede volver a cualquier zona conocida si hay camino.
 - Lo que pierdes o ganas te acompaña entre zonas.
-- La geometría de cada zona es fija. Los cambios relevantes persisten como estados diseñados de antemano, como puente roto o zona inundada.
+- La geometría de cada zona es fija. Los cambios relevantes persisten como estados diseñados de antemano, como puente roto o zona inundada. Están programados en las 24 zonas (ADR 0060).
 - Sin vehículos ni monturas. Se puede viajar entre puntos de guardado.
 - Una nueva partida mantiene la estructura del mundo; cambian situaciones, relaciones y acontecimientos.
 

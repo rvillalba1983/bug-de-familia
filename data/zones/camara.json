@@ -492,7 +492,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#a8c8e8",
+      "pools": [
+        [
+          2560,
+          1210,
+          900,
+          520
+        ],
+        [
+          610,
+          2670,
+          900,
+          520
+        ],
+        [
+          2220,
+          1870,
+          760,
+          460
+        ],
+        [
+          2420,
+          2900,
+          760,
+          460
+        ]
+      ],
+      "notice": "Tanto timbrazo ha roto el techo. Las goteras no pararán nunca.",
+      "ai": "Gotea. Gotea. Gotea. Gotea. Ya paro yo; el techo, no."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "Han apagado la cámara. Repetía lo que veía y era un lío.",
+      "ai": "La cámara apagada, apagada. Perdón. Se pega."
+    }
+  ],
   "case": "res://data/investigation/case_camara.json",
   "hazards": {
     "camera": {

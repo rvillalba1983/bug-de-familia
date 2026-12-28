@@ -495,7 +495,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#3ae0b0",
+      "pools": [
+        [
+          2680,
+          760,
+          900,
+          520
+        ],
+        [
+          980,
+          2070,
+          900,
+          520
+        ],
+        [
+          2680,
+          1640,
+          760,
+          460
+        ],
+        [
+          1020,
+          2820,
+          760,
+          460
+        ]
+      ],
+      "notice": "Alguien ha pulsado el botón con la cabeza. Ha salido refrigerante. No para.",
+      "ai": "Así que el botón era eso. Llevaban siglos haciendo cola para un charco."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "drone"
+      ],
+      "notice": "Sin cola que ordenar, el dron se ha apagado solo. De pie. Con dignidad.",
+      "ai": "El dron se ha apagado. Estaba esperando que alguien se lo dijera."
+    }
+  ],
   "case": "res://data/investigation/case_instalacion.json",
   "hazards": {
     "camera": {

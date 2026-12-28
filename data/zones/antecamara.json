@@ -484,7 +484,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#6a5acd",
+      "pools": [
+        [
+          1950,
+          990,
+          900,
+          520
+        ],
+        [
+          1260,
+          2480,
+          900,
+          520
+        ],
+        [
+          880,
+          1710,
+          760,
+          460
+        ],
+        [
+          2280,
+          1850,
+          760,
+          460
+        ]
+      ],
+      "notice": "Alguien ha golpeado la tubería en vez de la esquina. El turno de noche ya es de natación.",
+      "ai": "Un golpe, todo bien. Dos golpes, fontanero."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "camera"
+      ],
+      "notice": "Los dos turnos se fían. Han tapado la cámara con una taza de café.",
+      "ai": "La cámara ve café. Es más de lo que veo yo."
+    }
+  ],
   "case": "res://data/investigation/case_antecamara.json",
   "hazards": {
     "camera": {

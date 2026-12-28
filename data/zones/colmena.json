@@ -728,7 +728,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#c6e03a",
+      "pools": [
+        [
+          740,
+          2470,
+          900,
+          520
+        ],
+        [
+          1930,
+          1120,
+          900,
+          520
+        ],
+        [
+          980,
+          1020,
+          760,
+          460
+        ],
+        [
+          2010,
+          2600,
+          760,
+          460
+        ]
+      ],
+      "notice": "El recuento se ha desbordado: miles de papeletas y moco de seta por todas partes.",
+      "ai": "Es moco. No lo mires. Te está mirando él."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "La seta hueca ha crecido hasta tapar el cielo. Aquí ya no lloverá ácido.",
+      "ai": "Tenemos sombrilla. Con voz, sin voto."
+    }
+  ],
   "case": "res://data/investigation/case_colmena.json",
   "hazards": {
     "rain": {

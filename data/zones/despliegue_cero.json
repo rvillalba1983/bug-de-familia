@@ -67,6 +67,52 @@
       "route": "ramon_route"
     }
   ],
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#c8b04a",
+      "pools": [
+        [
+          1250,
+          1175,
+          760,
+          310
+        ],
+        [
+          2170,
+          1185,
+          700,
+          290
+        ],
+        [
+          1350,
+          1680,
+          640,
+          400
+        ],
+        [
+          730,
+          2820,
+          900,
+          520
+        ]
+      ],
+      "notice": "En la pelea ha reventado la cañería del caldo. Media calle es sopa, y así se queda.",
+      "ai": "Nadie va a recoger el caldo. Son dos bandos y una sola fregona."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "Los dos bandos han puesto un toldo del tamaño del cielo. Aquí ya no lloverá ácido.",
+      "ai": "Se han puesto de acuerdo en un toldo. En el color, no."
+    }
+  ],
   "convertibles": [
     {
       "id": "drone_1",
@@ -1313,6 +1359,5 @@
   "species": [
     "jubilado",
     "mohocrata"
-  ],
-  "changes": {}
+  ]
 }

@@ -498,7 +498,52 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "inundacion",
+      "flag": "guerra",
+      "kind": "flood",
+      "liquid": "#58a878",
+      "pools": [
+        [
+          1040,
+          2490,
+          900,
+          520
+        ],
+        [
+          2560,
+          2200,
+          900,
+          520
+        ],
+        [
+          2110,
+          940,
+          760,
+          460
+        ],
+        [
+          2200,
+          1530,
+          760,
+          460
+        ]
+      ],
+      "notice": "Las casas del medio se han vengado: han abierto todos los grifos a la vez.",
+      "ai": "Veinte casas, cuarenta grifos y ninguna toalla."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "rain"
+      ],
+      "notice": "Las casas del medio traían tejado de sobra. Aquí ya no lloverá ácido.",
+      "ai": "Han vuelto con tejados. Podían haber traído también calefacción."
+    }
+  ],
   "case": "res://data/investigation/case_sendero.json",
   "hazards": {
     "rain": {

@@ -489,6 +489,55 @@ def _comprobar_peligros(
                     informe.error(rel, "%s.npc: '%s' no esta en el caso" % (campo, npc))
 
 
+def _comprobar_cambios(zona: dict[str, Any], geometria: dict[str, Any], rel: str, informe: Informe) -> None:
+    """Seccion `changes` de scenes/zones/zone_changes.gd (ADR 0060)."""
+    campos = {"flood": ("liquid", "pools"), "cut": ("to",), "calm": ("stops",)}
+    vistos: set[str] = set()
+    for indice, cambio in enumerate(zona.get("changes", [])):
+        campo = "changes[%d]" % indice
+        tipo = cambio.get("kind")
+        if tipo not in campos:
+            informe.error(rel, "%s.kind: '%s' desconocido" % (campo, tipo))
+            continue
+        for clave in ("id", "flag", "notice", "ai", *campos[tipo]):
+            if not cambio.get(clave):
+                informe.error(rel, "%s: falta '%s'" % (campo, clave))
+        if cambio.get("id") in vistos:
+            informe.error(rel, "%s.id: '%s' repetido" % (campo, cambio["id"]))
+        vistos.add(str(cambio.get("id")))
+        if cambio.get("flag") not in ("paz", "tregua", "guerra"):
+            informe.error(rel, "%s.flag: '%s' no es un final" % (campo, cambio.get("flag")))
+        if tipo == "cut" and cambio.get("to") not in [c.get("to") for c in geometria.get("corridors", [])]:
+            informe.error(rel, "%s.to: no hay pasillo hacia '%s'" % (campo, cambio.get("to")))
+        # La primera ciudad monta sus peligros en su escena y solo sabe retirar la lluvia.
+        peligros = ["rain"] if zona.get("id") == "despliegue_cero" else list(zona.get("hazards", {}))
+        for parte in cambio.get("stops", []) if tipo == "calm" else []:
+            if parte not in peligros or parte == "encounters":
+                informe.error(rel, "%s.stops: la zona no tiene '%s'" % (campo, parte))
+
+
+def _comprobar_pasos_cortados(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
+    """Con todos los pasos hundidos a la vez se sigue llegando andando a cualquier zona."""
+    cortados = {
+        frozenset((nombre, str(c.get("to"))))
+        for nombre, zona in zonas.items()
+        for c in zona.get("changes", [])
+        if c.get("kind") == "cut"
+    }
+    vistas: set[str] = set()
+    pendientes = [next(iter(zonas))] if zonas else []
+    while pendientes:
+        nombre = pendientes.pop()
+        if nombre in vistas or nombre not in zonas:
+            continue
+        vistas.add(nombre)
+        for pasillo in zonas[nombre].get("geometry", {}).get("corridors", []):
+            if frozenset((nombre, pasillo.get("to"))) not in cortados:
+                pendientes.append(pasillo.get("to"))
+    for nombre in sorted(set(zonas) - vistas):
+        informe.error("data/zones/%s.json" % nombre, "changes: con los pasos cortados queda aislada")
+
+
 def validar_zonas(informe: Informe) -> None:
     """Zonas: indice, grafo, reparto, rutas, objetos y convertibles."""
     directorio = DATA / "zones"
@@ -801,6 +850,9 @@ def validar_zonas(informe: Informe) -> None:
         if material_mina is not None:
             comprobar_referencia(material_mina, materiales, rel, "mine_material", informe)
         _comprobar_peligros(zona, geometria, materiales, rel, informe)
+        _comprobar_cambios(zona, geometria, rel, informe)
+
+    _comprobar_pasos_cortados(zonas_validas, informe)
 
     for zona_id, vecinas in grafo.items():
         rel = "data/zones/%s.json" % zona_id

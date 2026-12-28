@@ -514,7 +514,26 @@
       "hostile": true
     }
   ],
-  "changes": {},
+  "changes": [
+    {
+      "id": "paso_hundido",
+      "flag": "guerra",
+      "kind": "cut",
+      "to": "gran_cruce",
+      "notice": "Han arrancado los escalones para contarlos mejor. Ya no hay paso al Gran Cruce.",
+      "ai": "Cero escalones. Por fin coinciden todos."
+    },
+    {
+      "id": "calma",
+      "flag": "paz",
+      "kind": "calm",
+      "stops": [
+        "mines"
+      ],
+      "notice": "Han contado también las minas. Había nueve. Ahora, ninguna.",
+      "ai": "Cero minas. Contadas dos veces, la segunda con miedo."
+    }
+  ],
   "case": "res://data/investigation/case_paso.json",
   "hazards": {
     "mines": {

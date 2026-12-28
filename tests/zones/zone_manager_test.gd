@@ -192,3 +192,14 @@ func test_population_migration_signal_reports_the_group() -> void:
 	assert_str(str(first["name"])).is_not_empty()
 	assert_str(str(first["plural"])).is_not_empty()
 	assert_int(int(first["delta"])).is_greater(0)
+
+
+## Un paso hundido se ve igual desde las dos zonas (ADR 0060).
+func test_a_cut_passage_is_cut_from_both_sides() -> void:
+	manager.enter("canon")
+	manager.enter("instalacion")
+	assert_bool(manager.is_passage_cut("canon", "instalacion")).is_false()
+	(manager.records["canon"] as ZoneRecord).changes = {"paso_hundido": true}
+	assert_bool(manager.is_passage_cut("canon", "instalacion")).is_true()
+	assert_bool(manager.is_passage_cut("instalacion", "canon")).is_true()
+	assert_bool(manager.is_passage_cut("canon", "cementerio")).is_false()

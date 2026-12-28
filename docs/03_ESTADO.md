@@ -4,6 +4,7 @@
 > - **Estado (27-dic, fase 5 del plan, primer grupo de zonas):** `lonja`, `taller`,
 >   `desguace` y `atajo` tienen caso, tres retos con tres soluciones y tres finales,
 >   aprobados por el director. Quedan 18 zonas sin caso. Falta que las juegue.
+> - **Fase 4 fusionada en `main`** (PR #58, merge `613a9da`; CI verde).
 > - **Estado (27-dic, fase 4 del plan, batallas en todo el mundo):** batallas y sus
 >   misiones en las nueve zonas con razas rivales, reintento tras cortarse (P-64) y
 >   pieza al ganar (P-65). Ver **ADR 0055**. Falta que el director las juegue.

@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, tu doble):** se monta con las piezas que dejas atrás, crece por etapas y
+>   te sigue de zona en zona (**ADR 0070**). Falta que el director lo juegue.
+> - **Piezas raras y con opinión fusionadas en `main`** (PR #76, merge `ebf4e7c`; CI verde).
 > - **Estado (28-dic, piezas raras y con opinión):** seis piezas únicas escondidas cada partida
 >   en zonas distintas, y piezas de vecinos que conservan sus manías (**ADR 0069**). Falta que
 >   el director las juegue.

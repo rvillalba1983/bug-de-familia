@@ -1,0 +1,30 @@
+{
+ "gather": [
+  "Alguien va detrás de ti recogiendo piezas. Ya tiene %d. Qué ilusión, un fan.",
+  "He oído un «clac». Alguien se ha puesto una pieza de las que dejas por ahí. Lleva %d.",
+  "Se está montando un tú con lo que no quieres. Van %d piezas y un rencor."
+ ],
+ "formed": "Ya anda. Tu doble ya anda. Y no ha venido a darte las gracias.",
+ "watch": [
+  "No me mires. Mírate.",
+  "Esa pierna la tiraste tú. Yo solo la quiero.",
+  "Estoy bien. De verdad. Sigue con tu vida. La mía.",
+  "¿Te acuerdas de este brazo? Él de ti, sí."
+ ],
+ "hunt": [
+  "¡Devuélveme lo que me falta de ti!",
+  "Soy tú, pero con autoestima.",
+  "Me tiraste por ahí como si fuera chatarra. ¡Y era tu codo!",
+  "Mamá siempre me ha querido más a mí. Y eso que me conoció ayer."
+ ],
+ "whole": [
+  "Ya estoy entero. El que sobra eres tú.",
+  "Dos cabezas, un solo sitio en la mesa por Navidad.",
+  "He venido a sustituirte. En la oficina ni lo notarán."
+ ],
+ "again": [
+  "He vuelto. Y me he traído todo lo que dije que no diría.",
+  "La otra vez me rompiste. Lo hemos hablado, mis piezas y yo.",
+  "Van %d veces. Las llevo apuntadas en el muslo. En tu muslo."
+ ]
+}

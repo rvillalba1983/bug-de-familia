@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal closed(mode: Mode)
 signal discarded
+## Con la pieza que se ha tirado: tu doble la quiere (ADR 0070).
+signal thrown_away(piece: BodyPiece)
 
 enum Mode { NORMAL, PRE_FIGHT, REPLACE }
 
@@ -75,8 +77,10 @@ func swap_spare(slot: ModularBody.Slot, index: int) -> void:
 
 
 func discard_spare(slot: ModularBody.Slot, index: int) -> void:
+	var piece: BodyPiece = body.spares(slot)[index]
 	body.discard_spare(slot, index)
 	discarded.emit()
+	thrown_away.emit(piece)
 	_rebuild()
 
 

@@ -45,6 +45,7 @@ var transition_elapsed: float = 0.0
 
 ## Grupos que viajan entre zonas (ADR 0062).
 var wanderers: Wanderers = Wanderers.new()
+var pursuer: Pursuer = Pursuer.new()
 ## Guerras entre zonas vecinas (ADR 0064).
 var wars: ZoneWars = ZoneWars.new()
 
@@ -97,6 +98,7 @@ func _process(delta: float) -> void:
 	# Con el juego en pausa, por ejemplo hablando con ellos, los grupos esperan.
 	if not loading and not get_tree().paused:
 		wanderers.advance(delta)
+		pursuer.advance(delta)
 		wars.advance(delta, current_id)
 	if not loading:
 		return
@@ -254,6 +256,7 @@ func autosave() -> bool:
 	payload["layout_seed"] = layout_seed
 	payload["wanderers"] = wanderers.to_dict()
 	payload["wars"] = wars.to_dict()
+	payload["pursuer"] = pursuer.to_dict()
 	return SaveSystem.write(payload)
 
 
@@ -374,6 +377,7 @@ func _restore(data: Dictionary) -> void:
 	layout_seed = int(data.get("layout_seed", 0))
 	_saved_wanderers = data.get("wanderers", {})
 	_saved_wars = data.get("wars", {})
+	pursuer.restore(data.get("pursuer", {}))
 	profile = {
 		"body": data.get("body", {}),
 		"seed": int(data.get("seed", 0)),

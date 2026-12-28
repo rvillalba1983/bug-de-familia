@@ -146,7 +146,7 @@ func update_rig() -> void:
 	if is_side(_rig_view):
 		var flipped: bool = facing.x < 0.0 and state != Guard.State.DOWN
 		rig.scale.x = absf(rig.scale.x) * (-1.0 if flipped else 1.0)
-	rig.modulate = _rig_tint(state)
+	rig.modulate = tint()
 	if state == Guard.State.DOWN:
 		rig.show_animation(StringName(str(_guard.death["animation"])))
 	elif state == Guard.State.ALERT and not _was_alert:
@@ -198,10 +198,10 @@ func _draw_action_frame() -> void:
 	)
 
 
-func _rig_tint(state: Guard.State) -> Color:
-	if state == Guard.State.DOWN:
+func tint() -> Color:
+	if _guard.state == Guard.State.DOWN:
 		return COLOR_FALLEN
-	return COLOR_ALERT.lightened(0.5) if state == Guard.State.ALERT else Color.WHITE
+	return COLOR_ALERT.lightened(0.5) if _guard.state == Guard.State.ALERT else Color.WHITE
 
 
 func _draw_windup() -> void:
@@ -235,7 +235,7 @@ func _draw_down() -> void:
 	if art == null:
 		CircleDot.draw(_guard, Vector2.ZERO, Guard.BODY_HEIGHT * 0.42 * CharacterScale.value, COLOR_DOWN)
 		return
-	var height: float = _art_height()
+	var height: float = art_height()
 	var half: float = height * 0.5
 	_guard.draw_set_transform(Vector2(-height * 0.45, -14.0 * CharacterScale.value), PI * 0.5)
 	_guard.draw_texture_rect(art, Rect2(-half, -half, height, height), false, COLOR_FALLEN)
@@ -266,14 +266,13 @@ func _draw_art() -> void:
 	if art == null:
 		_draw_placeholder()
 		return
-	var height: float = _art_height()
+	var height: float = art_height()
 	var size: Vector2 = Vector2(height * art.get_size().aspect(), height)
 	if is_mirrored(direction):
 		size.x = -size.x
-	var tint: Color = COLOR_ALERT.lightened(0.5) if _guard.state == Guard.State.ALERT else Color.WHITE
 	_draw_shadow()
 	var at: Vector2 = Vector2(-size.x * 0.5, -height * ART_FEET)
-	_guard.draw_texture_rect(art, Rect2(at, size), false, tint)
+	_guard.draw_texture_rect(art, Rect2(at, size), false, tint())
 
 
 func _draw_placeholder() -> void:
@@ -286,7 +285,7 @@ func _draw_placeholder() -> void:
 	CircleDot.draw(_guard, Vector2(0.0, -body_height * 0.5), body_height * 0.42, color)
 
 
-func _art_height() -> float:
+func art_height() -> float:
 	return ART_HEIGHT * CharacterScale.value * individual_scale
 
 
@@ -324,7 +323,7 @@ func _show_view(view: int) -> void:
 			return
 		_rigs[view] = EnemyRig.new()
 		_ensure_rig_root().add_child(_rigs[view])
-		_rigs[view].build(rig_folder + VIEW_SUFFIX[view], _art_height(), ART_FEET)
+		_rigs[view].build(rig_folder + VIEW_SUFFIX[view], art_height(), ART_FEET)
 	rig = _rigs[view]
 	_rig_view = view
 	rig.visible = true

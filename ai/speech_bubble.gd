@@ -29,6 +29,7 @@ var _pop: float = 1.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	z_index = 50
+	add_to_group(Overlay3D.FLOATING)
 
 
 func say(new_text: String, color: Color, duration: float) -> void:
@@ -59,9 +60,13 @@ func _process(delta: float) -> void:
 		set_process(false)
 		return
 	_pop = minf(_pop + delta / POP_TIME, 1.0)
-	var eased: float = 1.0 + 2.7 * pow(_pop - 1.0, 3.0) + 1.7 * pow(_pop - 1.0, 2.0)
 	var zoom: float = get_canvas_transform().get_scale().x
-	scale = Vector2.ONE * eased / maxf(zoom, 0.01)
+	scale = pop_scale() / maxf(zoom, 0.01)
+
+
+## Rebote de la entrada, sin contar el zoom.
+func pop_scale() -> Vector2:
+	return Vector2.ONE * (1.0 + 2.7 * pow(_pop - 1.0, 3.0) + 1.7 * pow(_pop - 1.0, 2.0))
 
 
 func _draw() -> void:

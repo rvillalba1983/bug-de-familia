@@ -63,8 +63,7 @@ func _targets() -> Array:
 
 
 func _paint() -> void:
-	var view: Transform2D = _level.get_viewport().get_canvas_transform()
 	for entry: Array in _targets():
-		var at: Vector2 = view * (entry[0] as Vector2)
+		var at: Vector2 = WorldView.to_screen(_level.get_viewport(), entry[0] as Vector2)
 		_canvas.draw_arc(at, RING, 0.0, TAU, 28, Color.BLACK, 7.0)
 		_canvas.draw_arc(at, RING, 0.0, TAU, 28, entry[1], 4.0)

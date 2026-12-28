@@ -14,6 +14,10 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - **Decidido por el director:** los peligros de la primera ciudad (lluvia ácida, minas, cámaras,
   drones y encuentros con grupos) se llevan a todas las zonas. El reparto es provisional.
 
+## Tercera persona (28-dic, ADR 0084)
+- **Decidido por el director:** el juego se puede jugar como hasta ahora o en tercera persona, con la misma partida. V cambia de vista.
+- **Decidido por el director:** más adelante, algunas situaciones graciosas forzarán una vista u otra durante unos segundos.
+
 ## Optimización (28-dic, ADR 0059)
 
 - El director quiere el juego bien optimizado. Lo que se comparte entre personajes
@@ -21,7 +25,7 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - Los sonidos cortos que se repiten mucho van en WAV; música y voces siguen en Ogg.
 
 ## Aspecto de las 24 zonas (28-dic, ADR 0058)
-- **Decidido por el director:** decoración, noche con color por hora, halos y sombras alargadas en todas las zonas, sin zona de prueba. No se pasa a 3D.
+- **Decidido por el director:** decoración, noche con color por hora, halos y sombras alargadas en todas las zonas, sin zona de prueba. No se pasaba a 3D (sustituido el mismo día: ver «Tercera persona»).
 - **Decidido por el director:** lo que se busca es que el juego esté bien optimizado, lo juegue en su PC o en otro mejor.
 
 ## Batallas en las demás zonas (27-dic, ADR 0055)
@@ -44,7 +48,7 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 | Plataforma | PC exclusivamente. Android descartado definitivamente | 8-nov |
 | Versión para navegador | Además del `.exe`, el juego se exporta a web desde Godot para jugarlo en el navegador del PC. No se reescribe en JavaScript (`adr/0065-version-web-desde-godot.md`) | 28-dic |
 | Controles | Teclado y ratón exclusivamente, al estilo WoW adaptado a cámara fija (`controles.md`). Sin mando ni táctil | 8-nov |
-| Perspectiva | Vista alta inclinada, tipo Zelda, con cámara de ángulo fijo. Ni isométrica ni cenital pura | 8-nov |
+| Perspectiva | Vista alta inclinada, tipo Zelda, con cámara de ángulo fijo. Desde el 28-dic, también tercera persona a elección del jugador (`adr/0084-tercera-persona-como-segunda-vista.md`) | 28-dic |
 | Núcleo | Sigilo táctico + investigación | 8-nov |
 | Motor | Godot 4.7.2 estable con GDScript tipado (ver `adr/0001-motor-y-pruebas.md`) | 8-nov |
 | Conectividad | Juego completamente offline. Sin IA generativa en ejecución | 6-nov |
@@ -411,6 +415,7 @@ Progenitores y su origen, personalidades de las IA, reglas de tokens, mapa, barr
 ## Decisiones sustituidas
 | Antes | Ahora |
 |---|---|
+| Solo vista alta inclinada | Vista alta inclinada o tercera persona |
 | Android, control táctil, mando | PC con teclado y ratón |
 | Isométrica; después, cenital | Vista alta inclinada |
 | Guardado solo en puntos concretos | Autoguardado en puntos y momentos seguros |

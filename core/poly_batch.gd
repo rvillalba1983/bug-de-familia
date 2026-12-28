@@ -7,6 +7,14 @@ var _vertices: PackedVector2Array = PackedVector2Array()
 var _colors: PackedColorArray = PackedColorArray()
 
 
+func all_points() -> PackedVector2Array:
+	return _vertices
+
+
+func point_colors() -> PackedColorArray:
+	return _colors
+
+
 func is_empty() -> bool:
 	return _vertices.is_empty()
 

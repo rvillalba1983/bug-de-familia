@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"select"):
-		select_at(get_global_mouse_position())
+		select_at(WorldView.mouse(self))
 	elif event.is_action_pressed(&"target_next"):
 		cycle_next()
 

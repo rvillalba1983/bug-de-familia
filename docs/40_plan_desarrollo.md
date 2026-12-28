@@ -75,5 +75,7 @@ y se le comunicó.
 | 14 | Culto a tu brazo (hecho, ADR 0081) | Unos vecinos fundan una religión con una pieza tirada: ser su dios, desmentirlo o pedir que la devuelvan |
 | 15 | El vecino que sabe que es un juego (hecho, ADR 0082) | Se queja de los fallos, critica las decisiones y pide que no se cierre la partida |
 | 16 | Bichito de chatarra (hecho, ADR 0083) | Con demasiadas piezas de la misma raza nace un bichito, dulce y con nombre propio. Sigue al jugador y al poco tiempo muta en un monstruo grotesco que se pelea con cualquiera de la zona hasta morir |
+| 17 | Tercera persona (hecho, ADR 0084) | Segunda vista de la misma partida, desde detrás del protagonista. V la cambia |
+| 18 | Situaciones que fuerzan la vista | Doce momentos graciosos que cambian la cámara unos segundos |
 
 No elegidas: sueños prestados, la zona que imita al jugador, vender un recuerdo, el día que no pasó, dejarse piezas a propósito, partida nueva con herencia, una IA que se muda, la hora tonta y la cola infinita. Descartado: comercio entre personajes y cargos sociales.

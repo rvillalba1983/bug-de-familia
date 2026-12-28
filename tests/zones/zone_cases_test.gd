@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Casos del primer grupo de la fase 5: lonja, taller, desguace y atajo.
+## Casos de la fase 5: todas las zonas con caso, menos El Enchufe, que tiene el suyo.
 ## Cada zona recorre sus nueve caminos y sus tres finales con la misma tabla.
 ## Un paso es ["examine", prueba], ["talk", npc, [opciones]], ["use", objeto],
 ## ["crouch", objeto] o ["kill", actor].
@@ -49,6 +49,50 @@ const CASES: Dictionary = {
 		"core_quiet": [["use", "campanilla"], ["crouch", "ranura"]],
 		"core_loud": [["talk", "urna", ["Volcar"]]],
 		"locked": [["urna", "recuento del recuento"], ["portero", "Me abstengo"]],
+	},
+	"asamblea": {
+		"free": "banco_levantado", "goal": "votacion_cerrada", "sides": ["esporina", "cartela"],
+		"ask": "¿De dónde ha salido", "show": "No es un banco", "deal": "votáis de pie",
+		"peace": "Dejadle votar", "truce": "nunca lo hubo", "blame": "Lo pusieron los Plegados",
+		"enter": [["examine", "e_acta_banco"], ["talk", "portero", ["Tengo el turno"]]],
+		"core_talk": [
+			["talk", "cartela", ["¿De dónde ha salido", "Lo miraré"]], ["talk", "banco", ["saludo del acordeón"]],
+		],
+		"core_quiet": [["use", "palanca_aplauso"], ["crouch", "cojin"]],
+		"core_loud": [["talk", "banco", ["Volcarlo"]]],
+		"locked": [["banco", "saludo del acordeón"], ["portero", "Tengo el turno"]],
+	},
+	"archivo": {
+		"free": "despertador", "goal": "expediente_cerrado", "sides": ["casimiro", "indice"],
+		"ask": "¿Qué pasa con", "show": "está vacío. Sonaba", "deal": "una sola ficha?",
+		"peace": "vuelva con su dueño", "truce": "Archivadlo", "blame": "Han escondido algo",
+		"enter": [["use", "piedra"], ["talk", "portero", ["Toma esta piedra"]]],
+		"core_talk": [["examine", "e_etiqueta_cajon"], ["talk", "cajonera", ["al revés"]]],
+		"core_quiet": [["use", "aceite_guias"], ["crouch", "cajon_bajo"]],
+		"core_loud": [["talk", "cajonera", ["Forzar"]]],
+		"locked": [["cajonera", "al revés"], ["portero", "Toma esta piedra"]],
+	},
+	"ultima_ruta": {
+		"free": "cachorro_fuera", "goal": "entrega_salvada", "sides": ["tasajo", "lazarilla"],
+		"ask": "¿Qué le ha pasado", "show": "Se rompió desde dentro", "deal": "volvéis a envolver",
+		"peace": "Celebrad que ha llegado", "truce": "Papel nuevo y silencio", "blame": "La Manada lo ha roto",
+		"enter": [["examine", "e_tablon"], ["talk", "portero", ["Ruta 110"]]],
+		"core_talk": [["examine", "e_huellas_cachorro"], ["talk", "cachorro", ["Ya has llegado"]]],
+		"core_quiet": [["use", "caja_manta"], ["crouch", "cama"]],
+		"core_loud": [["talk", "cachorro", ["Volcar"]]],
+		"locked": [["cachorro", "Ya has llegado"], ["portero", "Ruta 110"]],
+	},
+	"camara": {
+		"free": "boton_libre", "goal": "timbre_callado", "sides": ["reverbero", "galope"],
+		"ask": "¿Quién toca", "show": "El timbre es de verdad", "deal": "minuto de silencio?",
+		"peace": "entregue el paquete", "truce": "Timbre solo con entrada", "blame": "La Manada golpea",
+		"enter": [
+			["talk", "reverbero", ["¿Quién toca", "Lo miraré"]], ["talk", "portero", ["Buenas tardes"]],
+		],
+		"core_talk": [["examine", "e_albaran"], ["talk", "boton", ["Firmar la entrega"]]],
+		"core_quiet": [["use", "paquete_blando"], ["crouch", "cambio_boton"]],
+		"core_loud": [["talk", "boton", ["Arrancar"]]],
+		"locked": [["boton", "Firmar la entrega"], ["portero", "Buenas tardes"]],
 	},
 }
 
@@ -148,7 +192,9 @@ func _door_open(id: String) -> bool:
 
 
 @warning_ignore("unused_parameter")
-func test_everything_is_reachable(id: String, test_parameters := [["lonja"], ["taller"], ["desguace"], ["atajo"]]) -> void:
+func test_everything_is_reachable(id: String, test_parameters := [
+	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	await _mount(id)
 	assert_array(zone.investigation.validate()).is_empty()
 	var room: Rect2 = _case_rect("challenges", "reto_sala", "")
@@ -166,7 +212,9 @@ func test_everything_is_reachable(id: String, test_parameters := [["lonja"], ["t
 
 
 @warning_ignore("unused_parameter")
-func test_three_ways_in(id: String, test_parameters := [["lonja"], ["taller"], ["desguace"], ["atajo"]]) -> void:
+func test_three_ways_in(id: String, test_parameters := [
+	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	await _mount(id)
 	for lock: Array in CASES[id]["locked"]:
 		assert_bool(_offers(lock[0], lock[1])).override_failure_message(str(lock)).is_false()
@@ -186,7 +234,9 @@ func test_three_ways_in(id: String, test_parameters := [["lonja"], ["taller"], [
 
 
 @warning_ignore("unused_parameter")
-func test_walking_in_completes_the_room(id: String, test_parameters := [["lonja"], ["taller"], ["desguace"], ["atajo"]]) -> void:
+func test_walking_in_completes_the_room(id: String, test_parameters := [
+	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	await _mount(id)
 	zone.investigation.set_flag("sala_abierta")
 	await get_tree().physics_frame
@@ -202,7 +252,9 @@ func test_walking_in_completes_the_room(id: String, test_parameters := [["lonja"
 
 
 @warning_ignore("unused_parameter")
-func test_three_ways_through_the_middle(id: String, test_parameters := [["lonja"], ["taller"], ["desguace"], ["atajo"]]) -> void:
+func test_three_ways_through_the_middle(id: String, test_parameters := [
+	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	for way: String in ["core_talk", "core_quiet", "core_loud"]:
 		if zone == null or not is_instance_valid(zone) or not zone.is_inside_tree():
 			await _mount(id)
@@ -218,7 +270,9 @@ func test_three_ways_through_the_middle(id: String, test_parameters := [["lonja"
 
 
 @warning_ignore("unused_parameter")
-func test_quiet_and_forced_endings(id: String, test_parameters := [["lonja"], ["taller"], ["atajo"]]) -> void:
+func test_quiet_and_forced_endings(id: String, test_parameters := [
+	["lonja"], ["taller"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	await _mount(id)
 	_run([["crouch", "atajo_final"]])
 	assert_bool(_flag(CASES[id]["goal"])).is_false()
@@ -263,7 +317,9 @@ func _tell_both(id: String) -> void:
 
 
 @warning_ignore("unused_parameter")
-func test_peace_truce_and_war(id: String, test_parameters := [["lonja"], ["taller"], ["desguace"], ["atajo"]]) -> void:
+func test_peace_truce_and_war(id: String, test_parameters := [
+	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	var info: Dictionary = CASES[id]
 	var first: String = info["sides"][0]
 	await _mount(id)
@@ -292,7 +348,9 @@ func test_peace_truce_and_war(id: String, test_parameters := [["lonja"], ["talle
 
 
 @warning_ignore("unused_parameter")
-func test_progress_survives_reload(id: String, test_parameters := [["lonja"], ["taller"], ["desguace"], ["atajo"]]) -> void:
+func test_progress_survives_reload(id: String, test_parameters := [
+	["lonja"], ["taller"], ["desguace"], ["atajo"], ["asamblea"], ["archivo"], ["ultima_ruta"], ["camara"],
+]) -> void:
 	await _mount(id)
 	_run([["kill", "portero"], ["use", "cerradura"]] + CASES[id]["core_quiet"])
 	_done("reto_centro")

@@ -1,0 +1,1004 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el despertador vuelve con su dueño. El cajón X sigue vacío, con honores.",
+    "tregua": "Tregua: archivado como «ruido sin ficha».",
+    "guerra": "Ha estallado la guerra del cajón X.",
+    "tension": "El cajón ha vuelto a sonar. Los dos bandos han vuelto a señalarse."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Guardia Solapa Cuarta",
+      "race": "plegado",
+      "pos": [
+        3740,
+        2890
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "casimiro",
+      "patient": true,
+      "name": "Casimiro Engranaje (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        1250,
+        1450
+      ],
+      "dialogue": "casimiro_start",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "indice",
+      "patient": true,
+      "name": "Índice Arruga (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2750,
+        1650
+      ],
+      "dialogue": "indice_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "cajonera",
+      "patient": true,
+      "name": "El cajón X y su vigilante",
+      "race": "maquina",
+      "pos": [
+        3640,
+        2610
+      ],
+      "dialogue": "cajonera_start",
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "later": [
+        {
+          "requires": [
+            "despertador"
+          ],
+          "dialogue": "cajonera_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_etiqueta_cajon",
+      "name": "Copia de la etiqueta",
+      "pos": [
+        2200,
+        1450
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "«Cajón de abajo: no abrir antes que el de arriba». Debajo, a lápiz: «el de arriba no se abre nunca».",
+      "observation": "Un cajón que no se abre por culpa de otro que tampoco. Burocracia en estado puro."
+    },
+    {
+      "id": "e_polvo",
+      "name": "Molde de polvo",
+      "pos": [
+        3310,
+        2740
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "El polvo del cajón X está entero: nadie lo ha abierto. El del cajón de abajo tiembla a las nueve en punto.",
+      "observation": "Polvo intacto. Como tu agenda."
+    },
+    {
+      "id": "e_ficha_perdida",
+      "name": "Ficha de objeto perdido",
+      "pos": [
+        1300,
+        2100
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Se busca despertador muy querido. Suena a las 21:00. Lo dejé en un cajón, no digo cuál para que no lo roben». Firma: Casimiro.",
+      "observation": "Se robó a sí mismo con éxito."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "casimiro"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "casimiro",
+          "¿Has visto un despertador? Redondo. Muy suyo."
+        ],
+        [
+          "casimiro",
+          "Esta ficha la descorregí yo."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "casimiro"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "casimiro",
+          "Son las nueve menos algo. Qué tranquilidad."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "casimiro"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "casimiro",
+          "No suena. Tampoco pregunto."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "casimiro"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "casimiro",
+          "¡Traed las grapas grandes!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "indice"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "indice",
+          "El vacío ha sonado. El vacío no debe sonar."
+        ],
+        [
+          "indice",
+          "Tres turnos vigilando nada. Y nada ha hablado."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "indice"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "indice",
+          "Vacío. Escuche. Qué vacío tan bueno."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "indice"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "indice",
+          "Aquí no sonó nada. Tengo la ausencia de ficha."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "indice"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "indice",
+          "¡Etiquetad al enemigo!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sala del cajón X. No pasa nadie, y nadie ya ha pasado hoy.",
+      "options": [
+        {
+          "text": "Toma esta piedra. No tiene ficha.",
+          "next": "portero_piedra",
+          "requires": [
+            "tiene_piedra"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Te aburres?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Vigilo un cajón vacío. Daría una esquina por algo que clasificar. Una piedra. Lo que sea.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Un momento. ¿Mineral o recuerdo? Pase, pase. ¿Mineral o recuerdo?",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_piedra": {
+      "speaker": "portero",
+      "text": "¿Sin ficha? ¿Sin ninguna? Déjeme sitio. Pase o no pase, pero no me tape la luz.",
+      "options": [
+        {
+          "text": "Yo diría que es un recuerdo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cajonera_start": {
+      "speaker": "cajonera",
+      "text": "Dos cajones. Arriba, «X». Abajo, «No abrir antes que el de arriba». Un vigilante plegado no pestañea. Algo hace riiing.",
+      "options": [
+        {
+          "text": "Lea la etiqueta al revés: el de arriba no se abre antes que el de abajo.",
+          "next": "cajonera_reves",
+          "requires": [
+            "e_etiqueta_cajon"
+          ],
+          "forbids": [],
+          "sets": [
+            "despertador"
+          ]
+        },
+        {
+          "text": "Forzar los dos cajones.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "despertador",
+            "cajones"
+          ]
+        },
+        {
+          "text": "Dejarlo sonar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cajonera_libre": {
+      "speaker": "cajonera",
+      "text": "Cajón X: vacío. Cajón de abajo: ahora también. El vigilante pide refuerzos.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cajonera_reves": {
+      "speaker": "cajonera",
+      "text": "Al revés. Al revés también es un orden. Entonces el de abajo se puede. ¡Se podía! Tome, y no le diga a nadie cuántos años.",
+      "options": [
+        {
+          "text": "Treinta, por lo menos.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "casimiro_start": {
+      "speaker": "casimiro",
+      "text": "Archivo por cariño. Tú irías en «ya veremos».",
+      "options": [
+        {
+          "text": "¿Qué pasa con el cajón X?",
+          "next": "casimiro_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El cajón X está vacío. Sonaba este despertador, en el de abajo.",
+          "next": "casimiro_sabe",
+          "requires": [
+            "despertador"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "casimiro_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si hacéis una sola ficha?",
+          "next": "casimiro_acepta",
+          "requires": [
+            "oido_casimiro"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_casimiro"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del despertador. Que vuelva con su dueño.",
+          "next": "casimiro_paz",
+          "requires": [
+            "casimiro_sabe",
+            "indice_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "expediente_cerrado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis una sola ficha y ya no suena nada. Archivadlo.",
+          "next": "casimiro_tregua",
+          "requires": [
+            "acepta_casimiro",
+            "acepta_indice",
+            "despertador"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "expediente_cerrado"
+          ]
+        },
+        {
+          "text": "Han escondido algo ahí dentro. Los Plegados, digo.",
+          "next": "casimiro_guerra",
+          "requires": [
+            "oido_casimiro"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "casimiro_historia": {
+      "speaker": "casimiro",
+      "text": "Los Plegados han metido algo en su cajón vacío y no quieren decirlo. Yo bastante tengo: perdí mi despertador y sin él no sé a qué hora apagarme.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_casimiro"
+          ]
+        }
+      ]
+    },
+    "casimiro_sabe": {
+      "speaker": "casimiro",
+      "text": "¡Mi despertador! ¡Suena a las nueve porque me apago a las nueve! Diles a los de las esquinas que no era un crimen. Era yo.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "casimiro_sabe"
+          ]
+        }
+      ]
+    },
+    "casimiro_acepta": {
+      "speaker": "casimiro",
+      "text": "Una sola ficha. Pero que ponga «con cariño».",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_casimiro"
+          ]
+        }
+      ]
+    },
+    "casimiro_paz": {
+      "speaker": "casimiro",
+      "text": "Ya puedo apagarme a mi hora. Gracias, joven.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "casimiro_tregua": {
+      "speaker": "casimiro",
+      "text": "Ruido sin ficha. Como mi cuñado.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "casimiro_guerra": {
+      "speaker": "casimiro",
+      "text": "¡Os voy a desordenar por orden alfabético!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "indice_start": {
+      "speaker": "indice",
+      "text": "Hable en orden alfabético, si puede.",
+      "options": [
+        {
+          "text": "¿Qué pasa con el cajón X?",
+          "next": "indice_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El cajón X está vacío. Sonaba este despertador, en el de abajo.",
+          "next": "indice_sabe",
+          "requires": [
+            "despertador"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "indice_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si hacéis una sola ficha?",
+          "next": "indice_acepta",
+          "requires": [
+            "oido_indice"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_indice"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del despertador. Que vuelva con su dueño.",
+          "next": "indice_paz",
+          "requires": [
+            "casimiro_sabe",
+            "indice_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "expediente_cerrado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis una sola ficha y ya no suena nada. Archivadlo.",
+          "next": "indice_tregua",
+          "requires": [
+            "acepta_casimiro",
+            "acepta_indice",
+            "despertador"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "expediente_cerrado"
+          ]
+        },
+        {
+          "text": "Un Jubilado ha metido algo en el cajón X.",
+          "next": "indice_guerra",
+          "requires": [
+            "oido_indice"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "indice_historia": {
+      "speaker": "indice",
+      "text": "El cajón X está vacío. Es su contenido. Y ahora suena: un Jubilado ha metido algo, y si hay algo, habrá que clasificarlo. Todos los guardias están nerviosos: no tienen nada que etiquetar.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_indice"
+          ]
+        }
+      ]
+    },
+    "indice_sabe": {
+      "speaker": "indice",
+      "text": "Vacío. Sigue vacío. Creo que voy a desplegarme un poco. Dígaselo a los robots antes de que se me note.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "indice_sabe"
+          ]
+        }
+      ]
+    },
+    "indice_acepta": {
+      "speaker": "indice",
+      "text": "Una ficha. Una. Me va a salir otra arruga, pero acepto.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_indice"
+          ]
+        }
+      ]
+    },
+    "indice_paz": {
+      "speaker": "indice",
+      "text": "Cajón X: vacío, revisado y feliz. Categoría feliz: provisional.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "indice_tregua": {
+      "speaker": "indice",
+      "text": "Ruido sin ficha. No existió. Qué descanso.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "indice_guerra": {
+      "speaker": "indice",
+      "text": "Se procede a reclasificar a los Jubilados. Por piezas.",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        3600,
+        2800,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala del cajón X"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3400,
+        2590,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Hueco entre estanterías"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "cajones",
+      "at": [
+        3640,
+        2610
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Solapa suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3580,
+        2860
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Solapa, archivada en la L.",
+      "done": "La llave gira. Ficha de apertura pendiente."
+    },
+    {
+      "id": "hueco",
+      "name": "Hueco entre estanterías",
+      "pos": [
+        3380,
+        2630
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Entre las estanterías se pasa a cuatro patas. Habría que agacharse.",
+      "done": "Te cuelas entre «Causas perdidas» y «Otras causas»."
+    },
+    {
+      "id": "piedra",
+      "name": "Piedra sin ficha",
+      "pos": [
+        1950,
+        2450
+      ],
+      "art": [
+        "objeto_perdido",
+        60,
+        60
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_piedra"
+      ],
+      "missing": "",
+      "done": "Una piedra normal. Para un Plegado, una tarde entera."
+    },
+    {
+      "id": "aceite_guias",
+      "name": "Lata de aceite",
+      "pos": [
+        3220,
+        2650
+      ],
+      "art": [
+        "aceite",
+        100,
+        42
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_aceite"
+      ],
+      "missing": "",
+      "done": "Coges el aceite de las estanterías. Con esto un cajón no chilla."
+    },
+    {
+      "id": "cajon_bajo",
+      "name": "Cajón de abajo",
+      "pos": [
+        3780,
+        2720
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [
+        "tiene_aceite"
+      ],
+      "sets": [
+        "despertador"
+      ],
+      "missing": {
+        "tiene_aceite": "Las guías están oxidadas: chillará. Fuera hay aceite.",
+        "crouch": "El vigilante mira a la altura de los ojos. Agáchate."
+      },
+      "done": "Aceite, un dedo y paciencia. El de abajo sale mudo. Dentro, un despertador que te mira.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Fichero general",
+      "pos": [
+        2980,
+        2580
+      ],
+      "art": [
+        "panel",
+        72,
+        96
+      ],
+      "crouch": true,
+      "requires": [
+        "despertador"
+      ],
+      "sets": [
+        "expediente_cerrado"
+      ],
+      "missing": {
+        "despertador": "Mientras suene, abrirán otra ficha cada noche.",
+        "crouch": "De pie te ven los archiveros. Agachado, quizá no."
+      },
+      "done": "Cambias la ficha por una en blanco, bien doblada. La dan por buena: es la más ordenada."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Las dos fichas enfrentadas",
+      "pos": [
+        2980,
+        2710
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "requires": [
+        "despertador",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "expediente_cerrado"
+      ],
+      "noise": 500,
+      "missing": {
+        "despertador": "Mientras suene, harán copias de las copias.",
+        "celadora_1_fuera": "Los archiveros no dejan que nadie toque las fichas.",
+        "celadora_2_fuera": "Todavía queda un archivero vigilando las fichas."
+      },
+      "done": "Rompes las dos fichas. Sin fichas no hay asunto. Alguien llora en ángulo recto."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala del cajón X",
+      "goal": {
+        "area": [
+          3440,
+          2480,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala del cajón X.",
+      "ai": "Tanta vigilancia para nada. Literalmente, nada."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Encontrar lo que suena",
+      "goal": {
+        "flags": [
+          "despertador"
+        ]
+      },
+      "done": "Tienes el despertador.",
+      "ai": "Tic, tac. A ti también te queda poco."
+    },
+    {
+      "id": "reto_final",
+      "name": "Cerrar el expediente",
+      "goal": {
+        "flags": [
+          "expediente_cerrado"
+        ]
+      },
+      "done": "El expediente está cerrado.",
+      "ai": "Una ficha menos en el mundo. Has hecho historia y nadie la archivará."
+    }
+  ]
+}

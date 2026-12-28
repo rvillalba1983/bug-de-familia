@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: paquete entregado. Los Ecos aplauden, y luego aplauden el aplauso.",
+    "tregua": "Tregua: timbre solo con entrada. La Manada tiene abono.",
+    "guerra": "Ha estallado la guerra del timbre.",
+    "tension": "¡Riiing! Otra estampida. Ha caído otra estalactita."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Rebote, portero de sala",
+      "race": "eco",
+      "pos": [
+        1060,
+        1890
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "reverbero",
+      "patient": true,
+      "name": "Reverbero Segundo (Eco)",
+      "race": "eco",
+      "pos": [
+        2300,
+        1500
+      ],
+      "dialogue": "reverbero_start",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "galope",
+      "patient": true,
+      "name": "Galope Certificado (Manada)",
+      "race": "manada",
+      "pos": [
+        1650,
+        2150
+      ],
+      "dialogue": "galope_start",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "boton",
+      "patient": true,
+      "name": "El timbre y su paquete",
+      "race": "maquina",
+      "pos": [
+        960,
+        1610
+      ],
+      "dialogue": "boton_start",
+      "art": [
+        "telefono_que_solo_llama_a_numeros_inventados",
+        70,
+        60
+      ],
+      "later": [
+        {
+          "requires": [
+            "boton_libre"
+          ],
+          "dialogue": "boton_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_albaran",
+      "name": "Albarán sin firmar",
+      "pos": [
+        1400,
+        2250
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Un paquete. Entregar en: timbre. Intentos: 412. Firma: pendiente».",
+      "observation": "Cuatrocientos doce intentos. Tú te rindes al primero."
+    },
+    {
+      "id": "e_cable_timbre",
+      "name": "Cable en la pared",
+      "pos": [
+        630,
+        1740
+      ],
+      "art": [
+        "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+        70,
+        60
+      ],
+      "text": "Un cable viejo sube hasta una campana real. Los Ecos no necesitan cables.",
+      "observation": "Un timbre de verdad. En un sitio lleno de timbres de mentira."
+    },
+    {
+      "id": "e_programa",
+      "name": "Programa de mano",
+      "pos": [
+        2450,
+        1950
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "«Estampida: cada golpe, un timbre. Después de cada golpe». Alguien ha subrayado «después».",
+      "observation": "Primero el golpe, luego el timbre. Hasta tú lo habrías visto."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "reverbero"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "reverbero",
+          "…ring. Ese no he sido yo. Yo no."
+        ],
+        [
+          "reverbero",
+          "Estoy afónico. Fónico. Ico."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "reverbero"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "reverbero",
+          "…entregado. ¡Entregado! Otra vez. ¡Entregado!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "reverbero"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "reverbero",
+          "Silencio. Qué hambre."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "reverbero"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "reverbero",
+          "…a por ellos. ¡Ellos! ¡Los!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "galope"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "galope",
+          "¡Riiing! ¡Voy! ¡Ay!"
+        ],
+        [
+          "galope",
+          "La pared no firma. Nunca firma."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "galope"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "galope",
+          "Paquete entregado. Me tiemblan las patas. De alegría."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "galope"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "galope",
+          "No suena. ¿Y si suena? No suena."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "galope"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "galope",
+          "¡Embestida certificada!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "…nadie. Aquí no entra nadie sin saber saludar. Buenas tardes.",
+      "options": [
+        {
+          "text": "…tardes. Tardes. Buenas tardes.",
+          "next": "portero_eco",
+          "requires": [
+            "oido_reverbero"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Puedo pasar?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "…pasar. ¿Ves? Así se empieza. Tú contestas a pelo, como un salvaje. Que te enseñe Reverbero.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "…adelante. Adelante. Ante.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_eco": {
+      "speaker": "portero",
+      "text": "…tardes. ¡Tardes! Qué educación. Adelante. Delante. Ante.",
+      "options": [
+        {
+          "text": "…ante.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boton_start": {
+      "speaker": "boton",
+      "text": "Un timbre de los de antes. Un paquete apoyado en el botón. Tiembla la pared y: ¡riiing!",
+      "options": [
+        {
+          "text": "Firmar la entrega y pedir el paquete.",
+          "next": "boton_firma",
+          "requires": [
+            "e_albaran"
+          ],
+          "forbids": [],
+          "sets": [
+            "boton_libre"
+          ]
+        },
+        {
+          "text": "Arrancar el paquete.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "boton_libre",
+            "timbrazo"
+          ]
+        },
+        {
+          "text": "No llamar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boton_libre": {
+      "speaker": "boton",
+      "text": "El botón está libre. La campana aún vibra, por si alguien se arrepiente.",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "boton_firma": {
+      "speaker": "boton",
+      "text": "Un repartidor asoma por el boquete, ve tu firma y te pone el paquete en las manos. Se va llorando. A la derecha.",
+      "options": [
+        {
+          "text": "Gracias por su compra.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "reverbero_start": {
+      "speaker": "reverbero",
+      "text": "…hola. Hola.",
+      "options": [
+        {
+          "text": "¿Quién toca el timbre?",
+          "next": "reverbero_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El timbre es de verdad. Un paquete apoyado en el botón lo pulsaba con cada golpe.",
+          "next": "reverbero_sabe",
+          "requires": [
+            "boton_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "reverbero_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si probáis un minuto de silencio?",
+          "next": "reverbero_acepta",
+          "requires": [
+            "oido_reverbero"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_reverbero"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del botón. Que la Manada entregue el paquete.",
+          "next": "reverbero_paz",
+          "requires": [
+            "reverbero_sabe",
+            "galope_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "timbre_callado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis el silencio y el botón está libre. Timbre solo con entrada.",
+          "next": "reverbero_tregua",
+          "requires": [
+            "acepta_reverbero",
+            "acepta_galope",
+            "boton_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "timbre_callado"
+          ]
+        },
+        {
+          "text": "La Manada golpea las paredes para dejaros sin sala.",
+          "next": "reverbero_guerra",
+          "requires": [
+            "oido_reverbero"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "reverbero_historia": {
+      "speaker": "reverbero",
+      "text": "…timbre. No somos nosotros. Llevamos días afónicos, y afónicos adelgazamos. Pero la Manada nos echa la culpa, porque otras veces sí. Y habla como es debido: repite siempre lo último que oigas.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_reverbero"
+          ]
+        }
+      ]
+    },
+    "reverbero_sabe": {
+      "speaker": "reverbero",
+      "text": "…golpe. ¿Un paquete? ¿Lo hacían ellos? Qué bueno. Qué buenísimo. Cuéntaselo, y fíjate en la cara que ponen, que la repetimos luego.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "reverbero_sabe"
+          ]
+        }
+      ]
+    },
+    "reverbero_acepta": {
+      "speaker": "reverbero",
+      "text": "…silencio. Un minuto. Uno. Si dura más, llama a alguien.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_reverbero"
+          ]
+        }
+      ]
+    },
+    "reverbero_paz": {
+      "speaker": "reverbero",
+      "text": "…paz. ¡Bravo! ¡Bravo! ¡Avo! ¡Vo!",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "reverbero_tregua": {
+      "speaker": "reverbero",
+      "text": "…entrada. Dos por una los jueves.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "reverbero_guerra": {
+      "speaker": "reverbero",
+      "text": "…guerra. ¡GUERRA! ¡Erra! ¡Rra!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "galope_start": {
+      "speaker": "galope",
+      "text": "¿Has llamado tú? ¿Has llamado? ¿Has sido tú?",
+      "options": [
+        {
+          "text": "¿Quién toca el timbre?",
+          "next": "galope_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "El timbre es de verdad. Un paquete apoyado en el botón lo pulsaba con cada golpe.",
+          "next": "galope_sabe",
+          "requires": [
+            "boton_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "galope_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si probáis un minuto de silencio?",
+          "next": "galope_acepta",
+          "requires": [
+            "oido_galope"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_galope"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos lo del botón. Que la Manada entregue el paquete.",
+          "next": "galope_paz",
+          "requires": [
+            "reverbero_sabe",
+            "galope_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "timbre_callado"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis el silencio y el botón está libre. Timbre solo con entrada.",
+          "next": "galope_tregua",
+          "requires": [
+            "acepta_reverbero",
+            "acepta_galope",
+            "boton_libre"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "timbre_callado"
+          ]
+        },
+        {
+          "text": "Los Ecos imitan el timbre y cobran por veros chocar.",
+          "next": "galope_guerra",
+          "requires": [
+            "oido_galope"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "galope_historia": {
+      "speaker": "galope",
+      "text": "Suena el timbre y hay que entregar. Entramos, chocamos, no hay nadie. Los Ecos lo imitan para vender entradas. Y luego suena otra vez, justo después del golpe.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_galope"
+          ]
+        }
+      ]
+    },
+    "galope_sabe": {
+      "speaker": "galope",
+      "text": "¿Nuestro paquete? ¿En el botón? Entonces llamábamos nosotros. Llevamos días sin abrirnos. Díselo a los Ecos, pero flojito.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "galope_sabe"
+          ]
+        }
+      ]
+    },
+    "galope_acepta": {
+      "speaker": "galope",
+      "text": "Un minuto quietos. Podemos. Creo. ¿Ya?",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_galope"
+          ]
+        }
+      ]
+    },
+    "galope_paz": {
+      "speaker": "galope",
+      "text": "Entregado en mano. En pared, no. Qué diferencia.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "galope_tregua": {
+      "speaker": "galope",
+      "text": "Tenemos abono. Fila uno, giro a la derecha.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "galope_guerra": {
+      "speaker": "galope",
+      "text": "¡Entrega urgente de guerra!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        920,
+        1800,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala del timbre"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        720,
+        1590,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Boquete de la estampida"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "timbrazo",
+      "at": [
+        960,
+        1610
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Rebote suelta la llave de la sala. Se oye caer cuatro veces."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        900,
+        1860
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva Rebote, y tintinea dos veces.",
+      "done": "La llave gira. Gira. Ira."
+    },
+    {
+      "id": "hueco",
+      "name": "Boquete de la estampida",
+      "pos": [
+        700,
+        1630
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "El boquete está a la altura de un perro. Habría que agacharse.",
+      "done": "Pasas agachado entre dos embestidas."
+    },
+    {
+      "id": "paquete_blando",
+      "name": "Paquete de espuma",
+      "pos": [
+        540,
+        1650
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [],
+      "sets": [
+        "tiene_blando"
+      ],
+      "missing": "",
+      "done": "Un paquete relleno de espuma. No pulsa ni su propia existencia."
+    },
+    {
+      "id": "cambio_boton",
+      "name": "Pared bajo el botón",
+      "pos": [
+        1100,
+        1720
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_blando"
+      ],
+      "sets": [
+        "boton_libre"
+      ],
+      "missing": {
+        "tiene_blando": "Si lo quitas sin más, la Manada pondrá otro. Hace falta uno blando. Fuera hay uno.",
+        "crouch": "De pie te llevas la embestida. Agáchate."
+      },
+      "done": "Cambias uno por otro entre dos embestidas. Golpe. Nada. Nadie lo entiende.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Campana, por detrás",
+      "pos": [
+        300,
+        1580
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "crouch": true,
+      "requires": [
+        "boton_libre"
+      ],
+      "sets": [
+        "timbre_callado"
+      ],
+      "missing": {
+        "boton_libre": "Con el paquete en el botón, volvería a sonar.",
+        "crouch": "De pie te ven las mensajeras. Agachado, quizá no."
+      },
+      "done": "Aflojas media vuelta. La campana hace «poc». Los Ecos toman nota."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Campana del timbre",
+      "pos": [
+        300,
+        1710
+      ],
+      "art": [
+        "generador",
+        77,
+        77
+      ],
+      "requires": [
+        "boton_libre",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "timbre_callado"
+      ],
+      "noise": 500,
+      "missing": {
+        "boton_libre": "Con el paquete en el botón, la arreglarían antes de callarla.",
+        "celadora_1_fuera": "Las mensajeras no dejan que nadie toque la campana.",
+        "celadora_2_fuera": "Todavía queda una mensajera vigilando la campana."
+      },
+      "done": "Rompes la campana. El último riiing dura un buen rato: esto es una cámara de resonancia."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala del timbre",
+      "goal": {
+        "area": [
+          760,
+          1480,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala del timbre.",
+      "ai": "Has entrado repitiendo lo que decía otro. Una carrera política por delante."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar por qué suena el timbre",
+      "goal": {
+        "flags": [
+          "boton_libre"
+        ]
+      },
+      "done": "El botón está libre.",
+      "ai": "Llamaban ellos a su propia puerta. Y no estaban."
+    },
+    {
+      "id": "reto_final",
+      "name": "Callar el timbre",
+      "goal": {
+        "flags": [
+          "timbre_callado"
+        ]
+      },
+      "done": "El timbre se ha callado.",
+      "ai": "Silencio. Ahora se me oye mejor. De nada."
+    }
+  ]
+}

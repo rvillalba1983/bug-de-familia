@@ -189,6 +189,10 @@ Clima y anomalÃ­as: pueden determinarse al generar la zona o por reglas de la 
 | taller | jubilado, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 | desguace | jubilado, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 | atajo | manada, mohocrata | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| asamblea | mohocrata, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| archivo | jubilado, plegado | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| ultima_ruta | grux, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
+| camara | eco, manada | 8/10/14 | Completo, con caso y tres retos (fase 5) | Jugable |
 
 ### Zonas con contenido y actores guionados (14-nov)
 
@@ -198,12 +202,10 @@ infraestructura y, desde el 14-nov, objetos, decorado y dos actores con ruta fij
 | Zona | Especies | Población | Contenido |
 |---|---|---|---|
 | antecamara | eco, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| camara | eco, manada | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
 | camino | grux, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
 | canon | eco, grux | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
 | instalacion | eco, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
 | sendero | manada, plegado | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
-| ultima_ruta | grux, manada | 8/10/14 | 3 props, 4 objetos, 2 convertibles, 2 actores |
 | valle | eco, grux, plegado | 6/8/12 | 4 props, 4 objetos, 2 convertibles, 2 actores |
 
 ### Zonas pobladas sin contenido (siguiente lote)
@@ -212,8 +214,6 @@ Tienen población y vida, pero todavía ni decorado ni objetos ni actores guiona
 
 | Zona | Especies | Población |
 |---|---|---|
-| archivo | jubilado, plegado | 8/10/14 |
-| asamblea | mohocrata, plegado | 8/10/14 |
 | cementerio | grux, jubilado, manada | 6/8/12 |
 | colmena | eco, mohocrata | 8/10/14 |
 | cumbre | plegado | 10/12/16 |

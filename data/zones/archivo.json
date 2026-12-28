@@ -297,6 +297,86 @@
         2000.0,
         2000.0
       ]
+    ],
+    "walls": [
+      [
+        3400,
+        2440,
+        480,
+        40
+      ],
+      [
+        3840,
+        2480,
+        40,
+        320
+      ],
+      [
+        3400,
+        2480,
+        40,
+        110
+      ],
+      [
+        3400,
+        2670,
+        40,
+        130
+      ],
+      [
+        3700,
+        2800,
+        180,
+        40
+      ],
+      [
+        3400,
+        2800,
+        200,
+        40
+      ]
+    ],
+    "portero_route": [
+      [
+        3740,
+        2890
+      ],
+      [
+        3640,
+        2890
+      ],
+      [
+        3690,
+        2910
+      ]
+    ],
+    "celadora_1_route": [
+      [
+        3260,
+        2490
+      ],
+      [
+        2880,
+        2490
+      ],
+      [
+        3070,
+        2520
+      ]
+    ],
+    "celadora_2_route": [
+      [
+        3120,
+        2820
+      ],
+      [
+        2800,
+        2820
+      ],
+      [
+        2960,
+        2840
+      ]
     ]
   },
   "id": "archivo",
@@ -401,7 +481,25 @@
         "papel_cebolla"
       ],
       "route": "papel_cebolla_route"
+    },
+    {
+      "id": "portero",
+      "route": "portero_route",
+      "species": "plegado"
+    },
+    {
+      "id": "celadora_1",
+      "route": "celadora_1_route",
+      "species": "plegado",
+      "hostile": true
+    },
+    {
+      "id": "celadora_2",
+      "route": "celadora_2_route",
+      "species": "plegado",
+      "hostile": true
     }
   ],
-  "changes": {}
+  "changes": {},
+  "case": "res://data/investigation/case_archivo.json"
 }

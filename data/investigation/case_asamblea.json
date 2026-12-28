@@ -1,0 +1,985 @@
+{
+  "start_x": 0,
+  "notices": {
+    "paz": "Paz: el banco pide la palabra. Era el delegado Bisel, y vota.",
+    "tregua": "Tregua: consta en acta que nunca hubo banco.",
+    "guerra": "Ha estallado la guerra del banco.",
+    "tension": "Otra moción sobre el banco. Alguien ha golpeado el banco para pedir silencio."
+  },
+  "npcs": [
+    {
+      "id": "portero",
+      "actor": true,
+      "name": "Ujier Laminilla",
+      "race": "mohocrata",
+      "pos": [
+        2940,
+        3290
+      ],
+      "dialogue": "portero_start",
+      "later": [
+        {
+          "requires": [
+            "sala_abierta"
+          ],
+          "dialogue": "portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "esporina",
+      "patient": true,
+      "name": "Esporina Trámite (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        1500,
+        2150
+      ],
+      "dialogue": "esporina_start",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "cartela",
+      "patient": true,
+      "name": "Cartela Dobladillo (Plegada)",
+      "race": "plegado",
+      "pos": [
+        2600,
+        2150
+      ],
+      "dialogue": "cartela_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ]
+    },
+    {
+      "id": "banco",
+      "patient": true,
+      "name": "El banco",
+      "race": "plegado",
+      "pos": [
+        3040,
+        3010
+      ],
+      "dialogue": "banco_start",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "banco_levantado"
+          ],
+          "dialogue": "banco_libre"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_acta_banco",
+      "name": "Acta del día",
+      "pos": [
+        2400,
+        1750
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "text": "«Asisten todos los delegados menos Bisel, que entró, saludó y no consta que saliera. Su turno queda libre».",
+      "observation": "Entró y no salió. Tú, en cambio, ni entras."
+    },
+    {
+      "id": "e_medidas",
+      "name": "Medidas del banco",
+      "pos": [
+        1650,
+        2000
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "text": "«Largo: catorce pliegues y medio. Material: no colabora. Suspira al sentarse». Nadie firma haberlo traído.",
+      "observation": "Un banco que suspira. Empatizo con el banco."
+    },
+    {
+      "id": "e_pisadas",
+      "name": "Pisadas con esquinas",
+      "pos": [
+        3370,
+        3140
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "text": "Huellas en ángulo recto que entran en la sala. Terminan justo donde ahora hay un banco.",
+      "observation": "Huellas que acaban en mueble. Carrera meteórica."
+    }
+  ],
+  "ambient": [
+    {
+      "npcs": [
+        "esporina"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "esporina",
+          "Punto único: el banco. Sesión cinco mil."
+        ],
+        [
+          "esporina",
+          "El banco suspira cuando me siento. Yo también."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "esporina"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "esporina",
+          "El banco ha pedido turno de réplica."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "esporina"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "esporina",
+          "Aquí no hubo ningún banco. Consta."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "esporina"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "esporina",
+          "¡Quitad sus esquinas de mi asamblea!"
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cartela"
+      ],
+      "forbids": [
+        "paz",
+        "tregua",
+        "guerra"
+      ],
+      "lines": [
+        [
+          "cartela",
+          "Falta un delegado. No figura ni como falta."
+        ],
+        [
+          "cartela",
+          "Mide catorce pliegues y medio. Qué casualidad de banco."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cartela"
+      ],
+      "requires": [
+        "paz"
+      ],
+      "lines": [
+        [
+          "cartela",
+          "Bisel ha vuelto. Trae una arruga nueva."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cartela"
+      ],
+      "requires": [
+        "tregua"
+      ],
+      "lines": [
+        [
+          "cartela",
+          "Ese mueble no figura. Yo tampoco lo he visto."
+        ]
+      ]
+    },
+    {
+      "npcs": [
+        "cartela"
+      ],
+      "requires": [
+        "guerra"
+      ],
+      "lines": [
+        [
+          "cartela",
+          "¡Despliegue inmediato! ¡Con ruido de fuelle!"
+        ]
+      ]
+    }
+  ],
+  "dialogue": {
+    "portero_start": {
+      "speaker": "portero",
+      "text": "Sesión en curso. Para entrar hace falta turno de palabra.",
+      "options": [
+        {
+          "text": "Tengo el turno del delegado que falta. Y lo cedo.",
+          "next": "portero_turno",
+          "requires": [
+            "e_acta_banco"
+          ],
+          "forbids": [],
+          "sets": [
+            "sala_abierta"
+          ]
+        },
+        {
+          "text": "¿Quién tiene turno?",
+          "next": "portero_pista",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Ya me iba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_pista": {
+      "speaker": "portero",
+      "text": "Todos menos uno. En el acta de hoy falta quien lo use, y un turno vacío me da urticaria.",
+      "options": [
+        {
+          "text": "Curioso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_portero"
+          ]
+        }
+      ]
+    },
+    "portero_abierto": {
+      "speaker": "portero",
+      "text": "Pasa. Puedes estar de pie. Sentado, lo estamos votando.",
+      "options": [
+        {
+          "text": "Entendido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "portero_turno": {
+      "speaker": "portero",
+      "text": "¿Lo cede? En catorce años nadie ha cedido un turno. Pase, antes de que alguien pida copia.",
+      "options": [
+        {
+          "text": "Cedo también la copia.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "banco_start": {
+      "speaker": "banco",
+      "text": "Un banco muy recto, con cojín. Mide catorce pliegues y medio. Si lo miras fijo, se sonroja.",
+      "options": [
+        {
+          "text": "Hacerle el saludo del acordeón, tres veces.",
+          "next": "banco_saluda",
+          "requires": [
+            "oido_cartela"
+          ],
+          "forbids": [],
+          "sets": [
+            "banco_levantado"
+          ]
+        },
+        {
+          "text": "Volcarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "banco_levantado",
+            "vuelco"
+          ]
+        },
+        {
+          "text": "No sentarse.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "banco_libre": {
+      "speaker": "banco",
+      "text": "Bisel está de pie. Le cruje algo cada vez que alguien dice «siéntese».",
+      "options": [
+        {
+          "text": "Dejarlo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "banco_saluda": {
+      "speaker": "banco",
+      "text": "¡Por fin alguien responde! Llevo desde ayer en cortesía. No sabía cómo decirlo sin levantar la voz. Ni el cojín.",
+      "options": [
+        {
+          "text": "Descanse, delegado.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esporina_start": {
+      "speaker": "esporina",
+      "text": "Se está votando si puedes hablarme. Vas ganando.",
+      "options": [
+        {
+          "text": "¿De dónde ha salido el banco?",
+          "next": "esporina_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No es un banco. Es un delegado plegado, y os habéis sentado encima.",
+          "next": "esporina_sabe",
+          "requires": [
+            "banco_levantado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "esporina_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si votáis de pie?",
+          "next": "esporina_acepta",
+          "requires": [
+            "oido_esporina"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_esporina"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién era. Dejadle votar.",
+          "next": "esporina_paz",
+          "requires": [
+            "esporina_sabe",
+            "cartela_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "votacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis estar de pie y ya no hay banco. Que conste que nunca lo hubo.",
+          "next": "esporina_tregua",
+          "requires": [
+            "acepta_esporina",
+            "acepta_cartela",
+            "banco_levantado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "votacion_cerrada"
+          ]
+        },
+        {
+          "text": "Lo pusieron los Plegados de noche. Os quieren sentados.",
+          "next": "esporina_guerra",
+          "requires": [
+            "oido_esporina"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esporina_historia": {
+      "speaker": "esporina",
+      "text": "Catorce años votando un banco y esta mañana hay un banco. Lo han puesto los Plegados, sin acta. Es muy cómodo, que es lo grave.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_esporina"
+          ]
+        }
+      ]
+    },
+    "esporina_sabe": {
+      "speaker": "esporina",
+      "text": "¿Un delegado? Llevo tres sesiones sentada en un delegado. Que lo sepan los suyos, pero que lo sepan sentados. No. De pie.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "esporina_sabe"
+          ]
+        }
+      ]
+    },
+    "esporina_acepta": {
+      "speaker": "esporina",
+      "text": "De pie. Aprobado. Las rodillas se abstienen.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_esporina"
+          ]
+        }
+      ]
+    },
+    "esporina_paz": {
+      "speaker": "esporina",
+      "text": "El banco tiene voz y voto. Ha votado en contra del banco.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esporina_tregua": {
+      "speaker": "esporina",
+      "text": "Nunca hubo banco. Tengo la marca en el sombrero, pero nunca lo hubo.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "esporina_guerra": {
+      "speaker": "esporina",
+      "text": "¡Moción de guerra! ¡De pie! ¡Todos de pie!",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartela_start": {
+      "speaker": "cartela",
+      "text": "Pliegue uno, con permiso. Diga.",
+      "options": [
+        {
+          "text": "¿De dónde ha salido el banco?",
+          "next": "cartela_historia",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "No es un banco. Es un delegado plegado, y os habéis sentado encima.",
+          "next": "cartela_sabe",
+          "requires": [
+            "banco_levantado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "cartela_sabe"
+          ],
+          "sets": []
+        },
+        {
+          "text": "¿Y si votáis de pie?",
+          "next": "cartela_acepta",
+          "requires": [
+            "oido_cartela"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra",
+            "acepta_cartela"
+          ],
+          "sets": []
+        },
+        {
+          "text": "Ya sabéis los dos quién era. Dejadle votar.",
+          "next": "cartela_paz",
+          "requires": [
+            "esporina_sabe",
+            "cartela_sabe"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "paz",
+            "votacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los dos aceptáis estar de pie y ya no hay banco. Que conste que nunca lo hubo.",
+          "next": "cartela_tregua",
+          "requires": [
+            "acepta_esporina",
+            "acepta_cartela",
+            "banco_levantado"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "tregua",
+            "votacion_cerrada"
+          ]
+        },
+        {
+          "text": "Los hongos lo aprobaron a escondidas y os culpan.",
+          "next": "cartela_guerra",
+          "requires": [
+            "oido_cartela"
+          ],
+          "forbids": [
+            "paz",
+            "tregua",
+            "guerra"
+          ],
+          "sets": [
+            "guerra"
+          ]
+        },
+        {
+          "text": "Nada, adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartela_historia": {
+      "speaker": "cartela",
+      "text": "Aprobaron el banco a escondidas. Y nos falta Bisel, nuestro delegado: entró a saludar y no ha vuelto. Con lo fino que saluda: tres veces el acordeón, y espera respuesta.",
+      "options": [
+        {
+          "text": "Lo miraré.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "oido_cartela"
+          ]
+        }
+      ]
+    },
+    "cartela_sabe": {
+      "speaker": "cartela",
+      "text": "¿Bisel? Hizo el pliegue de cortesía y se le sentaron. Eso es guerra o cariño, según la facción. Pregunte a los hongos cuál de las dos.",
+      "options": [
+        {
+          "text": "Ahora se lo cuento a los otros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "cartela_sabe"
+          ]
+        }
+      ]
+    },
+    "cartela_acepta": {
+      "speaker": "cartela",
+      "text": "De pie. Doblados no cuenta como sentados. Acepto.",
+      "options": [
+        {
+          "text": "Hecho.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "acepta_cartela"
+          ]
+        }
+      ]
+    },
+    "cartela_paz": {
+      "speaker": "cartela",
+      "text": "Bisel ha votado. Le tiembla la bisagra, pero ha votado.",
+      "options": [
+        {
+          "text": "De nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartela_tregua": {
+      "speaker": "cartela",
+      "text": "Archivado: «mueble que no fue». Carpeta sin código.",
+      "options": [
+        {
+          "text": "Que dure.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "cartela_guerra": {
+      "speaker": "cartela",
+      "text": "Se abre expediente. Con las esquinas por delante.",
+      "options": [
+        {
+          "text": "Uy.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "doors": [
+    {
+      "id": "puerta_sala",
+      "rect": [
+        2980,
+        3200,
+        100,
+        40
+      ],
+      "flag": "sala_abierta",
+      "name": "Sala del banco"
+    },
+    {
+      "id": "hueco_sala",
+      "rect": [
+        3240,
+        2990,
+        40,
+        80
+      ],
+      "flag": "hueco_abierto",
+      "name": "Hueco bajo las gradas"
+    }
+  ],
+  "noises": [
+    {
+      "flag": "vuelco",
+      "at": [
+        3040,
+        3010
+      ],
+      "radius": 1800
+    }
+  ],
+  "gone": [
+    {
+      "actor": "portero",
+      "flag": "tiene_llave",
+      "notice": "Laminilla suelta la llave de la sala."
+    },
+    {
+      "actor": "celadora_1",
+      "flag": "celadora_1_fuera"
+    },
+    {
+      "actor": "celadora_2",
+      "flag": "celadora_2_fuera"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cerradura",
+      "name": "Cerradura de la sala",
+      "pos": [
+        3100,
+        3260
+      ],
+      "art": [
+        "placa",
+        48,
+        48
+      ],
+      "requires": [
+        "tiene_llave"
+      ],
+      "sets": [
+        "sala_abierta"
+      ],
+      "noise": 300,
+      "missing": "Cerrada. La llave la lleva la ujier Laminilla, bajo el sombrero.",
+      "done": "La llave gira. Se aprueba por asentimiento de la puerta."
+    },
+    {
+      "id": "hueco",
+      "name": "Hueco bajo las gradas",
+      "pos": [
+        3300,
+        3030
+      ],
+      "art": [
+        "grieta",
+        70,
+        70
+      ],
+      "crouch": true,
+      "requires": [],
+      "sets": [
+        "hueco_abierto"
+      ],
+      "missing": "Bajo las gradas solo cabe alguien doblado. Habría que agacharse.",
+      "done": "Pasas bajo las gradas. Arriba siguen votando."
+    },
+    {
+      "id": "palanca_aplauso",
+      "name": "Palanca del aplauso",
+      "pos": [
+        3460,
+        3050
+      ],
+      "art": [
+        "terminal",
+        56,
+        84
+      ],
+      "requires": [],
+      "sets": [
+        "aplauso"
+      ],
+      "missing": "",
+      "done": "¡Clap, clap! Todos se giran a ver quién ha dicho algo bueno. Nadie."
+    },
+    {
+      "id": "cojin",
+      "name": "Cojín del banco",
+      "pos": [
+        2900,
+        3120
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        48
+      ],
+      "requires": [
+        "aplauso"
+      ],
+      "sets": [
+        "banco_levantado"
+      ],
+      "missing": {
+        "aplauso": "Todos miran el banco. Es lo más importante que ha pasado aquí en catorce años. Fuera hay una palanca del aplauso.",
+        "crouch": "De pie parece que vas a sentarte. Agáchate."
+      },
+      "done": "Tiras del cojín mientras aplauden. El banco entiende que puede irse, y se va.",
+      "crouch": true
+    },
+    {
+      "id": "atajo_final",
+      "name": "Papeleta de la sesión",
+      "pos": [
+        3700,
+        2980
+      ],
+      "art": [
+        "acta",
+        48,
+        55
+      ],
+      "crouch": true,
+      "requires": [
+        "banco_levantado"
+      ],
+      "sets": [
+        "votacion_cerrada"
+      ],
+      "missing": {
+        "banco_levantado": "Mientras haya banco, seguirán votando el banco.",
+        "crouch": "De pie te ven las escrutadoras. Agachado, quizá no."
+      },
+      "done": "Cambias «¿Ponemos un banco?» por «¿Hemos terminado?». Unanimidad."
+    },
+    {
+      "id": "fuerza_final",
+      "name": "Urna de la votación eterna",
+      "pos": [
+        3700,
+        3110
+      ],
+      "art": [
+        "caja",
+        70,
+        70
+      ],
+      "requires": [
+        "banco_levantado",
+        "celadora_1_fuera",
+        "celadora_2_fuera"
+      ],
+      "sets": [
+        "votacion_cerrada"
+      ],
+      "noise": 500,
+      "missing": {
+        "banco_levantado": "Mientras haya banco, traerán otra urna.",
+        "celadora_1_fuera": "Las escrutadoras no dejan que nadie toque la urna.",
+        "celadora_2_fuera": "Todavía queda una escrutadora vigilando la urna."
+      },
+      "done": "La urna se rompe. Catorce años de papeletas y todas dicen «depende»."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "reto_sala",
+      "name": "Entrar en la sala del banco",
+      "goal": {
+        "area": [
+          2840,
+          2880,
+          400,
+          320
+        ]
+      },
+      "done": "Has entrado en la sala del banco.",
+      "ai": "Catorce años de debate por un sitio donde sentarse. Tú, ni eso."
+    },
+    {
+      "id": "reto_centro",
+      "name": "Averiguar qué le pasa al banco",
+      "goal": {
+        "flags": [
+          "banco_levantado"
+        ]
+      },
+      "done": "El banco se ha levantado.",
+      "ai": "Se dejó pisar por educación. Te suena, ¿verdad?"
+    },
+    {
+      "id": "reto_final",
+      "name": "Cerrar la votación",
+      "goal": {
+        "flags": [
+          "votacion_cerrada"
+        ]
+      },
+      "done": "La votación se ha cerrado.",
+      "ai": "Han terminado algo. Van a necesitar ayuda psicológica."
+    }
+  ]
+}

@@ -29,6 +29,8 @@ var rare: String = ""
 ## Manía de `data/conversion/opinions.json` y raza de quien la llevaba antes.
 var opinion: String = ""
 var origin: String = ""
+## Recuerdo de quien la llevaba (ADR 0076). Vacío si no era de nadie.
+var memory: Dictionary = {}
 
 
 func _init(new_kind: Kind, new_durability: float = MAX_DURABILITY) -> void:
@@ -50,6 +52,7 @@ func to_dict() -> Dictionary:
 		"rare": rare,
 		"opinion": opinion,
 		"origin": origin,
+		"memory": memory,
 	}
 
 
@@ -72,6 +75,8 @@ static func from_dict(data: Variant) -> BodyPiece:
 	piece.rare = str(values.get("rare", ""))
 	piece.opinion = str(values.get("opinion", ""))
 	piece.origin = str(values.get("origin", ""))
+	if values.get("memory") is Dictionary:
+		piece.memory = values["memory"]
 	if values.get("effects") is Dictionary:
 		piece.effects = values["effects"]
 	if values.get("actions") is Array:

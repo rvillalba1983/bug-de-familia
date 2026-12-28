@@ -1,0 +1,64 @@
+{
+ "title": "RECUERDO DE {quien}",
+ "intro": [
+  "La pieza hace un ruido raro y se te cruza un recuerdo que no es tuyo.",
+  "Notas un cosquilleo ajeno. Alguien recuerda cosas dentro de ti.",
+  "La pieza se queda quieta. Está pensando en su vida anterior."
+ ],
+ "follow": "Hacerle caso. ¿Qué puede salir mal?",
+ "forget": "No es asunto mío. Ya no es ni suyo.",
+ "close": "Tragar saliva y seguir.",
+ "kinds": {
+  "secreto": [
+   "Un hoyo. Una caja. «Aquí no la encuentra ni mi madre.» Su madre ya había mirado.",
+   "Enterró algo de noche, mal y con prisa. Dejó una equis enorme para no olvidarse.",
+   "«Si me pasa algo, que nadie mire junto a la equis.» Le ha pasado algo."
+  ],
+  "deuda": [
+   "{objetivo} le debía piezas. Muchas. Lo apuntó en la uña del pie para no perderlo.",
+   "Le prestó un tornillo a {objetivo}. Era SU tornillo. No ha dormido desde entonces.",
+   "«Mañana me paga {objetivo}», pensó. Era lunes. De hace seis años."
+  ],
+  "asesino": [
+   "Lo último que vio fue a {objetivo}, silbando y con una llave inglesa detrás de la espalda.",
+   "{objetivo} le dijo «mira, un pájaro». No había pájaro. Hubo llave inglesa.",
+   "Una sombra. Un golpe. Un «uy, perdón». Era la voz de {objetivo}."
+  ],
+  "tu": [
+   "Lo último que vio fue tu cara. Muy de cerca. Le pareció más feo de lo que esperaba.",
+   "Recuerda tus cuatro brazos viniendo. Pensó: «con dos bastaba».",
+   "Eres tú. Matándolo. La pieza y tú vais a tener que hablarlo."
+  ]
+ },
+ "stash": {
+  "label": "Escarbar en la equis",
+  "hint": "Recuerdas el sitio: hacia el %s, donde la equis.",
+  "good": "Dentro hay una pieza envuelta en calcetines. El muerto decía la verdad.",
+  "lie": [
+   "Dentro hay un papel: «jaja». El muerto mentía hasta para sus adentros.",
+   "Dentro hay otra equis más pequeña. Nada más.",
+   "Dentro hay un pájaro dormido. Te mira. Tapas."
+  ]
+ },
+ "debt": {
+  "label": "Reclamarle la deuda de {quien}",
+  "good": "Vale, vale, pago. Creía que con el entierro se acababa.",
+  "lie": "¿Deuda? Si era ESE quien me debía a mí. Hasta muerto se inventa cosas."
+ },
+ "killer": {
+  "label": "«Sé lo que le hiciste a {quien}»",
+  "good": "Baja la voz. Toma, una pieza, y tú no has recordado nada.",
+  "fight": "Entonces ya somos dos los que lo sabemos. Y va a quedar uno.",
+  "lie": "¿Yo? Si se cayó solo, delante de nueve testigos. ¡Y me lo sueltas así, comiendo!"
+ },
+ "directions": [
+  "este",
+  "sureste",
+  "sur",
+  "suroeste",
+  "oeste",
+  "noroeste",
+  "norte",
+  "noreste"
+ ]
+}

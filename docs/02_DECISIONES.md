@@ -199,6 +199,8 @@ Decisiones del director para la fase abierta el 22-nov
   los habitantes, incluidos los iniciales y los ya generados, no solo a
   nacimientos y llegadas. Solo afecta al dibujo: colisiones, detección y
   alcances no cambian. Requiere revisión estética de las 24 zonas.
+  **Cambio del 28-dic:** el director sube el mínimo un 20 %: los adultos van del 66 % al 80 %
+  (antes 55 %) y las crías del 36 % al 50 % (antes 30 %). Los máximos no cambian.
 
 ## Progenitores visibles tras morir (23-nov)
 

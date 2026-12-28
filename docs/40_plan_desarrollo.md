@@ -67,10 +67,10 @@ y se le comunicó.
 | 6 | Bromas a los vecinos (hecho, ADR 0073) | Disfraz de otra raza, cambio de carteles y rumores falsos |
 | 7 | Fama y juicio (hecho, ADR 0074) | Motes, canciones y carteles de «se busca»; juicio absurdo con las IAs de defensa, y una traiciona |
 | 8 | Funeral y progenitores (hecho, ADR 0075) | Funeral de una pieza y reunión de progenitores que ponen nota |
-| 9 | Memoria de las piezas | Al ponerse la pieza de un muerto se ve un recuerdo suyo: un secreto, una deuda o quién lo mató. Alguno abre una misión y otros mienten |
-| 10 | Tus IAs votan | En las decisiones importantes opinan y votan. Si se las ignora mucho, huelga; si se les hace caso, deben un favor |
-| 11 | El periódico de la zona | Cuenta cada día lo que ha hecho el jugador, exagerado y mal, y los vecinos lo tratan según lo que han leído |
-| 12 | Final a tu medida | Epílogo que repasa zonas salvadas, enemigos, piezas perdidas y la opinión de cada IA |
+| 9 | Memoria de las piezas (hecho, ADR 0076) | Al ponerse la pieza de un muerto se ve un recuerdo suyo: un secreto, una deuda o quién lo mató. Alguno abre una misión y otros mienten |
+| 10 | Tus IAs votan (hecho, ADR 0077) | En las decisiones importantes opinan y votan. Si se las ignora mucho, huelga; si se les hace caso, deben un favor |
+| 11 | El periódico de la zona (hecho, ADR 0078) | Cuenta cada día lo que ha hecho el jugador, exagerado y mal, y los vecinos lo tratan según lo que han leído |
+| 12 | Final a tu medida (hecho, ADR 0079) | Epílogo que repasa zonas salvadas, enemigos, piezas perdidas y la opinión de cada IA |
 | 13 | Tu sombra va por libre | De noche hace gestos propios: señala secretos, saluda a enemigos y a veces delata |
 | 14 | Culto a tu brazo | Unos vecinos fundan una religión con una pieza tirada: ser su dios, desmentirlo o pedir que la devuelvan |
 | 15 | El vecino que sabe que es un juego | Se queja de los fallos, critica las decisiones y pide que no se cierre la partida |

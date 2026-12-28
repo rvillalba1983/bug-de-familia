@@ -10,6 +10,7 @@ const COLOR_INK: Color = Color("#140a1e")
 const COLOR_PAPER: Color = Color("#fff3c4")
 const COLOR_TITLE: Color = Color("#ff9a3c")
 const TEXT_AT: Vector2 = Vector2(440.0, 60.0)
+const OPTIONS_AT: Vector2 = Vector2(60.0, 640.0)
 const TEXT_WIDTH: float = 900.0
 
 var buttons: Array[Button] = []
@@ -51,7 +52,8 @@ func show_options(entries: Array) -> void:
 
 
 ## `art` es el dibujo de art/shared, sin extensión.
-func set_portrait(art: String) -> void:
+func set_portrait(art: String, tint: Color = Color.WHITE) -> void:
+	_portrait.modulate = tint
 	_portrait.texture = load("res://art/shared/%s.svg" % art)
 
 
@@ -79,7 +81,7 @@ func build_window() -> void:
 	speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	speech.size = Vector2(TEXT_WIDTH - 20.0, 260.0)
 	_box = VBoxContainer.new()
-	_box.position = Vector2(60.0, 640.0)
+	_box.position = OPTIONS_AT
 	_box.custom_minimum_size = Vector2(PLATE.size.x - 120.0, 0.0)
 	_box.add_theme_constant_override(&"separation", 8)
 	_room.add_child(_box)

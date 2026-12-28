@@ -274,6 +274,9 @@ var zone_pranks: ZonePranks = null
 var zone_fame: ZoneFame = null
 var zone_funeral: ZoneFuneral = null
 var zone_reunion: ZoneReunion = null
+var zone_memories: ZoneMemories = null
+var zone_votes: ZoneVotes = null
+var zone_press: ZonePress = null
 var dares: AiDares
 var combos: PieceCombos
 var opinions: PieceOpinions
@@ -441,6 +444,20 @@ func _build_wanderers() -> void:
 		zone_reunion.level = self
 		zone_reunion.deeds = zone_manager.deeds
 		add_child(zone_reunion)
+		zone_memories = ZoneMemories.new()
+		zone_memories.level = self
+		zone_memories.manager = zone_manager
+		add_child(zone_memories)
+		zone_memories.build()
+		zone_press = ZonePress.new()
+		zone_press.level = self
+		zone_press.manager = zone_manager
+		add_child(zone_press)
+		zone_press.build()
+	zone_votes = ZoneVotes.new()
+	zone_votes.level = self
+	add_child(zone_votes)
+	zone_votes.build()
 
 
 func _ready() -> void:

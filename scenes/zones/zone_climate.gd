@@ -36,7 +36,7 @@ var _shelters: Array[Rect2] = []
 
 func build() -> void:
 	if spec["kind"] == MUTE:
-		level.ai.team.silenced = true
+		level.ai.team.zone_silence = true
 		return
 	_shelters.append_array(level.indoor_rects())
 	if level.zone_hazards != null:

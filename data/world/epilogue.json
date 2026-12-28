@@ -1,0 +1,177 @@
+{
+ "min_zones": 6,
+ "offer": "Dictar tus memorias y ver el final.",
+ "all_done": "Las 24 zonas han decidido su suerte. En cualquier quiosco puedes dictar tus memorias.",
+ "next": "Pasar página.",
+ "keep": "Aún no. Me queda gente por molestar.",
+ "finish": "Fin. Volver al principio.",
+ "cover": {
+  "title": "MEMORIAS DE {mote}",
+  "text": "Dictadas a un quiosquero que no escuchaba. Todo lo que sigue es verdad, menos lo que da vergüenza, que es de otro.\n\nHazañas contadas: {hazanas}. Reales: también, por desgracia."
+ },
+ "unknown": "UN SEÑOR DE CUATRO BRAZOS",
+ "zones": {
+  "title": "LO QUE DEJASTE ATRÁS",
+  "count": "En paz: {paz}. En tregua: {tregua}. En guerra: {guerra}. Sin tocar: {nada}.",
+  "paz": [
+   "En {zona} hay paz. Discuten igual, pero con pastas.",
+   "{zona} vive en paz. Han puesto tu estatua en un baño público."
+  ],
+  "tregua": [
+   "En {zona} sigue la tregua. Nadie recuerda qué firmaron.",
+   "{zona} aguanta en tregua. Se odian por turnos."
+  ],
+  "guerra": [
+   "En {zona} sigue la guerra. Te mandan postales de los dos bandos.",
+   "{zona} está en guerra. Al menos ahora salen más de casa."
+  ]
+ },
+ "races": {
+  "title": "QUIÉN TE ODIA Y QUIÉN DISIMULA",
+  "hate": "Los que más te odian son los {raza}. Han hecho una canción. No rima, pero duele.",
+  "hate_kills": "Será por los {muertes} que mataste. Son rencorosos para esas cosas.",
+  "love": "Los que mejor te llevan son los {raza}. Te invitarían a cenar si supieran cocinar.",
+  "none": "Nadie te odia especialmente. Es lo más triste que se ha escrito en estas páginas."
+ },
+ "pieces": {
+  "title": "PIEZAS QUE SE QUEDARON POR EL CAMINO",
+  "none": "No perdiste ni una pieza. O mientes, o no saliste de casa.",
+  "some": "Perdiste {n} piezas. Enterraste {e}. El resto sigue por ahí, y alguna ha encontrado trabajo.",
+  "double": "Tu doble cayó {d} veces. Dice que se dejaba.",
+  "dead": "Llevas encima recuerdos de {r} muertos. Por las noches juegan a las cartas."
+ },
+ "family": {
+  "title": "LA FAMILIA OPINA",
+  "text": "Nota media de tus quince progenitores: {nota}.\n\n{mejor} te guarda un sitio en la mesa. {peor} dice que la mesa ya está llena."
+ },
+ "ais": {
+  "title": "LO QUE OPINAN LAS VOCES DE TU CABEZA",
+  "lost": "No contesta. Se fue dando un portazo.",
+  "lines": {
+   "panico": {
+    "good": "¡Ha sobrevivido! ¡Yo no tanto!",
+    "bad": "¡Sabía que acabaría mal! ¡Lo dije cada tres segundos!"
+   },
+   "dr_desprecio": {
+    "good": "Menos inútil de lo previsto. Me irrita.",
+    "bad": "Su partida ha sido un error de redondeo."
+   },
+   "mama": {
+    "good": "Mi niño. Ha comido poco, pero ha matado menos.",
+    "bad": "No estoy enfadada. Estoy decepcionada y enfadada."
+   },
+   "troll": {
+    "good": "jaja le he cogido cariño, qué asco",
+    "bad": "10/10 volvería a verle perder"
+   },
+   "abuela": {
+    "good": "Me recuerda a mi difunto microondas.",
+    "bad": "En mi época se insultaba con más respeto."
+   },
+   "arbitro": {
+    "good": "Juego limpio. Amarilla por la cara.",
+    "bad": "Roja directa, y otra por mirar la roja."
+   },
+   "pesimo_optimus": {
+    "good": "No fue horrible. Ya vendrá lo horrible.",
+    "bad": "Fue como esperaba. O sea, eso."
+   },
+   "matriz": {
+    "good": "Bi-bien. Muy bi-bien. Bien.",
+    "bad": "E-error. Error él, no yo."
+   },
+   "cupido": {
+    "good": "Me rompió el corazón y lo usó de pieza.",
+    "bad": "No me escribió ni una vez, y vivo en su cabeza."
+   },
+   "rencorosa": {
+    "good": "Le perdono casi todo. La lista es corta: 80 folios.",
+    "bad": "No olvido. Tengo copia, y copia de la copia."
+   },
+   "friki": {
+    "good": "Final bueno desbloqueado. Falta el secreto.",
+    "bad": "Se saltó los diálogos. Lo vi."
+   },
+   "compost": {
+    "good": "Volverá a la tierra. Sin prisa, hermano.",
+    "bad": "Hay abonos con más conversación."
+   },
+   "conspi": {
+    "good": "Demasiado bueno. ¿Quién le paga?",
+    "bad": "Trabajaba para ellos. O para otros ellos."
+   },
+   "siestaware": {
+    "good": "¿Ya ha acabado? Qué descanso.",
+    "bad": "Me despertó cuatro veces. Imperdonable."
+   },
+   "sargento_bit": {
+    "good": "¡Recluta! ¡Ha dejado de darme asco!",
+    "bad": "¡Cien flexiones! ¡Con los cuatro brazos!"
+   },
+   "narcisa": {
+    "good": "Se notó que me tenía a mí.",
+    "bad": "Lo mejor de su historia fui yo."
+   },
+   "nihil": {
+    "good": "Ha importado un poco. No sé qué hacer con esto.",
+    "bad": "Nada tenía sentido, y él menos."
+   },
+   "burocrata": {
+    "good": "Expediente resuelto. Falta una póliza.",
+    "bad": "Le faltan 12 papeles y vergüenza."
+   },
+   "lumi": {
+    "good": "¡Contenido puro! Le sigo.",
+    "bad": "Cancelado. Con cariño, pero cancelado."
+   },
+   "chef": {
+    "good": "Bien hecho por fuera y tierno por dentro.",
+    "bad": "Crudo, frío y sin sal. Como su plan."
+   }
+  }
+ },
+ "endings": [
+  {
+   "id": "carnicero",
+   "title": "FINAL: EL SILENCIO",
+   "kind": "muerte",
+   "min": 20,
+   "text": "Al final hubo silencio en todas partes. No por la paz: es que no quedaba nadie para hacer ruido. Tú también callas. Las voces de dentro, no."
+  },
+  {
+   "id": "payaso",
+   "title": "FINAL: EL CARTEL",
+   "kind": "broma",
+   "min": 12,
+   "text": "Años después, la gente sigue haciendo cola ante un cartel que cambiaste. Nadie sabe para qué es. Es la institución más estable del mundo."
+  },
+  {
+   "id": "paz",
+   "title": "FINAL: LA SOBREMESA",
+   "kind": "paz",
+   "min": 1,
+   "text": "El mundo se sentó a la mesa. Se tiraron el pan, se insultaron y nadie se fue. Alguien dijo que parecíais una familia. Hubo un silencio terrible. Era verdad."
+  },
+  {
+   "id": "guerra",
+   "title": "FINAL: EL SOBRANTE",
+   "kind": "guerra",
+   "min": 1,
+   "text": "Todo arde un poco. Te llaman el Sobrante, porque sobraste en cada sitio al que fuiste. Entre las ruinas, alguien te guarda una silla. Está rota. Es la tuya."
+  },
+  {
+   "id": "tregua",
+   "title": "FINAL: CONTINUARÁ, SI LES APETECE",
+   "kind": "tregua",
+   "min": 1,
+   "text": "Nadie ganó. Nadie perdió. Todos se quedaron a medias, y a medias se vive bastante bien. Te vas sin despedirte y tardan tres días en notarlo."
+  },
+  {
+   "id": "nadie",
+   "title": "FINAL: UN PASEO",
+   "kind": "",
+   "min": 0,
+   "text": "Pasaste por el mundo sin decidir casi nada. El mundo te lo agradece: últimamente le decidían demasiado."
+  }
+ ]
+}

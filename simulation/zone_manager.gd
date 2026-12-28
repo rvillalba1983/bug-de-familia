@@ -48,6 +48,10 @@ var wanderers: Wanderers = Wanderers.new()
 var pursuer: Pursuer = Pursuer.new()
 ## Lo que ha hecho el protagonista en toda la partida (ADR 0073).
 var deeds: Deeds = Deeds.new()
+## El periódico: última edición y lo que ya ha contado (ADR 0078).
+var press: Press = Press.new()
+## Pistas abiertas de los recuerdos de las piezas (ADR 0076).
+var memory_leads: Array = []
 ## Guerras entre zonas vecinas (ADR 0064).
 var wars: ZoneWars = ZoneWars.new()
 
@@ -260,6 +264,8 @@ func autosave() -> bool:
 	payload["wars"] = wars.to_dict()
 	payload["pursuer"] = pursuer.to_dict()
 	payload["deeds"] = deeds.to_dict()
+	payload["memory_leads"] = memory_leads
+	payload["press"] = press.to_dict()
 	return SaveSystem.write(payload)
 
 
@@ -382,6 +388,8 @@ func _restore(data: Dictionary) -> void:
 	_saved_wars = data.get("wars", {})
 	pursuer.restore(data.get("pursuer", {}))
 	deeds.restore(data.get("deeds", {}))
+	memory_leads = data.get("memory_leads", [])
+	press.restore(data.get("press", {}))
 	profile = {
 		"body": data.get("body", {}),
 		"seed": int(data.get("seed", 0)),

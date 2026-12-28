@@ -9,7 +9,7 @@ const PAPER: Color = Color("#fff3c4")
 const CLOTHES: Array[Color] = [Color("#ff5fa8"), Color("#35e0ff"), Color("#c6ff00")]
 const LINE: float = 5.0
 
-enum Kind { SIGN, CLOTHES, WANTED, REMAINS, GRAVE }
+enum Kind { SIGN, CLOTHES, WANTED, REMAINS, GRAVE, STASH, KIOSK }
 
 var kind: Kind = Kind.SIGN
 var faded: bool = false:
@@ -33,6 +33,10 @@ func _draw() -> void:
 			_draw_remains()
 		Kind.GRAVE:
 			_draw_grave()
+		Kind.STASH:
+			_draw_stash()
+		Kind.KIOSK:
+			_draw_kiosk()
 
 
 func _draw_sign() -> void:
@@ -95,6 +99,34 @@ func _draw_grave() -> void:
 	draw_line(Vector2(-18.0, -20.0), Vector2(18.0, -20.0), INK, 3.0)
 	draw_circle(Vector2(38.0, -4.0), 9.0, INK)
 	draw_circle(Vector2(38.0, -4.0), 6.0, CLOTHES[0])
+
+
+func _draw_kiosk() -> void:
+	var stand: Rect2 = Rect2(-52.0, -66.0, 104.0, 66.0)
+	draw_rect(stand.grow(LINE), INK)
+	draw_rect(stand, WOOD)
+	draw_rect(Rect2(-44.0, -58.0, 88.0, 30.0), INK)
+	for page: int in range(3):
+		draw_rect(Rect2(-40.0 + 29.0 * page, -54.0, 22.0, 26.0), PAPER)
+		draw_line(Vector2(-36.0 + 29.0 * page, -48.0), Vector2(-23.0 + 29.0 * page, -48.0), INK, 4.0)
+		draw_line(Vector2(-36.0 + 29.0 * page, -40.0), Vector2(-26.0 + 29.0 * page, -40.0), INK, 2.0)
+	var roof: PackedVector2Array = PackedVector2Array([Vector2(-66.0, -66.0), Vector2(-50.0, -100.0), Vector2(50.0, -100.0), Vector2(66.0, -66.0)])
+	draw_colored_polygon(roof, CLOTHES[0])
+	roof.append(roof[0])
+	draw_polyline(roof, INK, LINE)
+	for stripe: float in [-24.0, 0.0, 24.0]:
+		draw_line(Vector2(stripe * 0.9, -98.0), Vector2(stripe * 1.2, -68.0), PAPER, 9.0)
+	draw_rect(Rect2(-30.0, -124.0, 60.0, 22.0).grow(3.0), INK)
+	draw_rect(Rect2(-30.0, -124.0, 60.0, 22.0), PAPER)
+	draw_string(UiStyle.FONT_LOUD, Vector2(-30.0, -107.0), "BULO", HORIZONTAL_ALIGNMENT_CENTER, 60.0, 19, INK)
+
+
+func _draw_stash() -> void:
+	draw_colored_polygon(_ellipse(Vector2.ZERO, Vector2(56.0, 24.0)), INK)
+	draw_colored_polygon(_ellipse(Vector2(0.0, -2.0), Vector2(49.0, 18.0)), Color("#6b4630"))
+	for side: float in [-1.0, 1.0]:
+		draw_line(Vector2(-22.0 * side, -14.0), Vector2(22.0 * side, 10.0), INK, 15.0)
+		draw_line(Vector2(-21.0 * side, -13.0), Vector2(21.0 * side, 9.0), Color("#ff4d5e"), 8.0)
 
 
 func _ellipse(at: Vector2, radius: Vector2) -> PackedVector2Array:

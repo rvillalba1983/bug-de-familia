@@ -59,7 +59,7 @@ func test_a_mute_zone_silences_the_ais_and_their_perks() -> void:
 	# El protagonista sí habla.
 	zone.ai.enqueue_protagonist("eco")
 	assert_int(zone.ai.pending().size()).is_equal(1)
-	team.silenced = false
+	team.zone_silence = false
 	assert_int(team.speakers().size()).is_equal(3)
 	assert_float(zone.ai.perks.melee_factor()).is_equal(AiPerks.SARGENTO_MELEE)
 	assert_float(zone.ai.stun_bonus()).is_equal(AiChatter.DESPRECIO_STUN_BONUS)

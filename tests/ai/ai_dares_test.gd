@@ -57,7 +57,7 @@ func test_nothing_is_offered_in_a_fight_or_when_the_zone_mutes_the_ais() -> void
 	zone.fight.phase = FightDirector.Phase.FIGHTING
 	assert_bool(dares.offer("cotilla")).is_false()
 	zone.fight.phase = FightDirector.Phase.CALM
-	zone.ai.team.silenced = true
+	zone.ai.team.zone_silence = true
 	assert_bool(dares.offer("cotilla")).is_false()
 
 

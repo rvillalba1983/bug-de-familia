@@ -1,6 +1,11 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (28-dic, recuerdos, votos, periódico y final):** las piezas de los muertos recuerdan
+>   (**ADR 0076**), tus IAs votan y hacen huelga (**ADR 0077**), un periódico cuenta mal lo que
+>   haces (**ADR 0078**) y se puede ver un final a medida sin cerrar la partida (**ADR 0079**).
+>   Falta que el director los juegue.
+> - **Bromas, fama, juicio, funeral y reunión fusionados en `main`** (PR #79, merge `860a43b`; CI verde).
 > - **Estado (28-dic, bromas, fama, juicio, funeral y reunión):** carteles y mentiras para los
 >   vecinos (**ADR 0073**), motes y juicio absurdo (**ADR 0074**), entierro de piezas y reunión de
 >   progenitores con notas (**ADR 0075**). Falta que el director las juegue.

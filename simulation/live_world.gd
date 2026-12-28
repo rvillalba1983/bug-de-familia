@@ -165,6 +165,8 @@ func extra_options(npc: NpcState) -> Array:
 		entries.append([tr("LIVE_ASK_FEST"), _ask_trace])
 	if level.zone_pranks != null:
 		entries.append_array(level.zone_pranks.options_for(npc))
+	if level.zone_memories != null:
+		entries.append_array(level.zone_memories.options_for(npc))
 	return entries
 
 
@@ -180,6 +182,8 @@ func on_citizen_gone(id: String) -> void:
 		return
 	if level.zone_fame != null:
 		level.zone_fame.on_kill(npc)
+	if level.zone_memories != null:
+		level.zone_memories.on_kill(npc.id)
 	sim.events.report(sim, "el_sobrante_mata", WorldSim.PLAYER_ID, id, npc.pos)
 
 

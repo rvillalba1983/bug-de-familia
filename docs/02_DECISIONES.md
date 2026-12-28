@@ -9,6 +9,10 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 - **Decidido por el director:** los peligros de la primera ciudad (lluvia ácida, minas, cámaras,
   drones y encuentros con grupos) se llevan a todas las zonas. El reparto es provisional.
 
+## Aspecto de las 24 zonas (28-dic, ADR 0058)
+- **Decidido por el director:** decoración, noche con color por hora, halos y sombras alargadas en todas las zonas, sin zona de prueba. No se pasa a 3D.
+- **Decidido por el director:** lo que se busca es que el juego esté bien optimizado, lo juegue en su PC o en otro mejor.
+
 ## Batallas en las demás zonas (27-dic, ADR 0055)
 - **Decidido por el director:** solo hay batallas entre razas rivales, en las nueve zonas donde conviven. No se inventan motivos para otras parejas.
 - **Decidido por el director (P-64):** una batalla de misión cortada por cambiar de zona o recargar se puede reintentar.

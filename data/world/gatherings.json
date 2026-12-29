@@ -1,0 +1,111 @@
+{
+  "activities": {
+    "petanca": {
+      "species": ["jubilado"], "when": "dia", "prop": "petanca", "layout": "fila", "size": [3, 5],
+      "turn": "lanzar", "rest": "mirar", "cheer": "aplaudir",
+      "talk": [
+        ["Esa bola estaba más cerca.", "Estaba más cerca de tu casa."],
+        ["¿Medimos?", "Medimos, pero con mi cinta."],
+        ["En mis tiempos el boliche era cuadrado.", "Y así nos fue."]
+      ]
+    },
+    "domino": {
+      "species": ["jubilado"], "prop": "domino", "layout": "corro", "size": [3, 4],
+      "turn": "golpear", "rest": "escuchar", "cheer": "reir",
+      "talk": [
+        ["¡Cierro a pitos!", "Con lo que has tardado, cierro yo la mesa."],
+        ["Paso.", "Pasas desde el jueves."],
+        ["¿Quién lleva el seis doble?", "Eso se nota en la cara, y tú no tienes."]
+      ]
+    },
+    "votacion": {
+      "species": ["mohocrata"], "prop": "urna", "layout": "corro", "size": [4, 6],
+      "turn": "hablar", "rest": "escuchar", "cheer": "votar",
+      "talk": [
+        ["Votemos si votamos.", "Pido recuento de lo que aún no hemos votado."],
+        ["¿Votos a favor?", "¿A favor de qué? Bueno, da igual, a favor."],
+        ["Hay más papeletas que votantes.", "Eso es participación."]
+      ]
+    },
+    "sombrero": {
+      "species": ["mohocrata"], "when": "dia", "prop": "sombrero", "layout": "corro", "size": [3, 5],
+      "turn": "saludar", "rest": "mirar", "cheer": "aplaudir",
+      "talk": [
+        ["Este sombrero me hace la cabeza pequeña.", "El sombrero no tiene la culpa."],
+        ["Que lo lleve quien más lo merezca.", "Entonces que lo lleve el suelo."]
+      ]
+    },
+    "mapa": {
+      "species": ["plegado"], "prop": "mapa", "layout": "corro", "size": [3, 5],
+      "turn": "golpear", "rest": "mirar", "cheer": "hablar",
+      "talk": [
+        ["Se doblaba por aquí.", "Por ahí se doblaba el mes pasado."],
+        ["Estamos en este pliegue.", "No, ese pliegue es una mancha de café."],
+        ["Si lo cierro bien, llegamos antes.", "La última vez llegamos ayer."]
+      ]
+    },
+    "coro": {
+      "species": ["eco"], "prop": "notas", "layout": "publico", "host": "bailar", "size": [4, 6],
+      "turn": "cantar", "rest": "cantar", "cheer": "aplaudir",
+      "talk": [
+        ["¡Laaaaa!", "¡Laaaaa, laaaaa, laaaaa!"],
+        ["Has entrado tarde.", "Tarde, tarde, tarde."],
+        ["Otra vez desde el principio.", "Principio, principio. Ya está."]
+      ]
+    },
+    "subasta": {
+      "species": ["grux"], "prop": "subasta", "layout": "publico", "host": "golpear", "size": [4, 6],
+      "turn": "votar", "rest": "mirar", "cheer": "aplaudir",
+      "talk": [
+        ["¿Quién da tres dientes?", "Dos dientes y una muela con historia."],
+        ["¡Adjudicado!", "¡Si solo me estaba rascando!"],
+        ["Es una pieza única.", "Tienes otras seis detrás."]
+      ]
+    },
+    "reparto": {
+      "species": ["manada"], "prop": "paquete", "layout": "corro", "size": [4, 6],
+      "turn": "lanzar", "rest": "mirar", "cheer": "reir",
+      "talk": [
+        ["¿Para quién es este paquete?", "Para el siguiente. Siempre es para el siguiente."],
+        ["Pone «frágil».", "Pues tíralo con cariño."],
+        ["Firma aquí.", "Firmo si me dices qué he roto."]
+      ]
+    },
+    "reparacion": {
+      "species": ["jubilado", "grux", "manada", "plegado"], "when": "dia", "prop": "reparacion", "layout": "corro", "size": [3, 4],
+      "turn": "golpear", "rest": "mirar", "cheer": "escuchar",
+      "talk": [
+        ["Dale otro golpe.", "Es lo que lleva pidiendo desde el lunes."],
+        ["Sobran tres tornillos.", "Eso es que lo hemos mejorado."],
+        ["¿Está enchufado?", "No empecemos con tecnicismos."]
+      ]
+    },
+    "baile": {
+      "when": "dia", "prop": "radio", "layout": "corro", "size": [4, 6],
+      "turn": "bailar", "rest": "bailar", "cheer": "aplaudir",
+      "talk": [
+        ["¿Esto es música o está rota?", "Si se puede bailar, no se pregunta."],
+        ["Me has pisado.", "Es que tu pie iba a contratiempo."],
+        ["¡Súbela!", "Es que ya no baja."]
+      ]
+    },
+    "hoguera": {
+      "when": "noche", "prop": "hoguera", "layout": "corro", "size": [4, 6],
+      "turn": "hablar", "rest": "calentarse", "cheer": "reir",
+      "talk": [
+        ["Y entonces la puerta se abrió sola.", "Sería el viento. Dentro de un búnker, pero el viento."],
+        ["¿Qué estamos quemando?", "Una silla. Estaba vacía cuando llegué."],
+        ["Qué bien se está aquí.", "Hasta que alguien pida leña."]
+      ]
+    },
+    "cotilleo": {
+      "prop": "", "layout": "corro", "size": [3, 4],
+      "turn": "hablar", "rest": "escuchar", "cheer": "reir",
+      "talk": [
+        ["No se lo digas a nadie.", "Descuida. ¿A quién no se lo digo primero?"],
+        ["Yo no soy de criticar.", "No, tú eres de documentarte."],
+        ["¿Y qué contestó?", "Nada. Por eso sé que es verdad."]
+      ]
+    }
+  }
+}

@@ -15,6 +15,8 @@ const ART_HEIGHT: float = 77.0
 const BUILDS_PER_FRAME: int = 3
 ## Altura de los pies dentro del dibujo, medida desde arriba.
 const ART_FEET: float = 0.93
+const LOAD_HEIGHT: float = 14.0
+const LOAD_AT: float = 0.84
 ## Vistas dibujadas, en el orden de `VIEW_SUFFIX`. Las de poniente son espejos.
 const VIEW_SOUTH: int = 0
 const VIEW_SOUTHEAST: int = 1
@@ -45,6 +47,10 @@ var frames: ActionFrame = ActionFrame.new()
 ## Padre de los esqueletos, en los pies: deforma y destella a todos a la vez.
 var rig_root: Node2D
 
+## Lo que lleva en la cabeza de un sitio a otro; vacío si nada.
+var carried: String = ""
+
+var _load: Sprite2D
 var _guard: Guard
 var _rigs: Array[EnemyRig] = [null, null, null, null, null]
 var _rig_view: int = VIEW_SOUTH
@@ -59,6 +65,27 @@ static var _built: int = 0
 
 func _init(guard: Guard) -> void:
 	_guard = guard
+
+
+## Lleva un objeto encima de la cabeza, que se ve desde cualquier lado. Vacío, lo suelta.
+func carry(art: String) -> void:
+	if art == carried:
+		return
+	carried = art
+	if art.is_empty():
+		_load.queue_free()
+		_load = null
+		return
+	if _load == null:
+		_load = Sprite2D.new()
+		_guard.add_child(_load)
+	_load.texture = PropArt.texture(art)
+	_load.scale = Vector2.ONE * LOAD_HEIGHT / float(_load.texture.get_height())
+	_load.position = Vector2(0.0, -load_height() - LOAD_HEIGHT * 0.5)
+
+
+func load_height() -> float:
+	return art_height() * LOAD_AT
 
 
 ## Octante de la dirección, con el mismo criterio que `Player.octant_of`.
@@ -120,11 +147,14 @@ func draw() -> void:
 func needs_redraw() -> bool:
 	if _guard.attack.windup_left > 0.0:
 		return true
+	## Quien no tiene esqueleto se mueve deformando su dibujo, a la mitad de fotogramas.
+	if rig == null and Engine.get_physics_frames() % 2 == 0 and BodyPose.is_moving(_guard):
+		return true
 	_update_action_frame()
 	var look: int = int(_guard.state) * 64 + frames.current_index() * 2 + (1 if rig != null else 0)
 	if rig == null and not art_views.is_empty():
 		look = look * 8 + octant_of(Vector2.from_angle(_guard.detector.facing_angle))
-	look = look * 4 + (1 if frames.action != ActionFrameCatalog.DEFAULT else 0)
+	look = look * 4 + (2 if BodyPose.is_moving(_guard) else 0) + (1 if frames.action != ActionFrameCatalog.DEFAULT else 0)
 	if look == _drawn_look and _guard.health == _drawn_health:
 		return false
 	_drawn_look = look
@@ -152,8 +182,16 @@ func update_rig() -> void:
 	elif state == Guard.State.ALERT and not _was_alert:
 		rig.show_animation(EnemyRig.ALERT)
 	elif state != Guard.State.ALERT or not rig.player.is_playing():
-		rig.show_animation(EnemyRig.WALK if _guard.velocity.length() > 1.0 else EnemyRig.IDLE)
+		rig.rhythm = _guard.rhythm()
+		rig.show_animation(calm_animation(_guard))
 	_was_alert = state == Guard.State.ALERT
+
+
+## Lo que hace quien no está en guardia: andar, su gesto o nada.
+static func calm_animation(guard: Guard) -> StringName:
+	if guard.velocity.length() > 1.0:
+		return EnemyRig.WALK
+	return EnemyRig.IDLE if guard.gesture().is_empty() else guard.gesture()
 
 
 ## Lo que se ve y se anima, según esté o no cerca de la cámara.
@@ -272,7 +310,9 @@ func _draw_art() -> void:
 		size.x = -size.x
 	_draw_shadow()
 	var at: Vector2 = Vector2(-size.x * 0.5, -height * ART_FEET)
+	_guard.draw_set_transform_matrix(BodyPose.of(_guard))
 	_guard.draw_texture_rect(art, Rect2(at, size), false, tint())
+	_guard.draw_set_transform(Vector2.ZERO)
 
 
 func _draw_placeholder() -> void:

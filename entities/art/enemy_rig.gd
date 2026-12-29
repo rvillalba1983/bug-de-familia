@@ -19,6 +19,8 @@ static var _clips: Dictionary = {}
 static var _libraries: Dictionary = {}
 
 var player: AnimationPlayer
+## Punto de la animación en el que empieza cada uno, de 0 a 1.
+var rhythm: float = 0.0
 
 var _hips: Node2D
 var _data: Dictionary = {}
@@ -67,6 +69,8 @@ func continue_from(other: EnemyRig) -> void:
 func show_animation(animation: StringName) -> void:
 	if player.current_animation != animation and player.assigned_animation != animation:
 		player.play(animation, BLEND)
+		if rhythm > 0.0 and player.get_animation(animation).loop_mode != Animation.LOOP_NONE:
+			player.seek(rhythm * player.current_animation_length)
 
 
 func current() -> StringName:

@@ -1,7 +1,13 @@
 {
   "quieto": {"length": 1.6, "loop": true, "tracks": [
       {"path": "pecho:position", "keys": [[0, [0, 0]], [0.8, [0, -5]], [1.6, [0, 0]]]},
-      {"path": "pecho/cabeza:rotation", "keys": [[0, 0.025], [0.8, -0.025], [1.6, 0.025]]}
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0.025], [0.8, -0.025], [1.6, 0.025]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
   ]},
   "andar": {"length": 0.7, "loop": true, "tracks": [
       {"path": "pierna_i:position", "when": {"side": true}, "keys": [[0, [52, 0]], [0.35, [-52, 0]], [0.525, [0, -26]], [0.7, [52, 0]]]},
@@ -15,7 +21,8 @@
       {"path": "pecho/cabeza:rotation", "keys": [[0, -0.09], [0.35, 0.09], [0.7, -0.09]], "when": {"waddle": true}},
       {"path": "pecho/cabeza:rotation", "keys": [[0, -0.04], [0.35, 0.04], [0.7, -0.04]], "when": {"waddle": false}},
       {"path": "pecho:position", "when": {"waddle": true}, "keys": [[0, [0, 0]], [0.175, [0, -20]], [0.35, [0, 0]], [0.525, [0, -20]], [0.7, [0, 0]]]},
-      {"path": "pecho:position", "when": {"waddle": false}, "keys": [[0, [0, 0]], [0.175, [0, 9]], [0.35, [0, 0]], [0.525, [0, 9]], [0.7, [0, 0]]]}
+      {"path": "pecho:position", "when": {"waddle": false}, "keys": [[0, [0, 0]], [0.175, [0, 9]], [0.35, [0, 0]], [0.525, [0, 9]], [0.7, [0, 0]]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]}
   ]},
   "alerta": {"length": 0.5, "loop": false, "tracks": [
       {"path": "pecho:position", "keys": [[0, [0, 0]], [0.1, [0, -44]], [0.3, [0, 0]]]},
@@ -29,5 +36,135 @@
       {"path": "pecho/cabeza:rotation", "keys": [[0, 0], [0.45, 0], [0.55, 0.3]]},
       {"path": "pecho/brazo_i:rotation", "keys": [[0, 0], [0.45, 0.9]]},
       {"path": "pecho/brazo_d:rotation", "keys": [[0, 0], [0.45, -0.7]]}
+  ]},
+  "hablar": {"length": 1.8, "loop": true, "tracks": [
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -0.2], [0.3, -1.2], [0.6, -0.8], [0.9, -1.4], [1.3, -0.5], [1.8, -0.2]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0.1], [0.7, 0.1], [1.1, 0.9], [1.5, 0.5], [1.8, 0.1]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, -0.05], [0.5, 0.08], [1.0, -0.07], [1.4, 0.06], [1.8, -0.05]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.45, [0, -7]], [0.9, [0, 0]], [1.35, [0, -7]], [1.8, [0, 0]]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "escuchar": {"length": 2.4, "loop": true, "tracks": [
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]], [0.3, [0, 12]], [0.6, [0, 0]], [0.9, [0, 12]], [1.2, [0, 0]], [2.4, [0, 0]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0.05], [1.2, 0.05], [1.8, -0.06], [2.4, 0.05]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [1.2, [0, -5]], [2.4, [0, 0]]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, 0]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "votar": {"length": 1.0, "loop": true, "tracks": [
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -2.7], [0.25, -2.4], [0.5, -2.8], [0.75, -2.4], [1.0, -2.7]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.25, [0, -10]], [0.5, [0, 0]], [0.75, [0, -10]], [1.0, [0, 0]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, -0.06], [0.5, 0.02], [1.0, -0.06]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "lanzar": {"length": 1.2, "loop": false, "tracks": [
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, 0], [0.35, 0.9], [0.6, -1.7], [1.2, -0.2]]},
+      {"path": "pecho:rotation", "keys": [[0, 0], [0.35, 0.14], [0.6, -0.16], [1.2, 0]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.35, [0, 14]], [0.6, [0, -10]], [1.2, [0, 0]]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "golpear": {"length": 0.9, "loop": true, "tracks": [
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -0.4], [0.35, -2.2], [0.5, -0.3], [0.9, -0.4]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.35, [0, -12]], [0.5, [0, 8]], [0.9, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0], [0.35, 0.08], [0.5, -0.08], [0.9, 0]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "bailar": {"length": 1.2, "loop": true, "tracks": [
+      {"path": "pecho:rotation", "keys": [[0, -0.16], [0.6, 0.16], [1.2, -0.16]]},
+      {"path": "pecho:position", "keys": [[0, [-16, 0]], [0.3, [0, -18]], [0.6, [16, 0]], [0.9, [0, -18]], [1.2, [-16, 0]]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 2.3], [0.6, 0.6], [1.2, 2.3]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -0.6], [0.6, -2.3], [1.2, -0.6]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0.12], [0.6, -0.12], [1.2, 0.12]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]], [0.3, [0, -22]], [0.6, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]], [0.6, [0, 0]], [0.9, [0, -22]], [1.2, [0, 0]]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "aplaudir": {"length": 0.4, "loop": true, "tracks": [
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0.35], [0.2, -0.75], [0.4, 0.35]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -0.35], [0.2, 0.75], [0.4, -0.35]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.2, [0, -9]], [0.4, [0, 0]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "reir": {"length": 0.5, "loop": true, "tracks": [
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.12, [0, -12]], [0.25, [0, 0]], [0.37, [0, -12]], [0.5, [0, 0]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, -0.18], [0.25, -0.1], [0.5, -0.18]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0.5], [0.5, 0.5]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -0.5], [0.5, -0.5]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "triste": {"length": 2.8, "loop": true, "tracks": [
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 20]], [1.4, [0, 26]], [2.8, [0, 20]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0.2], [1.4, 0.12], [2.8, 0.2]]},
+      {"path": "pecho:position", "keys": [[0, [0, 8]], [1.4, [0, 12]], [2.8, [0, 8]]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, 0]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "cantar": {"length": 1.8, "loop": true, "tracks": [
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0.8], [0.9, 1.7], [1.8, 0.8]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -0.8], [0.9, -1.7], [1.8, -0.8]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]], [0.9, [0, -14]], [1.8, [0, 0]]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.9, [0, -12]], [1.8, [0, 0]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, -0.1], [0.9, 0.1], [1.8, -0.1]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "calentarse": {"length": 1.6, "loop": true, "tracks": [
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, -0.5], [0.4, -0.7], [0.8, -0.5], [1.2, -0.7], [1.6, -0.5]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, 0.7], [0.4, 0.5], [0.8, 0.7], [1.2, 0.5], [1.6, 0.7]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 6]], [1.6, [0, 6]]]},
+      {"path": "pecho:rotation", "keys": [[0, -0.03], [0.8, 0.03], [1.6, -0.03]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "mirar": {"length": 3.2, "loop": true, "tracks": [
+      {"path": "pecho/cabeza:rotation", "keys": [[0, 0], [0.5, 0.14], [1.4, 0.14], [1.9, -0.14], [2.8, -0.14], [3.2, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]], [0.5, [14, 0]], [1.4, [14, 0]], [1.9, [-14, 0]], [2.8, [-14, 0]], [3.2, [0, 0]]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [1.6, [0, -5]], [3.2, [0, 0]]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, 0]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
+  ]},
+  "saludar": {"length": 0.8, "loop": true, "tracks": [
+      {"path": "pecho/brazo_d:rotation", "keys": [[0, -2.8], [0.4, -2.1], [0.8, -2.8]]},
+      {"path": "pecho:position", "keys": [[0, [0, 0]], [0.4, [0, -6]], [0.8, [0, 0]]]},
+      {"path": "pecho/cabeza:rotation", "keys": [[0, -0.08], [0.4, 0.04], [0.8, -0.08]]},
+      {"path": "pecho/brazo_i:rotation", "keys": [[0, 0]]},
+      {"path": "pecho/cabeza:position", "keys": [[0, [0, 0]]]},
+      {"path": "pecho:rotation", "keys": [[0, 0]]},
+      {"path": "pierna_i:position", "keys": [[0, [0, 0]]]},
+      {"path": "pierna_d:position", "keys": [[0, [0, 0]]]}
   ]}
 }

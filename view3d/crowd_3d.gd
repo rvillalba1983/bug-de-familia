@@ -10,8 +10,6 @@ const PIECE_GAP: float = 0.012
 const BLOB_RADIUS: float = 0.62
 const BLOB_COLOR: Color = Color(0.06, 0.02, 0.12, 0.42)
 const FLASH_GAIN: float = 2.0
-const HOP_RATE: float = 0.08
-const HOP: float = 2.0
 ## Caja que cubre cualquier zona, para que no se descarte el dibujo.
 const BOUNDS: AABB = AABB(Vector3(-10.0, -5.0, -10.0), Vector3(400.0, 40.0, 400.0))
 
@@ -105,6 +103,7 @@ func _update_guard(guard: Guard, face: Basis, center: Vector2) -> void:
 		return
 	figure.wake()
 	_add_blob(guard.global_position, guard.visual.individual_scale)
+	_show_load(guard, figure, face)
 	var facing: Vector2 = Vector2.from_angle(guard.detector.facing_angle).rotated(-OrbitCamera.heading())
 	var view: int = GuardVisual.view_for(facing)
 	var mirrored: bool = GuardVisual.is_mirrored(facing)
@@ -136,6 +135,23 @@ func _add_pieces(guard: Guard, sprites: Array, face: Basis) -> void:
 		depth += PIECE_GAP
 
 
+func _show_load(guard: Guard, figure: Figure3D, face: Basis) -> void:
+	var art: String = guard.visual.carried
+	if art != figure.load_art:
+		figure.load_art = art
+		if figure.load_card != null:
+			figure.load_card.queue_free()
+			figure.load_card = null
+		if not art.is_empty():
+			var drawing: Texture2D = PropArt.texture(art)
+			var height: float = GuardVisual.LOAD_HEIGHT
+			figure.load_card = Card3D.node(drawing, Vector2(height * drawing.get_size().aspect(), height))
+			add_child(figure.load_card)
+	if figure.load_card != null:
+		figure.load_card.visible = true
+		figure.load_card.transform = Transform3D(face, WorldView.to_3d(guard.global_position, guard.visual.load_height()))
+
+
 ## Mismo color que en la partida, con el destello de los golpes.
 static func _color_of(guard: Guard) -> Color:
 	var color: Color = guard.visual.tint()
@@ -164,10 +180,13 @@ func _show_flat(guard: Guard, figure: Figure3D, view: int, mirrored: bool, face:
 	if look.get_shader_parameter(&"tex") != art:
 		look.set_shader_parameter(&"tex", art)
 	look.set_shader_parameter(&"mul", guard.visual.tint())
-	var hop: float = 0.0
-	if guard.velocity.length() > 1.0:
-		hop = absf(sin((guard.global_position.x + guard.global_position.y) * HOP_RATE)) * HOP
-	var pose: Basis = face * Basis.from_scale(Vector3(-1.0 if mirrored else 1.0, 1.0, 1.0))
+	## La misma postura que en 2D, con el eje vertical al revés.
+	var bend: Transform2D = BodyPose.of(guard)
+	var hop: float = -bend.origin.y
+	var side: float = -1.0 if mirrored else 1.0
+	var pose: Basis = face * Basis(
+		Vector3(bend.x.x * side, -bend.x.y * side, 0.0), Vector3(-bend.y.x, bend.y.y, 0.0), Vector3.BACK
+	)
 	if guard.is_down():
 		pose = face * Basis(Vector3.BACK, PI * 0.5)
 		hop = height * 0.2

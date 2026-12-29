@@ -20,6 +20,7 @@ const WARNED: String = "_avisados"
 
 ## Valores provisionales, a ajustar al probar.
 const ENCOUNTER_RANGE: float = 170.0
+const GROUP_ROOM: float = 150.0
 const GROUP_SPEED: float = 70.0
 const GROUP_LEAVE_SPEED: float = 150.0
 const BRAWL_RANGE: float = 900.0
@@ -38,6 +39,10 @@ var awnings: Array[Rect2] = []
 
 ## Ruta y destino de cada ronda, leídos una vez: se consultan en cada fotograma.
 var _routes: Dictionary = {}
+## Por grupo: descanso que le queda, sitio exacto al que va y quien los elige.
+var _rests: Dictionary = {}
+var _goals: Dictionary = {}
+var _ambles: Dictionary = {}
 var _away: Dictionary = {}
 var _legs: Dictionary = {}
 var _paths: Dictionary = {}
@@ -202,15 +207,24 @@ func _walk(entry: Dictionary, delta: float) -> void:
 	var route: Array[Vector2] = _routes[id]
 	var leg: int = int(_legs.get(id, 0))
 	var goal: Vector2 = _away[id] if diverted else route[leg]
+	if not diverted:
+		## Paran un rato en cada punto y nunca pisan exactamente el mismo sitio.
+		if float(_rests.get(id, 0.0)) > 0.0:
+			_rests[id] -= delta
+			return
+		goal = _goals.get(id, goal)
 	if node.position.distance_to(goal) <= ARRIVED:
 		_paths.erase(id)
 		if not diverted:
 			_legs[id] = (leg + 1) % route.size()
+			var amble: Amble = _ambles.get_or_add(id, Amble.new(level.nav, node.position, GROUP_ROOM, GROUP_SPEED, id))
+			_goals[id] = amble.near(route[_legs[id]])
+			_rests[id] = amble.pause()
 		return
 	# La ruta se recalcula solo al cambiar de destino.
 	var path: Dictionary = _paths.get(id, {})
 	if path.get("goal") != goal:
-		path = {"goal": goal, "points": level.nav.find_path(node.position, goal), "index": 0}
+		path = {"goal": goal, "points": level.nav.find_walk(node.position, goal), "index": 0}
 		_paths[id] = path
 	var points: PackedVector2Array = path["points"]
 	while path["index"] < points.size() and node.position.distance_to(points[path["index"]]) <= ARRIVED:

@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, paseos y reuniones):** los vecinos pasean con destino y se reúnen a jugar a la petanca,
+>   votar, cantar, subastar... (**ADR 0091**, `simulation/daily_life.gd`). Falta que el director lo juegue.
 > - **Estado (28-dic, voces):** 40 acentos con palabras inventadas: los vecinos cuchichean y las IAs hablan en
 >   voz normal (**ADR 0088**). Falta que el director lo oiga jugando.
 > - **Los carteles, la lápida y el altar se ven más pequeños**, en proporción a los vecinos

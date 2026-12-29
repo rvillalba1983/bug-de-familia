@@ -547,7 +547,7 @@ func _build_world() -> void:
 func _build_look() -> void:
 	var biome: String = str(_floor_art()[0])
 	decor = ZoneDecor.new()
-	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), _decor_clear_points())
+	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), decor_clear_points())
 	var casters: Array[Dictionary] = []
 	var lights: Array[Dictionary] = []
 	for index: int in range(shape_blocks().size()):
@@ -591,7 +591,7 @@ func _decor_keep_out() -> Array[Rect2]:
 
 
 ## Todo lo que se usa, se recoge o explota, para que la decoración no lo tape ni lo imite.
-func _decor_clear_points() -> Array[Vector2]:
+func decor_clear_points() -> Array[Vector2]:
 	var result: Array[Vector2] = [start_point()]
 	result.append_array(save_point_positions())
 	for node: Node in actors.get_children():
@@ -953,6 +953,16 @@ func hostile_actors() -> Array[Guard]:
 		var enemy: Guard = guard_by_id(str(actor["id"])) if actor.get("hostile", false) else null
 		if enemy != null:
 			result.append(enemy)
+	return result
+
+
+## Personajes con nombre que no vigilan: pasean cerca de su sitio (ADR 0091).
+func strolling_actors() -> Dictionary:
+	var result: Dictionary = {}
+	for actor: Dictionary in _definition().list_optional("actors"):
+		var walker: Guard = null if actor.get("hostile", false) else guard_by_id(str(actor["id"]))
+		if walker != null:
+			result[str(actor["id"])] = [walker, _definition().points(str(actor["route"]))]
 	return result
 
 
@@ -1320,10 +1330,8 @@ func _build_props() -> void:
 
 
 ## Pone en escena a un habitante del mundo vivo.
-func add_citizen(id: String, species: String, at: Vector2, home: Rect2) -> Guard:
-	var route: Array[Vector2] = [at, at + Vector2(90.0, 0.0)]
-	route[1] = route[1].clamp(home.position, home.end)
-	var guard_node: Guard = _add_zone_guard(id, route, _species_look(species))
+func add_citizen(id: String, species: String, at: Vector2, _home: Rect2) -> Guard:
+	var guard_node: Guard = _add_zone_guard(id, [at] as Array[Vector2], _species_look(species))
 	guard_node.set_passive(true)
 	_add_convertible(id, guard_node, str(_zone_materials.get(guard_node, "")))
 	fight.track(guard_node)

@@ -47,7 +47,6 @@ func test_you_keep_the_look_you_saw() -> void:
 	get_tree().paused = false
 
 
-func test_every_rare_piece_on_the_ground_has_its_own_drawing() -> void:
+func test_every_rare_piece_even_from_a_boss_has_its_own_drawing() -> void:
 	for id: String in RarePieces.load_all():
-		if not RarePieces.is_boss(id):
-			assert_bool(ResourceLoader.exists(PropArt.FOLDER + RarePieces.ITEM_PREFIX + id + ".svg")).is_true()
+		assert_bool(ResourceLoader.exists(PropArt.FOLDER + RarePieces.ITEM_PREFIX + id + ".svg")).is_true()

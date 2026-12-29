@@ -166,7 +166,9 @@ func _draw() -> void:
 	for index: int in range(DespliegueCeroLayout.outdoor_shelters):
 		draw_texture_rect(PropArt.texture("toldo"), DespliegueCeroLayout.shelters[index], false)
 	var goal: Vector2 = DespliegueCeroLayout.crossing_goal.get_center()
-	draw_texture_rect(PropArt.texture("mirador"), Rect2(goal - Vector2(110.0, 90.0), Vector2(220.0, 180.0)), false)
+	draw_set_transform(goal + Vector2(0.0, PropArt.size_of(["mirador"]).y * 0.5))
+	PropArt.draw_entry(self, ["mirador"])
+	draw_set_transform(Vector2.ZERO)
 
 
 ## La ciudad ya tiene sus grietas y charcos: aquí solo se decora el bosque de alrededor.
@@ -450,10 +452,9 @@ func _convertible_node(entry: Dictionary) -> Node2D:
 
 func _build_prop(prop: Dictionary) -> void:
 	var spots: Array[Vector2] = DespliegueCeroLayout.zone.points(str(prop["at"]))
-	var size: Vector2 = Vector2(float(prop["size"][0]), float(prop["size"][1]))
 	for index: int in range(spots.size()):
 		var world_prop: WorldProp = WorldProp.new()
-		world_prop.setup(str(prop["prop"]), spots[index], size)
+		world_prop.setup(str(prop["prop"]), spots[index])
 		actors.add_child(world_prop)
 		_add_convertible("%s_%d" % [prop["id_prefix"], index], world_prop, str(prop["material"]))
 

@@ -5,7 +5,7 @@ extends Node2D
 signal entered
 
 const RADIUS: float = 50.0
-const ART: Array = ["guardado", 110.0, 65.0]
+const ART: Array = ["guardado"]
 
 var _inside: bool = true
 

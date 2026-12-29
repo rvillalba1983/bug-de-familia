@@ -7,6 +7,9 @@ extends Node3D
 const CELL: int = 300
 ## Píxeles por unidad del dibujo dentro de la casilla.
 const ZOOM: float = 1.5
+## Lo pequeño llena su casilla: el doble de fino sin gastar más memoria (ADR 0111).
+const ZOOM_SMALL: float = 3.0
+const SMALL: Vector2 = Vector2(94.0, 82.0)
 ## Altura de los pies dentro de la casilla, desde arriba.
 const FEET: float = 0.86
 const TREE_CENTER: Vector2 = Vector2(22.0, -22.0)
@@ -56,7 +59,7 @@ func add(item: Node2D) -> void:
 	_view.add_child(clip)
 	var card: MeshInstance3D = Card3D.with_mesh(null, _look)
 	add_child(card)
-	_slots[item] = {"cell": _free.pop_front(), "clip": clip, "card": card}
+	_slots[item] = {"cell": _free.pop_front(), "clip": clip, "card": card, "zoom": _zoom_of(item)}
 	_place(_slots[item])
 	for drawn: CanvasItem in _drawn_parts(item):
 		drawn.draw.connect(_mark)
@@ -94,11 +97,22 @@ func _place(slot: Dictionary) -> void:
 	@warning_ignore("integer_division")
 	var corner: Vector2 = Vector2(cell % _grid, cell / _grid)
 	(slot["clip"] as Control).position = corner * CELL
-	(slot["card"] as MeshInstance3D).mesh = _quad(Rect2(corner / _grid, Vector2.ONE / _grid))
+	(slot["card"] as MeshInstance3D).mesh = _quad(Rect2(corner / _grid, Vector2.ONE / _grid), slot["zoom"])
 
 
-func _quad(area: Rect2) -> ArrayMesh:
-	var side: float = CELL / ZOOM * WorldView.SCALE
+static func _zoom_of(item: Node2D) -> float:
+	var size: Vector2 = Vector2.INF
+	if item is Interactable:
+		size = (item as Interactable).drawn_size()
+	elif item is WorldProp:
+		size = (item as WorldProp).drawn_size()
+	elif item is PetanqueMine:
+		size = PetanqueMine.ART_RECT.size
+	return ZOOM_SMALL if size.x <= SMALL.x and size.y <= SMALL.y else ZOOM
+
+
+func _quad(area: Rect2, zoom: float) -> ArrayMesh:
+	var side: float = CELL / zoom * WorldView.SCALE
 	var tool: SurfaceTool = SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for part: Vector2 in [Vector2.ZERO, Vector2(1, 0), Vector2.ONE, Vector2.ZERO, Vector2.ONE, Vector2(0, 1)]:
@@ -135,8 +149,9 @@ func _borrow(item: Node2D) -> void:
 
 
 func _settle(item: Node2D) -> void:
-	var at: Vector2 = Vector2(0.5, FEET) * CELL - _foot_of(item) * ZOOM
-	var turned: Transform2D = Transform2D(item.rotation, item.scale * ZOOM, item.skew, at)
+	var zoom: float = _slots[item]["zoom"]
+	var at: Vector2 = Vector2(0.5, FEET) * CELL - _foot_of(item) * zoom
+	var turned: Transform2D = Transform2D(item.rotation, item.scale * zoom, item.skew, at)
 	RenderingServer.canvas_item_set_transform(item.get_canvas_item(), turned)
 
 

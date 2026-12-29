@@ -192,13 +192,11 @@ func test_every_zone_has_room_for_the_pranks() -> void:
 		assert_object(pranks.clothesline).override_failure_message(id).is_not_null()
 
 
-## Solo se reducen carteles, lápida y altar; el director quiere lo demás como está.
-func test_only_signs_grave_and_altar_are_shrunk() -> void:
-	var shrunk: Array = [PrankProp.Kind.SIGN, PrankProp.Kind.WANTED, PrankProp.Kind.GRAVE, PrankProp.Kind.ALTAR]
-	for kind: int in PrankProp.Kind.values():
+## Un vecino mide unas 36 unidades: nada de lo que se clava en la calle es un edificio (ADR 0111).
+func test_street_props_keep_the_scale_of_the_neighbours() -> void:
+	var person: float = 77.0 * CharacterScale.value
+	for kind: int in PrankProp.ART:
 		var item: Interactable = pranks.add_prop("talla_%d" % kind, Vector2.ZERO, kind as PrankProp.Kind)
-		var size: float = (item.get_node("Dibujo") as PrankProp).scale.x
-		if kind in shrunk:
-			assert_float(size).is_between(CharacterScale.value * 0.7, CharacterScale.value * 1.3)
-		else:
-			assert_float(size).is_equal(1.0)
+		assert_float((item.get_node("Dibujo") as PrankProp).scale.x).is_equal(1.0)
+		var tall: float = PropArt.size_of([PrankProp.ART[kind]]).y
+		assert_float(tall).override_failure_message(str(PrankProp.ART[kind])).is_between(person * 0.5, person * 2.2)

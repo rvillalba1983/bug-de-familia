@@ -1071,10 +1071,9 @@ func _add_named(
 func _build_props() -> void:
 	for entry: Dictionary in _definition().list("props"):
 		var spots: Array[Vector2] = _definition().points(str(entry["at"]))
-		var size: Vector2 = Vector2(float(entry["size"][0]), float(entry["size"][1]))
 		for index: int in range(spots.size()):
 			var prop: WorldProp = WorldProp.new()
-			prop.setup(str(entry["prop"]), spots[index], size)
+			prop.setup(str(entry["prop"]), spots[index])
 			actors.add_child(prop)
 			_add_convertible("%s_%d" % [str(entry["id_prefix"]), index], prop, str(entry["material"]))
 

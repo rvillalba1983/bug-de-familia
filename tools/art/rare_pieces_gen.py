@@ -1,4 +1,5 @@
-"""Dibuja las seis piezas raras del suelo en art/shared/props/rara_r0N.svg (ADR 0085).
+"""Dibuja las piezas raras del suelo (rara_r0N.svg) y las únicas de los jefes (rara_b0N.svg)
+en art/shared/props/ (ADR 0085 y 0111).
 
 Uso: python tools/art/rare_pieces_gen.py
 Dibujo propio en SVG con formas y degradados, sin filtros ni texto, para importarlo en Godot.
@@ -191,7 +192,81 @@ def mannequin() -> str:
     return body
 
 
-PIECES = {"r01": hook, "r02": fist, "r03": spring, "r04": skate, "r05": megaphone, "r06": mannequin}
+def baton() -> str:
+    """b01, Bastón de Mando Vitalicio."""
+    body = tube("M26 100L96 34", "#C98A52", 8) + line("M34 89L46 78M58 67L70 56", "#FFD400", 8)
+    body += disc(103, 27, 13, "yellow") + shape("M92 20L90 5L98 12L104 2L109 12L118 7L114 21Z", "yellow", 2.8) + disc(104, 28, 5, "pink", 2)
+    body += cables(20, 74, -1) + shape("M20 66L50 54L60 76L34 90Q18 84 20 66Z", "steel") + bolt(32, 72)
+    body += shape("M50 54Q66 42 82 50Q92 58 84 72Q74 86 60 78Z", "steel")
+    for x, y in ((64, 49), (72, 54), (79, 60)):
+        body += line(f"M{x} {y}Q{x + 8} {y + 5} {x + 6} {y + 13}", INK, 2.6)
+    return body + shape("M92 60L118 54L122 78L96 84Z", "bone", 2.6) + line("M98 66L114 62M99 73L112 70", "#6A2BA8", 2.6) + line("M54 58Q64 50 74 52", SHINE, 2.6, 0.7)
+
+
+def majority_hat() -> str:
+    """b02, Sombrero de Mayoría Absoluta."""
+    body = cables(64, 100, 1) + shape("M52 78H88L86 104Q70 112 54 104Z", "bone") + line("M60 88Q70 94 80 88", INK, 2.6)
+    body += disc(61, 82, 4.4, "yellow", 2) + disc(78, 82, 5.4, "yellow", 2) + disc(61, 82, 1.6, INK, 0) + disc(78, 82, 2, INK, 0)
+    body += shape("M14 70Q16 22 70 18Q124 22 126 70Q98 82 70 80Q42 82 14 70Z", "pink") + shape("M18 71Q44 80 70 78Q98 80 122 71L112 80Q70 92 28 80Z", "bone", 2.6)
+    for x, y, r in ((36, 48, 8), (104, 46, 9), (90, 28, 5), (50, 28, 5)):
+        body += disc(x, y, r, "yellow", 2.4)
+    # La papeleta entra sola: siempre sale que sí.
+    body += shape("M50 44H90V50H50Z", "dark", 2.6) + shape("M58 46L60 8L84 10L82 46Z", "bone", 2.6) + line("M64 26L70 33L79 18", "#2FBF71", 5)
+    return body + line("M24 54Q30 34 48 28", SHINE, 3.4, 0.6)
+
+
+def folded_leg() -> str:
+    """b03, Pierna del Octavo Pliegue."""
+    body = cables(62, 14, -1)
+    folds = [(44, 12, 96, 24), (96, 24, 46, 40), (46, 40, 98, 54), (98, 54, 48, 70), (48, 70, 94, 84)]
+    for index, (x0, y0, x1, y1) in enumerate(folds):
+        body += shape(f"M{x0} {y0}L{x1} {y1}L{x1} {y1 + 15}L{x0} {y0 + 15}Z", "bone" if index % 2 == 0 else "purple", 2.8)
+    body += shape("M50 88L96 84L122 100L118 108H48Z", "bone") + shape("M96 84L122 100L88 100Z", "purple", 2.4) + line("M54 100H86", "#BFA27C", 2.4)
+    for y in (27, 58):
+        body += f'<path d="M54 {y - 4}L88 {y + 4}" stroke="#0A7FC2" stroke-width="2" stroke-dasharray="5 4"/>'
+    return body + shape("M56 72L66 68L70 78L60 81Z", "pink", 2) + line("M50 17L82 24", SHINE, 2.6, 0.8)
+
+
+def seizing_hand() -> str:
+    """b04, Mano Embargadora."""
+    body = cables(24, 80, -1) + shape("M20 64L52 56L56 90L24 96Q14 80 20 64Z", "green") + shape("M46 52L60 50L66 94L52 96Z", "yellow") + bolt(54, 60) + bolt(58, 86)
+    body += shape("M60 54Q82 44 92 56L94 86Q82 98 64 92Z", "green")
+    for d in ("M84 50Q102 34 116 44L112 54Q102 48 94 60Z", "M90 62Q112 54 124 66L118 75Q108 68 94 74Z", "M90 76Q108 76 116 90L107 96Q100 86 88 88Z"):
+        body += shape(d, "green", 2.8)
+    body += shape("M66 56Q64 34 80 30L88 38Q78 44 82 58Z", "green", 2.8)
+    for x, y in ((112, 45), (119, 67), (109, 90)):
+        body += shape(f"M{x} {y}L{x + 12} {y + 3}L{x + 2} {y + 9}Z", "bone", 2)
+    body += disc(104, 26, 11, "yellow") + line("M104 20V32M100 23H108M100 29H108", INK, 2.4)
+    # El precinto del embargo.
+    return body + shape("M62 64L90 60L92 78L66 82Z", "pink", 2.6) + line("M68 70L86 67M70 76L84 74", "#FFF8E6", 2.8) + line("M68 54Q76 50 84 52", SHINE, 2.6, 0.7)
+
+
+def last_word() -> str:
+    """b05, Cabeza de la Última Palabra."""
+    body = cables(50, 104, -1) + shape("M50 86H78L80 106Q64 114 48 106Z", "dark") + shape("M30 50Q30 16 64 14Q98 16 98 50Q98 88 64 92Q30 88 30 50Z", "blue")
+    body += line("M40 40Q46 24 62 22", SHINE, 3.6, 0.8) + disc(50, 46, 7.5, "bone", 2.6) + disc(50, 46, 3, INK, 0) + line("M70 47Q77 41 84 47", INK, 3.6) + line("M42 34L56 38M70 36L86 32", INK, 4)
+    body += shape("M44 62Q64 56 86 62Q84 84 65 84Q46 84 44 62Z", "#2A0F1C", 3) + shape("M48 63Q64 59 82 63L80 68H50Z", "bone", 1.8) + shape("M56 80Q64 70 76 79Q66 86 56 80Z", "pink", 1.8)
+    body += disc(29, 52, 7, "steel", 2.8) + disc(99, 52, 7, "steel", 2.8)
+    # La última palabra es un punto.
+    body += shape("M96 6H128Q134 6 134 13V28Q134 35 126 35H112L100 44L102 34Q92 34 92 27V13Q92 6 96 6Z", "bone", 2.8) + disc(113, 21, 5, "pink", 2)
+    return body
+
+
+def cart_wheel() -> str:
+    """b06, Rueda Buena del Carrito Alfa."""
+    body = line("M6 74H22M2 88H20M8 102H24", "#F6E7C8", 3.4, 0.8) + cables(62, 14, -1)
+    body += shape("M56 12L88 8L90 26L58 30Z", "orange") + bolt(66, 20) + bolt(81, 18) + shape("M58 30L90 26L104 76L90 82L80 50L68 52L62 86L48 82Z", "steel") + line("M64 36L56 74", SHINE, 2.8, 0.7)
+    body += disc(76, 80, 30, "dark") + disc(76, 80, 20, "yellow", 2.8) + disc(76, 80, 8, "steel", 2.6)
+    for d in ("M76 72V61M76 88V99M68 80H57M84 80H95", "M70 74L63 67M82 86L89 93M82 74L89 67M70 86L63 93"):
+        body += line(d, INK, 2.8)
+    body += line("M52 66Q58 56 70 53", SHINE, 3.2, 0.7) + tube("M90 14Q108 12 108 26", "#FF1F8F", 2.6)
+    return body + shape("M100 26L116 24L118 40L108 46L99 40Z", "bone", 2.4) + line("M105 32H112M108 32V39", INK, 2.4)
+
+
+PIECES = {
+    "r01": hook, "r02": fist, "r03": spring, "r04": skate, "r05": megaphone, "r06": mannequin,
+    "b01": baton, "b02": majority_hat, "b03": folded_leg, "b04": seizing_hand, "b05": last_word, "b06": cart_wheel,
+}
 
 
 def build(piece: str) -> str:

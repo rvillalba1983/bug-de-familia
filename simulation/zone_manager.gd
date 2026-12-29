@@ -332,9 +332,11 @@ func _load_zone(zone_id: String, from_zone: String) -> bool:
 	return true
 
 
-## Sortea el reparto la primera vez que se pisa la zona. Las partidas de antes no cambian.
+## Sortea el reparto la primera vez que se pisa la zona. Las partidas de antes no cambian,
+## salvo que la zona estrene plano: los puntos del reparto viejo ya no valen (ADR 0106).
 func _ensure_layout(record: ZoneRecord, zone_definition: ZoneDefinition) -> void:
-	if layout_seed == 0 or not record.layout.is_empty():
+	var has_new_plan: bool = int(record.layout.get("plan", 1)) != int(zone_definition.data.get("plan", 1))
+	if layout_seed == 0 or not (record.layout.is_empty() or has_new_plan):
 		return
 	var case_path: String = zone_definition.data.get("case", "")
 	var case_data: Dictionary = {} if case_path.is_empty() else DataFile.load_dictionary(case_path)

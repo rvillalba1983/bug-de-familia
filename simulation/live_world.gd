@@ -74,7 +74,8 @@ func start(data: Dictionary) -> void:
 		var npc: NpcState = sim.npcs[id]
 		if not npc.alive:
 			continue
-		if data.is_empty():
+		# Quien se guardó donde ahora hay un edificio sale a la calle (ADR 0106).
+		if data.is_empty() or not level.nav.is_walkable(npc.pos):
 			npc.pos = _roam_point(npc.species)
 		_show_citizen(npc)
 	sim.npc_added.connect(_show_citizen)

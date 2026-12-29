@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, planos propios):** Gran Mercado, Colmena Fúngica y Cañón del Eco tienen plano propio como
+>   muestra (**ADR 0106**, `tools/planos_zona.py`). Las otras 20 esperan a que el director las vea.
 > - **Estado (29-dic, revisión general, primera tanda):** las peleas siguen solas con el siguiente
 >   rival, los rumores duran sus 4 minutos, los Jubilados ya no atacan al amanecer y las reglas
 >   que solo iban en la primera ciudad valen en las 24 zonas (**ADR 0095**).

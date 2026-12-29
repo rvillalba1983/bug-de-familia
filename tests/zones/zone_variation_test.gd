@@ -148,3 +148,30 @@ func test_a_new_game_from_the_menu_gets_its_own_layout() -> void:
 	assert_bool(found).is_true()
 	# La definición original no se toca.
 	assert_dict(zone.data["geometry"]).is_equal(DespliegueCeroLayout.zone.data["geometry"])
+
+
+## Una partida guardada con el plano viejo de una zona se abre sin nadie dentro de un edificio (ADR 0106).
+func test_a_game_saved_with_the_old_plan_moves_to_the_new_one() -> void:
+	Sandbox.forced_seed = 21
+	await _start("canon")
+	var fresh: Dictionary = manager.records["canon"].layout.duplicate(true)
+	assert_bool(manager.autosave()).is_true()
+	var data: Dictionary = SaveSystem.read()["data"]
+	var record: Dictionary = data["world_zones"]["records"]["canon"]
+	record["layout"].erase("plan")
+	record["layout"]["npcs"]["resonio"] = [3000, 1000]
+	var inside: Vector2 = Vector2(3000.0, 1000.0)
+	for npc: Dictionary in record["world"]["npcs"]:
+		npc["x"] = inside.x
+		npc["y"] = inside.y
+	record["level_state"]["player"] = {"x": inside.x, "y": inside.y}
+	manager.current_zone.free()
+	manager.current_zone = null
+	SaveSystem.write(data)
+	await _start("canon")
+	var zone: ZoneBase = manager.current_zone
+	assert_dict(manager.records["canon"].layout).is_equal(fresh)
+	assert_bool(zone.nav.is_walkable(zone.player.global_position)).is_true()
+	assert_int(zone.live_world.citizens.size()).is_greater(20)
+	for person: Guard in zone.live_world.citizens.values():
+		assert_bool(zone.nav.is_walkable(person.global_position)).is_true()

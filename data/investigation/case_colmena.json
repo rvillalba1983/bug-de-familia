@@ -13,8 +13,8 @@
       "name": "Ujier Micelia",
       "race": "mohocrata",
       "pos": [
-        2940,
-        3290
+        3200,
+        3630
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Quorum Lamela (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        1950,
-        2350
+        950,
+        1970
       ],
       "dialogue": "quorum_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Sordina Tercera (Eco)",
       "race": "eco",
       "pos": [
-        2150,
-        2700
+        2890,
+        650
       ],
       "dialogue": "sordina_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El Eco del recuento",
       "race": "eco",
       "pos": [
-        3040,
-        3010
+        3300,
+        3350
       ],
       "dialogue": "recuento_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Comité de Esporas (Mohócratas)",
       "race": "mohocrata",
       "pos": [
-        1720,
-        940
+        1750,
+        650
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_censo",
       "name": "Censo y recuento",
       "pos": [
-        1950,
-        1750
+        3110,
+        1810
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_calendario",
       "name": "Calendario de leyes",
       "pos": [
-        1500,
-        2300
+        2890,
+        2630
       ],
       "art": [
         "placa",
@@ -194,8 +194,8 @@
       "id": "e_grabacion",
       "name": "Grabación del pleno",
       "pos": [
-        3370,
-        3140
+        3630,
+        3480
       ],
       "art": [
         "contestador",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2980,
-        3200,
+        3240,
+        3540,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3240,
-        2990,
+        3500,
+        3330,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "pitido",
       "at": [
-        3040,
-        3010
+        3300,
+        3350
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        3100,
-        3260
+        3360,
+        3600
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Hueco entre setas",
       "pos": [
-        3300,
-        3030
+        3560,
+        3370
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "impreso",
       "name": "Impresos de permiso",
       "pos": [
-        2500,
-        2650
+        3430,
+        3790
       ],
       "art": [
         "acta",
@@ -1031,8 +1031,8 @@
       "id": "musgo",
       "name": "Montón de musgo",
       "pos": [
-        3460,
-        3050
+        3720,
+        3390
       ],
       "art": [
         "restos_fiesta",
@@ -1050,8 +1050,8 @@
       "id": "boca_seta",
       "name": "Boca de la seta hueca",
       "pos": [
-        2900,
-        3120
+        3160,
+        3460
       ],
       "art": [
         "grieta",
@@ -1075,8 +1075,8 @@
       "id": "atajo_final",
       "name": "Acta del recuento",
       "pos": [
-        3700,
-        2980
+        3960,
+        3320
       ],
       "art": [
         "acta",
@@ -1100,8 +1100,8 @@
       "id": "fuerza_final",
       "name": "Megáfono de las leyes",
       "pos": [
-        3700,
-        3110
+        3960,
+        3450
       ],
       "art": [
         "altavoz_que_solo_reproduce_silencio",
@@ -1131,8 +1131,8 @@
       "name": "Entrar en la sala de recuento",
       "goal": {
         "area": [
-          2840,
-          2880,
+          3100,
+          3220,
           400,
           320
         ]

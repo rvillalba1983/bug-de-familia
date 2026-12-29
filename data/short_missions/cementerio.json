@@ -1,0 +1,897 @@
+{
+  "enclosures": [
+    {
+      "id": "m_vivo",
+      "skin": "lapida",
+      "walls": [
+        [
+          300,
+          100,
+          160,
+          40
+        ],
+        [
+          220,
+          140,
+          120,
+          40
+        ],
+        [
+          420,
+          140,
+          120,
+          40
+        ],
+        [
+          140,
+          180,
+          120,
+          40
+        ],
+        [
+          500,
+          180,
+          120,
+          40
+        ],
+        [
+          140,
+          220,
+          40,
+          120
+        ],
+        [
+          580,
+          220,
+          40,
+          120
+        ],
+        [
+          140,
+          340,
+          120,
+          40
+        ],
+        [
+          500,
+          340,
+          120,
+          40
+        ],
+        [
+          220,
+          380,
+          40,
+          40
+        ],
+        [
+          500,
+          380,
+          40,
+          40
+        ],
+        [
+          220,
+          420,
+          80,
+          40
+        ],
+        [
+          420,
+          420,
+          120,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          340,
+          140,
+          80,
+          280
+        ],
+        [
+          260,
+          180,
+          80,
+          240
+        ],
+        [
+          420,
+          180,
+          80,
+          240
+        ],
+        [
+          180,
+          220,
+          80,
+          120
+        ],
+        [
+          500,
+          220,
+          80,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "m_flores",
+      "skin": "hueso",
+      "walls": [
+        [
+          3540,
+          140,
+          200,
+          40
+        ],
+        [
+          3900,
+          140,
+          200,
+          40
+        ],
+        [
+          3540,
+          180,
+          40,
+          80
+        ],
+        [
+          3700,
+          180,
+          240,
+          40
+        ],
+        [
+          4060,
+          180,
+          40,
+          80
+        ],
+        [
+          3540,
+          260,
+          80,
+          40
+        ],
+        [
+          3700,
+          260,
+          80,
+          40
+        ],
+        [
+          3860,
+          260,
+          80,
+          40
+        ],
+        [
+          4020,
+          260,
+          80,
+          40
+        ],
+        [
+          3580,
+          300,
+          40,
+          80
+        ],
+        [
+          4020,
+          300,
+          40,
+          80
+        ],
+        [
+          3540,
+          380,
+          80,
+          40
+        ],
+        [
+          3700,
+          380,
+          80,
+          40
+        ],
+        [
+          3860,
+          380,
+          80,
+          40
+        ],
+        [
+          4020,
+          380,
+          80,
+          40
+        ],
+        [
+          3540,
+          420,
+          40,
+          80
+        ],
+        [
+          4060,
+          420,
+          40,
+          80
+        ],
+        [
+          3700,
+          460,
+          80,
+          40
+        ],
+        [
+          3860,
+          460,
+          80,
+          40
+        ],
+        [
+          3540,
+          500,
+          200,
+          40
+        ],
+        [
+          3900,
+          500,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          3580,
+          180,
+          120,
+          80
+        ],
+        [
+          3940,
+          180,
+          120,
+          80
+        ],
+        [
+          3700,
+          220,
+          240,
+          40
+        ],
+        [
+          3620,
+          260,
+          80,
+          240
+        ],
+        [
+          3780,
+          260,
+          80,
+          200
+        ],
+        [
+          3940,
+          260,
+          80,
+          240
+        ],
+        [
+          3700,
+          300,
+          80,
+          80
+        ],
+        [
+          3860,
+          300,
+          80,
+          80
+        ],
+        [
+          3580,
+          420,
+          40,
+          80
+        ],
+        [
+          3700,
+          420,
+          80,
+          40
+        ],
+        [
+          3860,
+          420,
+          80,
+          40
+        ],
+        [
+          4020,
+          420,
+          40,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_vivo_da",
+      "patient": true,
+      "name": "Viuda Lágrima (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        600,
+        480
+      ],
+      "dialogue": "m_vivo_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_vivo_fin0"
+          ],
+          "dialogue": "m_vivo_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_vivo_fin1"
+          ],
+          "dialogue": "m_vivo_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_vivo_dentro",
+      "patient": true,
+      "name": "Evaristo, difunto",
+      "race": "jubilado",
+      "pos": [
+        360,
+        280
+      ],
+      "dialogue": "m_vivo_dentro",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_vivo_fin0"
+          ],
+          "dialogue": "m_vivo_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_vivo_fin1"
+          ],
+          "dialogue": "m_vivo_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_flores_da",
+      "patient": true,
+      "name": "Marmolista Cuesco (Grux)",
+      "race": "grux",
+      "pos": [
+        4080,
+        560
+      ],
+      "dialogue": "m_flores_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_flores_fin0"
+          ],
+          "dialogue": "m_flores_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_flores_fin1"
+          ],
+          "dialogue": "m_flores_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_flores_visto",
+      "name": "Lápida en blanco",
+      "pos": [
+        3840,
+        360
+      ],
+      "art": [
+        "placa",
+        64,
+        70
+      ],
+      "text": "Por detrás, muy pequeñito: «Para quien no tenga a nadie que le ponga flores. Turnarse». Hay cientos de firmas. Una es de Cuesco, de niño.",
+      "observation": "…Déjame leerlo otra vez. No es para nada. Se me ha empañado el sensor."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_vivo_a",
+      "name": "Maceta olvidada",
+      "pos": [
+        160,
+        520
+      ],
+      "art": [
+        "restos_fiesta",
+        56,
+        50
+      ],
+      "sets": [
+        "m_vivo_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Una flor. Una sola. Tiene pinta de haberlo pasado mal y aun así ha salido."
+    },
+    {
+      "id": "m_vivo_b",
+      "name": "Jarrón del panteón",
+      "pos": [
+        320,
+        480
+      ],
+      "art": [
+        "vaso_que_nunca_se_vacia",
+        46,
+        60
+      ],
+      "sets": [
+        "m_vivo_b",
+        "m_vivo_D"
+      ],
+      "requires": [
+        "m_vivo_a"
+      ],
+      "missing": "El jarrón está lleno de flores de plástico. Estornuda polvo. Quiere una de verdad.",
+      "done": "Pones la flor. La puerta del panteón se abre y alguien dentro dice «¡ya era hora!»."
+    },
+    {
+      "id": "m_flores_a",
+      "name": "Verja que duerme de día",
+      "pos": [
+        3720,
+        560
+      ],
+      "art": [
+        "placa",
+        54,
+        50
+      ],
+      "sets": [
+        "m_flores_a",
+        "m_flores_d"
+      ],
+      "requires": [],
+      "missing": "Está cerrada y ronca. Una placa dice: «Visitas, de noche. De día descansamos».",
+      "done": "La verja bosteza y se abre. Dentro huele a flores recién cortadas.",
+      "when": [
+        "night"
+      ]
+    },
+    {
+      "id": "m_flores_b",
+      "name": "Pala apoyada",
+      "pos": [
+        3600,
+        600
+      ],
+      "art": [
+        "antena",
+        40,
+        60
+      ],
+      "sets": [
+        "m_flores_b",
+        "m_flores_d"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Con la pala, la cerradura dura un golpe. El eco del golpe, un poco más.",
+      "noise": 1200
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_vivo_puerta_D",
+      "rect": [
+        300,
+        420,
+        120,
+        40
+      ],
+      "flag": "m_vivo_D",
+      "name": "El difunto que se queja"
+    },
+    {
+      "id": "m_flores_puerta_d",
+      "rect": [
+        3780,
+        460,
+        80,
+        40
+      ],
+      "flag": "m_flores_d",
+      "name": "La tumba sin nombre"
+    }
+  ],
+  "dialogue": {
+    "m_vivo_fin0_otro": {
+      "speaker": "m_vivo_da",
+      "text": "Ha vuelto. Lo primero que ha dicho es que falta sal. Qué alegría más tonta tengo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_fin1_otro": {
+      "speaker": "m_vivo_da",
+      "text": "Ya no golpea. Ahora ronca. Es como tenerlo en casa, pero con jardín.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_da": {
+      "speaker": "m_vivo_da",
+      "text": "Le acompaño en el sentimiento. Ah, no, que la viuda soy yo. Es la falta de costumbre.",
+      "options": [
+        {
+          "text": "¿Cómo era él?",
+          "next": "m_vivo_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_da_cuenta": {
+      "speaker": "m_vivo_da",
+      "text": "Pesado. Y sigue. Lo enterramos el lunes y desde entonces da golpes: que si la almohada, que si la corriente. El panteón se abre con flores frescas. Aquí todas son de plástico, menos unas que crecen donde nadie mira.",
+      "options": [
+        {
+          "text": "Dígale que las lentejas, bien.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_vivo_oido"
+          ]
+        }
+      ]
+    },
+    "m_vivo_dentro": {
+      "speaker": "m_vivo_dentro",
+      "text": "¿Es usted de mantenimiento? Entra aire por la tapa. Así no hay quien descanse en paz.",
+      "options": [
+        {
+          "text": "¿Usted no está muerto?",
+          "next": "m_vivo_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_fin0_dicho": {
+      "speaker": "m_vivo_dentro",
+      "text": "¿De verdad? ¿Con ruido? …Ayúdeme con la tapa. Y no diga nada de la corriente, que fui yo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_fin0_luego": {
+      "speaker": "m_vivo_dentro",
+      "text": "La tumba está vacía. Han dejado una almohada.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_fin1_dicho": {
+      "speaker": "m_vivo_dentro",
+      "text": "¿De plumas? Es usted un santo. Tenga, lo que llevaba puesto y ya no uso. Y cierre al salir.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_fin1_luego": {
+      "speaker": "m_vivo_dentro",
+      "text": "Zzz. …No estoy, zzz.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vivo_dentro_cuenta": {
+      "speaker": "m_vivo_dentro",
+      "text": "Estaba apagado. Me quedé sin batería en la siesta y cuando volví ya había discursos. Muy bonitos. Me dio apuro interrumpir. Y luego vi que ella, por fin, dormía toda la cama.",
+      "options": [
+        {
+          "text": "Vuelva a casa. Le ha llorado de verdad.",
+          "next": "m_vivo_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_vivo_hecha"
+          ],
+          "sets": [
+            "m_vivo_hecha",
+            "m_vivo_fin0"
+          ],
+          "ending": {
+            "mission": "m_vivo",
+            "standing": {
+              "jubilado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quédese. Le traigo una almohada.",
+          "next": "m_vivo_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_vivo_hecha"
+          ],
+          "sets": [
+            "m_vivo_hecha",
+            "m_vivo_fin1"
+          ],
+          "ending": {
+            "mission": "m_vivo",
+            "standing": {
+              "jubilado": 2,
+              "grux": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Descanse. O lo que sea.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_flores_fin0_dicho": {
+      "speaker": "m_flores_da",
+      "text": "¿Yo? …La letra es mía. Fea, como ahora. Mi madre me llevaba de la mano. Quite, quite, que se me mete polvo de mármol.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_flores_fin0_luego": {
+      "speaker": "m_flores_da",
+      "text": "Le he puesto bisagras nuevas a la verja. Sin factura. No lo cuente, que me hunde.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_flores_fin1_dicho": {
+      "speaker": "m_flores_da",
+      "text": "¿Quince padres y una tumba? Qué organizados. Pues tenga, esto venía con el lote.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_flores_fin1_luego": {
+      "speaker": "m_flores_da",
+      "text": "¿Qué tal la suya? Bien situada. Le da el sol por la tarde.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_flores_da": {
+      "speaker": "m_flores_da",
+      "text": "¿Nombre y fecha? Se cobra por letra. Los Ecos me salen a cuenta.",
+      "options": [
+        {
+          "text": "Es de todos. Tú firmaste de pequeño.",
+          "next": "m_flores_fin0_dicho",
+          "requires": [
+            "m_flores_visto"
+          ],
+          "forbids": [
+            "m_flores_hecha"
+          ],
+          "sets": [
+            "m_flores_hecha",
+            "m_flores_fin0"
+          ],
+          "ending": {
+            "mission": "m_flores",
+            "standing": {
+              "grux": 4,
+              "jubilado": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Es mía. La reservaron mis progenitores.",
+          "next": "m_flores_fin1_dicho",
+          "requires": [
+            "m_flores_visto"
+          ],
+          "forbids": [
+            "m_flores_hecha"
+          ],
+          "sets": [
+            "m_flores_hecha",
+            "m_flores_fin1"
+          ],
+          "ending": {
+            "mission": "m_flores",
+            "standing": {
+              "grux": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Y esa tumba sin nombre?",
+          "next": "m_flores_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_flores_da_cuenta": {
+      "speaker": "m_flores_da",
+      "text": "Esa. Está pagada desde siempre, y nadie sabe de quién es. Cada noche alguien le pone una flor. He puesto verja, y la verja de noche se abre sola, y de día hay que saltársela o darle un buen golpe. Entérate y te hago precio.",
+      "options": [
+        {
+          "text": "Piense ya en su epitafio. Las comas van gratis.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_flores_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_vivo",
+      "name": "El difunto que se queja",
+      "done": "Evaristo ya sabe qué hacer con su muerte.",
+      "ai": "Se hizo el muerto por educación. Tú deberías probarlo en las cenas.",
+      "goal": {
+        "flags": [
+          "m_vivo_hecha"
+        ]
+      },
+      "at": [
+        600,
+        480
+      ],
+      "heard": "m_vivo_oido"
+    },
+    {
+      "id": "m_flores",
+      "name": "La tumba sin nombre",
+      "done": "La tumba sin nombre sigue teniendo flores.",
+      "ai": "Si un día te pasa algo… yo no puedo llevar flores. No tengo manos. Lo digo por informar.",
+      "goal": {
+        "flags": [
+          "m_flores_hecha"
+        ]
+      },
+      "at": [
+        4080,
+        560
+      ],
+      "heard": "m_flores_oido"
+    }
+  ]
+}

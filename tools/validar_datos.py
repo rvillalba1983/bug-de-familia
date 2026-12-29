@@ -1618,6 +1618,47 @@ def _comprobar_retos(caso: dict[str, Any], rel: str, informe: Informe) -> None:
             informe.error(rel, "%s: nada del caso pone la marca '%s'" % (campo, marca))
 
 
+def _comprobar_misiones_cortas(caso: dict[str, Any], rel: str, informe: Informe) -> None:
+    """Misiones cortas de la zona (ADR 0111), sumadas a su caso como hace CaseFile."""
+    ruta = DATA / "short_missions" / (Path(rel).stem.removeprefix("case_") + ".json")
+    if not ruta.exists():
+        return
+    rel = "data/short_missions/" + ruta.name
+    informe.cuenta(rel)
+    misiones = cargar_json(ruta, informe) or {}
+    junto = dict(caso)
+    for clave, valor in misiones.items():
+        base = junto.get(clave, {} if isinstance(valor, dict) else [])
+        repes = set(base) & set(valor) if isinstance(valor, dict) else {
+            e.get("id") for e in base if isinstance(e, dict)} & {e.get("id") for e in valor}
+        if repes:
+            informe.error(rel, "%s: repite del caso %s" % (clave, sorted(map(str, repes))))
+        junto[clave] = {**base, **valor} if isinstance(valor, dict) else [*base, *valor]
+    _comprobar_retos(junto, rel, informe)
+    if len(misiones.get("enclosures", [])) != 2:
+        informe.error(rel, "enclosures: cada zona lleva dos misiones cortas")
+    condiciones = {"night", "day", "crouch", "still", "spare"}
+    finales: dict[str, int] = {}
+    entradas = [("objects.%s" % o["id"], o) for o in misiones.get("objects", [])]
+    for clave, nodo in misiones.get("dialogue", {}).items():
+        if nodo.get("speaker") not in {n["id"] for n in misiones.get("npcs", [])}:
+            informe.error(rel, "dialogue.%s: '%s' no es un personaje de la mision" % (clave, nodo.get("speaker")))
+        for opcion in nodo.get("options", []):
+            if opcion.get("next") and opcion["next"] not in misiones["dialogue"]:
+                informe.error(rel, "dialogue.%s: '%s' no existe" % (clave, opcion["next"]))
+            entradas.append(("dialogue.%s" % clave, opcion))
+            if "ending" in opcion:
+                quien = opcion["ending"]["mission"]
+                finales[quien] = finales.get(quien, 0) + 1
+    for campo, entrada in entradas:
+        for cosa in entrada.get("when", []):
+            if cosa not in condiciones and not cosa.startswith("piece:"):
+                informe.error(rel, "%s.when: condicion desconocida '%s'" % (campo, cosa))
+    for recinto in misiones.get("enclosures", []):
+        if finales.get(recinto["id"].removeprefix("m_"), finales.get(recinto["id"], 0)) != 2:
+            informe.error(rel, "%s: necesita dos finales" % recinto["id"])
+
+
 def validar_investigacion(informe: Informe) -> dict[str, Any]:
     """Casos de investigacion: npcs, pruebas, ambiente y dialogos.
 
@@ -1750,6 +1791,7 @@ def validar_investigacion(informe: Informe) -> dict[str, Any]:
             informe.error(rel, "ambient: falta o no es una lista")
 
         _comprobar_retos(caso, rel, informe)
+        _comprobar_misiones_cortas(caso, rel, informe)
 
         conteos[ruta.stem] = {
             "npcs": len(npcs) if isinstance(npcs, list) else 0,

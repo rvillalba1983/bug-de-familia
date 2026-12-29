@@ -32,8 +32,8 @@
       "name": "Quorum Lamela (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        1590,
-        150
+        1690,
+        3150
       ],
       "dialogue": "quorum_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Sordina Tercera (Eco)",
       "race": "eco",
       "pos": [
-        2510,
-        2290
+        1130,
+        1050
       ],
       "dialogue": "sordina_start",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_censo",
       "name": "Censo y recuento",
       "pos": [
-        1050,
-        3050
+        3350,
+        2530
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_calendario",
       "name": "Calendario de leyes",
       "pos": [
-        3190,
-        1230
+        1090,
+        2290
       ],
       "art": [
         "placa",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3210,
+        3190,
         3540,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         3470,
-        3330,
+        3340,
         40,
         80
       ],
@@ -1012,8 +1012,8 @@
       "id": "impreso",
       "name": "Impresos de permiso",
       "pos": [
-        1030,
-        210
+        970,
+        530
       ],
       "art": [
         "acta",
@@ -1131,10 +1131,10 @@
       "name": "Entrar en la sala de recuento",
       "goal": {
         "area": [
-          3070,
-          3220,
-          400,
-          320
+          3150,
+          3300,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala de recuento.",

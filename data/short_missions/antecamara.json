@@ -1,0 +1,847 @@
+{
+  "enclosures": [
+    {
+      "id": "m_doctor",
+      "skin": "azulejo",
+      "walls": [
+        [
+          4460,
+          100,
+          640,
+          40
+        ],
+        [
+          4460,
+          140,
+          40,
+          160
+        ],
+        [
+          4660,
+          140,
+          40,
+          80
+        ],
+        [
+          4860,
+          140,
+          40,
+          80
+        ],
+        [
+          5060,
+          140,
+          40,
+          160
+        ],
+        [
+          4460,
+          300,
+          280,
+          40
+        ],
+        [
+          4820,
+          300,
+          280,
+          40
+        ],
+        [
+          4460,
+          340,
+          40,
+          120
+        ],
+        [
+          5060,
+          340,
+          40,
+          120
+        ],
+        [
+          4460,
+          460,
+          120,
+          40
+        ],
+        [
+          4660,
+          460,
+          440,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4500,
+          140,
+          160,
+          160
+        ],
+        [
+          4700,
+          140,
+          160,
+          160
+        ],
+        [
+          4900,
+          140,
+          160,
+          160
+        ],
+        [
+          4660,
+          220,
+          40,
+          80
+        ],
+        [
+          4860,
+          220,
+          40,
+          80
+        ],
+        [
+          4740,
+          300,
+          80,
+          160
+        ],
+        [
+          4500,
+          340,
+          240,
+          120
+        ],
+        [
+          4820,
+          340,
+          240,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "m_revista",
+      "skin": "archivador",
+      "walls": [
+        [
+          220,
+          2320,
+          400,
+          40
+        ],
+        [
+          180,
+          2360,
+          80,
+          40
+        ],
+        [
+          580,
+          2360,
+          80,
+          40
+        ],
+        [
+          140,
+          2400,
+          80,
+          40
+        ],
+        [
+          300,
+          2400,
+          160,
+          40
+        ],
+        [
+          620,
+          2400,
+          40,
+          200
+        ],
+        [
+          140,
+          2440,
+          40,
+          120
+        ],
+        [
+          300,
+          2440,
+          40,
+          40
+        ],
+        [
+          420,
+          2440,
+          40,
+          40
+        ],
+        [
+          300,
+          2480,
+          160,
+          40
+        ],
+        [
+          140,
+          2560,
+          80,
+          40
+        ],
+        [
+          180,
+          2600,
+          80,
+          40
+        ],
+        [
+          420,
+          2600,
+          240,
+          40
+        ],
+        [
+          220,
+          2640,
+          40,
+          40
+        ],
+        [
+          420,
+          2640,
+          40,
+          40
+        ],
+        [
+          220,
+          2680,
+          80,
+          40
+        ],
+        [
+          380,
+          2680,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          260,
+          2360,
+          320,
+          40
+        ],
+        [
+          220,
+          2400,
+          80,
+          200
+        ],
+        [
+          460,
+          2400,
+          160,
+          200
+        ],
+        [
+          180,
+          2440,
+          40,
+          120
+        ],
+        [
+          340,
+          2440,
+          80,
+          40
+        ],
+        [
+          300,
+          2520,
+          160,
+          80
+        ],
+        [
+          260,
+          2600,
+          160,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_doctor_da",
+      "patient": true,
+      "name": "Paciente Undoble (Plegado)",
+      "race": "plegado",
+      "pos": [
+        5040,
+        520
+      ],
+      "dialogue": "m_doctor_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_doctor_fin0"
+          ],
+          "dialogue": "m_doctor_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_doctor_fin1"
+          ],
+          "dialogue": "m_doctor_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_doctor_dentro",
+      "patient": true,
+      "name": "El doctor",
+      "race": "eco",
+      "pos": [
+        4720,
+        360
+      ],
+      "dialogue": "m_doctor_dentro",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_doctor_fin0"
+          ],
+          "dialogue": "m_doctor_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_doctor_fin1"
+          ],
+          "dialogue": "m_doctor_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_revista_da",
+      "patient": true,
+      "name": "Lector Tercero (Eco)",
+      "race": "eco",
+      "pos": [
+        640,
+        2740
+      ],
+      "dialogue": "m_revista_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_revista_fin0"
+          ],
+          "dialogue": "m_revista_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_revista_fin1"
+          ],
+          "dialogue": "m_revista_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_revista_visto",
+      "name": "Página 47",
+      "pos": [
+        520,
+        2500
+      ],
+      "art": [
+        "acta",
+        50,
+        60
+      ],
+      "text": "«…el mayordomo abrió la puerta y no había nadie. Había esperado tanto que ya no recordaba a quién. Se sentó. Continuará».",
+      "observation": "La espera otra vez. En esta zona hasta las novelas hacen cola."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_doctor_a",
+      "name": "Altavoz de la sala",
+      "pos": [
+        4840,
+        560
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        50,
+        54
+      ],
+      "sets": [
+        "m_doctor_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "«¡GARCÍA!». Se levantan nueve. Ninguno es García. La costumbre.",
+      "noise": 600
+    },
+    {
+      "id": "m_doctor_b",
+      "name": "Puerta de la consulta",
+      "pos": [
+        4600,
+        520
+      ],
+      "art": [
+        "placa",
+        50,
+        56
+      ],
+      "sets": [
+        "m_doctor_b",
+        "m_doctor_D"
+      ],
+      "requires": [
+        "m_doctor_a"
+      ],
+      "missing": "«Espere a que le llamen». Tiene polvo hasta el «le».",
+      "done": "«García, soy yo», dices. La puerta comprueba la lista. Te da el pésame y pasa."
+    },
+    {
+      "id": "m_revista_a",
+      "name": "Paraguas ajeno",
+      "pos": [
+        200,
+        2780
+      ],
+      "art": [
+        "paraguas_rebelde",
+        44,
+        66
+      ],
+      "sets": [
+        "m_revista_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Lo coges con cara de que es tuyo. Se abre solo y te delata un poco."
+    },
+    {
+      "id": "m_revista_b",
+      "name": "Perchero exigente",
+      "pos": [
+        320,
+        2740
+      ],
+      "art": [
+        "antena",
+        40,
+        74
+      ],
+      "sets": [
+        "m_revista_b",
+        "m_revista_D"
+      ],
+      "requires": [
+        "m_revista_a"
+      ],
+      "missing": "El perchero espera. Aquí se entra dejándose algo olvidado.",
+      "done": "Te olvidas el paraguas con mucho cuidado. El almacén se abre para guardarlo."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_doctor_puerta_D",
+      "rect": [
+        4580,
+        460,
+        80,
+        40
+      ],
+      "flag": "m_doctor_D",
+      "name": "El siguiente, por favor"
+    },
+    {
+      "id": "m_revista_puerta_D",
+      "rect": [
+        300,
+        2680,
+        80,
+        40
+      ],
+      "flag": "m_revista_D",
+      "name": "La revista de 1974"
+    }
+  ],
+  "dialogue": {
+    "m_doctor_fin0_otro": {
+      "speaker": "m_doctor_da",
+      "text": "Me ha escuchado una hora entera. Repetía justo lo que yo necesitaba oír. Qué profesional.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_fin1_otro": {
+      "speaker": "m_doctor_da",
+      "text": "¿Usted es el doctor nuevo? ¿Con cuatro brazos? Bueno. Dos para el pulso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_da": {
+      "speaker": "m_doctor_da",
+      "text": "¿Es usted el doctor? No, usted es más bien la enfermedad. Perdone. Los nervios.",
+      "options": [
+        {
+          "text": "¿Qué le pasa?",
+          "next": "m_doctor_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_da_cuenta": {
+      "speaker": "m_doctor_da",
+      "text": "No lo sé. Llevo tanto esperando al doctor que ya se me ha pasado, y ahora me da miedo que me llame y no tener nada. La consulta se abre cuando gritan un nombre. Alguien se dejó el altavoz. Diga el nombre de cualquiera. El mío no, por favor.",
+      "options": [
+        {
+          "text": "Que se mejore. O que empeore, si tiene cita.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_doctor_oido"
+          ]
+        }
+      ]
+    },
+    "m_doctor_dentro": {
+      "speaker": "m_doctor_dentro",
+      "text": "…siguiente. ¡Oh! ¡Ha entrado alguien! ¿Qué le duele? Uele.",
+      "options": [
+        {
+          "text": "¿Por qué no llama a nadie?",
+          "next": "m_doctor_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_fin0_dicho": {
+      "speaker": "m_doctor_dentro",
+      "text": "…repita lo que diga. ¡Eso sé hacerlo! ¡SIGUIENTE! ¡Iente!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_fin0_luego": {
+      "speaker": "m_doctor_dentro",
+      "text": "…hoy he curado a siete. Decían «no será nada», y yo: «nada». Ada.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_fin1_dicho": {
+      "speaker": "m_doctor_dentro",
+      "text": "…la salida. ¿Está por ahí? ¿Y el baño? ¡Gracias, doctor! ¡Tor!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_fin1_luego": {
+      "speaker": "m_doctor_dentro",
+      "text": "La consulta está vacía. En la puerta alguien ha escrito «ahora vuelvo».",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doctor_dentro_cuenta": {
+      "speaker": "m_doctor_dentro",
+      "text": "…a nadie. No soy doctor. Entré a preguntar por el baño y había una bata. Digo «siguiente» y me sale muy bien, pero me da miedo que pasen. Asen.",
+      "options": [
+        {
+          "text": "Llame al siguiente. Escúchele y repita lo que diga.",
+          "next": "m_doctor_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_doctor_hecha"
+          ],
+          "sets": [
+            "m_doctor_hecha",
+            "m_doctor_fin0"
+          ],
+          "ending": {
+            "mission": "m_doctor",
+            "standing": {
+              "eco": 4,
+              "plegado": 3
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Deme la bata y enséñele la salida.",
+          "next": "m_doctor_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_doctor_hecha"
+          ],
+          "sets": [
+            "m_doctor_hecha",
+            "m_doctor_fin1"
+          ],
+          "ending": {
+            "mission": "m_doctor",
+            "standing": {
+              "plegado": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Ya me encuentro mejor.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_revista_fin0_dicho": {
+      "speaker": "m_revista_da",
+      "text": "…¿continuará? ¿Hay más? ¿Queda más por esperar? ¡Qué bien! ¡Ien!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_revista_fin0_luego": {
+      "speaker": "m_revista_da",
+      "text": "…he empezado a escribir la siguiente. El mayordomo encuentra una silla. Illa.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_revista_fin1_dicho": {
+      "speaker": "m_revista_da",
+      "text": "…¡el paraguas! ¡CLARO! ¡Lo colgaban en el capítulo dos! ¡Os!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_revista_fin1_luego": {
+      "speaker": "m_revista_da",
+      "text": "…se lo he contado a todos. Nadie mira igual al perchero. Ero.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_revista_da": {
+      "speaker": "m_revista_da",
+      "text": "…«y entonces, el mayordomo…». Falta la página. Ágina.",
+      "options": [
+        {
+          "text": "Dársela. «Continuará», dice.",
+          "next": "m_revista_fin0_dicho",
+          "requires": [
+            "m_revista_visto"
+          ],
+          "forbids": [
+            "m_revista_hecha"
+          ],
+          "sets": [
+            "m_revista_hecha",
+            "m_revista_fin0"
+          ],
+          "ending": {
+            "mission": "m_revista",
+            "standing": {
+              "eco": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Inventarte el final: «…y era el paraguas».",
+          "next": "m_revista_fin1_dicho",
+          "requires": [
+            "m_revista_visto"
+          ],
+          "forbids": [
+            "m_revista_hecha"
+          ],
+          "sets": [
+            "m_revista_hecha",
+            "m_revista_fin1"
+          ],
+          "ending": {
+            "mission": "m_revista",
+            "standing": {
+              "eco": 3,
+              "plegado": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué estabas leyendo?",
+          "next": "m_revista_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_revista_da_cuenta": {
+      "speaker": "m_revista_da",
+      "text": "…leyendo. La única revista de la sala. La novela por entregas se corta en lo mejor. La página está en el almacén de lo que la gente se deja. Se abre dejándose algo: hay un perchero, y él decide si tu pena vale. Ale.",
+      "options": [
+        {
+          "text": "…el mayordomo. Seguro. Uro.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_revista_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_doctor",
+      "name": "El siguiente, por favor",
+      "done": "La consulta ha vuelto a abrir.",
+      "ai": "Un médico falso y un enfermo falso. Es la relación más sana de esta sala.",
+      "goal": {
+        "flags": [
+          "m_doctor_hecha"
+        ]
+      },
+      "at": [
+        5040,
+        520
+      ],
+      "heard": "m_doctor_oido"
+    },
+    {
+      "id": "m_revista",
+      "name": "La revista de 1974",
+      "done": "La página 47 ha aparecido.",
+      "ai": "¿Quieres que te cuente el final? No lo sé. Pero quería que me lo preguntaras.",
+      "goal": {
+        "flags": [
+          "m_revista_hecha"
+        ]
+      },
+      "at": [
+        640,
+        2740
+      ],
+      "heard": "m_revista_oido"
+    }
+  ]
+}

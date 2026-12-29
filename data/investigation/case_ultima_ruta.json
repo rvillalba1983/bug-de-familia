@@ -32,8 +32,8 @@
       "name": "Tasajo Premolar (Grux)",
       "race": "grux",
       "pos": [
-        670,
-        2290
+        2870,
+        5770
       ],
       "dialogue": "tasajo_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Lazarilla Acuse (Manada)",
       "race": "manada",
       "pos": [
-        2950,
-        2650
+        350,
+        1810
       ],
       "dialogue": "lazarilla_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_tablon",
       "name": "Tablón de rutas",
       "pos": [
-        2270,
-        1350
+        1590,
+        3130
       ],
       "art": [
         "panel",
@@ -158,8 +158,8 @@
       "id": "e_bascula",
       "name": "Nota de la báscula",
       "pos": [
-        1470,
-        2570
+        850,
+        1430
       ],
       "art": [
         "acta",
@@ -798,9 +798,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2360,
+        2340,
         3060,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         2620,
-        2850,
+        2860,
         40,
         80
       ],
@@ -990,10 +990,10 @@
       "name": "Entrar en el puesto de guardia",
       "goal": {
         "area": [
-          2220,
-          2740,
-          400,
-          320
+          2300,
+          2820,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el puesto de guardia.",

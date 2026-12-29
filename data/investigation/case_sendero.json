@@ -32,8 +32,8 @@
       "name": "Colleja Remite (Manada)",
       "race": "manada",
       "pos": [
-        2310,
-        2510
+        4730,
+        70
       ],
       "dialogue": "colleja_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Don Entredós (Plegado)",
       "race": "plegado",
       "pos": [
-        2910,
-        610
+        2590,
+        2550
       ],
       "dialogue": "dobladillo_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Rastreadores de Buzones (Manada)",
       "race": "manada",
       "pos": [
-        5080,
-        2730
+        2040,
+        2850
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_cartas",
       "name": "Cartas sin repartir",
       "pos": [
-        3030,
-        90
+        3170,
+        1290
       ],
       "art": [
         "caja",
@@ -179,8 +179,8 @@
       "id": "e_huellas_salto",
       "name": "Huellas que saltan",
       "pos": [
-        5050,
-        590
+        690,
+        330
       ],
       "art": [
         "placa",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        4330,
+        4310,
         2310,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         4590,
-        2100,
+        2110,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en la caseta del mapa",
       "goal": {
         "area": [
-          4190,
-          1990,
-          400,
-          320
+          4270,
+          2070,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la caseta del mapa.",

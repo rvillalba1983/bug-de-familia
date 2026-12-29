@@ -1,0 +1,900 @@
+{
+  "enclosures": [
+    {
+      "id": "m_obra",
+      "skin": "obra",
+      "walls": [
+        [
+          4780,
+          2340,
+          480,
+          40
+        ],
+        [
+          4740,
+          2380,
+          80,
+          40
+        ],
+        [
+          5220,
+          2380,
+          80,
+          40
+        ],
+        [
+          4740,
+          2420,
+          40,
+          160
+        ],
+        [
+          5260,
+          2420,
+          40,
+          160
+        ],
+        [
+          4860,
+          2460,
+          120,
+          40
+        ],
+        [
+          5060,
+          2460,
+          120,
+          40
+        ],
+        [
+          4740,
+          2580,
+          80,
+          40
+        ],
+        [
+          4940,
+          2580,
+          160,
+          40
+        ],
+        [
+          5220,
+          2580,
+          80,
+          40
+        ],
+        [
+          4780,
+          2620,
+          40,
+          120
+        ],
+        [
+          4900,
+          2620,
+          80,
+          40
+        ],
+        [
+          5060,
+          2620,
+          80,
+          40
+        ],
+        [
+          5220,
+          2620,
+          40,
+          80
+        ],
+        [
+          4900,
+          2660,
+          40,
+          80
+        ],
+        [
+          5100,
+          2660,
+          40,
+          40
+        ],
+        [
+          5100,
+          2700,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4820,
+          2380,
+          400,
+          80
+        ],
+        [
+          4780,
+          2420,
+          40,
+          160
+        ],
+        [
+          5220,
+          2420,
+          40,
+          160
+        ],
+        [
+          4820,
+          2460,
+          40,
+          240
+        ],
+        [
+          4980,
+          2460,
+          80,
+          120
+        ],
+        [
+          5180,
+          2460,
+          40,
+          240
+        ],
+        [
+          4860,
+          2500,
+          120,
+          80
+        ],
+        [
+          5060,
+          2500,
+          120,
+          80
+        ],
+        [
+          4860,
+          2580,
+          80,
+          40
+        ],
+        [
+          5100,
+          2580,
+          80,
+          40
+        ],
+        [
+          4860,
+          2620,
+          40,
+          80
+        ],
+        [
+          5140,
+          2620,
+          40,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_estatua",
+      "skin": "telon",
+      "walls": [
+        [
+          300,
+          2420,
+          160,
+          40
+        ],
+        [
+          220,
+          2460,
+          120,
+          40
+        ],
+        [
+          420,
+          2460,
+          120,
+          40
+        ],
+        [
+          180,
+          2500,
+          80,
+          40
+        ],
+        [
+          500,
+          2500,
+          80,
+          40
+        ],
+        [
+          140,
+          2540,
+          80,
+          40
+        ],
+        [
+          540,
+          2540,
+          80,
+          40
+        ],
+        [
+          140,
+          2580,
+          40,
+          80
+        ],
+        [
+          580,
+          2580,
+          40,
+          80
+        ],
+        [
+          140,
+          2660,
+          80,
+          40
+        ],
+        [
+          540,
+          2660,
+          80,
+          40
+        ],
+        [
+          180,
+          2700,
+          80,
+          40
+        ],
+        [
+          500,
+          2700,
+          80,
+          40
+        ],
+        [
+          220,
+          2740,
+          120,
+          40
+        ],
+        [
+          420,
+          2740,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          340,
+          2460,
+          80,
+          280
+        ],
+        [
+          260,
+          2500,
+          80,
+          240
+        ],
+        [
+          420,
+          2500,
+          80,
+          240
+        ],
+        [
+          220,
+          2540,
+          40,
+          160
+        ],
+        [
+          500,
+          2540,
+          40,
+          160
+        ],
+        [
+          180,
+          2580,
+          40,
+          80
+        ],
+        [
+          540,
+          2580,
+          40,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_obra_da",
+      "patient": true,
+      "name": "Capataz Llana (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        5200,
+        2760
+      ],
+      "dialogue": "m_obra_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_obra_fin0"
+          ],
+          "dialogue": "m_obra_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_obra_fin1"
+          ],
+          "dialogue": "m_obra_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_estatua_da",
+      "patient": true,
+      "name": "Folleto Barato (Grux)",
+      "race": "grux",
+      "pos": [
+        600,
+        2800
+      ],
+      "dialogue": "m_estatua_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_estatua_fin0"
+          ],
+          "dialogue": "m_estatua_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_estatua_fin1"
+          ],
+          "dialogue": "m_estatua_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_estatua_dentro",
+      "patient": true,
+      "name": "La estatua",
+      "race": "plegado",
+      "pos": [
+        360,
+        2600
+      ],
+      "dialogue": "m_estatua_dentro",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_estatua_fin0"
+          ],
+          "dialogue": "m_estatua_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_estatua_fin1"
+          ],
+          "dialogue": "m_estatua_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_obra_visto",
+      "name": "Algo en la zanja",
+      "pos": [
+        5000,
+        2520
+      ],
+      "art": [
+        "placa",
+        80,
+        56
+      ],
+      "text": "Un cartel de obra, muy antiguo, de otra obra. Debajo hay otro cartel. Y debajo, otro. «Disculpen las molestias», dicen todos.",
+      "observation": "Una zanja en busca de su zanja. Es arqueología, si la miras con sueño."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_obra_a",
+      "name": "Casco amarillo",
+      "pos": [
+        5040,
+        2800
+      ],
+      "art": [
+        "objeto_perdido",
+        46,
+        40
+      ],
+      "sets": [
+        "m_obra_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Te queda pequeño. Tu autoridad crece un cuarenta por ciento."
+    },
+    {
+      "id": "m_obra_b",
+      "name": "Puerta de la obra",
+      "pos": [
+        4880,
+        2800
+      ],
+      "art": [
+        "panel",
+        50,
+        56
+      ],
+      "sets": [
+        "m_obra_b",
+        "m_obra_D"
+      ],
+      "requires": [
+        "m_obra_a"
+      ],
+      "missing": "«Prohibido el paso a toda persona sin casco». Persona, dice. Casi cuela.",
+      "done": "Casco. La puerta se cuadra. Alguien te llama «jefe» desde muy lejos."
+    },
+    {
+      "id": "m_estatua_b",
+      "name": "Prueba de quietud",
+      "pos": [
+        360,
+        2800
+      ],
+      "art": [
+        "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+        56,
+        56
+      ],
+      "sets": [
+        "m_estatua_b",
+        "m_estatua_D"
+      ],
+      "requires": [],
+      "missing": "«Se ha movido usted». Aguanta delante, quieto, unos segundos. Sin piernas inquietas.",
+      "done": "Ni un temblor. La pantalla aplaude. Pierdes por aplaudir también, pero ya estás dentro.",
+      "when": [
+        "still"
+      ]
+    },
+    {
+      "id": "m_estatua_a",
+      "name": "Cuerda del telón",
+      "pos": [
+        200,
+        2800
+      ],
+      "art": [
+        "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+        44,
+        50
+      ],
+      "sets": [
+        "m_estatua_a",
+        "m_estatua_D"
+      ],
+      "requires": [],
+      "missing": "Folleto mira a la altura de la cartera. Prueba más abajo.",
+      "done": "Tiras de la cuerda desde el suelo. El telón se levanta justo un «tú».",
+      "when": [
+        "crouch"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_obra_puerta_D",
+      "rect": [
+        4820,
+        2700,
+        80,
+        40
+      ],
+      "flag": "m_obra_D",
+      "name": "La zanja histórica"
+    },
+    {
+      "id": "m_estatua_puerta_D",
+      "rect": [
+        340,
+        2740,
+        80,
+        40
+      ],
+      "flag": "m_estatua_D",
+      "name": "La estatua que se rasca"
+    }
+  ],
+  "dialogue": {
+    "m_obra_fin0_dicho": {
+      "speaker": "m_obra_da",
+      "text": "¡Histórica! ¡La zanja es histórica! ¡Paco, trae otra valla! ¡Con cordoncito!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_obra_fin0_luego": {
+      "speaker": "m_obra_da",
+      "text": "Los domingos hay visita guiada. No se ve nada. Vienen todos.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_obra_fin1_dicho": {
+      "speaker": "m_obra_da",
+      "text": "¿Tapar? ¿Terminar? …¿Y mañana qué miramos? Bueno. Tenga. Esto salió al cavar. No sabíamos de quién era.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_obra_fin1_luego": {
+      "speaker": "m_obra_da",
+      "text": "Ya está tapada. Llevo una hora mirando el suelo liso. No es lo mismo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_obra_da": {
+      "speaker": "m_obra_da",
+      "text": "¿Ve la valla? La puse yo. ¿Ve la obra? Yo tampoco.",
+      "options": [
+        {
+          "text": "Es un yacimiento. De zanjas.",
+          "next": "m_obra_fin0_dicho",
+          "requires": [
+            "m_obra_visto"
+          ],
+          "forbids": [
+            "m_obra_hecha"
+          ],
+          "sets": [
+            "m_obra_hecha",
+            "m_obra_fin0"
+          ],
+          "ending": {
+            "mission": "m_obra",
+            "standing": {
+              "jubilado": 4,
+              "plegado": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Tápenla. No hay nada.",
+          "next": "m_obra_fin1_dicho",
+          "requires": [
+            "m_obra_visto"
+          ],
+          "forbids": [
+            "m_obra_hecha"
+          ],
+          "sets": [
+            "m_obra_hecha",
+            "m_obra_fin1"
+          ],
+          "ending": {
+            "mission": "m_obra",
+            "standing": {
+              "jubilado": -2,
+              "grux": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué están construyendo?",
+          "next": "m_obra_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_obra_da_cuenta": {
+      "speaker": "m_obra_da",
+      "text": "No se sabe. Se abrió la zanja, y como se abrió, se rodeó, y como se rodeó, se vigila. Va por cuarenta años. Hoy ha asomado algo ahí dentro. Para pasar hace falta casco. Hay uno por ahí. Es de juguete, pero amarillo.",
+      "options": [
+        {
+          "text": "Mire por la valla, como los mayores. Con las manos atrás.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_obra_oido"
+          ]
+        }
+      ]
+    },
+    "m_estatua_fin0_otro": {
+      "speaker": "m_estatua_da",
+      "text": "¡Se ha ido! Ahora vendo entradas para la peana. «El vacío». Lo están llamando arte.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_fin1_otro": {
+      "speaker": "m_estatua_da",
+      "text": "Ya no se rasca. No sé qué has hecho. Te subo a «personal de mantenimiento artístico».",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_da": {
+      "speaker": "m_estatua_da",
+      "text": "¡Visite la estatua viviente! ¡No se mueve! ¡Garantizado! ¡Casi!",
+      "options": [
+        {
+          "text": "¿Y si se mueve?",
+          "next": "m_estatua_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_da_cuenta": {
+      "speaker": "m_estatua_da",
+      "text": "Se devuelve la entrada, y no me gusta la palabra. Hoy la han visto rascarse. He echado el telón. El público entra si no pestañea: hay que mirar fijo a la entrada un buen rato. O mueve la cuerda del telón, pero con discreción, desde el suelo.",
+      "options": [
+        {
+          "text": "¡No se mueve! ¡Pasen y véanlo no moverse!",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_estatua_oido"
+          ]
+        }
+      ]
+    },
+    "m_estatua_dentro": {
+      "speaker": "m_estatua_dentro",
+      "text": "(No se mueve. Le pica la nariz. Se le nota muchísimo.)",
+      "options": [
+        {
+          "text": "¿Le rasco?",
+          "next": "m_estatua_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_fin0_dicho": {
+      "speaker": "m_estatua_dentro",
+      "text": "¿Ahora? ¿Andando? …(Cruje. Da un paso. Alguien grita. Alguien aplaude.) Creo que me gusta más esto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_fin0_luego": {
+      "speaker": "m_estatua_dentro",
+      "text": "La peana está vacía y le siguen echando monedas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_fin1_dicho": {
+      "speaker": "m_estatua_dentro",
+      "text": "(Sin mover los labios) Hecho. Coja lo que le deba del cepillo. Y la oreja, ya que está.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_fin1_luego": {
+      "speaker": "m_estatua_dentro",
+      "text": "(Mueve una ceja. Es la señal. Le rascas la oreja.)",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_estatua_dentro_cuenta": {
+      "speaker": "m_estatua_dentro",
+      "text": "(Sin mover los labios) Ahí. A la derecha. Oh. Gracias. Llevo dos años. Un día me paré a pensar en mitad de la plaza y me echaron una moneda. No supe cómo decirles que solo estaba triste.",
+      "options": [
+        {
+          "text": "Baje. Demos una vuelta.",
+          "next": "m_estatua_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_estatua_hecha"
+          ],
+          "sets": [
+            "m_estatua_hecha",
+            "m_estatua_fin0"
+          ],
+          "ending": {
+            "mission": "m_estatua",
+            "standing": {
+              "plegado": 4,
+              "grux": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Le cobro por rascar. Un tanto por picor.",
+          "next": "m_estatua_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_estatua_hecha"
+          ],
+          "sets": [
+            "m_estatua_hecha",
+            "m_estatua_fin1"
+          ],
+          "ending": {
+            "mission": "m_estatua",
+            "standing": {
+              "grux": 4
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "(Le haces una seña. No contesta. Es muy buena.)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_obra",
+      "name": "La zanja histórica",
+      "done": "La zanja ya tiene un motivo.",
+      "ai": "Cuarenta años cavando sin saber para qué. Al menos ellos llevan casco.",
+      "goal": {
+        "flags": [
+          "m_obra_hecha"
+        ]
+      },
+      "at": [
+        5200,
+        2760
+      ],
+      "heard": "m_obra_oido"
+    },
+    {
+      "id": "m_estatua",
+      "name": "La estatua que se rasca",
+      "done": "La estatua ha hecho un movimiento.",
+      "ai": "Le pagaban por estar triste sin molestar. Tú molestas gratis. Hay clases.",
+      "goal": {
+        "flags": [
+          "m_estatua_hecha"
+        ]
+      },
+      "at": [
+        600,
+        2800
+      ],
+      "heard": "m_estatua_oido"
+    }
+  ]
+}

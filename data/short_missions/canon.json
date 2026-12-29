@@ -1,0 +1,895 @@
+{
+  "enclosures": [
+    {
+      "id": "m_ultima_palabra",
+      "skin": "roca",
+      "walls": [
+        [
+          220,
+          3180,
+          200,
+          40
+        ],
+        [
+          500,
+          3180,
+          160,
+          40
+        ],
+        [
+          140,
+          3220,
+          120,
+          40
+        ],
+        [
+          380,
+          3220,
+          160,
+          40
+        ],
+        [
+          620,
+          3220,
+          80,
+          40
+        ],
+        [
+          100,
+          3260,
+          80,
+          40
+        ],
+        [
+          660,
+          3260,
+          80,
+          40
+        ],
+        [
+          100,
+          3300,
+          40,
+          120
+        ],
+        [
+          380,
+          3300,
+          80,
+          40
+        ],
+        [
+          700,
+          3300,
+          40,
+          120
+        ],
+        [
+          380,
+          3340,
+          80,
+          40
+        ],
+        [
+          100,
+          3420,
+          80,
+          40
+        ],
+        [
+          660,
+          3420,
+          80,
+          40
+        ],
+        [
+          140,
+          3460,
+          80,
+          40
+        ],
+        [
+          660,
+          3460,
+          40,
+          40
+        ],
+        [
+          180,
+          3500,
+          120,
+          40
+        ],
+        [
+          420,
+          3500,
+          280,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          260,
+          3220,
+          120,
+          280
+        ],
+        [
+          540,
+          3220,
+          80,
+          280
+        ],
+        [
+          180,
+          3260,
+          80,
+          200
+        ],
+        [
+          380,
+          3260,
+          160,
+          40
+        ],
+        [
+          620,
+          3260,
+          40,
+          240
+        ],
+        [
+          140,
+          3300,
+          40,
+          120
+        ],
+        [
+          460,
+          3300,
+          80,
+          200
+        ],
+        [
+          660,
+          3300,
+          40,
+          120
+        ],
+        [
+          380,
+          3380,
+          80,
+          120
+        ],
+        [
+          220,
+          3460,
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_puente",
+      "skin": "hueso",
+      "walls": [
+        [
+          1380,
+          1880,
+          560,
+          40
+        ],
+        [
+          1380,
+          1920,
+          40,
+          80
+        ],
+        [
+          1900,
+          1920,
+          120,
+          40
+        ],
+        [
+          1980,
+          1960,
+          40,
+          80
+        ],
+        [
+          1380,
+          2000,
+          80,
+          40
+        ],
+        [
+          1420,
+          2040,
+          120,
+          40
+        ],
+        [
+          1860,
+          2040,
+          160,
+          40
+        ],
+        [
+          1500,
+          2080,
+          80,
+          40
+        ],
+        [
+          1820,
+          2080,
+          80,
+          40
+        ],
+        [
+          1540,
+          2120,
+          40,
+          40
+        ],
+        [
+          1820,
+          2120,
+          40,
+          40
+        ],
+        [
+          1500,
+          2160,
+          80,
+          40
+        ],
+        [
+          1820,
+          2160,
+          80,
+          40
+        ],
+        [
+          1500,
+          2200,
+          40,
+          40
+        ],
+        [
+          1860,
+          2200,
+          40,
+          40
+        ],
+        [
+          1500,
+          2240,
+          120,
+          40
+        ],
+        [
+          1700,
+          2240,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          1420,
+          1920,
+          480,
+          80
+        ],
+        [
+          1900,
+          1960,
+          80,
+          80
+        ],
+        [
+          1460,
+          2000,
+          440,
+          40
+        ],
+        [
+          1540,
+          2040,
+          320,
+          40
+        ],
+        [
+          1580,
+          2080,
+          240,
+          160
+        ],
+        [
+          1540,
+          2200,
+          40,
+          40
+        ],
+        [
+          1820,
+          2200,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_ultima_palabra_da",
+      "patient": true,
+      "name": "Réplica Mayor (Eco)",
+      "race": "eco",
+      "pos": [
+        120,
+        3560
+      ],
+      "dialogue": "m_ultima_palabra_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_ultima_palabra_fin0"
+          ],
+          "dialogue": "m_ultima_palabra_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_ultima_palabra_fin1"
+          ],
+          "dialogue": "m_ultima_palabra_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_puente_da",
+      "patient": true,
+      "name": "Grumete Molar (Grux)",
+      "race": "grux",
+      "pos": [
+        1880,
+        2300
+      ],
+      "dialogue": "m_puente_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_puente_fin0"
+          ],
+          "dialogue": "m_puente_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_puente_fin1"
+          ],
+          "dialogue": "m_puente_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_puente_dentro",
+      "patient": true,
+      "name": "Capataz Vigueta (Grux)",
+      "race": "grux",
+      "pos": [
+        1640,
+        2020
+      ],
+      "dialogue": "m_puente_dentro",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_puente_fin0"
+          ],
+          "dialogue": "m_puente_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_puente_fin1"
+          ],
+          "dialogue": "m_puente_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_ultima_palabra_visto",
+      "name": "El grito",
+      "pos": [
+        320,
+        3400
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        56,
+        56
+      ],
+      "text": "«¡Y tú más!», y detrás, mucho más bajito, algo que nadie había oído desde fuera: «…pero no te vayas».",
+      "observation": "Treinta años gritando la parte equivocada. Muy de la familia."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_ultima_palabra_a",
+      "name": "Libro de disculpas",
+      "pos": [
+        480,
+        3600
+      ],
+      "art": [
+        "acta",
+        50,
+        54
+      ],
+      "sets": [
+        "m_ultima_palabra_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Capítulo uno: «Tienes razón». Capítulo dos: «No, en serio». Lo memorizas con esfuerzo."
+    },
+    {
+      "id": "m_ultima_palabra_b",
+      "name": "Boca de la cueva",
+      "pos": [
+        320,
+        3560
+      ],
+      "art": [
+        "grieta",
+        60,
+        44
+      ],
+      "sets": [
+        "m_ultima_palabra_b",
+        "m_ultima_palabra_D"
+      ],
+      "requires": [
+        "m_ultima_palabra_a"
+      ],
+      "missing": "«¡Déjame pasar!» «¡Y TÚ MÁS!» No sabes contestar a eso. Nadie sabe.",
+      "done": "«Tienes razón», dices. La cueva se queda sin nada que decir. Y sin puerta."
+    },
+    {
+      "id": "m_puente_a",
+      "name": "Botas de obra",
+      "pos": [
+        1480,
+        2340
+      ],
+      "art": [
+        "zapatilla_gps",
+        54,
+        40
+      ],
+      "sets": [
+        "m_puente_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Pesan una barbaridad. Ahora andas como quien ha construido algo."
+    },
+    {
+      "id": "m_puente_b",
+      "name": "Tabla del principio",
+      "pos": [
+        1640,
+        2300
+      ],
+      "art": [
+        "placa",
+        60,
+        40
+      ],
+      "sets": [
+        "m_puente_b",
+        "m_puente_D"
+      ],
+      "requires": [
+        "m_puente_a"
+      ],
+      "missing": "Pisas flojo. «Este no ha visto un puente en su vida», dice una voz.",
+      "done": "¡PUM, PUM! «Eso es un pie firme», dice la voz. Se abre el puente. O sea, la puerta."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_ultima_palabra_puerta_D",
+      "rect": [
+        300,
+        3500,
+        120,
+        40
+      ],
+      "flag": "m_ultima_palabra_D",
+      "name": "La discusión sin dueño"
+    },
+    {
+      "id": "m_puente_puerta_D",
+      "rect": [
+        1620,
+        2240,
+        80,
+        40
+      ],
+      "flag": "m_puente_D",
+      "name": "El peaje del puente que no hay"
+    }
+  ],
+  "dialogue": {
+    "m_ultima_palabra_fin0_dicho": {
+      "speaker": "m_ultima_palabra_da",
+      "text": "…no te vayas. No te vayas. …Era mi voz. Era mi hermana la que se iba. Iba.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ultima_palabra_fin0_luego": {
+      "speaker": "m_ultima_palabra_da",
+      "text": "…le he escrito. Ha contestado «y tú más». Con un dibujito. Ito.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ultima_palabra_fin1_dicho": {
+      "speaker": "m_ultima_palabra_da",
+      "text": "…¿más fuerte? …No se oye nada. Qué bien. Qué raro. Aro.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ultima_palabra_fin1_luego": {
+      "speaker": "m_ultima_palabra_da",
+      "text": "…duermo de maravilla. Sueño que me gritan. Itan.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ultima_palabra_da": {
+      "speaker": "m_ultima_palabra_da",
+      "text": "…pues tú más. Perdona. No era contigo. Igo.",
+      "options": [
+        {
+          "text": "El grito acaba en «…pero no te vayas».",
+          "next": "m_ultima_palabra_fin0_dicho",
+          "requires": [
+            "m_ultima_palabra_visto"
+          ],
+          "forbids": [
+            "m_ultima_palabra_hecha"
+          ],
+          "sets": [
+            "m_ultima_palabra_hecha",
+            "m_ultima_palabra_fin0"
+          ],
+          "ending": {
+            "mission": "m_ultima_palabra",
+            "standing": {
+              "eco": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "He ganado yo. Le he gritado más fuerte.",
+          "next": "m_ultima_palabra_fin1_dicho",
+          "requires": [
+            "m_ultima_palabra_visto"
+          ],
+          "forbids": [
+            "m_ultima_palabra_hecha"
+          ],
+          "sets": [
+            "m_ultima_palabra_hecha",
+            "m_ultima_palabra_fin1"
+          ],
+          "ending": {
+            "mission": "m_ultima_palabra",
+            "standing": {
+              "eco": 1,
+              "grux": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Con quién discutes?",
+          "next": "m_ultima_palabra_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ultima_palabra_da_cuenta": {
+      "speaker": "m_ultima_palabra_da",
+      "text": "…discutes. Con la cueva. Alguien gritó «¡y tú más!» hace treinta años y sigue rebotando. No me deja dormir. Para entrar hay que tener la última palabra, y la cueva siempre la tiene. A no ser que le des la razón. Ón.",
+      "options": [
+        {
+          "text": "Y tú más. Perdón. Ón.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_ultima_palabra_oido"
+          ]
+        }
+      ]
+    },
+    "m_puente_fin0_otro": {
+      "speaker": "m_puente_da",
+      "text": "¡Ha bajado! Dice que el puente «ya ha cumplido». Yo sigo cobrando. A menos.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_fin1_otro": {
+      "speaker": "m_puente_da",
+      "text": "Ahora tengo que cobrar en dos puentes. Los dos preciosos. Los dos, nada.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_da": {
+      "speaker": "m_puente_da",
+      "text": "¡Alto! Peaje del puente. ¿Qué puente? Ese. ¿No lo ves? Más caro entonces.",
+      "options": [
+        {
+          "text": "Ahí no hay ningún puente.",
+          "next": "m_puente_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_da_cuenta": {
+      "speaker": "m_puente_da",
+      "text": "Lo sé yo y lo sabes tú, pero mi jefe no. Lleva un año sentado ahí dentro, «en la mitad del puente», y no se mueve por si se cae. La puerta pide el pie firme: hay que llegar con las botas de obra. O con vértigo.",
+      "options": [
+        {
+          "text": "Cuidado con el hueco. Es de los caros.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_puente_oido"
+          ]
+        }
+      ]
+    },
+    "m_puente_dentro": {
+      "speaker": "m_puente_dentro",
+      "text": "¡No corras! ¡Que se mueve! ¿Lo notas? Es una obra magnífica.",
+      "options": [
+        {
+          "text": "¿Seguro que esto es un puente?",
+          "next": "m_puente_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_fin0_dicho": {
+      "speaker": "m_puente_dentro",
+      "text": "Despacio. Ya. ¿Ya? …Estaba a ras de suelo. Todo el año. Qué buen puente hubiera sido.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_fin0_luego": {
+      "speaker": "m_puente_dentro",
+      "text": "Voy a construir uno. Pequeñito. De verdad. Me da más miedo que el otro.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_fin1_dicho": {
+      "speaker": "m_puente_dentro",
+      "text": "¡Los dos extremos! ¡Y el medio en alquiler! ¿Quieres ser socio? Toma, a cuenta.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_fin1_luego": {
+      "speaker": "m_puente_dentro",
+      "text": "Extremo norte, vendido. El sur se resiste: pregunta dónde está.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puente_dentro_cuenta": {
+      "speaker": "m_puente_dentro",
+      "text": "…(muy bajito) No. Vendí las vigas el primer día. Las vendí muy bien. Luego vinieron con flores y una banda de música, y ya no supe por dónde bajarme.",
+      "options": [
+        {
+          "text": "Dame la mano. Bajamos juntos y no digo nada.",
+          "next": "m_puente_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_puente_hecha"
+          ],
+          "sets": [
+            "m_puente_hecha",
+            "m_puente_fin0"
+          ],
+          "ending": {
+            "mission": "m_puente",
+            "standing": {
+              "grux": 3,
+              "eco": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Vende los dos extremos por separado.",
+          "next": "m_puente_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_puente_hecha"
+          ],
+          "sets": [
+            "m_puente_hecha",
+            "m_puente_fin1"
+          ],
+          "ending": {
+            "mission": "m_puente",
+            "standing": {
+              "grux": 4,
+              "eco": -2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Muy… estable.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_ultima_palabra",
+      "name": "La discusión sin dueño",
+      "done": "La discusión del cañón ha terminado.",
+      "ai": "«Pero no te vayas». …No, nada. Se me ha pegado del eco.",
+      "goal": {
+        "flags": [
+          "m_ultima_palabra_hecha"
+        ]
+      },
+      "at": [
+        120,
+        3560
+      ],
+      "heard": "m_ultima_palabra_oido"
+    },
+    {
+      "id": "m_puente",
+      "name": "El peaje del puente que no hay",
+      "done": "El puente que no hay ya tiene solución.",
+      "ai": "Un año sentado en una mentira por no bajarse. Y mira que está a ras de suelo.",
+      "goal": {
+        "flags": [
+          "m_puente_hecha"
+        ]
+      },
+      "at": [
+        1880,
+        2300
+      ],
+      "heard": "m_puente_oido"
+    }
+  ]
+}

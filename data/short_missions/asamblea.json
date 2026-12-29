@@ -1,0 +1,869 @@
+{
+  "enclosures": [
+    {
+      "id": "m_minuto",
+      "skin": "telon",
+      "walls": [
+        [
+          4100,
+          3860,
+          320,
+          40
+        ],
+        [
+          4060,
+          3900,
+          80,
+          40
+        ],
+        [
+          4380,
+          3900,
+          80,
+          40
+        ],
+        [
+          4020,
+          3940,
+          80,
+          40
+        ],
+        [
+          4420,
+          3940,
+          80,
+          40
+        ],
+        [
+          4020,
+          3980,
+          40,
+          80
+        ],
+        [
+          4460,
+          3980,
+          40,
+          80
+        ],
+        [
+          4020,
+          4060,
+          80,
+          40
+        ],
+        [
+          4420,
+          4060,
+          80,
+          40
+        ],
+        [
+          4060,
+          4100,
+          80,
+          40
+        ],
+        [
+          4380,
+          4100,
+          80,
+          40
+        ],
+        [
+          4100,
+          4140,
+          80,
+          40
+        ],
+        [
+          4340,
+          4140,
+          80,
+          40
+        ],
+        [
+          4140,
+          4180,
+          40,
+          40
+        ],
+        [
+          4300,
+          4180,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4140,
+          3900,
+          240,
+          240
+        ],
+        [
+          4100,
+          3940,
+          40,
+          160
+        ],
+        [
+          4380,
+          3940,
+          40,
+          160
+        ],
+        [
+          4060,
+          3980,
+          40,
+          80
+        ],
+        [
+          4420,
+          3980,
+          40,
+          80
+        ],
+        [
+          4180,
+          4140,
+          160,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_abstencion",
+      "skin": "seta",
+      "walls": [
+        [
+          4020,
+          100,
+          160,
+          40
+        ],
+        [
+          4300,
+          100,
+          160,
+          40
+        ],
+        [
+          3980,
+          140,
+          80,
+          40
+        ],
+        [
+          4140,
+          140,
+          200,
+          40
+        ],
+        [
+          4420,
+          140,
+          80,
+          40
+        ],
+        [
+          3980,
+          180,
+          40,
+          80
+        ],
+        [
+          4460,
+          180,
+          40,
+          80
+        ],
+        [
+          3980,
+          260,
+          80,
+          40
+        ],
+        [
+          4420,
+          260,
+          80,
+          40
+        ],
+        [
+          4020,
+          300,
+          40,
+          40
+        ],
+        [
+          4420,
+          300,
+          40,
+          40
+        ],
+        [
+          4020,
+          340,
+          80,
+          40
+        ],
+        [
+          4380,
+          340,
+          80,
+          40
+        ],
+        [
+          4060,
+          380,
+          40,
+          40
+        ],
+        [
+          4180,
+          380,
+          120,
+          40
+        ],
+        [
+          4380,
+          380,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4060,
+          140,
+          80,
+          200
+        ],
+        [
+          4340,
+          140,
+          80,
+          200
+        ],
+        [
+          4020,
+          180,
+          40,
+          80
+        ],
+        [
+          4140,
+          180,
+          200,
+          200
+        ],
+        [
+          4420,
+          180,
+          40,
+          80
+        ],
+        [
+          4100,
+          340,
+          40,
+          40
+        ],
+        [
+          4340,
+          340,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_minuto_da",
+      "patient": true,
+      "name": "Moderador Laminario (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        4480,
+        4240
+      ],
+      "dialogue": "m_minuto_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_minuto_fin0"
+          ],
+          "dialogue": "m_minuto_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_minuto_fin1"
+          ],
+          "dialogue": "m_minuto_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_minuto_dentro",
+      "patient": true,
+      "name": "Don Himenio, en el uso de la palabra",
+      "race": "mohocrata",
+      "pos": [
+        4240,
+        3960
+      ],
+      "dialogue": "m_minuto_dentro",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_minuto_fin0"
+          ],
+          "dialogue": "m_minuto_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_minuto_fin1"
+          ],
+          "dialogue": "m_minuto_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_abstencion_da",
+      "patient": true,
+      "name": "Interventora Hifa (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        4480,
+        400
+      ],
+      "dialogue": "m_abstencion_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_abstencion_fin0"
+          ],
+          "dialogue": "m_abstencion_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_abstencion_fin1"
+          ],
+          "dialogue": "m_abstencion_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_abstencion_visto",
+      "name": "Urna en reflexión",
+      "pos": [
+        4240,
+        280
+      ],
+      "art": [
+        "caja",
+        60,
+        60
+      ],
+      "text": "Los trescientos votos están dentro, ordenados por letra bonita. La pregunta era: «¿Hacemos caso a la urna?».",
+      "observation": "Una urna con miedo a mandar. Es la primera."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_minuto_a",
+      "name": "Bulto bajo un trapo",
+      "pos": [
+        4120,
+        4280
+      ],
+      "art": [
+        "objeto_perdido",
+        46,
+        46
+      ],
+      "sets": [
+        "m_minuto_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "¡Tilín! La campanilla de repuesto. Cuatro personas piden la palabra por reflejo.",
+      "noise": 500
+    },
+    {
+      "id": "m_minuto_b",
+      "name": "Atril de acceso",
+      "pos": [
+        4280,
+        4240
+      ],
+      "art": [
+        "panel",
+        46,
+        58
+      ],
+      "sets": [
+        "m_minuto_b",
+        "m_minuto_D"
+      ],
+      "requires": [
+        "m_minuto_a"
+      ],
+      "missing": "«Sin campanilla no hay turno, sin turno no hay puerta». Lo pone en el atril.",
+      "done": "Tocas la campanilla. Turno concedido. El telón se aparta, harto."
+    },
+    {
+      "id": "m_abstencion_b",
+      "name": "Dos botones: «sí» y «no»",
+      "pos": [
+        4320,
+        440
+      ],
+      "art": [
+        "panel",
+        60,
+        56
+      ],
+      "sets": [
+        "m_abstencion_b",
+        "m_abstencion_D"
+      ],
+      "requires": [],
+      "missing": "Los botones se encienden. Estás demasiado decidido: quédate quieto un rato delante y no pulses nada.",
+      "done": "No pulsas ninguno. Pasan los segundos. «Admitido», dice la puerta, conmovida.",
+      "when": [
+        "still"
+      ]
+    },
+    {
+      "id": "m_abstencion_a",
+      "name": "Gatera de los convencidos",
+      "pos": [
+        4120,
+        480
+      ],
+      "art": [
+        "grieta",
+        54,
+        34
+      ],
+      "sets": [
+        "m_abstencion_a",
+        "m_abstencion_d"
+      ],
+      "requires": [],
+      "missing": "Hay que agacharse. Un cartel dice: «usted ya sabía a lo que venía».",
+      "done": "Entras gateando, con las ideas claras y las rodillas sucias.",
+      "when": [
+        "crouch"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_minuto_puerta_D",
+      "rect": [
+        4180,
+        4180,
+        120,
+        40
+      ],
+      "flag": "m_minuto_D",
+      "name": "El turno de palabra más largo"
+    },
+    {
+      "id": "m_abstencion_puerta_D",
+      "rect": [
+        4300,
+        380,
+        80,
+        40
+      ],
+      "flag": "m_abstencion_D",
+      "name": "La urna que se abstiene"
+    },
+    {
+      "id": "m_abstencion_puerta_d",
+      "rect": [
+        4100,
+        380,
+        80,
+        40
+      ],
+      "flag": "m_abstencion_d",
+      "name": "La urna que se abstiene"
+    }
+  ],
+  "dialogue": {
+    "m_minuto_fin0_otro": {
+      "speaker": "m_minuto_da",
+      "text": "¡Ha soltado el turno! Lo ha cogido otro. Pero este al menos tose.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_fin1_otro": {
+      "speaker": "m_minuto_da",
+      "text": "Ahora habla de los Plegados. Han venido a tomar nota. Son felices. No se irán nunca.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_da": {
+      "speaker": "m_minuto_da",
+      "text": "¿Trae usted una intervención? Diga que no. Se lo ruego.",
+      "options": [
+        {
+          "text": "¿Qué pasa en el estrado?",
+          "next": "m_minuto_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_da_cuenta": {
+      "speaker": "m_minuto_da",
+      "text": "Don Himenio pidió un minuto. Hace seis años. No ha respirado para que nadie le quite el turno. El reglamento solo deja entrar si suena la campanilla, y la campanilla la tiene él. Hay otra de repuesto, debajo de un trapo.",
+      "options": [
+        {
+          "text": "Se lo agradezco en nombre de la mesa. Y de las sillas.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_minuto_oido"
+          ]
+        }
+      ]
+    },
+    "m_minuto_dentro": {
+      "speaker": "m_minuto_dentro",
+      "text": "…y noveno, por lo que respecta a la coma del punto anterior…",
+      "options": [
+        {
+          "text": "¿Le queda mucho?",
+          "next": "m_minuto_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_fin0_dicho": {
+      "speaker": "m_minuto_dentro",
+      "text": "¿Ya? ¿Ha gustado? Ah. Pues… gracias. Gracias. Buenas noches. ¿Es de noche?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_fin0_luego": {
+      "speaker": "m_minuto_dentro",
+      "text": "He preparado un bis. Tranquilo: es de solo un minuto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_fin1_dicho": {
+      "speaker": "m_minuto_dentro",
+      "text": "…¡undécimo! ¡Los Plegados! ¡Tomen asiento, que esto va para largo!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_fin1_luego": {
+      "speaker": "m_minuto_dentro",
+      "text": "…y undécimo, apartado bis, sobre las esquinas en general…",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_minuto_dentro_cuenta": {
+      "speaker": "m_minuto_dentro",
+      "text": "…estoy acabando… la introducción… lo que ocurre es que, si paro, tendría que escuchar a los demás… y décimo…",
+      "options": [
+        {
+          "text": "Aplaudir muy fuerte, como si hubiera acabado.",
+          "next": "m_minuto_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_minuto_hecha"
+          ],
+          "sets": [
+            "m_minuto_hecha",
+            "m_minuto_fin0"
+          ],
+          "ending": {
+            "mission": "m_minuto",
+            "standing": {
+              "mohocrata": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Pedirle que añada unas palabras sobre los Plegados.",
+          "next": "m_minuto_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_minuto_hecha"
+          ],
+          "sets": [
+            "m_minuto_hecha",
+            "m_minuto_fin1"
+          ],
+          "ending": {
+            "mission": "m_minuto",
+            "standing": {
+              "plegado": 4,
+              "mohocrata": -3
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Siga, siga.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_abstencion_fin0_dicho": {
+      "speaker": "m_abstencion_da",
+      "text": "¿A la urna? ¿A una caja? Bueno. Peores hemos tenido. ¡Que hable la caja!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_abstencion_fin0_luego": {
+      "speaker": "m_abstencion_da",
+      "text": "La urna gobierna desde esta mañana. No ha dicho nada. Sube en las encuestas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_abstencion_fin1_dicho": {
+      "speaker": "m_abstencion_da",
+      "text": "¡Empate! ¡Entonces hay que repetir! ¡Otros catorce años! ¡Qué alegría más grande!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_abstencion_fin1_luego": {
+      "speaker": "m_abstencion_da",
+      "text": "Hemos votado la fecha de la repetición. Empate.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_abstencion_da": {
+      "speaker": "m_abstencion_da",
+      "text": "Trescientos votos han entrado. Cero han salido. Yo solo cuento.",
+      "options": [
+        {
+          "text": "Ha salido que sí: haced caso a la urna.",
+          "next": "m_abstencion_fin0_dicho",
+          "requires": [
+            "m_abstencion_visto"
+          ],
+          "forbids": [
+            "m_abstencion_hecha"
+          ],
+          "sets": [
+            "m_abstencion_hecha",
+            "m_abstencion_fin0"
+          ],
+          "ending": {
+            "mission": "m_abstencion",
+            "standing": {
+              "mohocrata": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Empate. Exacto. Qué cosas.",
+          "next": "m_abstencion_fin1_dicho",
+          "requires": [
+            "m_abstencion_visto"
+          ],
+          "forbids": [
+            "m_abstencion_hecha"
+          ],
+          "sets": [
+            "m_abstencion_hecha",
+            "m_abstencion_fin1"
+          ],
+          "ending": {
+            "mission": "m_abstencion",
+            "standing": {
+              "mohocrata": 3,
+              "plegado": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Se los ha comido la urna?",
+          "next": "m_abstencion_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_abstencion_da_cuenta": {
+      "speaker": "m_abstencion_da",
+      "text": "La urna dice que no se pronuncia. Está en la sala de reflexión y solo recibe a indecisos. En la puerta le harán elegir entre dos cosas. No elija. Si no, entre por la gatera, como hacen los convencidos.",
+      "options": [
+        {
+          "text": "Ni que sí ni que no. Perfecto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_abstencion_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_minuto",
+      "name": "El turno de palabra más largo",
+      "done": "El minuto ha terminado.",
+      "ai": "Seis años hablando sin decir nada. Y le aplauden. A mí me silencias.",
+      "goal": {
+        "flags": [
+          "m_minuto_hecha"
+        ]
+      },
+      "at": [
+        4480,
+        4240
+      ],
+      "heard": "m_minuto_oido"
+    },
+    {
+      "id": "m_abstencion",
+      "name": "La urna que se abstiene",
+      "done": "Los trescientos votos se han contado.",
+      "ai": "Has decidido por trescientos. Mañana no sabrás qué calcetín ponerte.",
+      "goal": {
+        "flags": [
+          "m_abstencion_hecha"
+        ]
+      },
+      "at": [
+        4480,
+        400
+      ],
+      "heard": "m_abstencion_oido"
+    }
+  ]
+}

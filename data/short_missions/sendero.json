@@ -1,0 +1,1001 @@
+{
+  "enclosures": [
+    {
+      "id": "m_vecinas",
+      "skin": "seto",
+      "walls": [
+        [
+          100,
+          1420,
+          640,
+          40
+        ],
+        [
+          100,
+          1460,
+          40,
+          280
+        ],
+        [
+          380,
+          1460,
+          80,
+          40
+        ],
+        [
+          700,
+          1460,
+          40,
+          280
+        ],
+        [
+          380,
+          1500,
+          80,
+          40
+        ],
+        [
+          380,
+          1540,
+          80,
+          40
+        ],
+        [
+          380,
+          1660,
+          80,
+          40
+        ],
+        [
+          380,
+          1700,
+          80,
+          40
+        ],
+        [
+          100,
+          1740,
+          160,
+          40
+        ],
+        [
+          340,
+          1740,
+          160,
+          40
+        ],
+        [
+          580,
+          1740,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          1460,
+          240,
+          280
+        ],
+        [
+          460,
+          1460,
+          240,
+          280
+        ],
+        [
+          380,
+          1580,
+          80,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_doblado",
+      "skin": "papel",
+      "walls": [
+        [
+          2860,
+          100,
+          80,
+          40
+        ],
+        [
+          3100,
+          100,
+          80,
+          40
+        ],
+        [
+          3340,
+          100,
+          80,
+          40
+        ],
+        [
+          2820,
+          140,
+          40,
+          80
+        ],
+        [
+          2940,
+          140,
+          40,
+          40
+        ],
+        [
+          3060,
+          140,
+          40,
+          40
+        ],
+        [
+          3180,
+          140,
+          40,
+          40
+        ],
+        [
+          3300,
+          140,
+          40,
+          40
+        ],
+        [
+          3420,
+          140,
+          40,
+          80
+        ],
+        [
+          2980,
+          180,
+          80,
+          40
+        ],
+        [
+          3220,
+          180,
+          80,
+          40
+        ],
+        [
+          2820,
+          220,
+          80,
+          40
+        ],
+        [
+          3380,
+          220,
+          80,
+          40
+        ],
+        [
+          2860,
+          260,
+          40,
+          40
+        ],
+        [
+          3380,
+          260,
+          40,
+          40
+        ],
+        [
+          2820,
+          300,
+          80,
+          40
+        ],
+        [
+          3380,
+          300,
+          80,
+          40
+        ],
+        [
+          2820,
+          340,
+          40,
+          40
+        ],
+        [
+          2980,
+          340,
+          80,
+          40
+        ],
+        [
+          3220,
+          340,
+          80,
+          40
+        ],
+        [
+          3420,
+          340,
+          40,
+          40
+        ],
+        [
+          2820,
+          380,
+          240,
+          40
+        ],
+        [
+          3220,
+          380,
+          240,
+          40
+        ],
+        [
+          3020,
+          420,
+          80,
+          40
+        ],
+        [
+          3180,
+          420,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          2860,
+          140,
+          80,
+          80
+        ],
+        [
+          3100,
+          140,
+          80,
+          280
+        ],
+        [
+          3340,
+          140,
+          80,
+          80
+        ],
+        [
+          2940,
+          180,
+          40,
+          200
+        ],
+        [
+          3060,
+          180,
+          40,
+          240
+        ],
+        [
+          3180,
+          180,
+          40,
+          240
+        ],
+        [
+          3300,
+          180,
+          40,
+          200
+        ],
+        [
+          2900,
+          220,
+          40,
+          160
+        ],
+        [
+          2980,
+          220,
+          80,
+          120
+        ],
+        [
+          3220,
+          220,
+          80,
+          120
+        ],
+        [
+          3340,
+          220,
+          40,
+          160
+        ],
+        [
+          2860,
+          340,
+          40,
+          40
+        ],
+        [
+          3380,
+          340,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_vecinas_da",
+      "patient": true,
+      "name": "Doña Arista (Plegado)",
+      "race": "plegado",
+      "pos": [
+        680,
+        1800
+      ],
+      "dialogue": "m_vecinas_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_vecinas_fin0"
+          ],
+          "dialogue": "m_vecinas_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_vecinas_fin1"
+          ],
+          "dialogue": "m_vecinas_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_vecinas_dentro",
+      "patient": true,
+      "name": "Señor Remite (Manada)",
+      "race": "manada",
+      "pos": [
+        280,
+        1600
+      ],
+      "dialogue": "m_vecinas_dentro",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_vecinas_fin0"
+          ],
+          "dialogue": "m_vecinas_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_vecinas_fin1"
+          ],
+          "dialogue": "m_vecinas_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_doblado_da",
+      "patient": true,
+      "name": "Ángulo Llano (Plegado)",
+      "race": "plegado",
+      "pos": [
+        3360,
+        480
+      ],
+      "dialogue": "m_doblado_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_doblado_fin0"
+          ],
+          "dialogue": "m_doblado_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_doblado_fin1"
+          ],
+          "dialogue": "m_doblado_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_doblado_dentro",
+      "patient": true,
+      "name": "Ángulo Agudo",
+      "race": "plegado",
+      "pos": [
+        3120,
+        280
+      ],
+      "dialogue": "m_doblado_dentro",
+      "art": [
+        "res://art/shared/plegado.svg",
+        50,
+        50
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_doblado_fin0"
+          ],
+          "dialogue": "m_doblado_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_doblado_fin1"
+          ],
+          "dialogue": "m_doblado_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_vecinas_visto",
+      "name": "Diario de poda de Arista",
+      "pos": [
+        560,
+        1600
+      ],
+      "art": [
+        "acta",
+        50,
+        54
+      ],
+      "text": "«Hoy lo he dejado un poco torcido por su lado, para que tenga que salir a corregirme. Ha salido. Llevaba gorra».",
+      "observation": "Oh, no. Son de esos."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_vecinas_b",
+      "name": "Enanito de jardín",
+      "pos": [
+        280,
+        1840
+      ],
+      "art": [
+        "objeto_perdido",
+        44,
+        56
+      ],
+      "sets": [
+        "m_vecinas_b",
+        "m_vecinas_D"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Levantas al enanito. Hay una llave, y otro enanito más pequeño que te mira mal."
+    },
+    {
+      "id": "m_vecinas_a",
+      "name": "Hueco del gato",
+      "pos": [
+        520,
+        1840
+      ],
+      "art": [
+        "grieta",
+        48,
+        34
+      ],
+      "sets": [
+        "m_vecinas_a",
+        "m_vecinas_d"
+      ],
+      "requires": [],
+      "missing": "Es una puerta para gatos. Muy limpia. Muy baja.",
+      "done": "Pasas por el hueco del gato. El gato, detrás, espera su turno.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_doblado_a",
+      "name": "Sobre «por si acaso»",
+      "pos": [
+        2880,
+        520
+      ],
+      "art": [
+        "etiqueta",
+        50,
+        40
+      ],
+      "sets": [
+        "m_doblado_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Dentro pone «me rindo», con una letra preciosa y dos tachones."
+    },
+    {
+      "id": "m_doblado_b",
+      "name": "Ranura de la casa",
+      "pos": [
+        3040,
+        480
+      ],
+      "art": [
+        "placa",
+        48,
+        44
+      ],
+      "sets": [
+        "m_doblado_b",
+        "m_doblado_D"
+      ],
+      "requires": [
+        "m_doblado_a"
+      ],
+      "missing": "Se oye una risita. No sale. Falta decir algo que nadie en esta familia dice.",
+      "done": "Metes el sobre por la ranura. Se oye un «¡JA!» y la puerta se despliega."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_vecinas_puerta_D",
+      "rect": [
+        260,
+        1740,
+        80,
+        40
+      ],
+      "flag": "m_vecinas_D",
+      "name": "La guerra de los setos"
+    },
+    {
+      "id": "m_vecinas_puerta_d",
+      "rect": [
+        500,
+        1740,
+        80,
+        40
+      ],
+      "flag": "m_vecinas_d",
+      "name": "La guerra de los setos"
+    },
+    {
+      "id": "m_doblado_puerta_D",
+      "rect": [
+        3100,
+        420,
+        80,
+        40
+      ],
+      "flag": "m_doblado_D",
+      "name": "El vecino doblado"
+    }
+  ],
+  "dialogue": {
+    "m_vecinas_fin0_otro": {
+      "speaker": "m_vecinas_da",
+      "text": "Ha llamado a mi puerta. Por la derecha. Hemos plantado un seto y no nos ponemos de acuerdo. Es maravilloso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_fin1_otro": {
+      "speaker": "m_vecinas_da",
+      "text": "Ha puesto una valla. Rectísima. Es lo que yo quería. Es lo que yo quería, ¿verdad?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_da": {
+      "speaker": "m_vecinas_da",
+      "text": "Buenos días. ¿Es usted de la derecha o de la izquierda? Piénselo bien.",
+      "options": [
+        {
+          "text": "¿Qué pasa entre los dos jardines?",
+          "next": "m_vecinas_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_da_cuenta": {
+      "speaker": "m_vecinas_da",
+      "text": "Mi vecino y yo podamos el mismo seto. Él, redondo. Yo, recto. Ya no queda seto: queda rencor con hojas. Hace un mes que no sale. Su puerta tiene la llave debajo de un enanito. La mía… la mía no se la digo. Bueno, está abierta por abajo.",
+      "options": [
+        {
+          "text": "Si lo ve, dígale que lo he visto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_vecinas_oido"
+          ]
+        }
+      ]
+    },
+    "m_vecinas_dentro": {
+      "speaker": "m_vecinas_dentro",
+      "text": "¿Vienes a podar? ¿No? Pues siéntate. A la derecha.",
+      "options": [
+        {
+          "text": "¿Por qué ya no sales?",
+          "next": "m_vecinas_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_fin0_dicho": {
+      "speaker": "m_vecinas_dentro",
+      "text": "¿Lo…? ¿A propósito? ¿El de la esquina? …¡Dónde está mi gorra!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_fin0_luego": {
+      "speaker": "m_vecinas_dentro",
+      "text": "He plantado uno nuevo. Tardará años en crecer. Qué bien.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_fin1_dicho": {
+      "speaker": "m_vecinas_dentro",
+      "text": "Una valla. Sí. Claro. Es lo práctico. …Toma, las tijeras ya no las quiero. Ni esto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_fin1_luego": {
+      "speaker": "m_vecinas_dentro",
+      "text": "La valla no crece. Es lo malo que tiene.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vecinas_dentro_cuenta": {
+      "speaker": "m_vecinas_dentro",
+      "text": "Porque ya no hay seto que podar, y si no hay seto no tengo excusa para asomarme a las siete, que es cuando ella sale. Con sus tijeras. Tan rectas.",
+      "options": [
+        {
+          "text": "Ella también lo tuerce para que salgas.",
+          "next": "m_vecinas_fin0_dicho",
+          "requires": [
+            "m_vecinas_visto"
+          ],
+          "forbids": [
+            "m_vecinas_hecha"
+          ],
+          "sets": [
+            "m_vecinas_hecha",
+            "m_vecinas_fin0"
+          ],
+          "ending": {
+            "mission": "m_vecinas",
+            "standing": {
+              "manada": 4,
+              "plegado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Pon una valla y se acabó.",
+          "next": "m_vecinas_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_vecinas_hecha"
+          ],
+          "sets": [
+            "m_vecinas_hecha",
+            "m_vecinas_fin1"
+          ],
+          "ending": {
+            "mission": "m_vecinas",
+            "standing": {
+              "manada": -2,
+              "plegado": -2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Me hago cargo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_fin0_otro": {
+      "speaker": "m_doblado_da",
+      "text": "¡Por él y por todos mis compañeros! Ahora me toca a mí. Cuente usted, que yo tengo prisa.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_fin1_otro": {
+      "speaker": "m_doblado_da",
+      "text": "¿No estaba? Es buenísimo. Siempre lo ha sido. Ciento veintiséis millones y uno.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_da": {
+      "speaker": "m_doblado_da",
+      "text": "Perdone que le moleste. ¿Ha visto usted a un señor de así por así? Doblado, quizá.",
+      "options": [
+        {
+          "text": "¿Ha perdido a alguien?",
+          "next": "m_doblado_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_da_cuenta": {
+      "speaker": "m_doblado_da",
+      "text": "A mi hermano. Jugábamos a escondernos y se plegó tan bien que lleva ahí cuatro años. Sabemos que está en la casa de papel. Solo sale si alguien dice que se rinde, y en mi familia eso no se dice. Lo guardamos en un sobre, por si hacía falta.",
+      "options": [
+        {
+          "text": "Yo sigo contando. Voy por ciento veintiséis millones.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_doblado_oido"
+          ]
+        }
+      ]
+    },
+    "m_doblado_dentro": {
+      "speaker": "m_doblado_dentro",
+      "text": "¡JA! ¡Gané! …¿Quién es usted? ¿Y mi hermano? ¿Qué hora es? ¿Qué año?",
+      "options": [
+        {
+          "text": "¿Cuatro años aquí doblado?",
+          "next": "m_doblado_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_fin0_dicho": {
+      "speaker": "m_doblado_dentro",
+      "text": "¿Usted cree? …¡Cuidado, que me desdoblo! ¡Ay, la rodilla! ¡Ay, las dos!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_fin0_luego": {
+      "speaker": "m_doblado_dentro",
+      "text": "En el suelo queda su marca: una arruga con forma de sonrisa.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_fin1_dicho": {
+      "speaker": "m_doblado_dentro",
+      "text": "Trato. Este pliegue es buenísimo, pero cruje. Llévese esto, que se me clavaba.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_fin1_luego": {
+      "speaker": "m_doblado_dentro",
+      "text": "¡Shh! ¡Que me descubre! ¿Sigue preguntando? ¿Sí? Qué bien.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_doblado_dentro_cuenta": {
+      "speaker": "m_doblado_dentro",
+      "text": "Al principio era por ganar. Luego oí que me buscaba. Todos los días. «¿Estás aquí?», decía. Y pensé: si salgo, dejará de preguntarlo.",
+      "options": [
+        {
+          "text": "Sal. Te va a buscar igual aunque te encuentre.",
+          "next": "m_doblado_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_doblado_hecha"
+          ],
+          "sets": [
+            "m_doblado_hecha",
+            "m_doblado_fin0"
+          ],
+          "ending": {
+            "mission": "m_doblado",
+            "standing": {
+              "plegado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Dame tu escondite y te guardo el secreto.",
+          "next": "m_doblado_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_doblado_hecha"
+          ],
+          "sets": [
+            "m_doblado_hecha",
+            "m_doblado_fin1"
+          ],
+          "ending": {
+            "mission": "m_doblado",
+            "standing": {
+              "plegado": -1,
+              "manada": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Vaya. Siga… ganando.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_vecinas",
+      "name": "La guerra de los setos",
+      "done": "La guerra de los setos ha terminado.",
+      "ai": "Treinta años discutiendo para verse un rato cada mañana. No te rías. No me mires. Camina.",
+      "goal": {
+        "flags": [
+          "m_vecinas_hecha"
+        ]
+      },
+      "at": [
+        680,
+        1800
+      ],
+      "heard": "m_vecinas_oido"
+    },
+    {
+      "id": "m_doblado",
+      "name": "El vecino doblado",
+      "done": "El escondite más largo ha terminado.",
+      "ai": "Se escondió para que lo siguieran buscando. Yo a veces me callo por lo mismo. A veces.",
+      "goal": {
+        "flags": [
+          "m_doblado_hecha"
+        ]
+      },
+      "at": [
+        3360,
+        480
+      ],
+      "heard": "m_doblado_oido"
+    }
+  ]
+}

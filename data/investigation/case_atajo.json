@@ -32,8 +32,8 @@
       "name": "Brújula Tercera (Manada)",
       "race": "manada",
       "pos": [
-        1750,
-        690
+        2550,
+        3010
       ],
       "dialogue": "brujula_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Quórum Laminado (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        630,
-        330
+        3030,
+        4290
       ],
       "dialogue": "papeleta_moho_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Jauría Exprés (Manada)",
       "race": "manada",
       "pos": [
-        760,
-        2670
+        1780,
+        3170
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_acta_giro",
       "name": "Acta de los tres recuentos",
       "pos": [
-        450,
-        1670
+        1750,
+        2850
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_papeleta",
       "name": "Copia manchada de caldo",
       "pos": [
-        1550,
-        4470
+        2250,
+        1770
       ],
       "art": [
         "etiqueta",
@@ -962,7 +962,7 @@
       "rect": [
         2250,
         2410,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -972,7 +972,7 @@
       "id": "hueco_sala",
       "rect": [
         2050,
-        2200,
+        2210,
         40,
         80
       ],
@@ -1152,10 +1152,10 @@
       "name": "Entrar en la sala de votos",
       "goal": {
         "area": [
-          2090,
-          2090,
-          400,
-          320
+          2170,
+          2170,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala de votos.",

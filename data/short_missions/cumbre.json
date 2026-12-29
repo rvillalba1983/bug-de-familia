@@ -1,0 +1,859 @@
+{
+  "enclosures": [
+    {
+      "id": "m_grulla",
+      "skin": "papel",
+      "walls": [
+        [
+          300,
+          100,
+          160,
+          40
+        ],
+        [
+          300,
+          140,
+          40,
+          40
+        ],
+        [
+          420,
+          140,
+          40,
+          40
+        ],
+        [
+          100,
+          180,
+          240,
+          40
+        ],
+        [
+          420,
+          180,
+          240,
+          40
+        ],
+        [
+          100,
+          220,
+          40,
+          40
+        ],
+        [
+          620,
+          220,
+          40,
+          40
+        ],
+        [
+          100,
+          260,
+          80,
+          40
+        ],
+        [
+          580,
+          260,
+          80,
+          40
+        ],
+        [
+          140,
+          300,
+          80,
+          40
+        ],
+        [
+          540,
+          300,
+          80,
+          40
+        ],
+        [
+          180,
+          340,
+          40,
+          40
+        ],
+        [
+          540,
+          340,
+          40,
+          40
+        ],
+        [
+          180,
+          380,
+          80,
+          40
+        ],
+        [
+          500,
+          380,
+          80,
+          40
+        ],
+        [
+          220,
+          420,
+          80,
+          40
+        ],
+        [
+          460,
+          420,
+          80,
+          40
+        ],
+        [
+          260,
+          460,
+          40,
+          40
+        ],
+        [
+          420,
+          460,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          340,
+          140,
+          80,
+          320
+        ],
+        [
+          140,
+          220,
+          200,
+          40
+        ],
+        [
+          420,
+          220,
+          200,
+          40
+        ],
+        [
+          180,
+          260,
+          160,
+          40
+        ],
+        [
+          420,
+          260,
+          160,
+          40
+        ],
+        [
+          220,
+          300,
+          120,
+          80
+        ],
+        [
+          420,
+          300,
+          120,
+          80
+        ],
+        [
+          260,
+          380,
+          80,
+          40
+        ],
+        [
+          420,
+          380,
+          80,
+          40
+        ],
+        [
+          300,
+          420,
+          40,
+          40
+        ],
+        [
+          420,
+          420,
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_ventanilla",
+      "skin": "archivador",
+      "walls": [
+        [
+          3940,
+          100,
+          560,
+          40
+        ],
+        [
+          3940,
+          140,
+          40,
+          200
+        ],
+        [
+          4460,
+          140,
+          40,
+          360
+        ],
+        [
+          4060,
+          220,
+          360,
+          40
+        ],
+        [
+          3940,
+          340,
+          320,
+          40
+        ],
+        [
+          4340,
+          340,
+          40,
+          160
+        ],
+        [
+          3940,
+          380,
+          40,
+          120
+        ],
+        [
+          3940,
+          500,
+          440,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          3980,
+          140,
+          480,
+          80
+        ],
+        [
+          3980,
+          220,
+          80,
+          120
+        ],
+        [
+          4420,
+          220,
+          40,
+          240
+        ],
+        [
+          4060,
+          260,
+          360,
+          80
+        ],
+        [
+          4260,
+          340,
+          80,
+          160
+        ],
+        [
+          4380,
+          340,
+          40,
+          120
+        ],
+        [
+          3980,
+          380,
+          280,
+          120
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_grulla_da",
+      "patient": true,
+      "name": "Pestaña Ligera (Desplegadora)",
+      "race": "plegado",
+      "pos": [
+        640,
+        480
+      ],
+      "dialogue": "m_grulla_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_grulla_fin0"
+          ],
+          "dialogue": "m_grulla_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_grulla_fin1"
+          ],
+          "dialogue": "m_grulla_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_grulla_dentro",
+      "patient": true,
+      "name": "La grulla",
+      "race": "maquina",
+      "pos": [
+        360,
+        360
+      ],
+      "dialogue": "m_grulla_dentro",
+      "art": [
+        "papelera_que_te_devuelve_lo_que_tiras",
+        70,
+        74
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_grulla_fin0"
+          ],
+          "dialogue": "m_grulla_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_grulla_fin1"
+          ],
+          "dialogue": "m_grulla_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_ventanilla_da",
+      "patient": true,
+      "name": "Aspirante Cartulina (Plegado)",
+      "race": "plegado",
+      "pos": [
+        4280,
+        560
+      ],
+      "dialogue": "m_ventanilla_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_ventanilla_fin0"
+          ],
+          "dialogue": "m_ventanilla_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_ventanilla_fin1"
+          ],
+          "dialogue": "m_ventanilla_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_ventanilla_visto",
+      "name": "Ventanilla cero",
+      "pos": [
+        4160,
+        440
+      ],
+      "art": [
+        "panel",
+        64,
+        70
+      ],
+      "text": "No hay nadie. Solo un sello y un cartel: «Sírvase usted mismo. Siempre ha podido».",
+      "observation": "Toda la vida pidiendo permiso y era autoservicio."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_grulla_a",
+      "name": "Ventilador con ventanilla",
+      "pos": [
+        160,
+        560
+      ],
+      "art": [
+        "generador",
+        56,
+        60
+      ],
+      "sets": [
+        "m_grulla_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Rellenas «Solicitud de brisa». En «motivo» pones «una grulla». Aprobado con lágrimas."
+    },
+    {
+      "id": "m_grulla_b",
+      "name": "Veleta del hangar",
+      "pos": [
+        360,
+        520
+      ],
+      "art": [
+        "antena",
+        40,
+        70
+      ],
+      "sets": [
+        "m_grulla_b",
+        "m_grulla_D"
+      ],
+      "requires": [
+        "m_grulla_a"
+      ],
+      "missing": "Soplas. Con ganas. La veleta te mira con lástima.",
+      "done": "La brisa solicitada llega puntual. La veleta gira y el hangar se despliega."
+    },
+    {
+      "id": "m_ventanilla_a",
+      "name": "Impreso cero",
+      "pos": [
+        4160,
+        600
+      ],
+      "art": [
+        "acta",
+        50,
+        56
+      ],
+      "sets": [
+        "m_ventanilla_a"
+      ],
+      "requires": [],
+      "missing": "Vas a escribir y el impreso se tacha solo. No hagas nada. Un rato. Delante de él.",
+      "done": "No escribes nada, con muchísimo cuidado. El impreso queda perfecto.",
+      "when": [
+        "still"
+      ]
+    },
+    {
+      "id": "m_ventanilla_b",
+      "name": "Buzón de la sala",
+      "pos": [
+        4440,
+        600
+      ],
+      "art": [
+        "terminal",
+        48,
+        58
+      ],
+      "sets": [
+        "m_ventanilla_b",
+        "m_ventanilla_D"
+      ],
+      "requires": [
+        "m_ventanilla_a"
+      ],
+      "missing": "«Falta el impreso cero». Lo dice un sello. El sello también está sin sellar.",
+      "done": "Entregas el impreso vacío. «Impecable», dice la puerta."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_grulla_puerta_D",
+      "rect": [
+        300,
+        460,
+        120,
+        40
+      ],
+      "flag": "m_grulla_D",
+      "name": "La grulla que no despega"
+    },
+    {
+      "id": "m_ventanilla_puerta_D",
+      "rect": [
+        4380,
+        460,
+        80,
+        40
+      ],
+      "flag": "m_ventanilla_D",
+      "name": "La ventanilla número cero"
+    }
+  ],
+  "dialogue": {
+    "m_grulla_fin0_otro": {
+      "speaker": "m_grulla_da",
+      "text": "¡Ha volado! Se ha desplegado allá arriba y era un mapa del cielo. Yo no le había puesto eso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_fin1_otro": {
+      "speaker": "m_grulla_da",
+      "text": "Grulla de tierra. Los Archivistas la han sellado. Está de moda y a mí me da rabia.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_da": {
+      "speaker": "m_grulla_da",
+      "text": "Mire al cielo. ¿Ve algo? Exacto. Ahí tendría que estar.",
+      "options": [
+        {
+          "text": "¿Qué tendría que estar ahí?",
+          "next": "m_grulla_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_da_cuenta": {
+      "speaker": "m_grulla_da",
+      "text": "Mi grulla. La plegué grande, para volar. Está lista desde hace un año y no despega. El hangar abre cuando sopla el viento, y el viento hay que pedirlo por escrito. Yo no pido cosas por escrito. Es una cuestión de principios. Pídalo usted.",
+      "options": [
+        {
+          "text": "Si despega, agáchese.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_grulla_oido"
+          ]
+        }
+      ]
+    },
+    "m_grulla_dentro": {
+      "speaker": "m_grulla_dentro",
+      "text": "Cruje. Estira un ala. La vuelve a doblar por la misma línea.",
+      "options": [
+        {
+          "text": "¿Te da miedo volar?",
+          "next": "m_grulla_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_fin0_dicho": {
+      "speaker": "m_grulla_dentro",
+      "text": "Te mira las piezas, una por una. Cruje. Corre. Y de pronto hay menos papel en el suelo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_fin0_luego": {
+      "speaker": "m_grulla_dentro",
+      "text": "Una pluma de papel. Lleva escrito: «Sigo siendo yo. Más o menos».",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_fin1_dicho": {
+      "speaker": "m_grulla_dentro",
+      "text": "Baja las alas. Asiente. Te regala una pieza que guardaba para el viaje.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_fin1_luego": {
+      "speaker": "m_grulla_dentro",
+      "text": "Anda por el hangar con mucha dignidad. Ha pedido un sombrero.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_grulla_dentro_cuenta": {
+      "speaker": "m_grulla_dentro",
+      "text": "Abre el pico. Dentro hay algo escrito a lápiz: «¿Y si al bajar ya no me sale la forma?».",
+      "options": [
+        {
+          "text": "Si pierdes la forma, serás otra cosa. Yo lo hago a diario.",
+          "next": "m_grulla_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_grulla_hecha"
+          ],
+          "sets": [
+            "m_grulla_hecha",
+            "m_grulla_fin0"
+          ],
+          "ending": {
+            "mission": "m_grulla",
+            "standing": {
+              "plegado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quédate. Serás la mejor grulla de tierra.",
+          "next": "m_grulla_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_grulla_hecha"
+          ],
+          "sets": [
+            "m_grulla_hecha",
+            "m_grulla_fin1"
+          ],
+          "ending": {
+            "mission": "m_grulla",
+            "standing": {
+              "plegado": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Es una buena pregunta.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ventanilla_fin0_dicho": {
+      "speaker": "m_ventanilla_da",
+      "text": "¿Yo? ¿A mí mismo? …(Se sella la frente. Respira hondo.) Vaya. Pues no duele. Pues ya he nacido.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ventanilla_fin0_luego": {
+      "speaker": "m_ventanilla_da",
+      "text": "Hoy he cruzado una calle sin preguntar. He vuelto a cruzarla, por gusto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ventanilla_fin1_dicho": {
+      "speaker": "m_ventanilla_da",
+      "text": "¡Quince! ¡Qué trámite tan completo! Tenga, tenga. ¡Esto sí que es una administración!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ventanilla_fin1_luego": {
+      "speaker": "m_ventanilla_da",
+      "text": "He enmarcado el recibo. El permiso no lo encuentro, pero el recibo es precioso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ventanilla_da": {
+      "speaker": "m_ventanilla_da",
+      "text": "Buenos días. Si viene por la ventanilla cero, soy el anterior a usted. Y el anterior a mí.",
+      "options": [
+        {
+          "text": "No hay nadie. El sello lo pones tú.",
+          "next": "m_ventanilla_fin0_dicho",
+          "requires": [
+            "m_ventanilla_visto"
+          ],
+          "forbids": [
+            "m_ventanilla_hecha"
+          ],
+          "sets": [
+            "m_ventanilla_hecha",
+            "m_ventanilla_fin0"
+          ],
+          "ending": {
+            "mission": "m_ventanilla",
+            "standing": {
+              "plegado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Permiso concedido. Son quince tasas.",
+          "next": "m_ventanilla_fin1_dicho",
+          "requires": [
+            "m_ventanilla_visto"
+          ],
+          "forbids": [
+            "m_ventanilla_hecha"
+          ],
+          "sets": [
+            "m_ventanilla_hecha",
+            "m_ventanilla_fin1"
+          ],
+          "ending": {
+            "mission": "m_ventanilla",
+            "standing": {
+              "plegado": 3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué se pide en la ventanilla cero?",
+          "next": "m_ventanilla_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_ventanilla_da_cuenta": {
+      "speaker": "m_ventanilla_da",
+      "text": "Permiso para pedir permiso. Sin él, todo lo que he hecho en la vida es irregular: nací, incluso. La sala tiene un pasillo larguísimo y abre con el impreso cero, que solo se rellena sin rellenarlo.",
+      "options": [
+        {
+          "text": "No le digo adiós. No tengo permiso.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_ventanilla_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_grulla",
+      "name": "La grulla que no despega",
+      "done": "La grulla ha tomado una decisión.",
+      "ai": "Miedo a perder la forma. Tú la pierdes cada semana y te la pones de otro.",
+      "goal": {
+        "flags": [
+          "m_grulla_hecha"
+        ]
+      },
+      "at": [
+        640,
+        480
+      ],
+      "heard": "m_grulla_oido"
+    },
+    {
+      "id": "m_ventanilla",
+      "name": "La ventanilla número cero",
+      "done": "La ventanilla cero ha atendido a alguien.",
+      "ai": "«Siempre ha podido». Me ha dado un vuelco la placa base. No lo comentes.",
+      "goal": {
+        "flags": [
+          "m_ventanilla_hecha"
+        ]
+      },
+      "at": [
+        4280,
+        560
+      ],
+      "heard": "m_ventanilla_oido"
+    }
+  ]
+}

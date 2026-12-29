@@ -32,8 +32,8 @@
       "name": "Bemol Encía (Grux)",
       "race": "grux",
       "pos": [
-        1370,
-        2030
+        630,
+        4850
       ],
       "dialogue": "taquillero_eco_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Resonio Doble (Eco)",
       "race": "eco",
       "pos": [
-        1850,
-        3050
+        2410,
+        2890
       ],
       "dialogue": "resonio_start",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_devoluciones",
       "name": "Taco de devoluciones",
       "pos": [
-        930,
-        3050
+        1650,
+        870
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_entrada",
       "name": "Prueba de la entrada",
       "pos": [
-        630,
-        3710
+        990,
+        3810
       ],
       "art": [
         "placa",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2820,
+        2800,
         3160,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         3080,
-        2950,
+        2960,
         40,
         80
       ],
@@ -1012,8 +1012,8 @@
       "id": "eco_usado",
       "name": "Caja abandonada",
       "pos": [
-        1510,
-        2410
+        1230,
+        3070
       ],
       "art": [
         "caja",
@@ -1131,10 +1131,10 @@
       "name": "Entrar en el almacén de ecos",
       "goal": {
         "area": [
-          2680,
-          2840,
-          400,
-          320
+          2760,
+          2920,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el almacén de ecos.",

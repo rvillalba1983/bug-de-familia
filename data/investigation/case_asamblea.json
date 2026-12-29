@@ -32,8 +32,8 @@
       "name": "Esporina Trámite (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        2890,
-        110
+        3390,
+        3030
       ],
       "dialogue": "esporina_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Cartela Dobladillo (Plegada)",
       "race": "plegado",
       "pos": [
-        1850,
-        950
+        1890,
+        1390
       ],
       "dialogue": "cartela_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Piquete Informativo (Mohócratas)",
       "race": "mohocrata",
       "pos": [
-        4080,
-        4290
+        80,
+        110
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_acta_banco",
       "name": "Acta del día",
       "pos": [
-        1970,
-        2490
+        3550,
+        2450
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_medidas",
       "name": "Medidas del banco",
       "pos": [
-        1070,
-        3550
+        470,
+        2370
       ],
       "art": [
         "etiqueta",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        1880,
+        1860,
         2160,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         2140,
-        1950,
+        1960,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en la sala del banco",
       "goal": {
         "area": [
-          1740,
-          1840,
-          400,
-          320
+          1820,
+          1920,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala del banco.",

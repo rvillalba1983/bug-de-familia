@@ -32,8 +32,8 @@
       "name": "Quilate Colmillero (Grux)",
       "race": "grux",
       "pos": [
-        4490,
-        930
+        2850,
+        1810
       ],
       "dialogue": "quilate_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Enmienda Hifa (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        2230,
-        2490
+        3950,
+        970
       ],
       "dialogue": "enmienda_start",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_tasacion",
       "name": "Tasación con tu cara",
       "pos": [
-        2730,
-        3610
+        1030,
+        1310
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_mancha",
       "name": "Etiqueta del tomate",
       "pos": [
-        870,
-        3730
+        510,
+        1670
       ],
       "art": [
         "etiqueta",
@@ -922,7 +922,7 @@
       "rect": [
         2340,
         1920,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         2140,
-        1710,
+        1720,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en el puesto central",
       "goal": {
         "area": [
-          2180,
-          1600,
-          400,
-          320
+          2260,
+          1680,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el puesto central.",

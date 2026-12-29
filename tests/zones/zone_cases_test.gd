@@ -354,8 +354,9 @@ func test_everything_is_reachable(id: String, test_parameters := [
 	var room: Rect2 = _case_rect("challenges", "reto_sala", "")
 	var from: Vector2 = zone.start_point()
 	assert_int(zone.nav.find_path(from, room.get_center()).size()).is_equal(0)
-	zone.investigation.set_flag("sala_abierta")
 	var data: Dictionary = zone.zone_challenges.case_data
+	for door: Dictionary in data["doors"]:
+		zone.investigation.set_flag(door["flag"])
 	for entry: Dictionary in (data["npcs"] as Array) + (data["evidence"] as Array) + (data["objects"] as Array):
 		var at: Vector2 = Vector2(entry["pos"][0], entry["pos"][1])
 		var reached: bool = false

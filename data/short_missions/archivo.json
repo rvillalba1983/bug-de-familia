@@ -1,0 +1,805 @@
+{
+  "enclosures": [
+    {
+      "id": "m_recuerdo",
+      "skin": "archivador",
+      "walls": [
+        [
+          100,
+          100,
+          560,
+          40
+        ],
+        [
+          100,
+          140,
+          40,
+          160
+        ],
+        [
+          220,
+          140,
+          40,
+          80
+        ],
+        [
+          380,
+          140,
+          40,
+          200
+        ],
+        [
+          620,
+          140,
+          40,
+          200
+        ],
+        [
+          100,
+          300,
+          160,
+          40
+        ],
+        [
+          220,
+          340,
+          40,
+          120
+        ],
+        [
+          380,
+          340,
+          80,
+          40
+        ],
+        [
+          580,
+          340,
+          80,
+          40
+        ],
+        [
+          580,
+          380,
+          40,
+          80
+        ],
+        [
+          220,
+          460,
+          80,
+          40
+        ],
+        [
+          420,
+          460,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          140,
+          80,
+          160
+        ],
+        [
+          260,
+          140,
+          120,
+          320
+        ],
+        [
+          420,
+          140,
+          200,
+          200
+        ],
+        [
+          220,
+          220,
+          40,
+          80
+        ],
+        [
+          460,
+          340,
+          120,
+          120
+        ],
+        [
+          380,
+          380,
+          80,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_silencio",
+      "skin": "papel",
+      "walls": [
+        [
+          140,
+          3900,
+          480,
+          40
+        ],
+        [
+          100,
+          3940,
+          80,
+          40
+        ],
+        [
+          260,
+          3940,
+          40,
+          80
+        ],
+        [
+          460,
+          3940,
+          40,
+          80
+        ],
+        [
+          580,
+          3940,
+          80,
+          40
+        ],
+        [
+          100,
+          3980,
+          40,
+          160
+        ],
+        [
+          620,
+          3980,
+          40,
+          160
+        ],
+        [
+          100,
+          4140,
+          80,
+          40
+        ],
+        [
+          580,
+          4140,
+          80,
+          40
+        ],
+        [
+          140,
+          4180,
+          200,
+          40
+        ],
+        [
+          420,
+          4180,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          180,
+          3940,
+          80,
+          240
+        ],
+        [
+          300,
+          3940,
+          160,
+          240
+        ],
+        [
+          500,
+          3940,
+          80,
+          240
+        ],
+        [
+          140,
+          3980,
+          40,
+          160
+        ],
+        [
+          580,
+          3980,
+          40,
+          160
+        ],
+        [
+          260,
+          4020,
+          40,
+          160
+        ],
+        [
+          460,
+          4020,
+          40,
+          160
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_recuerdo_da",
+      "patient": true,
+      "name": "Auxiliar Bisel (Plegado)",
+      "race": "plegado",
+      "pos": [
+        120,
+        520
+      ],
+      "dialogue": "m_recuerdo_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_recuerdo_fin0"
+          ],
+          "dialogue": "m_recuerdo_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_recuerdo_fin1"
+          ],
+          "dialogue": "m_recuerdo_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_silencio_da",
+      "patient": true,
+      "name": "Don Casquete (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        560,
+        4240
+      ],
+      "dialogue": "m_silencio_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_silencio_fin0"
+          ],
+          "dialogue": "m_silencio_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_silencio_fin1"
+          ],
+          "dialogue": "m_silencio_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_silencio_dentro",
+      "patient": true,
+      "name": "Doña Margen, bibliotecaria",
+      "race": "plegado",
+      "pos": [
+        360,
+        4080
+      ],
+      "dialogue": "m_silencio_dentro",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_silencio_fin0"
+          ],
+          "dialogue": "m_silencio_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_silencio_fin1"
+          ],
+          "dialogue": "m_silencio_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_recuerdo_visto",
+      "name": "Expediente medio vacío",
+      "pos": [
+        520,
+        240
+      ],
+      "art": [
+        "acta",
+        54,
+        60
+      ],
+      "text": "La tinta es zumo de limón. El propio Bisel lo escribió así «por si algún día quería empezar de cero». Se le olvidó que lo había hecho.",
+      "observation": "Se puso fecha de caducidad y no se avisó. Este tiene tu organización."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_recuerdo_a",
+      "name": "Papel secante",
+      "pos": [
+        520,
+        560
+      ],
+      "art": [
+        "acta",
+        48,
+        52
+      ],
+      "sets": [
+        "m_recuerdo_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Cuarenta firmas al revés. Todas idénticas. Este señor no se divertía nunca."
+    },
+    {
+      "id": "m_recuerdo_b",
+      "name": "Libro de firmas",
+      "pos": [
+        360,
+        520
+      ],
+      "art": [
+        "etiqueta",
+        50,
+        44
+      ],
+      "sets": [
+        "m_recuerdo_b",
+        "m_recuerdo_D"
+      ],
+      "requires": [
+        "m_recuerdo_a"
+      ],
+      "missing": "Firmas con una cruz. «Aquí las cruces van en Defunciones», dice el libro.",
+      "done": "Copias la firma del secante. El libro la compara con lupa y te trata de usted."
+    },
+    {
+      "id": "m_silencio_a",
+      "name": "Bote de aceite",
+      "pos": [
+        160,
+        4280
+      ],
+      "art": [
+        "aceite",
+        40,
+        48
+      ],
+      "sets": [
+        "m_silencio_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Aceite de bisagra. Suave, callado, sin opiniones."
+    },
+    {
+      "id": "m_silencio_b",
+      "name": "Bisagras chismosas",
+      "pos": [
+        320,
+        4240
+      ],
+      "art": [
+        "placa",
+        48,
+        44
+      ],
+      "sets": [
+        "m_silencio_b",
+        "m_silencio_D"
+      ],
+      "requires": [
+        "m_silencio_a"
+      ],
+      "missing": "Rozas la puerta. Ñi. Dentro, treinta personas pasan página a la vez, a mala idea.",
+      "done": "La puerta se abre tan callada que dudas de que exista."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_recuerdo_puerta_D",
+      "rect": [
+        300,
+        460,
+        120,
+        40
+      ],
+      "flag": "m_recuerdo_D",
+      "name": "El expediente que se borra"
+    },
+    {
+      "id": "m_silencio_puerta_D",
+      "rect": [
+        340,
+        4180,
+        80,
+        40
+      ],
+      "flag": "m_silencio_D",
+      "name": "La biblioteca que manda callar"
+    }
+  ],
+  "dialogue": {
+    "m_recuerdo_fin0_dicho": {
+      "speaker": "m_recuerdo_da",
+      "text": "Bisel. Suena a esquina bien hecha. Lo escribo ya. Y al cuñado… al cuñado lo dejo para mañana.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_recuerdo_fin0_luego": {
+      "speaker": "m_recuerdo_da",
+      "text": "Soy Bisel. Lo pone aquí, aquí y aquí. Encantado otra vez.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_recuerdo_fin1_dicho": {
+      "speaker": "m_recuerdo_da",
+      "text": "¿Yo quería eso? Qué atrevido. Pues entonces me llamo… Ernesto. Y me gustan las curvas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_recuerdo_fin1_luego": {
+      "speaker": "m_recuerdo_da",
+      "text": "Ernesto, para servirle. Hoy he archivado algo torcido. No se lo diga a nadie.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_recuerdo_da": {
+      "speaker": "m_recuerdo_da",
+      "text": "Buenos días. Disculpe, ¿nos hemos presentado? Lo tenía apuntado y se está borrando.",
+      "options": [
+        {
+          "text": "Se llama Bisel. Tenga, repáselo con tinta de la buena.",
+          "next": "m_recuerdo_fin0_dicho",
+          "requires": [
+            "m_recuerdo_visto"
+          ],
+          "forbids": [
+            "m_recuerdo_hecha"
+          ],
+          "sets": [
+            "m_recuerdo_hecha",
+            "m_recuerdo_fin0"
+          ],
+          "ending": {
+            "mission": "m_recuerdo",
+            "standing": {
+              "plegado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quería empezar de cero. Aproveche.",
+          "next": "m_recuerdo_fin1_dicho",
+          "requires": [
+            "m_recuerdo_visto"
+          ],
+          "forbids": [
+            "m_recuerdo_hecha"
+          ],
+          "sets": [
+            "m_recuerdo_hecha",
+            "m_recuerdo_fin1"
+          ],
+          "ending": {
+            "mission": "m_recuerdo",
+            "standing": {
+              "plegado": -2,
+              "jubilado": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué se está borrando?",
+          "next": "m_recuerdo_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_recuerdo_da_cuenta": {
+      "speaker": "m_recuerdo_da",
+      "text": "Mi expediente. Cada día falta una línea: ayer se borró mi cuñado. No me quejo. Pero hoy le toca a mi nombre. El archivador se abre con mi firma y ya no sé cuál es. La practiqué muchas veces en un papel secante, por ahí.",
+      "options": [
+        {
+          "text": "Gracias, persona. ¿Persona? Lo apunto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_recuerdo_oido"
+          ]
+        }
+      ]
+    },
+    "m_silencio_fin0_otro": {
+      "speaker": "m_silencio_da",
+      "text": "¡PERDONE EL TONO, ES QUE LA ESTRENO! ¡GRACIAS!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_fin1_otro": {
+      "speaker": "m_silencio_da",
+      "text": "(Escribe: «NO HAY PRISA. YA CASI NO DISCUTO CON NADIE. MI MUJER ESTÁ ENCANTADA».)",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_da": {
+      "speaker": "m_silencio_da",
+      "text": "(Mueve la boca. No suena nada. Señala su garganta y luego la sala de lectura, muy enfadado.)",
+      "options": [
+        {
+          "text": "¿Se ha quedado sin voz?",
+          "next": "m_silencio_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_da_cuenta": {
+      "speaker": "m_silencio_da",
+      "text": "(Escribe en un papel: «TOSÍ. Me la requisaron. La bibliotecaria la tiene en un sobre. Para entrar no se puede hacer NI UN RUIDO. Póngase algo en las bisagras».)",
+      "options": [
+        {
+          "text": "(Le das la mano. Suena menos que nada.)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_silencio_oido"
+          ]
+        }
+      ]
+    },
+    "m_silencio_dentro": {
+      "speaker": "m_silencio_dentro",
+      "text": "(Muy bajito) Tiene usted cuatro brazos y ninguno está en los labios.",
+      "options": [
+        {
+          "text": "(Muy bajito) ¿Dónde guarda las voces?",
+          "next": "m_silencio_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_fin0_dicho": {
+      "speaker": "m_silencio_dentro",
+      "text": "¿Una hora de ruido? ¿Con gente? ¿De seis a siete? …Pondré sillas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_fin0_luego": {
+      "speaker": "m_silencio_dentro",
+      "text": "¡De seis a siete se puede gritar! Ayer cantaron. Fatal. Precioso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_fin1_dicho": {
+      "speaker": "m_silencio_dentro",
+      "text": "(Muy bajito) Sección de Miembros, segunda balda. No haga ruido al montárselo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_fin1_luego": {
+      "speaker": "m_silencio_dentro",
+      "text": "(Muy bajito) Esta noche he abierto la número doce. Dice «perdón, perdón». Encantadora.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_silencio_dentro_cuenta": {
+      "speaker": "m_silencio_dentro",
+      "text": "(Muy bajito) En el sobre de «T», de toses. Hay treinta y una. Por las noches las abro un poco, para oír a alguien. Es un trabajo muy callado este.",
+      "options": [
+        {
+          "text": "Devuélvalas y ponga una hora al día para toser.",
+          "next": "m_silencio_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_silencio_hecha"
+          ],
+          "sets": [
+            "m_silencio_hecha",
+            "m_silencio_fin0"
+          ],
+          "ending": {
+            "mission": "m_silencio",
+            "standing": {
+              "jubilado": 4,
+              "plegado": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quédeselas. A mí me vale con el sobre de «P», de piezas.",
+          "next": "m_silencio_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_silencio_hecha"
+          ],
+          "sets": [
+            "m_silencio_hecha",
+            "m_silencio_fin1"
+          ],
+          "ending": {
+            "mission": "m_silencio",
+            "standing": {
+              "plegado": 3,
+              "jubilado": -3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "(Muy bajito) Sigo mirando.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_recuerdo",
+      "name": "El expediente que se borra",
+      "done": "El expediente ya no se borra.",
+      "ai": "Borrarse a uno mismo por descuido. Tú lo haces a golpes y es menos elegante.",
+      "goal": {
+        "flags": [
+          "m_recuerdo_hecha"
+        ]
+      },
+      "at": [
+        120,
+        520
+      ],
+      "heard": "m_recuerdo_oido"
+    },
+    {
+      "id": "m_silencio",
+      "name": "La biblioteca que manda callar",
+      "done": "Las voces del sobre tienen destino.",
+      "ai": "Un sitio donde está prohibido hablar. ¿Podemos quedarnos? Tú. ¿Puedes quedarte tú?",
+      "goal": {
+        "flags": [
+          "m_silencio_hecha"
+        ]
+      },
+      "at": [
+        560,
+        4240
+      ],
+      "heard": "m_silencio_oido"
+    }
+  ]
+}

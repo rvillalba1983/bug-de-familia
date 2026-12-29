@@ -1,0 +1,906 @@
+{
+  "enclosures": [
+    {
+      "id": "m_aplauso",
+      "skin": "altavoz",
+      "walls": [
+        [
+          260,
+          4060,
+          240,
+          40
+        ],
+        [
+          180,
+          4100,
+          120,
+          40
+        ],
+        [
+          460,
+          4100,
+          120,
+          40
+        ],
+        [
+          140,
+          4140,
+          80,
+          40
+        ],
+        [
+          540,
+          4140,
+          80,
+          40
+        ],
+        [
+          100,
+          4180,
+          80,
+          40
+        ],
+        [
+          340,
+          4180,
+          80,
+          40
+        ],
+        [
+          580,
+          4180,
+          80,
+          40
+        ],
+        [
+          100,
+          4220,
+          40,
+          120
+        ],
+        [
+          340,
+          4220,
+          80,
+          40
+        ],
+        [
+          620,
+          4220,
+          40,
+          120
+        ],
+        [
+          100,
+          4340,
+          80,
+          40
+        ],
+        [
+          580,
+          4340,
+          80,
+          40
+        ],
+        [
+          140,
+          4380,
+          160,
+          40
+        ],
+        [
+          420,
+          4380,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          300,
+          4100,
+          160,
+          80
+        ],
+        [
+          220,
+          4140,
+          80,
+          240
+        ],
+        [
+          460,
+          4140,
+          80,
+          240
+        ],
+        [
+          180,
+          4180,
+          40,
+          200
+        ],
+        [
+          300,
+          4180,
+          40,
+          200
+        ],
+        [
+          420,
+          4180,
+          40,
+          200
+        ],
+        [
+          540,
+          4180,
+          40,
+          200
+        ],
+        [
+          140,
+          4220,
+          40,
+          120
+        ],
+        [
+          580,
+          4220,
+          40,
+          120
+        ],
+        [
+          340,
+          4260,
+          80,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "m_nota",
+      "skin": "tubo",
+      "walls": [
+        [
+          3940,
+          4060,
+          240,
+          40
+        ],
+        [
+          4260,
+          4060,
+          240,
+          40
+        ],
+        [
+          3940,
+          4100,
+          40,
+          80
+        ],
+        [
+          4140,
+          4100,
+          160,
+          40
+        ],
+        [
+          4460,
+          4100,
+          40,
+          80
+        ],
+        [
+          3940,
+          4180,
+          80,
+          40
+        ],
+        [
+          4420,
+          4180,
+          80,
+          40
+        ],
+        [
+          3980,
+          4220,
+          40,
+          40
+        ],
+        [
+          4420,
+          4220,
+          40,
+          40
+        ],
+        [
+          3940,
+          4260,
+          80,
+          40
+        ],
+        [
+          4420,
+          4260,
+          80,
+          40
+        ],
+        [
+          3940,
+          4300,
+          40,
+          80
+        ],
+        [
+          4460,
+          4300,
+          40,
+          80
+        ],
+        [
+          4140,
+          4340,
+          40,
+          40
+        ],
+        [
+          4260,
+          4340,
+          40,
+          40
+        ],
+        [
+          3940,
+          4380,
+          240,
+          40
+        ],
+        [
+          4260,
+          4380,
+          240,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          3980,
+          4100,
+          160,
+          80
+        ],
+        [
+          4300,
+          4100,
+          160,
+          80
+        ],
+        [
+          4140,
+          4140,
+          160,
+          200
+        ],
+        [
+          4020,
+          4180,
+          120,
+          200
+        ],
+        [
+          4300,
+          4180,
+          120,
+          200
+        ],
+        [
+          3980,
+          4300,
+          40,
+          80
+        ],
+        [
+          4420,
+          4300,
+          40,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_aplauso_da",
+      "patient": true,
+      "name": "Bis Primero (Eco)",
+      "race": "eco",
+      "pos": [
+        640,
+        4440
+      ],
+      "dialogue": "m_aplauso_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_aplauso_fin0"
+          ],
+          "dialogue": "m_aplauso_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_aplauso_fin1"
+          ],
+          "dialogue": "m_aplauso_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_nota_da",
+      "patient": true,
+      "name": "Coro Quinto (Eco)",
+      "race": "eco",
+      "pos": [
+        4040,
+        4480
+      ],
+      "dialogue": "m_nota_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_nota_fin0"
+          ],
+          "dialogue": "m_nota_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_nota_fin1"
+          ],
+          "dialogue": "m_nota_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_nota_dentro",
+      "patient": true,
+      "name": "Fa",
+      "race": "eco",
+      "pos": [
+        4200,
+        4200
+      ],
+      "dialogue": "m_nota_dentro",
+      "art": [
+        "res://art/shared/eco.svg",
+        52,
+        52
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_nota_fin0"
+          ],
+          "dialogue": "m_nota_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_nota_fin1"
+          ],
+          "dialogue": "m_nota_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_aplauso_visto",
+      "name": "Marca en el escenario",
+      "pos": [
+        360,
+        4320
+      ],
+      "art": [
+        "placa",
+        60,
+        40
+      ],
+      "text": "El aplauso da vueltas a la columna y vuelve a empezar. Cada vez que alguien sonríe, coge fuerza. Le gusta gustar.",
+      "observation": "Aplausos gratis. Saluda. Venga, saluda. No tendrás otra."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_aplauso_a",
+      "name": "Altavoz que susurra",
+      "pos": [
+        200,
+        4480
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        54,
+        60
+      ],
+      "sets": [
+        "m_aplauso_a"
+      ],
+      "requires": [],
+      "missing": "Te oye venir: «eh, que viene, que viene». Habrá que ir más bajito.",
+      "done": "Le pones un calcetín. Susurra algo sobre el calcetín.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_aplauso_c",
+      "name": "Altavoz que grita",
+      "pos": [
+        480,
+        4480
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        54,
+        60
+      ],
+      "sets": [
+        "m_aplauso_c"
+      ],
+      "requires": [
+        "m_aplauso_a"
+      ],
+      "missing": "El que susurra le avisa y grita: «¡NO ESTOY!».",
+      "done": "Nadie le ha avisado. Se apaga a mitad de un «¡EH!»."
+    },
+    {
+      "id": "m_aplauso_b",
+      "name": "Puerta del escenario",
+      "pos": [
+        360,
+        4440
+      ],
+      "art": [
+        "panel",
+        48,
+        56
+      ],
+      "sets": [
+        "m_aplauso_b",
+        "m_aplauso_D"
+      ],
+      "requires": [
+        "m_aplauso_c"
+      ],
+      "missing": "Con los altavoces encendidos, la puerta cree que ya ha empezado la función.",
+      "done": "Silencio en la entrada. La puerta te deja pasar, como si fueras el artista."
+    },
+    {
+      "id": "m_nota_a",
+      "name": "Fuelle del órgano",
+      "pos": [
+        4280,
+        4480
+      ],
+      "art": [
+        "generador",
+        54,
+        56
+      ],
+      "sets": [
+        "m_nota_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Pisas el fuelle con dos pies y dos codos. El órgano coge aire, por fin."
+    },
+    {
+      "id": "m_nota_b",
+      "name": "Tubo de la puerta",
+      "pos": [
+        4440,
+        4480
+      ],
+      "art": [
+        "antena",
+        40,
+        70
+      ],
+      "sets": [
+        "m_nota_b",
+        "m_nota_d"
+      ],
+      "requires": [
+        "m_nota_a"
+      ],
+      "missing": "Soplas. Sale un pitido triste. Al órgano le falta aire.",
+      "done": "¡FUUUUU! Suena todo menos el fa. La puerta se abre del susto.",
+      "noise": 900
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_aplauso_puerta_D",
+      "rect": [
+        300,
+        4380,
+        120,
+        40
+      ],
+      "flag": "m_aplauso_D",
+      "name": "El aplauso que no para"
+    },
+    {
+      "id": "m_nota_puerta_d",
+      "rect": [
+        4180,
+        4340,
+        80,
+        40
+      ],
+      "flag": "m_nota_d",
+      "name": "La nota que falta"
+    }
+  ],
+  "dialogue": {
+    "m_aplauso_fin0_dicho": {
+      "speaker": "m_aplauso_da",
+      "text": "…¿reverencia? (Se inclina. El aplauso sube, sube, y se apaga satisfecho.) …oh. Oh.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_aplauso_fin0_luego": {
+      "speaker": "m_aplauso_da",
+      "text": "…silencio. Qué solo suena. Voy a ver si estornudo. Udo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_aplauso_fin1_dicho": {
+      "speaker": "m_aplauso_da",
+      "text": "…vende. A la Manada nunca le aplauden. ¡Nunca! ¡Unca!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_aplauso_fin1_luego": {
+      "speaker": "m_aplauso_da",
+      "text": "…vendidos cuarenta frascos. Los reparten aplaudiendo. Endo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_aplauso_da": {
+      "speaker": "m_aplauso_da",
+      "text": "…plas. Plas, plas. ¿Lo oyes? Yes.",
+      "options": [
+        {
+          "text": "Sal y haz una reverencia. Está esperando eso.",
+          "next": "m_aplauso_fin0_dicho",
+          "requires": [
+            "m_aplauso_visto"
+          ],
+          "forbids": [
+            "m_aplauso_hecha"
+          ],
+          "sets": [
+            "m_aplauso_hecha",
+            "m_aplauso_fin0"
+          ],
+          "ending": {
+            "mission": "m_aplauso",
+            "standing": {
+              "eco": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Embotéllalo y véndelo a la Manada.",
+          "next": "m_aplauso_fin1_dicho",
+          "requires": [
+            "m_aplauso_visto"
+          ],
+          "forbids": [
+            "m_aplauso_hecha"
+          ],
+          "sets": [
+            "m_aplauso_hecha",
+            "m_aplauso_fin1"
+          ],
+          "ending": {
+            "mission": "m_aplauso",
+            "standing": {
+              "manada": 4,
+              "eco": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Quién aplaude?",
+          "next": "m_aplauso_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_aplauso_da_cuenta": {
+      "speaker": "m_aplauso_da",
+      "text": "…aplaude. Nadie. Estornudé en el escenario y la sala aplaudió. Hace un año. No ha parado. Ado. Para entrar hay que apagar los dos altavoces: primero el que susurra, que avisa al otro. Otro.",
+      "options": [
+        {
+          "text": "Gracias, gracias. Acias.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_aplauso_oido"
+          ]
+        }
+      ]
+    },
+    "m_nota_fin0_otro": {
+      "speaker": "m_nota_da",
+      "text": "Do, re, mi, FAROLA, sol. …no está mal. Nada mal. Al.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_fin1_otro": {
+      "speaker": "m_nota_da",
+      "text": "Do, re, mi, …¿qué ha sido eso? ¿Eras tú? …Ú. Gracias. Creo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_da": {
+      "speaker": "m_nota_da",
+      "text": "Do, re, mi… (hueco incómodo) …sol. Ol.",
+      "options": [
+        {
+          "text": "¿Y el fa?",
+          "next": "m_nota_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_da_cuenta": {
+      "speaker": "m_nota_da",
+      "text": "…fa. Se fue. Era un Eco pequeño y siempre le tocaba lo mismo. Se ha metido en el órgano y no sale. El órgano se abre soplando, y ninguno podemos: soplamos y sale nuestra voz. Oz.",
+      "options": [
+        {
+          "text": "Do, re, mi… ay.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_nota_oido"
+          ]
+        }
+      ]
+    },
+    "m_nota_dentro": {
+      "speaker": "m_nota_dentro",
+      "text": "…no. No voy a decirlo. Cirlo.",
+      "options": [
+        {
+          "text": "¿Por qué te fuiste?",
+          "next": "m_nota_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_fin0_dicho": {
+      "speaker": "m_nota_dentro",
+      "text": "…¿farola? ¿Entera? ¿Con público? …Fa. ¡Farola! ¡Rola!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_fin0_luego": {
+      "speaker": "m_nota_dentro",
+      "text": "¡Farola! ¡Faisán! ¡Fascículo! …qué a gusto. Usto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_fin1_dicho": {
+      "speaker": "m_nota_dentro",
+      "text": "…¿tú? A ver. …Uf. Bueno. Tienes ganas. Toma, para que te ayude a respirar. Irar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_fin1_luego": {
+      "speaker": "m_nota_dentro",
+      "text": "…hoy he dicho «fuente». Solo. Para mí. Mí.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_nota_dentro_cuenta": {
+      "speaker": "m_nota_dentro",
+      "text": "…fuiste. Veinte años diciendo «fa». Ni «fe», ni «fi». Yo tengo más cosas dentro. Una vez dije «farola» y me miraron mal. Mal.",
+      "options": [
+        {
+          "text": "Vuelve y di «farola» cuando te toque.",
+          "next": "m_nota_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_nota_hecha"
+          ],
+          "sets": [
+            "m_nota_hecha",
+            "m_nota_fin0"
+          ],
+          "ending": {
+            "mission": "m_nota",
+            "standing": {
+              "eco": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quédate ahí. Yo canto el fa.",
+          "next": "m_nota_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_nota_hecha"
+          ],
+          "sets": [
+            "m_nota_hecha",
+            "m_nota_fin1"
+          ],
+          "ending": {
+            "mission": "m_nota",
+            "standing": {
+              "eco": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Tómate tu tiempo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_aplauso",
+      "name": "El aplauso que no para",
+      "done": "El aplauso ha encontrado su sitio.",
+      "ai": "Un año de ovación por un estornudo. Yo te salvo la vida a diario y nada.",
+      "goal": {
+        "flags": [
+          "m_aplauso_hecha"
+        ]
+      },
+      "at": [
+        640,
+        4440
+      ],
+      "heard": "m_aplauso_oido"
+    },
+    {
+      "id": "m_nota",
+      "name": "La nota que falta",
+      "done": "El coro vuelve a sonar. A su manera.",
+      "ai": "Quiere decir más de una sílaba. Contigo tendría un futuro: tampoco pasas de dos.",
+      "goal": {
+        "flags": [
+          "m_nota_hecha"
+        ]
+      },
+      "at": [
+        4040,
+        4480
+      ],
+      "heard": "m_nota_oido"
+    }
+  ]
+}

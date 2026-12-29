@@ -100,6 +100,11 @@ func list_optional(section: String) -> Array:
 	return data.get(section, [])
 
 
+## Aspecto de los muros del recinto del caso (ADR 0111); vacío si son edificios corrientes.
+func wall_skin() -> String:
+	return str(_geometry.get("wall_skin", ""))
+
+
 func has(key: String) -> bool:
 	return _geometry.has(key)
 

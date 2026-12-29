@@ -119,11 +119,11 @@ func test_a_breaking_piece_hurts_in_any_zone() -> void:
 func test_hacking_opens_the_nearest_case_door() -> void:
 	await _mount("paso")
 	var doors: Array[Rect2] = zone.closed_doors()
-	assert_int(doors.size()).is_equal(2)
+	var before: int = doors.size()
 	zone.player.global_position = doors[0].get_center() + Vector2(0.0, 60.0)
 	zone.actions.door_hacked.emit()
 	assert_bool(zone.investigation.has_flag("sala_abierta")).is_true()
-	assert_int(zone.closed_doors().size()).is_equal(1)
+	assert_int(zone.closed_doors().size()).is_equal(before - 1)
 
 
 func test_ais_give_route_and_treason_hints_in_every_zone() -> void:

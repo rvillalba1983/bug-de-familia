@@ -32,8 +32,8 @@
       "name": "Anselmo Peldaño (Jubilado)",
       "race": "jubilado",
       "pos": [
-        1490,
-        2210
+        1750,
+        3830
       ],
       "dialogue": "anselmo_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Trufina Abstención (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        3870,
-        1470
+        2390,
+        230
       ],
       "dialogue": "trufina_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Patrulla de la Frontera (Jubilados)",
       "race": "jubilado",
       "pos": [
-        80,
-        3890
+        100,
+        170
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_marca_pared",
       "name": "Marca en la pared",
       "pos": [
-        1490,
-        4390
+        2270,
+        3010
       ],
       "art": [
         "placa",
@@ -194,8 +194,8 @@
       "id": "e_acta_seis",
       "name": "Acta de los tres votos",
       "pos": [
-        1230,
-        1810
+        1030,
+        3470
       ],
       "art": [
         "acta",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        1680,
+        1660,
         1810,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         1940,
-        1600,
+        1610,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en la caseta del peaje",
       "goal": {
         "area": [
-          1540,
-          1490,
-          400,
-          320
+          1620,
+          1570,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la caseta del peaje.",

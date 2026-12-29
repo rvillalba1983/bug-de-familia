@@ -32,8 +32,8 @@
       "name": "Tictoc Tercero (Eco)",
       "race": "eco",
       "pos": [
-        1250,
-        770
+        1290,
+        450
       ],
       "dialogue": "tictoc_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Doña Vela Arista (Plegada)",
       "race": "plegado",
       "pos": [
-        4630,
-        650
+        2930,
+        1190
       ],
       "dialogue": "centinel_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Comisión de Bienvenida (Plegados)",
       "race": "plegado",
       "pos": [
-        1900,
-        2750
+        2440,
+        110
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_cuadrante",
       "name": "Cuadrante de guardias",
       "pos": [
-        3970,
-        1530
+        350,
+        1330
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_hora_golpes",
       "name": "Hora de los golpes",
       "pos": [
-        4090,
-        2510
+        790,
+        1290
       ],
       "art": [
         "reloj_que_marca_la_hora_en_base_7",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2230,
+        2210,
         1610,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         2490,
-        1400,
+        1410,
         40,
         80
       ],
@@ -1012,8 +1012,8 @@
       "id": "hoja_relevo",
       "name": "Papel arrugado",
       "pos": [
-        2810,
-        2070
+        4170,
+        2790
       ],
       "art": [
         "acta",
@@ -1131,10 +1131,10 @@
       "name": "Entrar en el puesto de la esquina",
       "goal": {
         "area": [
-          2090,
-          1290,
-          400,
-          320
+          2170,
+          1370,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el puesto de la esquina.",

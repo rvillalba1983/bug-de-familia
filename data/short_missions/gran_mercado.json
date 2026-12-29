@@ -1,0 +1,830 @@
+{
+  "enclosures": [
+    {
+      "id": "m_sombra",
+      "skin": "lona",
+      "walls": [
+        [
+          3860,
+          3460,
+          160,
+          40
+        ],
+        [
+          4100,
+          3460,
+          160,
+          40
+        ],
+        [
+          4340,
+          3460,
+          160,
+          40
+        ],
+        [
+          3820,
+          3500,
+          80,
+          40
+        ],
+        [
+          3980,
+          3500,
+          160,
+          40
+        ],
+        [
+          4220,
+          3500,
+          160,
+          40
+        ],
+        [
+          4460,
+          3500,
+          40,
+          200
+        ],
+        [
+          3820,
+          3540,
+          40,
+          160
+        ],
+        [
+          3940,
+          3620,
+          200,
+          40
+        ],
+        [
+          4220,
+          3620,
+          160,
+          40
+        ],
+        [
+          3820,
+          3700,
+          80,
+          40
+        ],
+        [
+          4420,
+          3700,
+          80,
+          40
+        ],
+        [
+          3860,
+          3740,
+          200,
+          40
+        ],
+        [
+          4260,
+          3740,
+          160,
+          40
+        ],
+        [
+          4020,
+          3780,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          3900,
+          3500,
+          80,
+          120
+        ],
+        [
+          4140,
+          3500,
+          80,
+          240
+        ],
+        [
+          4380,
+          3500,
+          80,
+          200
+        ],
+        [
+          3860,
+          3540,
+          40,
+          160
+        ],
+        [
+          3980,
+          3540,
+          160,
+          80
+        ],
+        [
+          4220,
+          3540,
+          160,
+          80
+        ],
+        [
+          3900,
+          3620,
+          40,
+          120
+        ],
+        [
+          3940,
+          3660,
+          200,
+          80
+        ],
+        [
+          4220,
+          3660,
+          160,
+          80
+        ],
+        [
+          4380,
+          3700,
+          40,
+          40
+        ],
+        [
+          4060,
+          3740,
+          80,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_cola",
+      "skin": "obra",
+      "walls": [
+        [
+          100,
+          3420,
+          560,
+          40
+        ],
+        [
+          100,
+          3460,
+          40,
+          320
+        ],
+        [
+          620,
+          3460,
+          40,
+          320
+        ],
+        [
+          220,
+          3540,
+          320,
+          40
+        ],
+        [
+          220,
+          3580,
+          40,
+          80
+        ],
+        [
+          500,
+          3580,
+          40,
+          80
+        ],
+        [
+          220,
+          3660,
+          320,
+          40
+        ],
+        [
+          100,
+          3780,
+          120,
+          40
+        ],
+        [
+          300,
+          3780,
+          360,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          3460,
+          480,
+          80
+        ],
+        [
+          140,
+          3540,
+          80,
+          240
+        ],
+        [
+          540,
+          3540,
+          80,
+          240
+        ],
+        [
+          260,
+          3580,
+          240,
+          80
+        ],
+        [
+          220,
+          3700,
+          320,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_sombra_da",
+      "patient": true,
+      "name": "Señora Regateo (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        3920,
+        3840
+      ],
+      "dialogue": "m_sombra_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_sombra_fin0"
+          ],
+          "dialogue": "m_sombra_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_sombra_fin1"
+          ],
+          "dialogue": "m_sombra_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_sombra_dentro",
+      "patient": true,
+      "name": "Umbrío Quilate, sombrero de sombras",
+      "race": "grux",
+      "pos": [
+        4160,
+        3640
+      ],
+      "dialogue": "m_sombra_dentro",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_sombra_fin0"
+          ],
+          "dialogue": "m_sombra_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_sombra_fin1"
+          ],
+          "dialogue": "m_sombra_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_cola_da",
+      "patient": true,
+      "name": "Cencerro Primero (Manada)",
+      "race": "manada",
+      "pos": [
+        640,
+        3840
+      ],
+      "dialogue": "m_cola_da",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_cola_fin0"
+          ],
+          "dialogue": "m_cola_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_cola_fin1"
+          ],
+          "dialogue": "m_cola_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_cola_visto",
+      "name": "Principio de la cola",
+      "pos": [
+        360,
+        3760
+      ],
+      "art": [
+        "placa",
+        60,
+        44
+      ],
+      "text": "Un cartel caído: «Cola para saber para qué es la cola. Ventanilla cerrada».",
+      "observation": "Colarse para llegar a nada. Este es tu deporte."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_sombra_a",
+      "name": "Farol de tendero",
+      "pos": [
+        4000,
+        3880
+      ],
+      "art": [
+        "lampara_que_se_apaga_cuando_hay_gente",
+        44,
+        60
+      ],
+      "sets": [
+        "m_sombra_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Enciendes el farol. Se hace la vergüenza, pero ilumina."
+    },
+    {
+      "id": "m_sombra_b",
+      "name": "Reloj de sol",
+      "pos": [
+        4240,
+        3840
+      ],
+      "art": [
+        "placa",
+        60,
+        44
+      ],
+      "sets": [
+        "m_sombra_b",
+        "m_sombra_D"
+      ],
+      "requires": [
+        "m_sombra_a"
+      ],
+      "missing": "El reloj marca «todavía no». Con una luz en el sitio justo marcaría lo que hiciera falta.",
+      "done": "Pones el farol a las doce en punto. El puesto abre corriendo, con el precio ya subido."
+    },
+    {
+      "id": "m_cola_a",
+      "name": "Rollo de números",
+      "pos": [
+        440,
+        3880
+      ],
+      "art": [
+        "etiqueta",
+        44,
+        44
+      ],
+      "sets": [
+        "m_cola_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Está vacío, pero con un lápiz y fe escribes un 0. Nadie va antes que el 0."
+    },
+    {
+      "id": "m_cola_b",
+      "name": "Turno electrónico",
+      "pos": [
+        240,
+        3880
+      ],
+      "art": [
+        "panel",
+        50,
+        60
+      ],
+      "sets": [
+        "m_cola_b",
+        "m_cola_D"
+      ],
+      "requires": [
+        "m_cola_a"
+      ],
+      "missing": "«Su turno: después de todos». Hace falta un número mejor.",
+      "done": "Enseñas el 0. El panel duda, pita y pide disculpas por la espera."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_sombra_puerta_D",
+      "rect": [
+        4140,
+        3740,
+        120,
+        40
+      ],
+      "flag": "m_sombra_D",
+      "name": "El puesto que vende sombra"
+    },
+    {
+      "id": "m_cola_puerta_D",
+      "rect": [
+        220,
+        3780,
+        80,
+        40
+      ],
+      "flag": "m_cola_D",
+      "name": "La cola que da la vuelta"
+    }
+  ],
+  "dialogue": {
+    "m_sombra_fin0_otro": {
+      "speaker": "m_sombra_da",
+      "text": "¡Ha vuelto! Se me ha pegado a los pies como si nada. Creo que ha engordado.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_fin1_otro": {
+      "speaker": "m_sombra_da",
+      "text": "Sigo sin sombra. Pero he pedido hora en el puesto. Me hacen precio por ser mía.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_da": {
+      "speaker": "m_sombra_da",
+      "text": "Perdona, ¿tienes sombra? Es que a mí me la han cobrado.",
+      "options": [
+        {
+          "text": "¿Quién te ha cobrado la sombra?",
+          "next": "m_sombra_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_da_cuenta": {
+      "speaker": "m_sombra_da",
+      "text": "Un Grux. Vende sombra a tres dientes el metro, y resulta que era la mía. El puesto solo abre a mediodía, cuando hay poca y sube el precio. Hay un reloj de sol delante, por si alguien lo quiere convencer.",
+      "options": [
+        {
+          "text": "Ve por la acera de… bueno, por donde puedas.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_sombra_oido"
+          ]
+        }
+      ]
+    },
+    "m_sombra_dentro": {
+      "speaker": "m_sombra_dentro",
+      "text": "Tengo sombra de árbol, de toldo y de duda. Esta última no la tocas.",
+      "options": [
+        {
+          "text": "¿De quién son estas sombras?",
+          "next": "m_sombra_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_fin0_dicho": {
+      "speaker": "m_sombra_dentro",
+      "text": "¡Eh! ¡Mis existencias! ¡Se han ido todas juntas! ¡Ladrón de oscuridad!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_fin0_luego": {
+      "speaker": "m_sombra_dentro",
+      "text": "Me he pasado al negocio de la luz. Es peor: se ve el género.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_fin1_dicho": {
+      "speaker": "m_sombra_dentro",
+      "text": "¿En serio? ¿Seguro? ¿No te lo piensas? …Vaya, funciona. Llévatela antes de que dude yo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_fin1_luego": {
+      "speaker": "m_sombra_dentro",
+      "text": "Desde que la vendí lo tengo todo clarísimo. Es horrible.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sombra_dentro_cuenta": {
+      "speaker": "m_sombra_dentro",
+      "text": "Abandonadas en la vía pública. Yo las barro, las doblo y las cuelgo. Nadie las echa de menos hasta que les pones un cartelito con el precio.",
+      "options": [
+        {
+          "text": "Apagar el farol: sin luz no hay sombra que vender.",
+          "next": "m_sombra_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_sombra_hecha"
+          ],
+          "sets": [
+            "m_sombra_hecha",
+            "m_sombra_fin0"
+          ],
+          "ending": {
+            "mission": "m_sombra",
+            "standing": {
+              "mohocrata": 4,
+              "grux": -3
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Te compro la sombra de duda.",
+          "next": "m_sombra_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_sombra_hecha"
+          ],
+          "sets": [
+            "m_sombra_hecha",
+            "m_sombra_fin1"
+          ],
+          "ending": {
+            "mission": "m_sombra",
+            "standing": {
+              "grux": 4,
+              "mohocrata": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Solo miraba. A oscuras.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_cola_fin0_dicho": {
+      "speaker": "m_cola_da",
+      "text": "¿A casa? ¿Todos? ¿A la vez? …Habrá que hacer cola para salir.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_cola_fin0_luego": {
+      "speaker": "m_cola_da",
+      "text": "Ya he salido. Era el 41. Al final sí existía.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_cola_fin1_dicho": {
+      "speaker": "m_cola_da",
+      "text": "¡Lo sabía! ¡Sabía que era buenísima! ¡Corred la voz! ¡Pero sin moverse del sitio!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_cola_fin1_luego": {
+      "speaker": "m_cola_da",
+      "text": "Ya somos el doble. Un Grux vende sitios. El de delante me cae bien: soy yo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_cola_da": {
+      "speaker": "m_cola_da",
+      "text": "¿Eres el último? Yo voy detrás del último. Y delante. No me hagas hablar.",
+      "options": [
+        {
+          "text": "No es para nada. Podéis iros a casa.",
+          "next": "m_cola_fin0_dicho",
+          "requires": [
+            "m_cola_visto"
+          ],
+          "forbids": [
+            "m_cola_hecha"
+          ],
+          "sets": [
+            "m_cola_hecha",
+            "m_cola_fin0"
+          ],
+          "ending": {
+            "mission": "m_cola",
+            "standing": {
+              "manada": 3,
+              "mohocrata": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Es para una cosa buenísima. No puedo decir más.",
+          "next": "m_cola_fin1_dicho",
+          "requires": [
+            "m_cola_visto"
+          ],
+          "forbids": [
+            "m_cola_hecha"
+          ],
+          "sets": [
+            "m_cola_hecha",
+            "m_cola_fin1"
+          ],
+          "ending": {
+            "mission": "m_cola",
+            "standing": {
+              "grux": 4,
+              "manada": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Para qué es esta cola?",
+          "next": "m_cola_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_cola_da_cuenta": {
+      "speaker": "m_cola_da",
+      "text": "Nadie lo sabe. Da la vuelta entera y se junta consigo misma. Llevamos tres días. El que la empezó se fue a por pan. La valla se abre con un número, y los números se acabaron en el 40. Yo tengo el 41, que no existe.",
+      "options": [
+        {
+          "text": "Guárdame el sitio. El que sea.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_cola_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_sombra",
+      "name": "El puesto que vende sombra",
+      "done": "Las sombras del mercado tienen dueño.",
+      "ai": "Tu sombra vale más que tú. Al menos ella llega antes a los sitios.",
+      "goal": {
+        "flags": [
+          "m_sombra_hecha"
+        ]
+      },
+      "at": [
+        3920,
+        3840
+      ],
+      "heard": "m_sombra_oido"
+    },
+    {
+      "id": "m_cola",
+      "name": "La cola que da la vuelta",
+      "done": "La cola ya sabe a dónde va.",
+      "ai": "Tres días esperando a nada, todos juntos. Me ha parecido casi bonito. Casi.",
+      "goal": {
+        "flags": [
+          "m_cola_hecha"
+        ]
+      },
+      "at": [
+        640,
+        3840
+      ],
+      "heard": "m_cola_oido"
+    }
+  ]
+}

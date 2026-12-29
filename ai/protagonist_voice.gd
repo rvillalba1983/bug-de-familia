@@ -4,7 +4,7 @@ extends Node
 
 const DATA_PATH: String = "res://data/protagonist/comments.json"
 ## Comentarios escritos que aún no tienen ningún sistema que los dispare.
-const WAITING_FOR_SYSTEM: Array[String] = ["cupido_in_love", "fast_travel"]
+const WAITING_FOR_SYSTEM: Array[String] = ["cupido_in_love"]
 ## Marca de la investigación y comentario que provoca, una sola vez.
 const FLAG_EVENTS: Dictionary = {
 	"e_sombrero": "find_hat",

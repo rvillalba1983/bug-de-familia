@@ -53,6 +53,8 @@ var rng: RandomNumberGenerator
 var _patrol: Array[Vector2] = []
 var _patrol_index: int = 0
 var _stuck_time: float = 0.0
+## Va al punto de su paseo por la rejilla, porque en línea recta hay algo en medio.
+var _detour: bool = false
 var _timer: float = 0.0
 var _path: PackedVector2Array = PackedVector2Array()
 var _path_index: int = 0
@@ -170,7 +172,10 @@ func _physics_process(delta: float) -> void:
 			detector.update(global_position, get_world_2d(), target, delta)
 	match state:
 		State.PATROL:
-			_move_toward_point(_patrol[_patrol_index], PATROL_SPEED, delta, _on_patrol_point)
+			if _detour:
+				_follow_path(PATROL_SPEED, delta, _on_patrol_point)
+			else:
+				_move_toward_point(_patrol[_patrol_index], PATROL_SPEED, delta, _on_patrol_point)
 		State.WAIT:
 			_tick_wait(delta)
 		State.INVESTIGATE:
@@ -260,6 +265,7 @@ func die_quietly() -> void:
 
 ## Sustituye la ronda, por ejemplo cuando un conflicto mueve a los bandos.
 func set_patrol(points: Array[Vector2]) -> void:
+	_detour = false
 	_patrol = points
 	_patrol_index = 0
 	if nav != null:
@@ -499,6 +505,7 @@ func _spawn_death_effect() -> void:
 
 
 func _on_patrol_point() -> void:
+	_detour = false
 	_timer = WAIT_TIME
 	state = State.WAIT
 
@@ -509,6 +516,7 @@ func _on_investigate_done() -> void:
 
 
 func _set_path_to(point: Vector2) -> void:
+	_detour = false
 	_path = nav.find_path(global_position, point)
 	_path_index = 0
 
@@ -539,7 +547,8 @@ func _move_toward_point(point: Vector2, speed: float, delta: float, on_arrive: C
 	_stuck_time = 0.0 if advanced else _stuck_time + delta
 	if _stuck_time >= STUCK_TIME:
 		_stuck_time = 0.0
-		investigate(point)
+		_set_path_to(point)
+		_detour = true
 
 
 func _steer(point: Vector2, speed: float, delta: float) -> void:

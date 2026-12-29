@@ -197,3 +197,11 @@ func test_a_neighbour_goes_round_the_wall_in_its_way() -> void:
 		if walker.global_position.x > 1520.0:
 			break
 	assert_float(walker.global_position.x).is_greater(1520.0)
+
+
+func test_a_lost_thing_never_falls_inside_a_wall() -> void:
+	await _mount("cementerio")
+	# El centro de un edificio de 400 de lado.
+	var inside: Vector2 = Vector2(1300.0, 1300.0)
+	assert_bool(zone.nav.is_walkable(inside)).is_false()
+	assert_bool(zone.nav.is_walkable(zone.live_world._nearest_open(inside))).is_true()

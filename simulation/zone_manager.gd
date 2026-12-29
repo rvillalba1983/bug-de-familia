@@ -181,7 +181,13 @@ func fast_travel(zone_id: String) -> bool:
 	## IAs activas, conforme a la decisión del director.
 	if current_zone != null:
 		_apply_travel_cost(current_zone, hops)
+	zone_loaded.connect(_on_travel_arrived, CONNECT_ONE_SHOT)
 	return enter(zone_id)
+
+
+func _on_travel_arrived(_zone_id: String) -> void:
+	if current_zone != null and current_zone.protagonist != null:
+		current_zone.protagonist.comment("fast_travel", ProtagonistVoice.LONG_COOLDOWN)
 
 
 static func _apply_travel_cost(zone: ZoneBase, hops: int) -> void:

@@ -397,6 +397,14 @@ func is_open(point: Vector2) -> bool:
 	return not level.indoor_rects().any(func(inside: Rect2) -> bool: return inside.has_point(point))
 
 
+## Ese punto, o el libre más cercano si cae dentro de una pared.
+func _nearest_open(at: Vector2) -> Vector2:
+	if level.nav.is_walkable(at):
+		return at
+	var path: PackedVector2Array = level.nav.find_path(at, at)
+	return at if path.is_empty() else path[0]
+
+
 func _home_point(species: String) -> Vector2:
 	var area: Rect2 = home_of(species)
 	return Vector2(
@@ -619,7 +627,7 @@ func _show_mission_item(mission: Dictionary) -> void:
 	if _mission_items.has(id):
 		return
 	var item: Interactable = Interactable.new()
-	item.setup(id, Interactable.Kind.EVIDENCE, Vector2(float(mission["x"]), float(mission["y"])))
+	item.setup(id, Interactable.Kind.EVIDENCE, _nearest_open(Vector2(float(mission["x"]), float(mission["y"]))))
 	item.custom_label = sim.missions.templates["pertenencia"]["item"]
 	item.custom_color = FestivalDecor.COLOR_LOST
 	item.activated.connect(level.on_item_activated)
@@ -638,8 +646,8 @@ func _check_player_missions() -> void:
 	var mission: Dictionary = sim.missions.player_at(sim, feet)
 	if not mission.is_empty():
 		level.ai.say_custom(sim.missions.done_text(mission))
-		var species: Array = sim.species_data[(sim.npcs[mission["teller"]] as NpcState).species]["lore"]
-		level.ai.say_custom(str((species[0] as Dictionary)["text"]))
+		var lore: Array = sim.species_data[(sim.npcs[mission["teller"]] as NpcState).species]["lore"]
+		level.ai.say_custom(str((lore[int(mission["id"]) % lore.size()] as Dictionary)["text"]))
 
 
 ## Quien tiene un problema te llama si pasas cerca. No hay marcadores.

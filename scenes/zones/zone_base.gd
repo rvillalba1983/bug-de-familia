@@ -252,12 +252,16 @@ const DECOR_MARGIN: float = 14.0
 ## Provisional: distancia a la que un grupo se mete en la pelea de los suyos.
 ## Calidad provisional de la pieza que se gana en una batalla, de 0 a 1.
 const BATTLE_PRIZE_SCORE: float = 0.7
+const CONSPI_MISTAKE: float = 0.35
+const BURST_RADIUS: float = 170.0
+const CHAINS_IN_SUMMARY: int = 3
 const GROUP_REACT_RADIUS: float = 250.0
 ## Provisional: de un barrio lleno no se te echa encima todo el mundo a la vez.
 const GROUP_REACT_MAX: int = 6
 
 var definition: ZoneDefinition = null
 var live_world: LiveWorld = null
+var protagonist: ProtagonistVoice
 var whispers: NeighbourWhispers
 var battles: BattleDirector = null
 var music: MusicDirector = null
@@ -520,6 +524,36 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	_apply_night_peace()
+	player.body.is_night = is_night()
+
+
+func _connect_body() -> void:
+	super()
+	player.body.piece_burst.connect(_on_piece_burst)
+	protagonist.connect_body(player.body)
+
+
+func _connect_systems() -> void:
+	super()
+	protagonist.connect_world()
+
+
+## Metralla y explosiones de piezas al romperse.
+func _on_piece_burst(effects: Dictionary) -> void:
+	if effects.has("burst_noise"):
+		noise_bus.emit_noise(player.global_position, float(effects["burst_noise"]))
+	if effects.has("burst_stun"):
+		for enemy: Guard in guards():
+			if not enemy.is_down() and enemy.global_position.distance_to(player.global_position) <= BURST_RADIUS:
+				enemy.stun(float(effects["burst_stun"]))
+
+
+## Al morir se cuenta hasta dónde llegó cada cadena de sucesos de la zona.
+func _show_game_over() -> void:
+	super()
+	overlay.add_line(protagonist.pick_line("death"))
+	for chain: String in live_world.sim.chain_summaries(CHAINS_IN_SUMMARY):
+		overlay.add_line(chain)
 
 
 func local_hour() -> int:
@@ -534,20 +568,16 @@ func is_night() -> bool:
 func _apply_night_peace() -> void:
 	if Engine.get_physics_frames() % NIGHT_PEACE_FRAMES != 0:
 		return
-	var hour: int = local_hour()
-	var night: bool = hour >= 21 or hour < 8
+	var night: bool = is_night()
 	for enemy: Guard in guards():
-		if enemy.detector.faction != "jubilado":
-			continue
-		if night:
-			if not enemy.no_attack:
-				enemy.no_attack = true
-				if enemy.is_alert():
-					enemy.flee_to(enemy.global_position)
-		else:
-			if enemy.no_attack:
-				enemy.no_attack = false
-				enemy.set_passive(false)
+		# Un jefe despierto o tu doble no se acuestan a media pelea.
+		if enemy.detector.faction == "jubilado" and not _never_sleeps(enemy):
+			enemy.set_night_rest(night)
+
+
+func _never_sleeps(enemy: Guard) -> bool:
+	return (zone_boss != null and zone_boss.fighter == enemy) \
+		or (zone_double != null and zone_double.node == enemy)
 
 
 func freeze_player(frozen: bool) -> void:
@@ -1151,6 +1181,7 @@ func _build_investigation() -> void:
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
+	_build_voice()
 	whispers = NeighbourWhispers.new()
 	whispers.level = self
 	add_child(whispers)
@@ -1158,6 +1189,30 @@ func _build_investigation() -> void:
 	_build_hazards()
 	_build_climate()
 	_build_changes()
+
+
+## Los comentarios sueltos del protagonista, en todas las zonas.
+func _build_voice() -> void:
+	protagonist = ProtagonistVoice.new()
+	protagonist.level = self
+	add_child(protagonist)
+
+
+## Lluvia ácida de la zona; null si aquí no llueve.
+func acid_rain() -> AcidRain:
+	return zone_hazards.rain if zone_hazards != null else null
+
+
+func active_mines() -> Array:
+	return zone_hazards.mines.values() if zone_hazards != null else []
+
+
+func guards_of(species: String) -> Array[Guard]:
+	return guards().filter(func(enemy: Guard) -> bool: return enemy.detector.faction == species)
+
+
+func is_enemy_id(id: String) -> bool:
+	return _zone_enemy_ids.values().has(id) or id == ID_DRONE or id == ID_CAMERA
 
 
 ## Necesitan el caso: sus marcas recuerdan lo que ya ha saltado.
@@ -1294,6 +1349,31 @@ func case_data() -> Dictionary:
 
 func add_case_door(rect: Rect2, height: float) -> Wall:
 	return _add_wall(rect, height, Wall.Kind.DOOR)
+
+
+## El bando que peor te ve; Conspi-Ranoia acierta solo a veces.
+func least_friendly_species() -> String:
+	var sides: Array[String] = zone_definition().active_species()
+	var standing: Dictionary = live_world.sim.player_standing
+	var worst: String = sides[0]
+	for side: String in sides:
+		if float(standing.get(side, 0.0)) < float(standing.get(worst, 0.0)):
+			worst = side
+	if rng.randf() < CONSPI_MISTAKE:
+		worst = sides[rng.randi_range(0, sides.size() - 1)]
+	return SpeciesCatalog.plural(worst)
+
+
+func closed_doors() -> Array[Rect2]:
+	return super() if zone_challenges == null else zone_challenges.closed_doors()
+
+
+## Forzar a distancia abre la puerta del caso más cercana, igual que su llave.
+func open_door() -> void:
+	if zone_challenges == null:
+		super()
+	else:
+		zone_challenges.open_nearest_door(player.global_position)
 
 
 func open_case_door(case_door: Wall, rect: Rect2) -> void:
@@ -1455,6 +1535,8 @@ func on_item_activated(item: Interactable) -> void:
 	var id: String = item.item_id
 	if zone_challenges != null and investigation.npc_nodes.has(id) and not investigation.visitors.has(id):
 		discover_challenge()
+	if item.kind == Interactable.Kind.CRATE:
+		protagonist.comment("crate", ProtagonistVoice.LONG_COOLDOWN)
 	super(item)
 
 
@@ -1464,6 +1546,8 @@ func _build_interface() -> void:
 	screen_filter = ScreenFilter.new()
 	add_child(screen_filter)
 	pause.paused_changed.connect(screen_filter.set_shown)
+	if not zone_definition().active_species().is_empty():
+		ai.treason_hint = least_friendly_species
 	if battles != null:
 		conversion.converted.connect(battles.on_converted)
 	if zone_hazards != null:
@@ -1482,6 +1566,7 @@ func _build_interface() -> void:
 		if child is CameraZoom:
 			(child as CameraZoom).screen_shift = IrcChat.AREA.end.x * 0.5
 	ai.chat = irc
+	ai.route_hint = zone_challenges.next_route
 	var refresh: Callable = func() -> void: irc.set_topic(chat_topic())
 	refresh.call()
 	investigation.known_changed.connect(refresh)
@@ -1598,6 +1683,9 @@ func _on_converted(entity_id: String) -> void:
 		zone_challenges.on_actor_gone(entity_id)
 	if zone_hazards != null:
 		zone_hazards.on_converted(entity_id)
+	# Convertir a un aturdido también lo quita de su gente: si no, volvía al recargar.
+	if live_world != null:
+		live_world.on_citizen_gone(entity_id)
 	super(entity_id)
 
 

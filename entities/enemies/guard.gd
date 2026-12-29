@@ -37,6 +37,10 @@ const FIGHT_SPREAD: float = 34.0
 const FIGHT_ANGLE_STEP: float = 2.4
 const BODY_HEIGHT: float = 60.0
 const WAYPOINT_TOLERANCE: float = 6.0
+## Provisional: avanzando menos de esta parte del paso durante este tiempo, está atascado.
+const STUCK_SHARE: float = 0.25
+const STUCK_TIME: float = 0.5
+const FLEE_DISTANCE: float = 260.0
 const MAX_HEALTH: float = 100.0
 ## Quien solo gira a la derecha da la vuelta entera si lo suyo queda más a la izquierda que esto.
 const LEFT_ALLOWED: float = 0.9
@@ -50,6 +54,9 @@ var rng: RandomNumberGenerator
 
 var _patrol: Array[Vector2] = []
 var _patrol_index: int = 0
+var _stuck_time: float = 0.0
+## Va al punto de su paseo por la rejilla, porque en línea recta hay algo en medio.
+var _detour: bool = false
 var _timer: float = 0.0
 var _path: PackedVector2Array = PackedVector2Array()
 var _path_index: int = 0
@@ -77,6 +84,7 @@ var stun_factor: float = 1.0
 var passive: bool = false
 ## Si es cierto, huye y no devuelve golpes (usado de noche para los Jubilados).
 var no_attack: bool = false
+var _passive_by_day: bool = false
 var knockback: Knockback = Knockback.new()
 ## Lo que frena el suelo que pisa, por ejemplo una zona inundada.
 var ground_factor: float = 1.0
@@ -172,7 +180,10 @@ func _physics_process(delta: float) -> void:
 			detector.update(global_position, get_world_2d(), target, delta)
 	match state:
 		State.PATROL:
-			_move_toward_point(_patrol[_patrol_index], PATROL_SPEED, delta, _on_patrol_point)
+			if _detour:
+				_follow_path(PATROL_SPEED, delta, _on_patrol_point)
+			else:
+				_move_toward_point(_patrol[_patrol_index], PATROL_SPEED, delta, _on_patrol_point)
 		State.WAIT:
 			_tick_wait(delta)
 		State.INVESTIGATE:
@@ -227,11 +238,7 @@ func take_damage(amount: float) -> void:
 	else:
 		_push_away_from_target()
 		if state != State.ALERT and state != State.STUNNED:
-			if no_attack:
-				if is_instance_valid(target):
-					flee_to(global_position + (global_position - target.global_position).normalized() * 260.0)
-			else:
-				_on_detected(target.global_position)
+			_on_detected(target.global_position)
 
 
 func _push_away_from_target() -> void:
@@ -266,6 +273,7 @@ func die_quietly() -> void:
 
 ## Sustituye la ronda, por ejemplo cuando un conflicto mueve a los bandos.
 func set_patrol(points: Array[Vector2]) -> void:
+	_detour = false
 	_patrol = points
 	_patrol_index = 0
 	if nav != null:
@@ -278,8 +286,23 @@ func set_passive(value: bool) -> void:
 		_view.visible = not value and state != State.STUNNED
 
 
+## Apagón nocturno de los Jubilados: ni vigilan ni pegan. De día cada cual vuelve a lo suyo.
+func set_night_rest(resting: bool) -> void:
+	if resting == no_attack:
+		return
+	no_attack = resting
+	if resting:
+		_passive_by_day = passive
+		set_passive(true)
+		if is_alert():
+			flee_to(global_position)
+	else:
+		set_passive(_passive_by_day)
+
+
 ## Cambia el sitio de la ronda sin mandarlo todavía allí.
 func settle_at(points: Array[Vector2]) -> void:
+	_detour = false
 	_patrol = points
 	_patrol_index = 0
 
@@ -408,6 +431,9 @@ func is_alert() -> bool:
 
 
 func _on_detected(at: Vector2) -> void:
+	if no_attack:
+		flee_to(global_position + at.direction_to(global_position) * FLEE_DISTANCE)
+		return
 	_last_known = at
 	_lost_time = 0.0
 	_repath = 0.0
@@ -421,7 +447,7 @@ func _tick_stun(delta: float) -> void:
 	_timer -= delta
 	if _timer <= 0.0:
 		_view.visible = not passive
-		state = State.PATROL
+		_resume_patrol()
 
 
 func _tick_wait(delta: float) -> void:
@@ -437,17 +463,22 @@ func _tick_look(delta: float) -> void:
 	_timer -= delta
 	detector.facing_angle += delta * 1.6
 	if _timer <= 0.0:
-		state = State.PATROL
-		if passive and global_position.distance_to(_patrol[_patrol_index]) > RETURN_REACH:
-			investigate(_patrol[_patrol_index])
+		_resume_patrol()
+
+
+## Vuelve andando recto si puede; si hay algo en medio, por la rejilla para no quedarse
+## empujando un muro.
+func _resume_patrol() -> void:
+	state = State.PATROL
+	var post: Vector2 = _patrol[_patrol_index]
+	if global_position.distance_to(post) <= RETURN_REACH:
+		return
+	var mask: int = PhysicsLayers.WALLS | PhysicsLayers.LOW_COVER
+	if passive or Detector.ray_end(global_position, post, get_world_2d(), mask) != post:
+		investigate(post)
 
 
 func _tick_alert(delta: float) -> void:
-	if no_attack:
-		if _lost_time >= LOSE_TIME or not detector.can_see(global_position, get_world_2d(), target):
-			_lost_time = LOSE_TIME
-		_flee_step(delta)
-		return
 	var sees: bool = detector.can_see(global_position, get_world_2d(), target)
 	if sees:
 		_last_known = target.global_position
@@ -492,11 +523,6 @@ func flee_to(point: Vector2) -> void:
 		alert_ended.emit()
 
 
-func _flee_step(delta: float) -> void:
-	attack.cancel()
-	_follow_path(CHASE_SPEED, delta, _on_investigate_done)
-
-
 ## Un paso más de la persecución en curso.
 func chase_step() -> void:
 	_follow_path(CHASE_SPEED, get_physics_process_delta_time(), Callable())
@@ -530,6 +556,7 @@ func _spawn_death_effect() -> void:
 
 
 func _on_patrol_point() -> void:
+	_detour = false
 	_timer = WAIT_TIME
 	state = State.WAIT
 
@@ -545,6 +572,7 @@ func _on_investigate_done() -> void:
 
 
 func _set_path_to(point: Vector2) -> void:
+	_detour = false
 	_path = nav.find_path(global_position, point)
 	_path_index = 0
 	_strolling = false
@@ -570,7 +598,15 @@ func _move_toward_point(point: Vector2, speed: float, delta: float, on_arrive: C
 		velocity = Vector2.ZERO
 		on_arrive.call()
 		return
+	var from: Vector2 = global_position
 	_steer(point, speed, delta)
+	# Camina recto: si una pared lo para, sigue por la rejilla en vez de empujarla sin fin.
+	var advanced: bool = from.distance_to(global_position) > speed * ground_factor * delta * STUCK_SHARE
+	_stuck_time = 0.0 if advanced else _stuck_time + delta
+	if _stuck_time >= STUCK_TIME:
+		_stuck_time = 0.0
+		_set_path_to(point)
+		_detour = true
 
 
 func _steer(point: Vector2, speed: float, delta: float) -> void:

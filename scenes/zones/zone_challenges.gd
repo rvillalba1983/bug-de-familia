@@ -106,6 +106,54 @@ func apply_flags() -> void:
 	_start_war()
 
 
+## El primer reto sin hacer y hacia dónde queda, para Ma-Ma-Matriz.
+func next_route() -> Dictionary:
+	for entry: Dictionary in case_data["challenges"]:
+		if is_done(entry["id"]):
+			continue
+		var at: Variant = _place_of(entry["goal"])
+		if at != null:
+			return {"meta": str(entry["name"]).to_lower(), "dir": _compass((at as Vector2) - level.player.global_position)}
+	return {}
+
+
+## Dónde se cumple un reto: su sala o el objeto que pone la marca que falta.
+func _place_of(goal: Dictionary) -> Variant:
+	for flag: String in goal.get("flags", []):
+		if level.investigation.has_flag(flag):
+			continue
+		for entry: Dictionary in case_data.get("objects", []):
+			if (entry.get("sets", []) as Array).has(flag):
+				return Vector2(float(entry["pos"][0]), float(entry["pos"][1]))
+	return _to_rect(goal["area"]).get_center() if goal.has("area") else null
+
+
+func _compass(to: Vector2) -> String:
+	if absf(to.x) > absf(to.y):
+		return "este" if to.x > 0.0 else "oeste"
+	return "sur" if to.y > 0.0 else "norte"
+
+
+func closed_doors() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for entry: Dictionary in case_data.get("doors", []):
+		if not (doors[entry["id"]] as Wall).is_open:
+			result.append(_to_rect(entry["rect"]))
+	return result
+
+
+func open_nearest_door(from: Vector2) -> void:
+	var best: Dictionary = {}
+	for entry: Dictionary in case_data.get("doors", []):
+		if (doors[entry["id"]] as Wall).is_open:
+			continue
+		var gap: float = _to_rect(entry["rect"]).get_center().distance_to(from)
+		if best.is_empty() or gap < _to_rect(best["rect"]).get_center().distance_to(from):
+			best = entry
+	if not best.is_empty():
+		level.investigation.set_flag(best["flag"])
+
+
 ## Con paz o tregua, los vigilantes de la zona dejan de atacar.
 func _apply_truce() -> void:
 	if _truce_applied or not TRUCE_FLAGS.any(is_done):

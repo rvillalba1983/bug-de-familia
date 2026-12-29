@@ -364,6 +364,28 @@
       2700,
       200
     ],
+    "observadores": [
+      [
+        2140,
+        2000
+      ],
+      [
+        1500,
+        1640
+      ],
+      [
+        2500,
+        1500
+      ],
+      [
+        1500,
+        2500
+      ],
+      [
+        2500,
+        2360
+      ]
+    ],
     "tostadora_filosofica": [
       2720,
       1800
@@ -462,7 +484,7 @@
       ]
     },
     {
-      "at": "open_spots",
+      "at": "observadores",
       "id_prefix": "observador",
       "material": "cristal_plasma",
       "prop": "objetivo",

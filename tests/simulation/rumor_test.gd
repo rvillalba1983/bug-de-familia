@@ -72,7 +72,7 @@ func test_cross_species_gets_only_fragment() -> void:
 	assert_bool(sim.rumors.tell(sim, a, b, 0)["fragment"]).is_true()
 
 
-func test_spreads_by_contact_only_within_seven_seconds() -> void:
+func test_spreads_by_contact_only_within_four_minutes() -> void:
 	var sim: WorldSim = _sim()
 	var near: Array[NpcState] = sim.alive_of("jubilado")
 	for npc: NpcState in near:

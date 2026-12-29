@@ -19,7 +19,6 @@ static func build(zone: DespliegueCeroZone) -> void:
 	edges.level = zone
 	layer.add_child(edges)
 	zone.ai.route_hint = zone.challenges.next_route
-	zone.ai.treason_hint = zone.least_friendly_species
 	var controls: ControlsPanel = ControlsPanel.new()
 	controls.pause = zone.pause
 	var filter: ScreenFilter = zone.screen_filter

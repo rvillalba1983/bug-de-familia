@@ -454,6 +454,10 @@
       2740,
       2860
     ],
+    "recinto_antiguo": [
+      2160,
+      2400
+    ],
     "teclado_que_escribe_lo_que_piensas": [
       2580,
       700
@@ -496,7 +500,7 @@
       "type": "arm"
     },
     {
-      "at": "crate_a",
+      "at": "recinto_antiguo",
       "id": "recinto_antiguo",
       "label": "ITEM_RECINTO",
       "reusable": true,

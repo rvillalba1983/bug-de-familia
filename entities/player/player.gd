@@ -370,7 +370,8 @@ func current_speed() -> float:
 		speed *= PANIC_FACTOR
 	if in_danger:
 		speed *= body.multiplier("panic_speed")
-	if slow_time > 0.0:
+	# El tiempo prestado se devuelve después, no mientras corres.
+	if slow_time > 0.0 and _boost_time <= 0.0:
 		speed *= SLOW_FACTOR
 	return speed * ground_factor * odd_speed
 

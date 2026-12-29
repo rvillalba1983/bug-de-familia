@@ -58,6 +58,8 @@ var oddities: Dictionary = {}
 var wars: ZoneWars = ZoneWars.new()
 
 var _sims: Dictionary = {}
+## Fracción de persona pendiente de mudarse, por zona y raza.
+var _moving: Dictionary = {}
 ## Con qué se reparten las zonas; 0 en las partidas anteriores al reparto (ADR 0063).
 var layout_seed: int = 0
 
@@ -101,9 +103,10 @@ func start(start_zone_id: String = "despliegue_cero") -> bool:
 
 
 func _process(delta: float) -> void:
-	_advance_world(delta)
-	world_seconds += delta
-	# Con el juego en pausa, por ejemplo hablando con ellos, los grupos esperan.
+	# Con el juego en pausa, por ejemplo hablando, el mundo entero espera.
+	if loading or not get_tree().paused:
+		_advance_world(delta)
+		world_seconds += delta
 	if not loading and not get_tree().paused:
 		wanderers.advance(delta)
 		pursuer.advance(delta)
@@ -178,7 +181,13 @@ func fast_travel(zone_id: String) -> bool:
 	## IAs activas, conforme a la decisión del director.
 	if current_zone != null:
 		_apply_travel_cost(current_zone, hops)
+	zone_loaded.connect(_on_travel_arrived, CONNECT_ONE_SHOT)
 	return enter(zone_id)
+
+
+func _on_travel_arrived(_zone_id: String) -> void:
+	if current_zone != null and current_zone.protagonist != null:
+		current_zone.protagonist.comment("fast_travel", ProtagonistVoice.LONG_COOLDOWN)
 
 
 static func _apply_travel_cost(zone: ZoneBase, hops: int) -> void:
@@ -502,6 +511,7 @@ func _configure_sim(sim: WorldSim, zone: ZoneDefinition) -> void:
 	sim.active_species = active
 	sim.species_declared = true
 	sim.species_limits = zone.population()
+	sim.places = zone.places()
 	for species_id: String in active:
 		sim.spawn_areas[species_id] = zone.home_area(species_id)
 		sim.gates[species_id] = zone.home_gate(species_id)
@@ -519,9 +529,12 @@ func _advance_statistical(record: ZoneRecord, seconds: float) -> void:
 		var count: float = float(record.population.get(species_id, int(limits.get("start", 0))))
 		var target: float = float(limits.get("target", count))
 		var maximum: int = int(limits.get("max", int(maxf(count, target))))
-		var next: float = move_toward(count, target, STATISTICAL_RATE * seconds)
+		# Se mueven personas enteras: lo que sobra se guarda para la próxima vez.
+		var key: String = "%s/%s" % [record.zone_id, species_id]
+		var due: float = float(_moving.get(key, 0.0)) + STATISTICAL_RATE * seconds
 		var before: int = int(round(count))
-		var after: int = clampi(int(round(next)), 0, maximum)
+		var after: int = clampi(int(move_toward(count, target, floorf(due))), 0, maximum)
+		_moving[key] = due - floorf(due)
 		record.population[species_id] = after
 		if after != before:
 			## P-59: la diferencia es el grupo que entra o sale de la zona.

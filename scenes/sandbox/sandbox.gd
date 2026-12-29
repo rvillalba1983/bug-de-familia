@@ -598,6 +598,11 @@ func _continue_game() -> void:
 	pause.end_modal()
 
 
+## Puertas cerradas que se pueden forzar a distancia.
+func closed_doors() -> Array[Rect2]:
+	return [] as Array[Rect2] if door_open() or door == null else door_rects().slice(0, 1)
+
+
 func open_door() -> void:
 	if door == null:
 		return

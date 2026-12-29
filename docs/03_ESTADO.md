@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, revisión general, primera tanda):** las peleas siguen solas con el siguiente
+>   rival, los rumores duran sus 4 minutos, los Jubilados ya no atacan al amanecer y las reglas
+>   que solo iban en la primera ciudad valen en las 24 zonas (**ADR 0095**).
 > - **Estado (29-dic, paseos y reuniones):** los vecinos pasean con destino y se reúnen a jugar a la petanca,
 >   votar, cantar, subastar... (**ADR 0091**, `simulation/daily_life.gd`). Falta que el director lo juegue.
 > - **Estado (29-dic, sucesos extraordinarios):** seis fenómenos de gravedad, tiempo, espacio y luz, con

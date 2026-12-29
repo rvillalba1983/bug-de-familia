@@ -8,6 +8,8 @@ extends RefCounted
 
 const EDGES: Array[String] = ["north", "south", "west", "east"]
 const ENTRY_INSET: float = 48.0
+## Lo que se considera barrio alrededor de las casas de una raza.
+const HOME_OUTSKIRTS: float = 200.0
 
 var path: String = ""
 var id: String = ""
@@ -141,6 +143,30 @@ func start() -> Vector2:
 		return point("start")
 	var floor: Rect2 = floor_rect()
 	return floor.position + floor.size * 0.5
+
+
+## Cómo llama la gente a cada sitio: el barrio de cada raza y, fuera de ellos, el rumbo.
+func places() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for entry: Dictionary in data.get("places", []):
+		result.append({"name": entry["name"], "area": rect(entry["area"])})
+	if not result.is_empty():
+		return result
+	for species_id: String in active_species():
+		result.append({
+			"name": "el barrio de %s" % SpeciesCatalog.with_article(species_id),
+			"area": home_area(species_id).grow(HOME_OUTSKIRTS),
+		})
+	var ground: Rect2 = floor_rect()
+	var middle: Rect2 = ground.grow_individual(
+		-ground.size.x / 3.0, -ground.size.y / 3.0, -ground.size.x / 3.0, -ground.size.y / 3.0
+	)
+	result.append({"name": "el centro", "area": middle})
+	result.append({"name": "el norte", "area": Rect2(ground.position, Vector2(ground.size.x, ground.size.y / 3.0))})
+	result.append({"name": "el sur", "area": Rect2(Vector2(ground.position.x, middle.end.y), Vector2(ground.size.x, ground.size.y / 3.0))})
+	result.append({"name": "el oeste", "area": Rect2(ground.position, Vector2(ground.size.x / 3.0, ground.size.y))})
+	result.append({"name": "el este", "area": ground})
+	return result
 
 
 func home_area(species_id: String) -> Rect2:

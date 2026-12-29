@@ -12,6 +12,7 @@ static func capture(level: Sandbox) -> Dictionary:
 	return {
 		"dead": player.body.is_dead,
 		"seed": level.rng.seed,
+		"rng_state": str(level.rng.state),
 		"body": player.body.to_dict(),
 		"player": {"x": player.global_position.x, "y": player.global_position.y},
 		"used": used,
@@ -57,6 +58,9 @@ static func restore(level: Sandbox, data: Dictionary) -> bool:
 		return false
 	level.replace_body(loaded_body)
 	level.rng.seed = int(data.get("seed", 0))
+	# Sin esto, recargar repetía siempre las mismas tiradas.
+	if data.has("rng_state"):
+		level.rng.state = int(str(data["rng_state"]))
 	var start: Vector2 = level.start_point()
 	var at: Dictionary = data.get("player", {})
 	level.player.global_position = Vector2(float(at.get("x", start.x)), float(at.get("y", start.y)))

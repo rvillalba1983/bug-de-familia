@@ -329,20 +329,15 @@ func _apply_power_off() -> void:
 		return
 	var home: Vector2 = DespliegueCeroLayout.jub_home.get_center()
 	for enemy: Guard in level.guards_of("jubilado"):
-		enemy.no_attack = true
-		if enemy.is_alert():
-			enemy.flee_to(home)
-		elif not enemy.passive and enemy.state in [Guard.State.PATROL, Guard.State.WAIT, Guard.State.LOOK_AROUND]:
-			enemy.set_passive(true)
+		var watched: bool = not enemy.passive
+		enemy.set_night_rest(true)
+		if watched:
 			enemy.investigate(home)
 
 
 func _restore_jubilados_day() -> void:
 	for enemy: Guard in level.guards_of("jubilado"):
-		if not enemy.no_attack:
-			continue
-		enemy.no_attack = false
-		enemy.set_passive(false)
+		enemy.set_night_rest(false)
 	_apply_conflict()
 
 

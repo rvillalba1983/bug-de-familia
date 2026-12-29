@@ -16,6 +16,8 @@ const ARM_WEAR_PER_ATTACK: float = 1.0
 const REPATH_TIME: float = 0.3
 const THROW_COOLDOWN: float = 1.0
 const HIT_MARGIN: float = 10.0
+## Hasta dónde va solo a por el siguiente al caer el que tenía delante.
+const NEXT_TARGET_RANGE: float = 420.0
 const SLAP_BONUS_PER_ARM: float = 5.0
 const WIDE_SLASH_BONUS: float = 12.0
 const WIDE_SLASH_RADIUS: float = 90.0
@@ -30,7 +32,8 @@ var target: Guard = null
 var _attack_timer: float = 0.0
 var _throw_timer: float = 0.0
 var _repath_timer: float = 0.0
-var _engaging_automatically: bool = false
+## El jugador se ha movido a mano: pega a quien tenga al lado, pero no va a buscar a nadie.
+var _is_steering: bool = false
 
 
 func engage(enemy: Guard) -> void:
@@ -45,13 +48,14 @@ func _engage(enemy: Guard, automatic: bool) -> void:
 	if not automatic and level != null and level.fight != null \
 			and level.fight.phase == FightDirector.Phase.FIGHTING:
 		return
-	_engaging_automatically = automatic
 	target = enemy
 	_repath_timer = 0.0
-	_engaging_automatically = false
+	_is_steering = false
+
 
 func disengage() -> void:
 	target = null
+	_is_steering = true
 
 
 func _physics_process(delta: float) -> void:
@@ -59,15 +63,41 @@ func _physics_process(delta: float) -> void:
 	_throw_timer = maxf(_throw_timer - delta, 0.0)
 	if Input.is_action_just_pressed(&"throw"):
 		throw_at(WorldView.mouse(level.player))
+	if Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down") != Vector2.ZERO:
+		disengage()
+	if target != null and (not is_instance_valid(target) or target.is_down()):
+		target = null
+	if target == null:
+		_seek_next()
 	if target == null:
 		return
-	if not is_instance_valid(target) or target.is_down():
-		target = null
+	if _is_steering:
+		_strike_beside()
+	else:
+		_pursue(delta)
+
+
+## P-37: la pelea sigue sola mientras quede alguien peleando. Solo cuentan quienes ya van
+## a por el protagonista (P-39), y si se está moviendo a mano no se le quita el mando.
+func _seek_next() -> void:
+	if level.fight == null or level.fight.phase != FightDirector.Phase.FIGHTING:
 		return
-	if Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down") != Vector2.ZERO:
+	var best: float = MELEE_RANGE if _is_steering else NEXT_TARGET_RANGE
+	for enemy: Guard in level.guards():
+		if not enemy.is_alert() or enemy.no_attack:
+			continue
+		var distance: float = enemy.global_position.distance_to(level.player.global_position)
+		if distance <= best:
+			best = distance
+			target = enemy
+			_repath_timer = 0.0
+
+
+func _strike_beside() -> void:
+	if level.player.global_position.distance_to(target.global_position) <= MELEE_RANGE:
+		strike(target)
+	else:
 		target = null
-		return
-	_pursue(delta)
 
 
 func attack_interval() -> float:

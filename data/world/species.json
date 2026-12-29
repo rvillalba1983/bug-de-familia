@@ -200,7 +200,7 @@
     "insult": "No vales ni medio diente."
   },
   "manada": {
-    "actor": {"color": "#a8c860", "map_color": "#c0ff60", "art": "manada", "material": "gel_memoria", "plural": "Manada", "doll": "manada", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "dispersion"]},
+    "actor": {"color": "#a8c860", "map_color": "#c0ff60", "art": "manada", "material": "gel_memoria", "plural": "Manada", "article": "la", "doll": "manada", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "dispersion"]},
     "angry": ["Te marco como no entregado.", "Voy a darte la vuelta, siempre a la derecha.", "Te reexpedio a una dirección que no existe. Es lo peor que sé hacer.", "Ladrido binario de rechazo. Los once minutos los cobramos aparte."],
     "greet": ["¿Eres el destinatario o el paquete?", "No puedo girar a la izquierda para mirarte. Ponte aquí.", "¿Me firmas esto? Lo pregunto por costumbre: nadie firma.", "Hueles a «en camino». Buena señal."],
     "lore": [

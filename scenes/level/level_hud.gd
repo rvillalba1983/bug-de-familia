@@ -5,6 +5,9 @@ extends CanvasLayer
 const SAVED_NOTICE_TIME: float = 2.5
 const NOTICE_TIME: float = 7.0
 const SHORT_NOTICE_TIME: float = 2.0
+## Un aviso largo sigue en otra línea en vez de salirse de la pantalla.
+const NOTICE_WIDTH: float = 1340.0
+const OUTLINE: int = 8
 
 var pause_label: Label
 var done_label: Label
@@ -25,6 +28,8 @@ static func make_label(parent: CanvasLayer, key: String, at: Vector2, font_size:
 	label.position = at
 	label.add_theme_font_override(&"font", UiStyle.FONT_LOUD)
 	label.add_theme_font_size_override(&"font_size", font_size)
+	label.add_theme_color_override(&"font_outline_color", Palette.INK)
+	label.add_theme_constant_override(&"outline_size", OUTLINE)
 	parent.add_child(label)
 	return label
 
@@ -44,6 +49,8 @@ func build(body: ModularBody, shows_help: bool, objective_key: String) -> void:
 	done_label = _hidden_label("UI_CHALLENGE_DONE", Vector2(820.0, 70.0), 32)
 	saved_label = _hidden_label("UI_SAVED", Vector2(860.0, 980.0), 26)
 	notice_label = _hidden_label("UI_SAVED", Vector2(530.0, 110.0), 26)
+	notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice_label.size.x = NOTICE_WIDTH
 	notice_label.process_mode = Node.PROCESS_MODE_ALWAYS
 	if shows_help:
 		make_label(self, "UI_SANDBOX_HELP", Vector2(24.0, 1040.0), 20)

@@ -10,7 +10,7 @@ var _limited: Dictionary = {}
 var _delays: Dictionary = {}
 
 ## Duración decidida por el director; el resto de valores son provisionales.
-const WINDOW: float = 7.0
+const WINDOW: float = 240.0
 const TALK_RANGE: float = 130.0
 const TELL_CHANCE: float = 0.7
 const TWIST_CHANCE: float = 0.35
@@ -88,7 +88,7 @@ func step(sim: WorldSim) -> void:
 						_limited[str(news)] = true
 						_delays[news] = RETRY_DELAY
 				break
-				_compare_versions(teller, hearer, news)
+			_compare_versions(teller, hearer, news)
 	_step_delayed()
 
 
@@ -173,7 +173,7 @@ func _deform(sim: WorldSim, teller: NpcState, told: Dictionary) -> void:
 				if other != null:
 					told["a"] = other.name
 			1:
-				told["where"] = sim.place_names[sim.rng.randi_range(0, sim.place_names.size() - 1)]
+				told["where"] = sim.random_place()
 			2:
 				told["x"] = sim.events.twist_for(sim, told)
 

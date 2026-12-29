@@ -181,7 +181,7 @@ func _blame(npc: NpcState) -> void:
 	if _is_caught(npc):
 		return
 	npc.feel("ira", 40.0)
-	level.live_world.sim.change_species_relation(BLAME_RELATION)
+	level.live_world.sim.relations.change(npc.species, clothes_race, BLAME_RELATION)
 	_note(npc.species, "disfraz")
 	level.live_world.dialogue.reply(_pick(_data["disguise"]["blame"]) % SpeciesCatalog.plural(clothes_race))
 	level.player.disguise_time = minf(level.player.disguise_time, 5.0)

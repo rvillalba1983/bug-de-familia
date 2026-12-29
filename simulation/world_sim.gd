@@ -20,6 +20,9 @@ const CALM_PER_STEP: float = 1.5
 const TRAIT_SPREAD: float = 30.0
 const NAME_TRIES: int = 12
 const PLAYER_ID: String = "protagonista"
+## Desde qué relación entre razas te salpica lo que le haces a la otra, y cuánto. Provisional.
+const STRONG_BOND: float = 40.0
+const ECHO_STANDING: float = 0.4
 
 var calendar: WorldCalendar = WorldCalendar.new()
 var truth: TruthLog = TruthLog.new()
@@ -37,8 +40,13 @@ var next_npc: int = 1
 var group_beliefs: Dictionary = {}
 ## Cada sociedad recuerda lo que le hizo el protagonista. No hay reputación universal.
 var player_standing: Dictionary = {}
-## Tensión entre Mohócratas y Jubilados. Empieza tensa por la chatarra (P-10) y cambia en cada partida.
-var species_relation: float = -30.0
+## Cómo se lleva cada pareja de razas (ADR 0104). Sale del lore (P-10) y cambia en cada partida.
+var relations: SpeciesRelations = SpeciesRelations.new()
+## La relación que más pesa en la zona: la de sus rivales o, si no los hay, la peor.
+var species_relation: float:
+	get:
+		var pair: Array[String] = relations.main_pair(active_species)
+		return relations.between(pair[0], pair[1])
 ## Segundos jugados. Con el juego cerrado no avanza.
 var elapsed: float = 0.0
 var last_seen_day: int = -1
@@ -73,7 +81,11 @@ func start(seed_value: int, data: Dictionary) -> void:
 	next_npc = int(data["next_npc"])
 	group_beliefs = data["group_beliefs"]
 	player_standing = data["player_standing"]
-	species_relation = float(data["species_relation"])
+	relations.restore(data.get("relations", {}))
+	# Las partidas de antes del ADR 0104 solo guardaban un número por zona.
+	if not data.has("relations"):
+		var pair: Array[String] = relations.main_pair(active_species)
+		relations.values[SpeciesRelations.key(pair[0], pair[1])] = float(data["species_relation"])
 	truth.restore(data["truth"])
 	events.restore(data["events"])
 	missions.restore(data["missions"])
@@ -202,10 +214,19 @@ func leave(npc_id: String) -> void:
 
 func change_standing(species: String, amount: float) -> void:
 	player_standing[species] = float(player_standing.get(species, 0.0)) + amount
+	# Los amigos de quien ayudas te lo agradecen un poco y sus enemigos te lo guardan.
+	for other: String in active_species:
+		if other == species:
+			continue
+		var bond: float = relations.between(species, other)
+		if absf(bond) >= STRONG_BOND:
+			player_standing[other] = float(player_standing.get(other, 0.0)) + amount * bond / 100.0 * ECHO_STANDING
 
 
+## La pareja que manda en la zona, para lo que ocurre entre «las dos razas» sin decir cuáles.
 func change_species_relation(amount: float) -> void:
-	species_relation = clampf(species_relation + amount, -100.0, 100.0)
+	var pair: Array[String] = relations.main_pair(active_species)
+	relations.change(pair[0], pair[1], amount)
 
 
 ## Cada cadena de sucesos, solo hasta donde llegó, para el resumen final.
@@ -232,7 +253,7 @@ func to_dict() -> Dictionary:
 	return {
 		"seed": rng.seed, "rng_state": str(rng.state), "elapsed": elapsed,
 		"last_seen_day": last_seen_day, "next_npc": next_npc, "group_beliefs": group_beliefs,
-		"player_standing": player_standing, "species_relation": species_relation,
+		"player_standing": player_standing, "species_relation": species_relation, "relations": relations.values,
 		"truth": truth.to_list(), "events": events.to_dict(), "missions": missions.to_dict(),
 		"festivals": festivals.to_dict(), "npcs": list,
 	}

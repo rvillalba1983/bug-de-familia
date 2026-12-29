@@ -192,6 +192,10 @@ func _pair(sim: WorldSim, spec: Dictionary, rivals: bool) -> Array:
 			continue
 		if first.pos.distance_to(other.pos) > PAIR_RANGE:
 			continue
+		# Hay cosas que solo hacen dos razas que se llevan bien, o mal (ADR 0104).
+		var bond: float = sim.relations.between(first.species, other.species)
+		if rivals and (bond < float(spec.get("min_relation", -100.0)) or bond > float(spec.get("max_relation", 100.0))):
+			continue
 		if best == null or first.pos.distance_to(other.pos) < first.pos.distance_to(best.pos):
 			best = other
 	return [] if best == null else [first.id, best.id]
@@ -310,7 +314,7 @@ func _apply_social(sim: WorldSim, spec: Dictionary, actors: Array) -> void:
 			first.relate(second.id, "afecto", amount)
 			second.relate(first.id, "afecto", amount)
 			if first.species != second.species:
-				sim.change_species_relation(amount)
+				sim.relations.change(first.species, second.species, amount)
 	if spec.has("standing"):
 		var victim: NpcState = sim.npcs.get(actors[1])
 		if victim != null:

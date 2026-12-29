@@ -40,6 +40,7 @@
    "cooldown": 200,
    "importance": 15,
    "relation": 3,
+   "min_relation": -60,
    "text": "{a} le cambió {x} a {b} en {w}",
    "things": [
     "un fusible ya fundido",
@@ -115,6 +116,7 @@
    "importance": 60,
    "kill": 0.25,
    "relation": -5,
+   "max_relation": 20,
    "text": "{a} y {b} se pegaron por {x} en {w}",
    "things": [
     "chatarra",
@@ -294,6 +296,46 @@
     }
    ],
    "observe": "Está lloviendo sal. Sí, sal. No preguntes."
+  },
+  {
+   "id": "boda_mixta",
+   "category": "extrano",
+   "cast": "pair_rival",
+   "weight": 4,
+   "cooldown": 900,
+   "importance": 50,
+   "relation": 4,
+   "min_relation": 20,
+   "text": "{a} se casó con {b} en {w}, y el anillo era {x}",
+   "things": [
+    "una arandela usada",
+    "una tuerca con fecha de caducidad",
+    "un muelle emocionado"
+   ],
+   "feel_all": {
+    "alegria": 30
+   },
+   "observe": "Una boda mixta. Ellos no saben dónde poner la nariz y nosotros no pensamos llevar regalo."
+  },
+  {
+   "id": "boicot",
+   "category": "social",
+   "cast": "pair_rival",
+   "weight": 4,
+   "cooldown": 600,
+   "importance": 40,
+   "relation": -2,
+   "max_relation": -45,
+   "text": "{a} se negó a respirar el mismo aire que {b} en {w}, por {x}",
+   "things": [
+    "principios",
+    "una deuda de tornillos",
+    "algo que dijo su abuela"
+   ],
+   "feel_all": {
+    "ira": 20
+   },
+   "observe": "Se están dando la espalda con muchísimo esfuerzo. Ha sido precioso."
   },
   {
    "id": "el_sobrante_mata",

@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, relaciones):** cada pareja de razas tiene su propia relación y se nota en sucesos y
+>   fama (**ADR 0104**). Falta que el director lo juegue.
 > - **Estado (29-dic, pelea con una IA):** las de mal genio se salen de tu cabeza a pegarte; tumbarlas es
 >   perderlas para siempre (**ADR 0103**). Falta que el director lo juegue.
 > - **Estado (29-dic, fiestas):** las seis razas tienen fiestas propias en las mismas 36 fechas

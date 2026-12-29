@@ -83,6 +83,9 @@ func start(data: Dictionary) -> void:
 	sim.event_happened.connect(_on_event_happened)
 	sim.event_staged.connect(_on_event_staged)
 	sim.mission_changed.connect(_on_mission_changed)
+	sim.relations.shifted.connect(_on_relation_shifted)
+	if data.is_empty() and sim.active_species.size() > 1:
+		level.ai.say_custom(sim.relations.arrival_text(sim.active_species))
 	level.noise_bus.noise_emitted.connect(_on_noise)
 	_build_festival_view(added_traces)
 	for mission: Dictionary in sim.missions.open_missions():
@@ -472,6 +475,11 @@ func _on_rumor_born(event_id: int) -> void:
 	if record.is_empty():
 		return
 	level.ai.announce_rumor(event_id, sim.events.text_for(str(record["type"]), record))
+
+
+func _on_relation_shifted(one: String, two: String, state: Dictionary, better: bool) -> void:
+	if sim.active_species.has(one) and sim.active_species.has(two):
+		level.ai.say_custom(sim.relations.shift_text(one, two, state, better))
 
 
 func _on_event_staged(entry: Dictionary) -> void:

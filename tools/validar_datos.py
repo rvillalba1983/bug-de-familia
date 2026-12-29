@@ -722,6 +722,23 @@ def _comprobar_recuerdos(informe: Informe) -> None:
         informe.error(rel, "directions: deben ser ocho rumbos")
 
 
+def _comprobar_relaciones(informe: Informe) -> None:
+    """Cómo se llevan las razas, simulation/species_relations.gd (ADR 0104)."""
+    rel = "data/world/species_relations.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "species_relations.json", informe) or {}
+    razas = sorted(cargar_json(DATA / "world" / "species.json", informe) or {})
+    parejas = {"%s|%s" % (a, b) for i, a in enumerate(razas) for b in razas[i + 1:]}
+    if set(datos.get("pairs", {})) != parejas:
+        informe.error(rel, "faltan o sobran parejas: %s" % sorted(set(datos.get("pairs", {})) ^ parejas))
+    for pareja, dato in datos.get("pairs", {}).items():
+        if not -100 <= dato.get("start", 999) <= 100 or not dato.get("why"):
+            informe.error(rel, "%s: necesita valor entre -100 y 100 y su porqué" % pareja)
+    umbrales = [estado.get("from") for estado in datos.get("states", [])]
+    if not umbrales or umbrales[0] != -100 or umbrales != sorted(umbrales):
+        informe.error(rel, "states: umbrales en orden desde -100")
+
+
 def _comprobar_peleas(informe: Informe) -> None:
     """IAs que pegan, scenes/zones/zone_brawl.gd (ADR 0103)."""
     rel = "data/ai/brawls.json"
@@ -1251,6 +1268,7 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_recuerdos(informe)
     _comprobar_votos(informe)
     _comprobar_peleas(informe)
+    _comprobar_relaciones(informe)
     _comprobar_prensa(informe)
     _comprobar_final(informe)
     _comprobar_rarezas(informe)

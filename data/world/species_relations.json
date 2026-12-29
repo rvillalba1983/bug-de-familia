@@ -1,0 +1,98 @@
+{
+ "pairs": {
+  "jubilado|mohocrata": {
+   "start": -30,
+   "why": "unos llaman «difuntos» a la chatarra y los otros «material»"
+  },
+  "grux|plegado": {
+   "start": -30,
+   "why": "los Grux financiaron la Guerra de las Esquinas y nadie ha devuelto el préstamo"
+  },
+  "eco|manada": {
+   "start": -30,
+   "why": "las señales falsas de los Ecos desviaron miles de paquetes"
+  },
+  "jubilado|manada": {
+   "start": -25,
+   "why": "una huelga de Jubilados dejó a la Manada cuarenta años encerrada en un almacén"
+  },
+  "grux|mohocrata": {
+   "start": -25,
+   "why": "los Grux compraron la red de esporas sin que nadie la vendiera"
+  },
+  "eco|jubilado": {
+   "start": -20,
+   "why": "los Jubilados metieron una actualización a mitad de la Gran Emisión"
+  },
+  "grux|jubilado": {
+   "start": -20,
+   "why": "los Jubilados deben la luz desde antes de que hubiera luz"
+  },
+  "grux|manada": {
+   "start": -20,
+   "why": "los Grux vendieron mapas falsos, y encima malos"
+  },
+  "eco|plegado": {
+   "start": -15,
+   "why": "los Plegados culpan a los Ecos de leer en voz alta lo que nadie había firmado"
+  },
+  "manada|mohocrata": {
+   "start": -15,
+   "why": "los Mohócratas votaron cerrar el giro a la derecha, el único que sabe hacer la Manada"
+  },
+  "eco|mohocrata": {
+   "start": -10,
+   "why": "los Mohócratas consideran el silencio de los Ecos una abstención hostil"
+  },
+  "eco|grux": {
+   "start": -10,
+   "why": "los Grux intentan cobrarles el eco"
+  },
+  "mohocrata|plegado": {
+   "start": -10,
+   "why": "los Plegados archivan a los Mohócratas en «contenido sin categoría»"
+  },
+  "manada|plegado": {
+   "start": 5,
+   "why": "para la Manada, los Plegados son sobres con patas, y a un sobre se le respeta"
+  },
+  "jubilado|plegado": {
+   "start": 15,
+   "why": "los Jubilados mantenían las instalaciones de los Plegados y comparten archivo"
+  }
+ },
+ "states": [
+  {
+   "from": -100,
+   "id": "odio",
+   "worse": "{a} y {b} ya no se pueden ni ver. Yo escondería lo que se pueda tirar.",
+   "better": ""
+  },
+  {
+   "from": -55,
+   "id": "tension",
+   "worse": "{a} y {b} están cada vez más tensos.",
+   "better": "{a} y {b} han dejado de odiarse. Ahora solo se caen mal."
+  },
+  {
+   "from": -15,
+   "id": "frialdad",
+   "worse": "{a} y {b} se han enfriado. Se saludan con la barbilla.",
+   "better": "{a} y {b} empiezan a tolerarse. Qué asco de ternura."
+  },
+  {
+   "from": 20,
+   "id": "simpatia",
+   "worse": "{a} y {b} ya no se prestan el cepillo de dientes, pero se saludan.",
+   "better": "{a} y {b} se llevan bien. Algo traman."
+  },
+  {
+   "from": 55,
+   "id": "amistad",
+   "worse": "",
+   "better": "{a} y {b} son uña y carne, y no quiero saber de quién es la carne."
+  }
+ ],
+ "arrival": "Aquí viven {a} y {b}, y no se tragan: {why}.",
+ "arrival_good": "Aquí viven {a} y {b}, y se llevan sorprendentemente bien: {why}."
+}

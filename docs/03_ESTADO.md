@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, vida de los vecinos):** tres pandillas por raza y siete cosas que cada uno hace por su cuenta:
+>   visitar, pedir cuentas, hacer las paces, regalar, reclutar, investigar y seguirte (**ADR 0114**,
+>   `simulation/neighbour_pursuits.gd`). Un suceso gordo cambia el humor de una raza entre uno y tres días
+>   (**ADR 0115**, `data/world/moods.json`). Falta que el director lo juegue.
 > - **Estado (29-dic, errantes y primera ciudad):** los grupos errantes recuerdan todo lo que les haces y tus IAs
 >   contestan por ti (**ADR 0112**); en la primera ciudad cambian de sitio testigos, pruebas, cosas sueltas y minas
 >   en cada partida (**ADR 0113**). Falta que el director lo juegue.

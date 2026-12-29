@@ -198,22 +198,32 @@ func _go_about(id: String, guard: Guard, home: Rect2, is_child: bool, can_leave:
 		plan["tries"] += 1
 		_walk(guard, goal, plan["pace"])
 		return
+	var mood: Dictionary = _mood_of(id)
 	if goal != Vector2.INF:
 		plan["goal"] = Vector2.INF
 		plan["until"] = _clock + _rng.randf_range(PAUSE.x, PAUSE.y)
 		_drop_load(guard)
-		guard.stand(plan["look"], IDLE_GESTURES[_rng.randi_range(0, IDLE_GESTURES.size() - 1)])
+		var gestures: Array = mood.get("gestures", IDLE_GESTURES)
+		guard.stand(plan["look"], StringName(str(gestures[_rng.randi_range(0, gestures.size() - 1)])))
 		return
-	_choose_goal(plan, guard, home, can_leave)
+	var stays: bool = not mood.is_empty() and _rng.randf() < float(mood["stays_home"])
+	_choose_goal(plan, guard, home, can_leave and not stays)
 	if plan["goal"] == Vector2.INF:
 		plan["until"] = _clock + PAUSE.x
 		return
 	var pace: float = HURRY_PACE if _rng.randf() < HURRY_CHANCE else float(plan["own_pace"])
+	pace *= float(mood.get("pace", 1.0))
 	plan["pace"] = pace
 	plan["tries"] = 0
 	if _rng.randf() < LOAD_CHANCE:
 		guard.visual.carry(LOADS[_rng.randi_range(0, LOADS.size() - 1)])
 	_walk(guard, plan["goal"], pace)
+
+
+## El humor de su raza estos días (ADR 0115); vacío para los personajes con nombre.
+func _mood_of(id: String) -> Dictionary:
+	var npc: NpcState = _world.sim.npcs.get(id)
+	return {} if npc == null else _world.sim.moods.effects_of(npc.species)
 
 
 ## Cada uno tiene su paso; los niños van corriendo a todas partes.
@@ -349,6 +359,9 @@ func _call_gathering(gathered: bool) -> void:
 	if races.is_empty() or _is_trouble(_world.level.player.global_position):
 		return
 	var race: String = races[_rng.randi_range(0, races.size() - 1)]
+	var mood: Dictionary = _world.sim.moods.effects_of(race)
+	if not mood.is_empty() and _rng.randf() > float(mood["gathers"]):
+		return
 	var activity: Dictionary = _pick_activity(race)
 	var size: Array = activity["size"]
 	var count: int = _rng.randi_range(int(size[0]), int(size[1]))
@@ -422,13 +435,21 @@ func _has_room(at: Vector2, layout: String, count: int) -> bool:
 
 
 func _pick_people(race: String, center: Vector2, count: int, reach: float) -> Array[String]:
-	var found: Array[String] = []
-	for id: String in _world.citizens_near(center, reach, race):
-		if found.size() >= count:
-			break
-		if not _member_of.has(id) and _can_attend(id):
+	var free: Array[String] = _world.citizens_near(center, reach, race).filter(is_free)
+	if free.is_empty():
+		return free
+	# Primero los de la pandilla del que está más cerca; si faltan, el resto (ADR 0114).
+	var gang: String = (_world.sim.npcs[free[0]] as NpcState).group
+	var found: Array[String] = free.filter(func(id: String) -> bool: return _world.sim.npcs[id].group == gang)
+	for id: String in free:
+		if not found.has(id):
 			found.append(id)
-	return found
+	return found.slice(0, count)
+
+
+## Ni reunido, ni ocupado en lo suyo, ni metido en un lío.
+func is_free(id: String) -> bool:
+	return not _member_of.has(id) and not _world.pursuits.is_busy(id) and _can_attend(id)
 
 
 func _can_attend(id: String) -> bool:

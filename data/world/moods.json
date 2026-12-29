@@ -1,0 +1,100 @@
+{
+  "_nota": "Lo que le pasa a una raza entera unos días tras un suceso gordo (P-14, ADR 0115). who: «actors» (la raza de quien lo vive), «all» (toda la zona), «host» (quien daba la fiesta) o una raza. {raza}: en plural con artículo. {hecho}: lo que pasó.",
+  "events": {
+    "lluvia_de_sal": {"mood": "miedo", "days": 2, "who": "actors"},
+    "fenomeno": {"mood": "miedo", "days": 1, "who": "all"},
+    "fiesta_reventada": {"mood": "rabia", "days": 2, "who": "host"},
+    "venganza": {"mood": "rabia", "days": 1, "who": "actors"},
+    "boda_mixta": {"mood": "alegria", "days": 1, "who": "actors"},
+    "muere_ramon": {"mood": "luto", "days": 3, "who": "jubilado"},
+    "muere_contestador": {"mood": "luto", "days": 3, "who": "all"},
+    "matanza": {"mood": "miedo", "days": 2, "who": "actors"},
+    "batalla_ganada": {"mood": "alegria", "days": 2, "who": "actors"},
+    "batalla_perdida": {"mood": "luto", "days": 2, "who": "actors"}
+  },
+  "facts": {
+    "matanza": "El Sujeto Sobrante lleva la cuenta de los nuestros, y va en aumento",
+    "batalla_ganada": "Ganamos la batalla, y eso que nadie sabía de qué lado estaba",
+    "batalla_perdida": "Perdimos la batalla. Íbamos ganando hasta que empezó"
+  },
+  "moods": {
+    "miedo": {
+      "feel": {"miedo": 45, "ansiedad": 40},
+      "pace": 1.3,
+      "gestures": ["mirar", "mirar", "escuchar"],
+      "stays_home": 0.7,
+      "gathers": 0.4,
+      "announce": "Algo les pasa a {raza}: andan encogidos y mirando al cielo. Hoy por fin encajas en algún sitio.",
+      "over": "A {raza} se les ha pasado el susto. Han vuelto a tener miedo solo de lo normal.",
+      "why": "Estamos así por lo que pasó. {hecho}. Desde entonces dormimos por turnos y nadie quiere el suyo."
+    },
+    "luto": {
+      "feel": {"tristeza": 32},
+      "pace": 0.72,
+      "gestures": ["triste", "triste", "mirar"],
+      "stays_home": 0.3,
+      "gathers": 0.5,
+      "announce": "Hay luto entre {raza}. Baja la voz. Bueno, tú cállate directamente.",
+      "over": "Se acabó el luto entre {raza}. Han guardado la pena en un cajón, por si se repite.",
+      "why": "Estamos de luto. {hecho}. Se nos pasará cuando toque, que lo tenemos apuntado."
+    },
+    "rabia": {
+      "feel": {"ira": 45, "frustracion": 30},
+      "pace": 1.25,
+      "gestures": ["votar", "hablar", "mirar"],
+      "stays_home": 0.0,
+      "gathers": 0.8,
+      "announce": "Cuidado con {raza}: están que muerden, y algunos ni siquiera tienen dientes. No les lleves la contraria.",
+      "over": "A {raza} se les ha pasado el enfado. Todavía aprietan los puños, pero por costumbre.",
+      "why": "Estamos de mal humor, y con motivo. {hecho}. Así que habla despacio y con las manos a la vista."
+    },
+    "alegria": {
+      "feel": {"alegria": 50, "confianza": 30},
+      "pace": 1.1,
+      "gestures": ["bailar", "saludar", "reir", "cantar"],
+      "stays_home": 0.0,
+      "gathers": 1.0,
+      "announce": "Mira a {raza}: están contentos, todos a la vez. Es de lo más inquietante que hemos visto hoy.",
+      "over": "A {raza} se les ha acabado la alegría. Duró más que tu última pierna.",
+      "why": "Estamos contentos, no lo estropees. {hecho}. Mañana ya veremos a quién culpar."
+    }
+  },
+  "greet": {
+    "jubilado": {
+      "miedo": ["Habla bajito, joven, que las paredes oxidan.", "¿Has oído eso? Yo tampoco. Eso es lo que me preocupa."],
+      "luto": ["Hoy no se juega a la petanca. Las bolas también están tristes.", "Perdona que no te insulte, joven. No tengo el cuerpo."],
+      "rabia": ["Tengo una bola de acero en la mano y muy mal día.", "Ni buenos días ni nada. Los buenos días se los llevaron."],
+      "alegria": ["¡Joven! ¡Hoy no me duele nada! Algo debe de andar muy mal.", "Pasa, pasa. Hoy hasta tú me caes bien, fíjate cómo estamos."]
+    },
+    "mohocrata": {
+      "miedo": ["Se ha votado esconderse. Ha ganado sin debate.", "No te acerques mucho. Tampoco te alejes. Quédate en la duda, como nosotros."],
+      "luto": ["Un minuto de silencio. Se ha prorrogado hasta el jueves.", "Las esporas a media asta. No preguntes cómo."],
+      "rabia": ["Moción de gritar aprobada. ¡AAAH! Gracias. Siguiente.", "Hoy el acta la escribimos apretando mucho."],
+      "alegria": ["¡Unanimidad! ¡No sabemos en qué, pero qué unanimidad!", "Hoy todo sale que sí. Aprovecha y pide algo pequeño."]
+    },
+    "plegado": {
+      "miedo": ["Me he doblado en ocho. No es postura, es estrategia.", "Si preguntan, soy una servilleta."],
+      "luto": ["Llevo el pliegue hacia dentro. Es lo que se hace en estos casos.", "Estoy algo húmedo. No es lluvia."],
+      "rabia": ["Hoy corto. Por los cuatro bordes.", "Me han arrugado, y eso no se plancha con disculpas."],
+      "alegria": ["¡Estoy hecho una pajarita!", "Hoy me desdoblo entero, y que me lea quien quiera."]
+    },
+    "eco": {
+      "miedo": ["¿Quién anda ahí? ¿Ahí? Ay, si soy yo.", "Baja la voz. Lo que digas lo va a repetir alguien."],
+      "luto": ["Hoy no repito nada. Nada.", "Se ha quedado todo muy callado. Hasta yo me oigo poco."],
+      "rabia": ["¡Que te calles! ¡Calles! ¡Alles!", "Estoy a un grito de romper los cristales, y aquí no hay cristales."],
+      "alegria": ["¡Hola, hola, HOLA! Me ha salido en tres tonos.", "Hoy hasta los silencios suenan bien."]
+    },
+    "grux": {
+      "miedo": ["Hoy no fío. Ni me fío.", "He asegurado todo lo que tengo. También a ti, por si caes cerca."],
+      "luto": ["Cerrado por defunción. Se admiten pagos.", "Descuento de luto: hoy te cobro sin sonreír."],
+      "rabia": ["Alguien va a pagar esto, y con intereses.", "Tengo una lista de culpables y un hueco con tu nombre."],
+      "alegria": ["¡Hoy invita la casa! La casa eres tú.", "Estoy tan contento que te rebajo la deuda que aún no tienes."]
+    },
+    "manada": {
+      "miedo": ["Reparto suspendido. El paquete se ha escondido y yo con él.", "No corro por prisa. Corro por si acaso."],
+      "luto": ["Llevamos una entrega que ya no tiene a quién.", "Hoy se pedalea despacio."],
+      "rabia": ["Hoy los paquetes se entregan lanzándolos.", "¿Eres el que reclamó? Di que no. Por tu bien, di que no."],
+      "alegria": ["¡Paquete para ti! No es tuyo, ¡pero qué más da!", "¡Hoy hemos llegado a tiempo a un sitio! No era el sitio, pero a tiempo."]
+    }
+  }
+}

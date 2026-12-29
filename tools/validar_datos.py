@@ -587,6 +587,45 @@ def _comprobar_reparto(zona: dict[str, Any], geometria: dict[str, Any], rel: str
         informe.error(rel, "variation.mine_spots: hacen falta mas puntos que minas")
 
 
+def _comprobar_vida(informe: Informe) -> None:
+    """Pandillas y antojos (ADR 0114) y humores de raza (ADR 0115)."""
+    razas = set(cargar_json(DATA / "world" / "species.json", informe) or {})
+    sucesos = {e["id"] for e in (cargar_json(DATA / "world" / "events.json", informe) or {}).get("events", [])}
+    gestos = set(cargar_json(DATA / "art" / "enemy_animations.json", informe) or {})
+    rel = "data/world/pursuits.json"
+    informe.cuenta(rel)
+    antojos = cargar_json(DATA / "world" / "pursuits.json", informe) or {}
+    for raza in razas:
+        if len(antojos.get("gangs", {}).get(raza, [])) < 2:
+            informe.error(rel, "gangs.%s: hacen falta dos pandillas o mas" % raza)
+    for suceso in antojos.get("cases", []):
+        if suceso not in sucesos:
+            informe.error(rel, "cases: no existe el suceso '%s'" % suceso)
+    for tipo, datos in antojos.get("kinds", {}).items():
+        for clave in ("talk", "yes", "no", "ask"):
+            for charla in datos.get(clave, []):
+                if not charla.get("a") or not charla.get("b"):
+                    informe.error(rel, "kinds.%s.%s: cada charla lleva 'a' y 'b'" % (tipo, clave))
+    rel = "data/world/moods.json"
+    informe.cuenta(rel)
+    humores = cargar_json(DATA / "world" / "moods.json", informe) or {}
+    propios = set(humores.get("facts", {}))
+    for suceso, datos in humores.get("events", {}).items():
+        if suceso not in sucesos | propios:
+            informe.error(rel, "events: no existe el suceso '%s'" % suceso)
+        if datos.get("mood") not in humores.get("moods", {}):
+            informe.error(rel, "events.%s: humor desconocido" % suceso)
+        if datos.get("who") not in razas | {"actors", "all", "host"}:
+            informe.error(rel, "events.%s: 'who' desconocido" % suceso)
+    for humor, datos in humores.get("moods", {}).items():
+        for gesto in datos.get("gestures", []):
+            if gesto not in gestos:
+                informe.error(rel, "moods.%s: no existe el gesto '%s'" % (humor, gesto))
+        for raza in razas:
+            if not humores.get("greet", {}).get(raza, {}).get(humor):
+                informe.error(rel, "greet.%s.%s: falta el saludo" % (raza, humor))
+
+
 def _comprobar_doble(informe: Informe) -> None:
     """Frases del doble de scenes/zones/zone_double.gd (ADR 0070)."""
     rel = "data/world/body_double.json"
@@ -1297,6 +1336,7 @@ def validar_zonas(informe: Informe) -> None:
 
     _comprobar_pasos_cortados(zonas_validas, informe)
     _comprobar_doble(informe)
+    _comprobar_vida(informe)
     _comprobar_jefes(zonas_validas, informe)
     _comprobar_combos(informe)
     _comprobar_bromas(informe)

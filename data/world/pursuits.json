@@ -1,0 +1,317 @@
+{
+  "_nota": "Lo que un vecino decide hacer por su cuenta y las pandillas de cada raza (ADR 0114). {otro}: con quien habla. {yo}: quien habla primero. {banda}: su pandilla. {suya}: la del otro.",
+  "gangs": {
+    "jubilado": [
+      {
+        "name": "los de la Petanca Dura",
+        "motto": "Tiramos la bola y luego preguntamos a quién le ha dado."
+      },
+      {
+        "name": "los del Banco del Sol",
+        "motto": "El banco es nuestro desde antes de que hubiera sol. Lo de sentarse es un oficio."
+      },
+      {
+        "name": "los Tornillos Flojos",
+        "motto": "A todos nos falta uno. No es el mismo, así que nos los prestamos."
+      }
+    ],
+    "mohocrata": [
+      {
+        "name": "los del Sí",
+        "motto": "Votamos que sí a todo. Una vez nos preguntaron si éramos idiotas y ganó por goleada."
+      },
+      {
+        "name": "los del No",
+        "motto": "Nos oponemos. Dime a qué y lo pongo en el acta."
+      },
+      {
+        "name": "los de la Abstención",
+        "motto": "No estamos ni a favor ni en contra. Ni aquí, si nos aprietas."
+      }
+    ],
+    "plegado": [
+      {
+        "name": "los de la Esquina Doblada",
+        "motto": "Marcamos por dónde íbamos. Nadie recuerda adónde íbamos."
+      },
+      {
+        "name": "los del Papel Mojado",
+        "motto": "Todo lo que firmamos se borra. Es la única forma de tener amigos."
+      },
+      {
+        "name": "los Sin Arruga",
+        "motto": "Dormimos bajo un diccionario. Se nos nota en el porte y en el vocabulario."
+      }
+    ],
+    "eco": [
+      {
+        "name": "los de la Última Sílaba",
+        "motto": "Siempre decimos la última palabra. Palabra. Abra."
+      },
+      {
+        "name": "los del Medio Tono",
+        "motto": "Desafinamos a propósito. Lo otro sería presumir."
+      },
+      {
+        "name": "los Callados",
+        "motto": "Estamos en contra del ruido. Lo gritamos los martes."
+      }
+    ],
+    "grux": [
+      {
+        "name": "los del Interés Alto",
+        "motto": "Te prestamos lo que quieras. Lo que no quieras devolver también tiene precio."
+      },
+      {
+        "name": "los de la Letra Pequeña",
+        "motto": "Al saludarnos ya has aceptado las condiciones. Léelas, son preciosas."
+      },
+      {
+        "name": "los del Bote Común",
+        "motto": "Lo compartimos todo menos el bote, el dinero y la palabra «compartir»."
+      }
+    ],
+    "manada": [
+      {
+        "name": "los del Turno de Noche",
+        "motto": "Entregamos cuando nadie mira. Por eso nadie recibe nada."
+      },
+      {
+        "name": "los del Atajo",
+        "motto": "Conocemos un camino más corto. Se tarda el doble, pero es más corto."
+      },
+      {
+        "name": "los de Dejar en Portería",
+        "motto": "No hay porterías. Nosotros cumplimos igual."
+      }
+    ]
+  },
+  "kinds": {
+    "visitar": {
+      "status": "Iba a ver a {otro}. No ha pasado nada: a veces se visita así, sin motivo, como los accidentes.",
+      "talk": [
+        {
+          "a": "Pasaba por aquí. Mentira: vengo a verte.",
+          "b": "Pues ya me has visto. Quédate, que sale gratis."
+        },
+        {
+          "a": "{otro}, ¿sigues existiendo?",
+          "b": "A ratos. Los lunes, menos."
+        },
+        {
+          "a": "Te echaba de menos. No se lo digas a nadie.",
+          "b": "Lo diré despacio, para que no se entienda."
+        },
+        {
+          "a": "¿Te acuerdas de aquella vez que casi pasa algo?",
+          "b": "Cómo olvidarlo. Casi estuve."
+        },
+        {
+          "a": "Vengo a que me cuentes tus penas, que las mías ya me las sé.",
+          "b": "Siéntate. Tengo de tres tamaños."
+        },
+        {
+          "a": "¿Cómo va lo tuyo?",
+          "b": "Peor, gracias. ¿Y lo tuyo?"
+        }
+      ]
+    },
+    "encarar": {
+      "status": "Tengo unas palabras para {otro}. Son cuatro, y tres no se pueden decir.",
+      "talk": [
+        {
+          "a": "{otro}, me miraste mal el otro día.",
+          "b": "No te miré mal. Te miré, y eras tú."
+        },
+        {
+          "a": "Me tienen harto {suya}.",
+          "b": "Pues imagínate a nosotros, que vivimos dentro."
+        },
+        {
+          "a": "Este sitio es de {banda}.",
+          "b": "Lo será cuando {suya} aprendan a leer el cartel. No hay cartel."
+        },
+        {
+          "a": "Retira lo que dijiste.",
+          "b": "No dije nada. Retiro eso también."
+        },
+        {
+          "a": "Me debes una disculpa.",
+          "b": "Te la dejo a deber."
+        },
+        {
+          "a": "Dicen que hablas de mí a mis espaldas.",
+          "b": "Es tu lado bueno."
+        }
+      ]
+    },
+    "paces": {
+      "status": "Voy a hacer las paces con {otro}. Ya no me acuerdo de por qué nos peleamos, y así no hay quien disfrute.",
+      "talk": [
+        {
+          "a": "{otro}, estoy harto de odiarte. Me cansa el brazo.",
+          "b": "A mí también. Lo dejamos en antipatía."
+        },
+        {
+          "a": "Vengo a pedir perdón. No sé por qué, elige tú.",
+          "b": "Por lo del jueves. Por todos los jueves."
+        },
+        {
+          "a": "Hagamos las paces.",
+          "b": "Vale, pero la guerra la gané yo."
+        },
+        {
+          "a": "He pensado en lo nuestro y tenías razón en una cosa.",
+          "b": "¿En cuál?"
+        },
+        {
+          "a": "Si te doy la mano, ¿me la devuelves?",
+          "b": "Esta sí."
+        }
+      ]
+    },
+    "regalar": {
+      "status": "Le llevo una cosa a {otro}. No es su cumpleaños. Es que ya no me cabe en casa.",
+      "talk": [
+        {
+          "a": "Toma, {otro}. Es para ti.",
+          "b": "¿Qué es? Da igual, ya lo odio. Gracias."
+        },
+        {
+          "a": "Te he traído esto. No preguntes de quién era.",
+          "b": "No pregunto. Aún está tibio."
+        },
+        {
+          "a": "Un regalo. No espero nada a cambio.",
+          "b": "Bien, porque eso es justo lo que tengo."
+        },
+        {
+          "a": "Lo vi y pensé en ti.",
+          "b": "Está roto."
+        },
+        {
+          "a": "Para ti, por ser como eres.",
+          "b": "Lo tomaré como un insulto y me lo quedo."
+        }
+      ]
+    },
+    "reclutar": {
+      "status": "Ando buscando gente para {banda}. {otro} tiene buena planta y poca memoria, que es lo que pedimos.",
+      "yes": [
+        {
+          "a": "{otro}, vente con {banda}. Hay merienda.",
+          "b": "¿Qué merienda? Da igual. Ya soy de los vuestros."
+        },
+        {
+          "a": "¿Qué te dan {suya} que no te demos nosotros?",
+          "b": "Nada. Precisamente. Me apunto."
+        },
+        {
+          "a": "En {banda} necesitamos a alguien como tú.",
+          "b": "Nadie había necesitado a alguien como yo. Dónde firmo."
+        }
+      ],
+      "no": [
+        {
+          "a": "{otro}, vente con {banda}. Hay merienda.",
+          "b": "Ya fui una vez. La merienda era yo."
+        },
+        {
+          "a": "¿Qué te dan {suya} que no te demos nosotros?",
+          "b": "Me dejan en paz."
+        },
+        {
+          "a": "En {banda} necesitamos a alguien como tú.",
+          "b": "Yo también, y me aguanto."
+        }
+      ]
+    },
+    "investigar": {
+      "status": "Estoy con una investigación. No puedo hablar de ella, salvo contigo y con todo el que pase.",
+      "look": [
+        "Aquí pasó algo. Lo noto en que me lo han contado.",
+        "Nadie toque nada. Ya lo he tocado yo todo.",
+        "Interesante. El suelo sigue en el suelo.",
+        "Una pista. O una mancha. O una mancha que es una pista.",
+        "El culpable siempre vuelve. O nunca. Una de las dos."
+      ],
+      "ask": [
+        {
+          "a": "{otro}, ¿dónde estabas cuando ocurrió?",
+          "b": "¿Cuándo ocurrió qué? Ah, eso. Lejos. Muy lejos. ¿Por?"
+        },
+        {
+          "a": "Voy a hacerte tres preguntas. La primera: ¿fuiste tú?",
+          "b": "No. ¿Y las otras dos?"
+        },
+        {
+          "a": "¿Viste algo raro?",
+          "b": "Vivo aquí."
+        },
+        {
+          "a": "Tú sabes algo, {otro}.",
+          "b": "Sé muchas cosas. Ninguna sirve."
+        },
+        {
+          "a": "Mírame a los ojos y dime la verdad.",
+          "b": "No sé cuál de los dos mirar."
+        }
+      ],
+      "theory": [
+        "Lo tengo. {hecho}.",
+        "Caso cerrado. {hecho}.",
+        "No hay duda, y si la hay me la callo. {hecho}."
+      ],
+      "blame_player": [
+        "Lo tengo, y está aquí mismo haciéndose el despistado. {hecho}.",
+        "Todo encaja, menos sus brazos. {hecho}."
+      ],
+      "file": "He investigado lo que pasó. Mi conclusión: {hecho}. No tengo pruebas, tengo carácter.",
+      "answers": {
+        "praise": {
+          "label": "Buen trabajo. Encaja todo.",
+          "reply": "Por fin alguien que reconoce el talento. Nadie había usado esa palabra conmigo, ni en broma."
+        },
+        "frame": {
+          "label": "Te equivocas. Fue alguien de {suya}.",
+          "reply": "¿De {suya}? {culpable}. Claro. Esa cara de no haber hecho nada lo delataba. Rectifico el informe."
+        },
+        "confess": {
+          "label": "Fui yo.",
+          "reply": "No, no. Mi culpable ya está elegido, no me estropees el final. Aunque te apunto, por si acaso."
+        }
+      }
+    },
+    "espiar": {
+      "status": "Yo no te sigo. Vamos al mismo sitio, tú primero.",
+      "follow": [
+        "Disimula. Mira al frente. Eso es.",
+        "No estoy aquí.",
+        "Apunto: camina. Sospechoso.",
+        "Va hacia allí. O viene de allí. Lo tengo."
+      ],
+      "caught": [
+        "¿Yo? Yo venía a mirar esta pared. Buena pared.",
+        "No te estaba siguiendo. Te iba perdiendo por delante.",
+        "Se me ha caído algo cerca de ti. Durante diez minutos.",
+        "Es una encuesta. ¿Tú qué tal te sigues a ti mismo?"
+      ],
+      "ai": [
+        "Llevas a alguien detrás. No es admiración: lo he comprobado dos veces.",
+        "Te siguen. Camina raro, que se entretengan. Ah, que ya caminas así.",
+        "Hay alguien apuntando lo que haces. Será un cuaderno muy corto."
+      ]
+    }
+  },
+  "cases": [
+    "robo_tornillo",
+    "rina",
+    "bronca_fronteriza",
+    "venganza",
+    "el_sobrante_mata",
+    "fiesta_reventada",
+    "boicot"
+  ],
+  "about_gang": "Soy de {banda}. {lema}",
+  "about_friend": "Si me pierdo, pregunta a {otro}. Tampoco sabrá, pero hace compañía."
+}

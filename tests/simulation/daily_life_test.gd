@@ -13,6 +13,7 @@ func after_test() -> void:
 
 
 func _mount(id: String = "lonja") -> ZoneBase:
+	Sandbox.forced_seed = 5
 	var zone: ZoneBase = auto_free(load("res://scenes/zones/zone.tscn").instantiate())
 	zone.set_definition(ZoneDefinition.load_from("res://data/zones/%s.json" % id))
 	zone.world_mode = true

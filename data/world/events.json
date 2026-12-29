@@ -277,7 +277,6 @@
    "cooldown": 1500,
    "importance": 90,
    "kill_a": 0.5,
-   "mood_days": 2,
    "text": "Cayó {x} sobre {a} en {w}",
    "things": [
     "una lluvia de sal",

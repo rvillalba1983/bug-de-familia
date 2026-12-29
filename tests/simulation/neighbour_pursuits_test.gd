@@ -177,6 +177,8 @@ func test_a_spy_keeps_his_distance_until_caught() -> void:
 
 ## Varios minutos seguidos: siempre hay alguien a lo suyo, de varias maneras, y nadie se queda colgado.
 func test_the_zone_is_always_up_to_something() -> void:
+	# Solo se animan cerca del jugador, y la entrada de la zona empieza vacía: se le pone entre ellos.
+	zone.player.global_position = world._nearest_open(world.sim.npcs[world.citizens.keys()[0]].pos)
 	var seen: Dictionary = {}
 	var busy: int = 0
 	for _step: int in range(60):
@@ -186,7 +188,7 @@ func test_the_zone_is_always_up_to_something() -> void:
 			assert_float(pursuits._clock - float(pursuits.active[id]["since"])).is_less(NeighbourPursuits.LONGEST + 3.0)
 		busy += int(not pursuits.active.is_empty())
 		assert_int(pursuits.active.size()).is_less_equal(NeighbourPursuits.MAX_ACTIVE)
-	assert_int(busy).is_greater(40)
+	assert_int(busy).is_greater(50)
 	assert_int(seen.size()).is_greater_equal(3)
 
 

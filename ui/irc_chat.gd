@@ -252,6 +252,10 @@ func _append(body: String) -> void:
 	if _lines.size() > VISIBLE_MESSAGES:
 		_lines.pop_front()
 	log_view.text = "\n".join(_lines)
+	# No hay barra para bajar: si no caben todos, se van los viejos y no se corta el nuevo.
+	while _lines.size() > 1 and log_view.get_content_height() > int(log_view.size.y):
+		_lines.pop_front()
+		log_view.text = "\n".join(_lines)
 
 
 func _safe(text: String) -> String:

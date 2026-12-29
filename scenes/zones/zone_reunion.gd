@@ -62,7 +62,8 @@ func _on_finished(ending: String) -> void:
 			level.ai.say_custom(tr("REUNION_ADVICE"))
 		FamilyGrades.SHAME:
 			var team: Array = level.ai.team.active
-			level.ai.team.muted[team[_rng.randi_range(0, team.size() - 1)]] = SULK_TIME
+			if not team.is_empty():
+				level.ai.team.muted[team[_rng.randi_range(0, team.size() - 1)]] = SULK_TIME
 	level.autosave()
 
 

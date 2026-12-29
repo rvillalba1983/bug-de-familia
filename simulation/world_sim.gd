@@ -20,6 +20,7 @@ const CALM_PER_STEP: float = 1.5
 const TRAIT_SPREAD: float = 30.0
 const NAME_TRIES: int = 12
 const PLAYER_ID: String = "protagonista"
+const SOMEWHERE: String = "las afueras"
 
 var calendar: WorldCalendar = WorldCalendar.new()
 var truth: TruthLog = TruthLog.new()
@@ -42,7 +43,8 @@ var species_relation: float = -30.0
 ## Segundos jugados. Con el juego cerrado no avanza.
 var elapsed: float = 0.0
 var last_seen_day: int = -1
-var place_names: Array[String] = ["el barrio norte", "el barrio sur", "la tierra de nadie", "el bosque"]
+## Sitios con nombre, {name, area}: vale el primero que contenga el punto. Los pone la zona.
+var places: Array[Dictionary] = []
 ## Puntos de la zona donde se puede estar. Los pone la zona.
 var spawn_areas: Dictionary = {}
 var open_spots: Array[Vector2] = []
@@ -140,11 +142,15 @@ func random_alive(source: RandomNumberGenerator) -> NpcState:
 
 
 func place_name(at: Vector2) -> String:
-	if at.y < 1150.0 and at.x > 1100.0:
-		return place_names[0]
-	if at.y > 1490.0 and at.x > 1100.0:
-		return place_names[1]
-	return place_names[2] if at.x > 1100.0 else place_names[3]
+	for place: Dictionary in places:
+		if (place["area"] as Rect2).has_point(at):
+			return place["name"]
+	return SOMEWHERE
+
+
+## Un sitio cualquiera de la zona, para quien se inventa dónde pasó.
+func random_place() -> String:
+	return SOMEWHERE if places.is_empty() else str(places[rng.randi_range(0, places.size() - 1)]["name"])
 
 
 func spawn(species: String, at: Vector2, origin: String) -> NpcState:

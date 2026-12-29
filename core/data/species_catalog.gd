@@ -41,6 +41,11 @@ static func plural(species: String) -> String:
 	return str(_actor(species)["plural"])
 
 
+## «los Jubilados», «la Manada»: para nombrarlos dentro de una frase.
+static func with_article(species: String) -> String:
+	return "%s %s" % [_actor(species).get("article", "los"), plural(species)]
+
+
 ## Qué muñequito dibuja la vista de estrategia.
 static func doll(species: String) -> String:
 	return str(_actor(species)["doll"])

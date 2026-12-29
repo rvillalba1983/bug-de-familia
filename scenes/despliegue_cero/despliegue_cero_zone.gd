@@ -9,14 +9,11 @@ const ID_REEL: String = "bobina"
 const ID_GENERATOR: String = "generador"
 const ID_RAMON: String = "ramon"
 const ID_CONTESTADOR: String = "contestador"
-const CHAINS_IN_SUMMARY: int = 3
-const BURST_RADIUS: float = 170.0
 
 ## Las pruebas fijan aquí la hora para no depender del reloj real.
 static var forced_hour: int = -1
 
 var challenges: DespliegueCeroChallenges
-var protagonist: ProtagonistVoice
 var rain: AcidRain
 var rain_label: Label
 var cracked_wall: Wall
@@ -86,7 +83,17 @@ func guards() -> Array[Guard]:
 	for enemy: Variant in _enemy_ids:
 		if is_instance_valid(enemy):
 			result.append(enemy as Guard)
+	# El jefe y tu doble los pone en escena la zona genérica.
+	result.append_array(super())
 	return result
+
+
+func acid_rain() -> AcidRain:
+	return rain
+
+
+func active_mines() -> Array:
+	return mines.values()
 
 
 func strip_guards() -> Array[Guard]:
@@ -102,7 +109,7 @@ func guards_of(species: String) -> Array[Guard]:
 
 
 func is_enemy_id(id: String) -> bool:
-	return _enemy_ids.values().has(id) or id == ID_DRONE or id == ID_CAMERA
+	return _enemy_ids.values().has(id) or super(id)
 
 
 func local_hour() -> int:
@@ -160,11 +167,6 @@ func _draw() -> void:
 		draw_texture_rect(PropArt.texture("toldo"), DespliegueCeroLayout.shelters[index], false)
 	var goal: Vector2 = DespliegueCeroLayout.crossing_goal.get_center()
 	draw_texture_rect(PropArt.texture("mirador"), Rect2(goal - Vector2(110.0, 90.0), Vector2(220.0, 180.0)), false)
-
-
-func _physics_process(delta: float) -> void:
-	super(delta)
-	player.body.is_night = atmosphere.is_night()
 
 
 ## La ciudad ya tiene sus grietas y charcos: aquí solo se decora el bosque de alrededor.
@@ -495,9 +497,7 @@ func _build_investigation() -> void:
 	rain.rng = rng
 	rain.shelters = DespliegueCeroLayout.shelters
 	add_child(rain)
-	protagonist = ProtagonistVoice.new()
-	protagonist.level = self
-	add_child(protagonist)
+	_build_voice()
 	var city_air: DespliegueCeroAtmosphere = DespliegueCeroAtmosphere.new()
 	city_air.player = player
 	city_air.hour_source = challenges.hour_source
@@ -525,35 +525,11 @@ func _connect_systems() -> void:
 	rain.warning.connect(ai.warn_rain)
 	rain.started.connect(_on_rain.bind(true))
 	rain.ended.connect(_on_rain.bind(false))
-	protagonist.connect_world()
-
-
-func _connect_body() -> void:
-	super()
-	protagonist.connect_body(player.body)
-	player.body.piece_burst.connect(_on_piece_burst)
-
-
-func _show_game_over() -> void:
-	super()
-	overlay.add_line(protagonist.pick_line("death"))
-	for chain: String in live_world.sim.chain_summaries(CHAINS_IN_SUMMARY):
-		overlay.add_line(chain)
 
 
 func _build_interface() -> void:
 	super()
 	DespliegueCeroInterface.build(self)
-
-
-## El bando que peor te ve; Conspi-Ranoia acierta solo a veces.
-func least_friendly_species() -> String:
-	var standing: Dictionary = live_world.sim.player_standing
-	var sides: Array[String] = DespliegueCeroLayout.zone.species()
-	var worst: bool = float(standing.get(sides[0], 0.0)) < float(standing.get(sides[1], 0.0))
-	if rng.randf() < 0.35:
-		worst = not worst
-	return SpeciesCatalog.plural(sides[0] if worst else sides[1])
 
 
 func id_of_guard(enemy: Guard) -> String:
@@ -594,7 +570,6 @@ func mark_fallen_entity(id: String) -> void:
 func _on_converted(entity_id: String) -> void:
 	super(entity_id)
 	mines.erase(entity_id)
-	live_world.on_citizen_gone(entity_id)
 	if entity_id == ID_RAMON:
 		challenges.on_ramon_fell()
 	if entity_id == ID_CONTESTADOR and _contestador_at != Vector2.ZERO:
@@ -637,8 +612,6 @@ func on_item_activated(item: Interactable) -> void:
 			player.gesture_for(item.kind, item.item_id)
 			show_notice(tr("BETA_REST_BENCH_TEXT"))
 		_:
-			if item.kind == Interactable.Kind.CRATE:
-				protagonist.comment("crate", ProtagonistVoice.LONG_COOLDOWN)
 			super(item)
 
 
@@ -654,16 +627,6 @@ func _on_mine_exploded(mine: PetanqueMine) -> void:
 	investigation.flags[mine.mine_id] = true
 	mines.erase(mine.mine_id)
 	entities.erase(mine.mine_id)
-
-
-## Metralla y explosiones de piezas al romperse.
-func _on_piece_burst(effects: Dictionary) -> void:
-	if effects.has("burst_noise"):
-		noise_bus.emit_noise(player.global_position, float(effects["burst_noise"]))
-	if effects.has("burst_stun"):
-		for enemy: Guard in guards():
-			if not enemy.is_down() and enemy.global_position.distance_to(player.global_position) <= BURST_RADIUS:
-				enemy.stun(float(effects["burst_stun"]))
 
 
 func _on_rain(is_raining: bool) -> void:

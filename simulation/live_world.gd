@@ -99,6 +99,7 @@ func adopt_population(zone: ZoneDefinition) -> void:
 	sim.active_species = active
 	sim.species_declared = true
 	sim.species_limits = zone.population()
+	sim.places = zone.places()
 	_roam.clear()
 	for species: String in active:
 		_roam[species] = _grown(zone.home_area(species), sim.limit_of(species, "target"))

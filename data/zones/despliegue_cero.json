@@ -1231,6 +1231,12 @@
       1500.0
     ]
   },
+  "places": [
+    {"name": "la tierra de nadie", "area": "no_mans_land"},
+    {"name": "el barrio norte", "area": "north_quarter"},
+    {"name": "el barrio sur", "area": "south_quarter"},
+    {"name": "el bosque", "area": "floor_rect"}
+  ],
   "homes": {
     "jubilado": {
       "area": "jub_home",

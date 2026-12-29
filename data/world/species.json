@@ -165,7 +165,7 @@
     "weird": ["*se traga un objeto y lo vomita con un precio*", "*tasa una piedra a mordiscos*", "*regatea consigo mismo antes de salir y pierde, como siempre*", "*tasa el silencio: 3 dientes, producto estrella*"]
   },
   "manada": {
-    "actor": {"color": "#a8c860", "map_color": "#c0ff60", "art": "manada", "material": "gel_memoria", "plural": "Manada", "doll": "manada", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "dispersion"]},
+    "actor": {"color": "#a8c860", "map_color": "#c0ff60", "art": "manada", "material": "gel_memoria", "plural": "Manada", "article": "la", "doll": "manada", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "dispersion"]},
     "angry": ["Te marco como no entregado.", "Voy a darte la vuelta, siempre a la derecha.", "Te reexpedio a una dirección que no existe. Es lo peor que sé hacer.", "Ladrido binario de rechazo. Los once minutos los cobramos aparte."],
     "greet": ["¿Eres el destinatario o el paquete?", "No puedo girar a la izquierda para mirarte.", "¿Firmas el acuse? Lo pregunto por rutina: nadie firma.", "Huele a «en camino». Todo aquí huele a «en camino»."],
     "lore": [

@@ -317,8 +317,9 @@ func _apply_social(sim: WorldSim, spec: Dictionary, actors: Array) -> void:
 			sim.change_standing(victim.species, float(spec["standing"]))
 	if spec.has("mood_days"):
 		var until: int = WorldCalendar.now_local() + int(spec["mood_days"]) * SECONDS_PER_DAY
-		for species: String in sim.species_data:
-			moods[species] = {"event": spec["id"], "until": until}
+		for id: String in actors:
+			if sim.npcs.has(id):
+				moods[(sim.npcs[id] as NpcState).species] = {"event": spec["id"], "until": until}
 
 
 func _feel(sim: WorldSim, id: String, feelings: Dictionary) -> void:

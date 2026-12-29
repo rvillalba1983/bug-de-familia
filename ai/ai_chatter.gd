@@ -10,6 +10,7 @@ const IDLE_TIME: float = 12.0
 const ARGUMENT_INTERVAL: float = 45.0
 const FALSE_ALARM_INTERVAL: float = 30.0
 const DANGER_COOLDOWN: float = 8.0
+const DANGER_CHECK: float = 0.25
 const LOW_PIECE_LEVEL: float = 25.0
 const PANIC_SENSE_RANGE: float = 260.0
 const DESPRECIO_STUN_BONUS: float = 1.3
@@ -324,12 +325,17 @@ func _track_idle(delta: float) -> void:
 
 
 func _track_danger() -> void:
-	if _danger_cooldown > 0.0 or not is_instance_valid(level.guard) or level.guard.is_down():
+	if _danger_cooldown > 0.0:
 		return
-	var guard: Guard = level.guard
-	var distance: float = level.player.global_position.distance_to(guard.global_position)
-	var close: bool = distance < PANIC_SENSE_RANGE
-	if guard.detector.meter > 0.5 or (close and team.can_speak("panico")):
+	var close: bool = false
+	var spotted: bool = false
+	for guard: Guard in level.guards():
+		if guard.passive or guard.is_down():
+			continue
+		close = close or level.player.global_position.distance_to(guard.global_position) < PANIC_SENSE_RANGE
+		spotted = spotted or guard.detector.meter > 0.5
+	_danger_cooldown = DANGER_CHECK
+	if spotted or (close and team.can_speak("panico")):
 		_danger_cooldown = DANGER_COOLDOWN
 		if close and team.can_speak("panico"):
 			_enqueue("panico", "danger")

@@ -86,9 +86,7 @@ func _perform(id: String) -> bool:
 			player.start_boost(BOOST_TIME)
 			return true
 		"a054":
-			if level.door_open() or level.door_rects().is_empty():
-				return false
-			if not _near(level.door_rects()[0].get_center(), HACK_RANGE * level.ai.perks.hack_factor()):
+			if not _door_within(HACK_RANGE * level.ai.perks.hack_factor()):
 				return false
 			door_hacked.emit()
 			level.ai.on_hacked()
@@ -145,7 +143,8 @@ func _perform_generic(spec: Dictionary) -> bool:
 				sent.investigate(mouse)
 		"boost":
 			player.start_boost(time)
-			player.silent_time = time if spec.has("silent") else 0.0
+			if spec.has("silent"):
+				player.silent_time = maxf(player.silent_time, time)
 			player.slow_time = float(spec.get("slow", 0.0))
 			if spec.has("slow"):
 				player.slow_time += time
@@ -178,15 +177,13 @@ func _perform_generic(spec: Dictionary) -> bool:
 				level.drone.confuse(time * level.ai.perks.hack_factor())
 				level.ai.on_hacked()
 		"door":
-			done = not level.door_open() and not level.door_rects().is_empty()
-			if done:
-				done = _near(level.door_rects()[0].get_center(), reach)
+			done = _door_within(reach)
 			if done:
 				door_hacked.emit()
 		"relation":
-			done = level is DespliegueCeroZone
+			done = level is ZoneBase
 			if done:
-				(level as DespliegueCeroZone).live_world.sim.change_species_relation(float(spec["amount"]))
+				(level as ZoneBase).live_world.sim.change_species_relation(float(spec["amount"]))
 		"pull":
 			done = _pull_pickup(float(spec["r"]))
 		"steal":
@@ -313,11 +310,11 @@ func _pull_pickup(radius: float) -> bool:
 
 func _steal(duration: float) -> bool:
 	var victim: Guard = _closest_guard(MELEE_RANGE, "")
-	if victim == null or _robbed.has(victim) or not level is DespliegueCeroZone:
+	if victim == null or _robbed.has(victim) or not level is ZoneBase:
 		return false
 	_robbed[victim] = true
 	victim.stun(duration)
-	(level as DespliegueCeroZone).reward_piece()
+	(level as ZoneBase).reward_piece()
 	return true
 
 
@@ -327,6 +324,10 @@ func _stun_guard(duration: float) -> bool:
 			guard.stun(duration)
 			return true
 	return false
+
+
+func _door_within(reach: float) -> bool:
+	return level.closed_doors().any(func(rect: Rect2) -> bool: return _near(rect.get_center(), reach))
 
 
 func _near(point: Vector2, distance: float) -> bool:

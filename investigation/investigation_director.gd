@@ -316,13 +316,19 @@ func advance_neglect(delta: float) -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"flags": flags.keys(), "known": known.keys(), "neglect": neglect_time, "zone": zone_entered}
+	# Las huellas de los progenitores muertos llevan además su sitio y su texto.
+	var details: Dictionary = {}
+	for flag: String in flags:
+		if flags[flag] is Dictionary:
+			details[flag] = flags[flag]
+	return {"flags": flags.keys(), "flag_details": details, "known": known.keys(), "neglect": neglect_time, "zone": zone_entered}
 
 
 func restore(data: Dictionary) -> void:
 	flags.clear()
 	for flag: Variant in data.get("flags", []):
 		flags[flag] = true
+	flags.merge(data.get("flag_details", {}), true)
 	known.clear()
 	for key: Variant in data.get("known", []):
 		known[key] = true

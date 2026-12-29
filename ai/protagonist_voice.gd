@@ -1,6 +1,6 @@
 class_name ProtagonistVoice
 extends Node
-## Comentarios espontáneos de Sujeto Sobrante en la zona de la beta.
+## Comentarios espontáneos de Sujeto Sobrante, en todas las zonas.
 
 const DATA_PATH: String = "res://data/protagonist/comments.json"
 ## Comentarios escritos que aún no tienen ningún sistema que los dispare.
@@ -40,7 +40,7 @@ const ANSWER_CHANCE: float = 0.25
 const PAUSE_CHANCE: float = 0.2
 const LATE_NIGHT_END_HOUR: int = 6
 
-var level: DespliegueCeroZone
+var level: ZoneBase
 var lines: Dictionary = {}
 var global_left: float = 0.0
 
@@ -63,7 +63,8 @@ func _ready() -> void:
 
 
 func connect_world() -> void:
-	level.rain.started.connect(comment.bind("rain", LONG_COOLDOWN))
+	if level.acid_rain() != null:
+		level.acid_rain().started.connect(comment.bind("rain", LONG_COOLDOWN))
 	level.pause.paused_changed.connect(_on_paused_changed)
 	level.conversion.answered.connect(_on_answered)
 	level.conversion.converted.connect(_on_converted)
@@ -191,7 +192,7 @@ func _check_low_leg() -> void:
 
 func _check_sightings() -> void:
 	var jubilado_near: bool = _any_guard_near(level.guards_of("jubilado"), SIGHT_RANGE)
-	if jubilado_near and level.challenges.is_power_off_hour():
+	if jubilado_near and level.is_night():
 		comment("power_off", VERY_LONG_COOLDOWN)
 	elif jubilado_near:
 		comment("see_jubilados", LONG_COOLDOWN)
@@ -203,7 +204,7 @@ func _check_sightings() -> void:
 		comment("see_camera", LONG_COOLDOWN)
 	if _is_near(level.drone):
 		comment("see_drone", LONG_COOLDOWN)
-	for mine: Variant in level.mines.values():
+	for mine: Variant in level.active_mines():
 		if _is_near(mine):
 			comment("see_mine", LONG_COOLDOWN)
 			return

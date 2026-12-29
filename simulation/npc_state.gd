@@ -36,6 +36,8 @@ var memories: Array = []
 ## event_id (texto) -> creencia. Nunca se confunde con la verdad objetiva.
 var beliefs: Dictionary = {}
 var lore: Array = []
+## Ya le regaló una pieza al jugador en una charla.
+var gave_piece: bool = false
 ## Escala visual del habitante (30 %-80 %). Solo visual.
 var visual_scale: float = 0.7
 var adult_scale: float = 0.7
@@ -116,6 +118,8 @@ func to_dict() -> Dictionary:
 		data["adult_scale"] = adult_scale
 	if child_grows_at > 0.0:
 		data["child_grows_at"] = child_grows_at
+	if gave_piece:
+		data["gave_piece"] = true
 	if mourn_until > 0.0:
 		data["mourn_until"] = mourn_until
 		data["mourn_x"] = mourn_at.x
@@ -152,6 +156,7 @@ static func from_dict(data: Dictionary) -> NpcState:
 	npc.memories = data.get("memories", [])
 	npc.beliefs = data.get("beliefs", {})
 	npc.lore = data["lore"]
+	npc.gave_piece = bool(data.get("gave_piece", false))
 	npc.child_grows_at = float(data.get("child_grows_at", -1.0))
 	npc.visual_scale = float(data.get("visual_scale", data.get("adult_scale", 0.7)))
 	# Las partidas de antes de subir los mínimos traen gente más pequeña.

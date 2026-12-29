@@ -11,6 +11,8 @@
 >   Grux roban y cobran (**ADR 0101**). Falta que el director lo juegue.
 > - **Estado (29-dic, objetos graciosos):** los 51 están repartidos por las 24 zonas, al aire libre
 >   (**ADR 0100**). Falta que el director los encuentre jugando.
+> - **Estado (29-dic, conversaciones):** rehechas todas las charlas de vecinos y progenitores; cada opción tiene su
+>   respuesta y despedirse ya no acaba en pelea (**ADR 0090**). Falta que el director las lea jugando.
 > - **Estado (29-dic, jefes):** cada jefe tiene dibujo propio y ninguno queda dentro de un edificio
 >   (**ADR 0089**). Falta que el director los vea jugando.
 > - **Carteles, lápida y altar pequeños fusionados en `main`** (PR #86, merge `3bb4444`; CI verde).

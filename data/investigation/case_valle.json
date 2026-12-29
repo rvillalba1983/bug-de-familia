@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "palco_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "palco_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "palco_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "vertice_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "vertice_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "vertice_guerra"
+        }
       ]
     },
     {

@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Todos los objetos tienen dibujo propio y un tamaño en proporción a los vecinos (ADR 0111).
+## Todos los objetos tienen dibujo propio y un tamaño en proporción a los vecinos (ADR 0117).
 
 const PERSON: float = 38.5
 ## Lo que en la vida real es más alto que una persona.

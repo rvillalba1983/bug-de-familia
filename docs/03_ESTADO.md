@@ -2,7 +2,7 @@
 
 > **TRASPASO (actualizar en cada sesión):**
 > - **Estado (29-dic, objetos):** los 85 objetos y las seis piezas de los jefes están redibujados con volumen y en
->   proporción a los personajes (**ADR 0111**). Falta que el director lo juegue.
+>   proporción a los personajes (**ADR 0117**). Falta que el director lo juegue.
 > - **Estado (29-dic, créditos):** el juego enseña dentro los créditos y las licencias de voces, letra y motor: menú de
 >   inicio, F1 y final (**ADR 0110**). Si se añade material ajeno, va en `data/ui/credits.json`.
 > - **Estado (29-dic, estructuras):** los bloques oscuros de las 23 zonas son ahora estructuras con su historia

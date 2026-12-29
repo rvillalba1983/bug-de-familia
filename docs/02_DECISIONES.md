@@ -363,7 +363,7 @@ genéricas. Coste: 0 créditos; síntesis local, sin servicios externos.
 - **29-dic:** los recintos varían de forma según la historia del mapa y su papel en la misión, y hay más por zona:
   **dos misiones cortas por zona**, cada una con el suyo.
 - **29-dic:** los objetos guardan proporción con los personajes y tienen su mismo acabado; el tamaño lo manda el
-  dibujo. Ver `adr/0111-objetos-con-volumen-y-en-proporcion.md`.
+  dibujo. Ver `adr/0117-objetos-con-volumen-y-en-proporcion.md`.
 - Decisión del director: **cada zona tiene su propio plano** (`adr/0106-planos-propios-por-zona.md`).
 
 ## Corredores delimitados por edificios (post-beta, 17-nov) — SUSTITUIDA el 29-dic

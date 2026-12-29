@@ -1,4 +1,4 @@
-# ADR 0111: objetos con volumen y en proporción
+# ADR 0117: objetos con volumen y en proporción
 
 - Fecha: 29-dic-2026
 - Estado: aprobado (petición del director); falta que lo vea jugando

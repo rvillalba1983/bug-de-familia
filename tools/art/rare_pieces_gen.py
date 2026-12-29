@@ -1,5 +1,5 @@
 """Dibuja las piezas raras del suelo (rara_r0N.svg) y las únicas de los jefes (rara_b0N.svg)
-en art/shared/props/ (ADR 0085 y 0111).
+en art/shared/props/ (ADR 0085 y 0117).
 
 Uso: python tools/art/rare_pieces_gen.py
 Dibujo propio en SVG con formas y degradados, sin filtros ni texto, para importarlo en Godot.

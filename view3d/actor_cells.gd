@@ -7,7 +7,7 @@ extends Node3D
 const CELL: int = 300
 ## Píxeles por unidad del dibujo dentro de la casilla.
 const ZOOM: float = 1.5
-## Lo pequeño llena su casilla: el doble de fino sin gastar más memoria (ADR 0111).
+## Lo pequeño llena su casilla: el doble de fino sin gastar más memoria (ADR 0117).
 const ZOOM_SMALL: float = 3.0
 const SMALL: Vector2 = Vector2(94.0, 82.0)
 ## Altura de los pies dentro de la casilla, desde arriba.

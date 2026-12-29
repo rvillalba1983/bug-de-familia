@@ -192,7 +192,7 @@ func test_every_zone_has_room_for_the_pranks() -> void:
 		assert_object(pranks.clothesline).override_failure_message(id).is_not_null()
 
 
-## Un vecino mide unas 36 unidades: nada de lo que se clava en la calle es un edificio (ADR 0111).
+## Un vecino mide unas 36 unidades: nada de lo que se clava en la calle es un edificio (ADR 0117).
 func test_street_props_keep_the_scale_of_the_neighbours() -> void:
 	var person: float = 77.0 * CharacterScale.value
 	for kind: int in PrankProp.ART:

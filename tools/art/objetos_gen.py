@@ -1,4 +1,4 @@
-"""Dibuja los objetos sueltos del juego en art/shared/props/ (ADR 0111).
+"""Dibuja los objetos sueltos del juego en art/shared/props/ (ADR 0117).
 
 Uso: python tools/art/objetos_gen.py [nombre ...]
 Dibujo propio en SVG, con las formas y degradados de `rare_pieces_gen.py`. Cada objeto lleva

@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, objetos):** los 85 objetos y las seis piezas de los jefes están redibujados con volumen y en
+>   proporción a los personajes (**ADR 0117**). Falta que el director lo juegue.
 > - **Estado (29-dic, misiones cortas):** 46 misiones cortas, dos por zona, cada una con su recinto, y el recinto del
 >   caso con planta y muro propios en las 23 zonas (**ADR 0111**). Falta que el director lo juegue. Siguiente, aprobado:
 >   memoria de los errantes, reparto de la primera ciudad, motivaciones de los vecinos, humor de una raza tras un

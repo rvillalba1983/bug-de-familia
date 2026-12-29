@@ -29,7 +29,7 @@ func test_every_funny_object_is_in_some_zone_with_its_own_art() -> void:
 		if material in BASE_MATERIALS:
 			continue
 		assert_bool(placed.has(material)).override_failure_message("sin zona: " + material).is_true()
-		assert_bool(PropArt.BY_ID.has(material)).override_failure_message("sin dibujo: " + material).is_true()
+		assert_bool(ResourceLoader.exists(PropArt.FOLDER + material + ".svg")).override_failure_message("sin dibujo: " + material).is_true()
 
 
 func test_no_object_is_inside_a_building_and_all_can_be_reached() -> void:

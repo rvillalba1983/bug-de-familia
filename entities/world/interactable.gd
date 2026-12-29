@@ -8,8 +8,7 @@ const GROUP: StringName = &"interactable"
 ## Solo lo que se recoge al pasar: el jugador lo mira en cada fotograma.
 const PICKUP_GROUP: StringName = &"interactable_pickup"
 const RANGE: float = 100.0
-const ART_ICON_HEIGHT: float = 56.0
-const RUBBLE_ART: Array = ["caja_rota", 80.0, 40.0]
+const RUBBLE_ART: Array = ["caja_rota"]
 
 enum Kind { CRATE, TERMINAL, PICKUP_LEG, PICKUP_ARM, NPC, EVIDENCE, PICKUP_RARE }
 
@@ -42,10 +41,14 @@ var used: bool = false
 var custom_label: String = ""
 var custom_color: Color = Color.TRANSPARENT
 var reusable: bool = false
-## Si existe, se dibuja en lugar del cuadro de color.
-var art: Texture2D
-var art_size: Vector2 = Vector2(ART_ICON_HEIGHT, ART_ICON_HEIGHT)
-## Dibujo declarado en los datos: [archivo, ancho, alto]. Vacío: el de `PropArt`.
+## Si existe, se dibuja en lugar del de `PropArt`, a su tamaño natural.
+var art: Texture2D:
+	set(value):
+		art = value
+		art_size = PropArt.natural_size(art)
+var art_size: Vector2 = Vector2.ZERO
+## Dibujo declarado en los datos: [archivo], o [archivo, ancho, alto, copias] si es un personaje.
+## Vacío: el de `PropArt`.
 var art_entry: Array = []
 ## Para personajes que ya se dibujan solos.
 var body_hidden: bool = false
@@ -98,8 +101,20 @@ func art_height() -> float:
 		return LoosePiece.GROUND_HEIGHT
 	if art != null:
 		return art_size.y
+	return PropArt.size_of(_art_entry()).y
+
+
+## Lo que ocupa el dibujo. Infinito si lo dibuja otro y no se sabe.
+func drawn_size() -> Vector2:
+	if body_hidden:
+		var prop: PrankProp = get_node_or_null("Dibujo") as PrankProp
+		return prop.drawn_size() if prop != null else Vector2.INF
+	if is_loose_piece():
+		return Vector2(60.0, LoosePiece.GROUND_HEIGHT)
+	if art != null:
+		return art_size
 	var entry: Array = _art_entry()
-	return float(entry[2]) * PropArt.scale_of(entry)
+	return PropArt.size_of(entry) * Vector2(float(entry[3]) if entry.size() > 3 else 1.0, 1.0)
 
 
 func _art_entry() -> Array:

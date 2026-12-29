@@ -70,11 +70,11 @@ func _draw() -> void:
 		"petanca": _draw_petanca()
 		"domino": _draw_domino()
 		"urna": _draw_ballot()
-		"sombrero": _draw_passed("sombrero", Vector2(20.0, 15.0))
+		"sombrero": _draw_passed("sombrero", 16.0)
 		"mapa": _draw_map()
 		"notas": _draw_notes()
 		"subasta": _draw_auction()
-		"paquete": _draw_passed("caja", Vector2(20.0, 18.0))
+		"paquete": _draw_passed("paquete", 18.0)
 		"reparacion": _draw_repair()
 		"radio": _draw_radio()
 		"hoguera": _draw_fire()
@@ -106,7 +106,8 @@ func _box(area: Rect2, color: Color) -> void:
 	draw_rect(area, color)
 
 
-func _picture(art: String, at: Vector2, size: Vector2) -> void:
+func _picture(art: String, at: Vector2, height: float) -> void:
+	var size: Vector2 = Vector2(height * PropArt.texture(art).get_size().aspect(), height)
 	draw_texture_rect(PropArt.texture(art), Rect2(at - Vector2(size.x * 0.5, size.y), size), false)
 
 
@@ -161,12 +162,12 @@ func _draw_ballot() -> void:
 
 
 ## Un objeto que pasa de mano en mano.
-func _draw_passed(art: String, size: Vector2) -> void:
+func _draw_passed(art: String, height: float) -> void:
 	var share: float = _flight()
 	var at: Vector2 = (_from * 0.72).lerp(_to * 0.72, share)
 	_shadow(at + Vector2(0.0, 3.0), 7.0)
 	draw_set_transform(arc(_from * 0.72 + HAND * 0.6, _to * 0.72 + HAND * 0.6, share, 22.0), sin(share * PI) * 0.5)
-	_picture(art, Vector2(0.0, size.y * 0.5), size)
+	_picture(art, Vector2(0.0, height * 0.5), height)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -228,7 +229,7 @@ func _draw_auction() -> void:
 	var goods: Array[String] = ["sombrero", "terminal", "objeto_perdido", "acta", "antena"]
 	@warning_ignore("integer_division")
 	var piece: String = goods[(_count / Gathering.CHEER_EVERY + _shape_seed) % goods.size()]
-	_picture(piece, Vector2(0.0, -13.0 - (3.0 * absf(sin(_since * 9.0)) if _cheering else 0.0)), Vector2(20.0, 20.0))
+	_picture(piece, Vector2(0.0, -13.0 - (3.0 * absf(sin(_since * 9.0)) if _cheering else 0.0)), 22.0)
 	## La puja sube encima de quien levanta la mano.
 	if not _cheering and _since < 1.6:
 		var at: Vector2 = _from + Vector2(-9.0, -31.0 - _since * 6.0)
@@ -240,7 +241,7 @@ func _draw_auction() -> void:
 func _draw_repair() -> void:
 	_shadow(Vector2(0.0, 2.0), 20.0)
 	var kick: float = sin(_since * 40.0) * 1.6 if _since < 0.6 else 0.0
-	_picture("robot_apagado", Vector2(kick, 8.0), Vector2(42.0, 36.0))
+	_picture("robot_apagado", Vector2(kick, 8.0), 36.0)
 	if _since > 0.4 and _since < 0.9:
 		for index: int in range(7):
 			var way: Vector2 = Vector2.from_angle(float(index) * 0.9 + float(_count)) * (6.0 + (_since - 0.4) * 46.0)

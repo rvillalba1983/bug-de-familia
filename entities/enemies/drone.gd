@@ -11,7 +11,7 @@ const VIEW_HALF_ANGLE: float = 40.0
 const FLY_HEIGHT: float = 70.0
 const ART_FOLDER: String = "res://art/shared/"
 const ART_BASE: String = "dron_viejo"
-const ART_SIZE: float = 64.0
+const ART_SIZE: float = 46.0
 
 var detector: Detector = Detector.new(VIEW_RANGE, VIEW_HALF_ANGLE, false)
 var target: Player

@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, muertes extrañas):** las doce muertes de P-27 se rehacen: ahora se rompe, se congela o
+>   sale volando el propio cuerpo, con grito y restos, en las dos vistas (**ADR 0089**). El director no
+>   las había visto porque eran diminutas. Falta que las vea jugando.
 > - **Estado (28-dic, voces):** 40 acentos con palabras inventadas: los vecinos cuchichean y las IAs hablan en
 >   voz normal (**ADR 0088**). Falta que el director lo oiga jugando.
 > - **Los carteles, la lápida y el altar se ven más pequeños**, en proporción a los vecinos

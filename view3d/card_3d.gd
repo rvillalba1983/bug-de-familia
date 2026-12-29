@@ -14,9 +14,14 @@ static func look(texture: Texture2D, instanced: bool = false) -> ShaderMaterial:
 	made.shader = SHADER
 	made.set_shader_parameter(&"tex", texture)
 	made.set_shader_parameter(&"inst", instanced)
+	follow_tone(made)
+	return made
+
+
+## Se apunta al tono de la hora.
+static func follow_tone(made: ShaderMaterial) -> void:
 	made.set_shader_parameter(&"tint", _tint)
 	_all.append(weakref(made))
-	return made
 
 
 static func set_tint(color: Color) -> void:

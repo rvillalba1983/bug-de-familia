@@ -9,7 +9,9 @@
 		"corpse_time": 25,
 		"effect": "none",
 		"effect_color": "#ffffff",
-		"effect_duration": 0.0
+		"effect_duration": 0.0,
+		"cry": "",
+		"cry_at": 0.0
 	},
 	"trozos": {
 		"animation": "caer",
@@ -21,7 +23,9 @@
 		"corpse_time": 25,
 		"effect": "trozos",
 		"effect_color": "#7ec850",
-		"effect_duration": 1.2
+		"effect_duration": 2.4,
+		"cry": "¡BUM!",
+		"cry_at": 0.4
 	},
 	"cohete": {
 		"animation": "caer",
@@ -33,7 +37,9 @@
 		"corpse_time": 25,
 		"effect": "cohete",
 		"effect_color": "#ffaa33",
-		"effect_duration": 1.6
+		"effect_duration": 3.1,
+		"cry": "¡FIUUU!",
+		"cry_at": 0.7
 	},
 	"confeti": {
 		"animation": "caer",
@@ -45,7 +51,9 @@
 		"corpse_time": 25,
 		"effect": "confeti",
 		"effect_color": "#ff66cc",
-		"effect_duration": 1.4
+		"effect_duration": 3.6,
+		"cry": "¡POP!",
+		"cry_at": 1.1
 	},
 	"congelado": {
 		"animation": "caer",
@@ -57,7 +65,9 @@
 		"corpse_time": 25,
 		"effect": "congelado",
 		"effect_color": "#9fdcff",
-		"effect_duration": 1.5
+		"effect_duration": 3.0,
+		"cry": "¡CRAC!",
+		"cry_at": 1.2
 	},
 	"estatua": {
 		"animation": "caer",
@@ -69,7 +79,9 @@
 		"corpse_time": 25,
 		"effect": "estatua",
 		"effect_color": "#b0b0b0",
-		"effect_duration": 1.8
+		"effect_duration": 3.8,
+		"cry": "¡TACHÁN!",
+		"cry_at": 0.75
 	},
 	"muelle": {
 		"animation": "caer",
@@ -81,19 +93,23 @@
 		"corpse_time": 25,
 		"effect": "muelle",
 		"effect_color": "#d0d0d0",
-		"effect_duration": 1.6
+		"effect_duration": 3.6,
+		"cry": "¡BOING!",
+		"cry_at": 0.3
 	},
 	"apagon": {
 		"animation": "caer",
 		"shake": 4,
 		"stop": 0.06,
 		"land_delay": 0.45,
-		"land_shake": 3,
+		"land_shake": 0,
 		"land_squash": [1.15, 0.75],
 		"corpse_time": 25,
 		"effect": "apagon",
 		"effect_color": "#f0f0e0",
-		"effect_duration": 1.4
+		"effect_duration": 2.2,
+		"cry": "¡CLIC!",
+		"cry_at": 0.95
 	},
 	"oxidacion": {
 		"animation": "caer",
@@ -105,31 +121,37 @@
 		"corpse_time": 25,
 		"effect": "oxidacion",
 		"effect_color": "#b5532a",
-		"effect_duration": 1.6
+		"effect_duration": 3.2,
+		"cry": "ÑIIIC...",
+		"cry_at": 0.4
 	},
 	"origami": {
 		"animation": "caer",
 		"shake": 3,
 		"stop": 0.05,
 		"land_delay": 0.4,
-		"land_shake": 2,
+		"land_shake": 0,
 		"land_squash": [1.1, 0.8],
 		"corpse_time": 25,
 		"effect": "origami",
 		"effect_color": "#f5f0dc",
-		"effect_duration": 1.8
+		"effect_duration": 2.9,
+		"cry": "¡FLAP!",
+		"cry_at": 0.8
 	},
 	"burbujas": {
 		"animation": "caer",
 		"shake": 5,
 		"stop": 0.06,
 		"land_delay": 0.4,
-		"land_shake": 3,
+		"land_shake": 0,
 		"land_squash": [1.15, 0.75],
 		"corpse_time": 25,
 		"effect": "burbujas",
 		"effect_color": "#8fffe8",
-		"effect_duration": 1.8
+		"effect_duration": 3.1,
+		"cry": "¡AY! ¡ay! ay...",
+		"cry_at": 0.2
 	},
 	"prensa": {
 		"animation": "caer",
@@ -141,18 +163,22 @@
 		"corpse_time": 25,
 		"effect": "prensa",
 		"effect_color": "#a07040",
-		"effect_duration": 1.2
+		"effect_duration": 2.5,
+		"cry": "¡CHOF!",
+		"cry_at": 0.55
 	},
 	"dispersion": {
 		"animation": "caer",
 		"shake": 6,
 		"stop": 0.06,
 		"land_delay": 0.4,
-		"land_shake": 3,
+		"land_shake": 0,
 		"land_squash": [1.1, 0.8],
 		"corpse_time": 25,
 		"effect": "dispersion",
 		"effect_color": "#c0ff60",
-		"effect_duration": 1.6
+		"effect_duration": 2.9,
+		"cry": "¡CORRED!",
+		"cry_at": 0.45
 	}
 }

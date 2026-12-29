@@ -1,7 +1,7 @@
 # ADR 0033: Muertes bestiales (P-27)
 
 - Fecha: 2026-11-16
-- Estado: Aceptada
+- Estado: Aceptada. El dibujo de los efectos lo sustituye la ADR 0089
 
 ## Contexto
 P-27 pedía muertes exageradas, gamberras y chocantes (no «muertes de bestias»), con catálogo revisado y aprobado por el director, igual que P-09. Ya existía infraestructura: `DeathCatalog` (`pick` con semilla, sin gastar RNG si hay una sola opción), `data/combat/deaths.json` (solo `caida`), `species.json` con `deaths` por especie y `guard_impacts.gd`/`guard_visual.gd` consumiendo los campos de caída.

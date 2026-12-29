@@ -40,6 +40,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "quorum_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "quorum_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "quorum_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/eco.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "sordina_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "sordina_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "sordina_guerra"
+        }
       ]
     },
     {

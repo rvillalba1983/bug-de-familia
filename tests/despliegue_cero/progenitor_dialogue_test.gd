@@ -51,7 +51,7 @@ func test_don_ramon_exige_discutir_antes_de_hablar() -> void:
 	assert_bool(dialogue.is_progenitor()).is_true()
 	assert_bool(dialogue.progenitor_bubble.text.contains("Discute")).is_true()
 	assert_int(_option_index(dialogue, "Discutir")).is_greater_equal(0)
-	assert_int(_find_option(dialogue, "¿Qué versión tienes?")).is_equal(-1)
+	assert_int(_find_option(dialogue, "¿Qué pasó en el experimento?")).is_equal(-1)
 	dialogue.choose(_option_index(dialogue, "Discutir"))
 	assert_bool(dialogue.progenitor_bubble.text.contains("salió bien")).is_true()
 	dialogue.close()
@@ -71,7 +71,7 @@ func test_el_contestador_usa_su_dialogo_y_entrega_la_bobina() -> void:
 	item.activate()
 	var dialogue: LiveDialogue = zone.live_world.dialogue
 	assert_bool(dialogue.is_progenitor()).is_true()
-	assert_bool(dialogue.progenitor_bubble.text.contains("grabación")).is_true()
+	assert_bool(dialogue.progenitor_bubble.text.contains("grabada")).is_true()
 	assert_bool(zone.live_world.sim.npcs.has("progenitor_contestador")).is_false()
 	dialogue.choose(_option_index(dialogue, "Meter la bobina que falta"))
 	assert_bool(zone.investigation.has_flag("bobina_puesta")).is_true()

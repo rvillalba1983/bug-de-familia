@@ -40,6 +40,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "carpeta_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "carpeta_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "carpeta_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "solapa_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "solapa_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "solapa_guerra"
+        }
       ]
     },
     {

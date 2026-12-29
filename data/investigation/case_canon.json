@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "taquillero_eco_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "taquillero_eco_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "taquillero_eco_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/eco.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "resonio_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "resonio_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "resonio_guerra"
+        }
       ]
     },
     {

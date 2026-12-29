@@ -84,8 +84,9 @@ func test_las_conversaciones_estan_bien_formadas() -> void:
 				assert_str(str(node.get("text", "")).strip_edges()).is_not_empty() \
 					.override_failure_message("%s:%s: texto vacío" % [ident, key])
 				var options: Array = node.get("options", [])
-				assert_int(options.size()).is_greater(0).override_failure_message(
-					"%s:%s: sin opciones" % [ident, key])
+				if key == "root":
+					assert_int(options.size()).is_greater(0).override_failure_message(
+						"%s: el inicio no ofrece nada" % ident)
 				for option: Dictionary in options:
 					assert_str(str(option.get("label", "")).strip_edges()).is_not_empty() \
 						.override_failure_message("%s:%s: opción sin etiqueta" % [ident, key])
@@ -123,6 +124,96 @@ func test_los_habitantes_de_una_zona_no_repiten_conversacion() -> void:
 			"%s cambia de conversación entre dos llamadas" % id)
 
 
+func _labels(dialogue: LiveDialogue) -> Array:
+	return dialogue.options().map(func(option: Array) -> String: return str(option[0]))
+
+
+func _pick(dialogue: LiveDialogue, label: String) -> void:
+	var index: int = _labels(dialogue).find(label)
+	assert_int(index).is_greater_equal(0).override_failure_message(
+		"No está «%s» en %s" % [label, _labels(dialogue)])
+	if index >= 0:
+		dialogue.choose(index)
+
+
+func test_volver_y_despedirse_nunca_acaban_en_pelea() -> void:
+	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
+	var world: LiveWorld = zone.live_world
+	var npc: NpcState = world.sim.npcs[world.sim.npc_ids[0]]
+	for turn: int in range(12):
+		world.dialogue.open(npc)
+		_pick(world.dialogue, tr("LIVE_ASK_TREE"))
+		_pick(world.dialogue, tr("LIVE_OTHER_TOPIC"))
+		assert_bool(world.dialogue.is_open()).is_true()
+		_pick(world.dialogue, tr("LIVE_BYE"))
+		assert_bool(world.dialogue.is_open()).is_false()
+	assert_bool(zone.combat.target == null).is_true()
+
+
+func test_una_pregunta_repetida_desaparece_con_una_queja() -> void:
+	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
+	var world: LiveWorld = zone.live_world
+	var npc: NpcState = world.sim.npcs[world.sim.npc_ids[0]]
+	world.dialogue.open(npc)
+	for turn: int in range(6):
+		if _labels(world.dialogue).has(tr("LIVE_ASK_LORE")):
+			_pick(world.dialogue, tr("LIVE_ASK_LORE"))
+	assert_bool(world.dialogue.is_open()).is_true()
+	assert_bool(_labels(world.dialogue).has(tr("LIVE_ASK_LORE"))).is_false()
+	var annoyed: Array = world.sim.species_data[npc.species]["annoyed"]
+	assert_bool(annoyed.has(world.bubble_of(npc.id).text)).is_true()
+	world.dialogue.close()
+
+
+func test_el_halago_se_contesta_y_la_respuesta_no_se_pisa() -> void:
+	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
+	var world: LiveWorld = zone.live_world
+	var npc: NpcState = world.sim.npcs[world.sim.npc_ids[0]]
+	var data: Dictionary = world.sim.species_data[npc.species]
+	world.dialogue.open(npc)
+	_pick(world.dialogue, str(data["compliment"]))
+	assert_bool((data["praised"] as Array).has(world.bubble_of(npc.id).text)).is_true()
+	world.dialogue.close()
+
+
+func test_cada_opcion_muestra_su_propia_respuesta() -> void:
+	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
+	var world: LiveWorld = zone.live_world
+	var npc: NpcState = world.sim.npcs[world.sim.npc_ids[0]]
+	var nodes: Dictionary = ConversationCatalog.pick(npc.species, npc.id, "valle")["nodes"]
+	for option: Dictionary in nodes["root"]["options"]:
+		if str(option.get("action", "")) in ["hit", "provoke_battle", "gift_piece"]:
+			continue
+		world.dialogue.open(npc)
+		_pick(world.dialogue, tr("LIVE_ASK_THOUGHT"))
+		assert_str(world.bubble_of(npc.id).text).is_equal(str(nodes["root"]["text"]))
+		_pick(world.dialogue, str(option["label"]))
+		assert_str(world.bubble_of(npc.id).text).is_equal(str(nodes[option["next"]]["text"]))
+		world.dialogue.close()
+
+
+func test_el_regalo_llega_de_verdad_y_solo_una_vez() -> void:
+	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
+	var world: LiveWorld = zone.live_world
+	var npc: NpcState = world.sim.npcs[world.sim.npc_ids[0]]
+	var before: int = _spares(zone)
+	world.dialogue.open(npc)
+	world.dialogue._execute_dialogue_action("gift_piece")
+	assert_int(_spares(zone)).is_equal(before + 1)
+	assert_bool(npc.gave_piece).is_true()
+	world.dialogue._execute_dialogue_action("gift_piece")
+	assert_int(_spares(zone)).is_equal(before + 1)
+	assert_bool(NpcState.from_dict(npc.to_dict()).gave_piece).is_true()
+	world.dialogue.close()
+
+
+func _spares(zone: ZoneBase) -> int:
+	var total: int = 0
+	for slot: int in ModularBody.Slot.values():
+		total += zone.player.body.spares(slot as ModularBody.Slot).size()
+	return total
+
+
 func test_zone_rumor_option_marks_a_neighbour_as_known() -> void:
 	var zone: ZoneBase = await _mount("res://data/zones/valle.json")
 	var manager: ZoneManager = auto_free(ZoneManager.new())
@@ -152,3 +243,20 @@ func test_zone_rumor_option_marks_a_neighbour_as_known() -> void:
 	var zone_name: String = manager.registry.zone(learned[0]).display_name
 	assert_bool(world.bubble_of(npc.id).text.contains(zone_name)).is_true()
 	world.dialogue.close()
+
+
+## Terminado el conflicto, los dos jefes de cada caso hablan ya de lo que ha pasado.
+func test_los_jefes_no_repiten_la_queja_tras_el_desenlace() -> void:
+	var files: PackedStringArray = DirAccess.get_files_at("res://data/investigation")
+	var director: InvestigationDirector = auto_free(InvestigationDirector.new())
+	for file: String in files:
+		if not file.ends_with(".json"):
+			continue
+		var data: Dictionary = DataFile.load_dictionary("res://data/investigation/" + file)
+		for outcome: String in InvestigationDirector.OUTCOMES:
+			director.flags = {outcome: true}
+			var changed: int = 0
+			for npc: Dictionary in data["npcs"]:
+				if director._entry_node(npc) == "%s_%s" % [npc["id"], outcome]:
+					changed += 1
+			assert_int(changed).is_equal(2).override_failure_message("%s: %s" % [file, outcome])

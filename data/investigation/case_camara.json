@@ -40,6 +40,26 @@
         "res://art/shared/eco.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "reverbero_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "reverbero_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "reverbero_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/manada.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "galope_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "galope_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "galope_guerra"
+        }
       ]
     },
     {

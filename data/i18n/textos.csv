@@ -48,6 +48,8 @@ UI_BODY_DISCARD,Descartar
 CASE_OUTCOME_paz,Paz: Jubilados y Mohócratas han aclarado lo de Manolo.
 CASE_OUTCOME_tregua,Tregua: el sombrero vuelve a cambio de fertilizante.
 CASE_OUTCOME_guerra,Ha estallado la guerra entre Jubilados y Mohócratas.
+CASE_ANNOYED,Eso ya te lo he contestado. Varias veces. Pregunta otra cosa.
+CASE_THREAT,Última vez que te aguanto una pregunta repetida.
 CASE_TENSION,La tensión entre Jubilados y Mohócratas va en aumento.
 UI_ANSWER_NOW,¡Responde ya! Callar también es una respuesta.
 BETA_OBJECTIVE,"Asuntos pendientes: entrar en la centralita, sacar la bobina del depósito, cruzar la tierra de nadie y encontrar a Don Ramón. En el orden que quieras."
@@ -89,18 +91,22 @@ BETA_AI_ALL_2,"Quédate a ver lo que has roto. Es lo más parecido a una familia
 LIVE_ASK_NEWS,¿Qué se cuenta por aquí?
 LIVE_ASK_SOURCE,¿Quién te ha contado eso?
 LIVE_ASK_LORE,¿Qué sabes de tu gente?
-LIVE_PRAISE,"Bonito óxido, de verdad."
-LIVE_INSULT,"Viejo inútil, o seta, lo que seas."
+LIVE_THE_PACK,de la Manada
+LIVE_ASK_TREE,Quiero hacerte unas preguntas.
+LIVE_ASK_THOUGHT,¿En qué estabas pensando?
+LIVE_OTHER_TOPIC,Cambiar de tema.
+LIVE_OTHER_QUESTION,Otra pregunta.
+LIVE_INSULT,Montón de chatarra.
 LIVE_HIT,Te vas a enterar. (Pegarle)
 LIVE_BYE,Me largo.
 LIVE_SOURCE_NONE,"Ni idea de quién. Se dice, y ya."
 LIVE_SOURCE_SELF,"Lo vi yo con estos ojos, o con lo que tenga."
 LIVE_SOURCE_NAME,Me lo dijo %s.
 LIVE_REFUSE,Contigo no hablo. Lárgate.
-LIVE_ASK_FEST,¿Qué fue de esos restos?
+LIVE_ASK_FEST,¿De qué son esos restos de fiesta?
 LIVE_JOIN_FEST,Me apunto a la fiesta.
 LIVE_JOINED,"Pues trae algo, gorrón."
-LIVE_TODAY_FEST,"Hoy es %s. Lo pone en ninguna parte, pero todo el mundo actúa raro."
+LIVE_TODAY_FEST,"Hoy es %s. No lo pone en ninguna parte, pero todo el mundo actúa raro."
 LIVE_TRACE_LABEL,Restos de fiesta
 BETA_TRACE_LABEL,"Un hueco que antes era alguien"
 BETA_TRACE_RAMON,"Tornillos, una llave inglesa y una farola sin arreglar. Aquí acabó Don Ramón."
@@ -114,7 +120,7 @@ UI_PICKED_LEG,Repuesto de pierna recogido
 UI_AUTO_PIECE,Repuesto puesto
 LIVE_BADMOUTH,"Los %s van diciendo que sois unos inútiles."
 LIVE_BADMOUTH_1,¿Eso dicen? Pues que lo repitan aquí.
-LIVE_BADMOUTH_2,Como me lo digas otra vez voy yo mismo.
+LIVE_BADMOUTH_2,¿También eso? Dime una más y voy yo mismo.
 LIVE_BADMOUTH_BOOM,¡Se acabó! ¡A por ellos!
 ZONE_OBJECTIVE,"Explora la zona y encuentra sus accesos."
 UI_FAST_TRAVEL,Viaje rápido

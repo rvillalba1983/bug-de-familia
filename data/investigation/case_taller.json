@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "virtudes_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "virtudes_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "virtudes_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "espora_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "espora_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "espora_guerra"
+        }
       ]
     },
     {

@@ -8,8 +8,9 @@ Comprueba, sin Godot:
 - Que los identificadores no se repitan y que ninguna conversación repita la
   frase de apertura de otra (ni dentro de la especie ni entre especies): dos
   habitantes de la misma zona no deben contar lo mismo.
-- Que todos los nodos tengan texto, todas las opciones tengan etiqueta y que
+- Que todos los nodos tengan texto (sin opciones, son finales), todas las opciones tengan etiqueta y que
   cada `next` apunte a un nodo existente (o a "" para volver al menú).
+- Que ninguna opción sea una muletilla que vale para todo («Sí», «Vale», «Sigue»).
 - Que solo se usen las acciones que entiende simulation/live_dialogue.gd.
 - Que existan conversaciones de regalo de pieza, de pelea con el protagonista
   y de pelea entre razas, y cadenas largas de preguntas.
@@ -26,11 +27,17 @@ from pathlib import Path
 
 SPECIES_JSON = "data/world/species.json"
 CONVERSACIONES = "data/conversation"
+ARBOLES = "data/conversation/trees.json"
 MINIMO = 150
 MINIMO_ACCIONES = 10
 MINIMO_CADENAS_LARGAS = 15
 CADENA_LARGA = 5
 LARGO_MAXIMO = 160
+# Respuestas que valen para todo y por eso acaban sin pegar con nada (ADR 0090).
+ETIQUETAS_VACIAS = {
+	"sí", "no", "vale", "sigue", "cuenta", "cuéntame", "gracias", "ahora no", "otro día",
+	"y luego", "y eso", "siempre", "jaja", "me da igual", "interesante", "tienes razón",
+}
 ACCIONES = {"", "gift_piece", "hit", "provoke_battle", "praise", "insult"}
 
 
@@ -70,7 +77,7 @@ def validar_conversacion(ruta: str, conv: dict, fallos: list[str]) -> dict:
 			fallos.append(
 				f"{ruta}: {ident}:{clave}: {len(texto)} caracteres (máximo {LARGO_MAXIMO})")
 		opciones = nodo.get("options")
-		if not isinstance(opciones, list) or not opciones:
+		if not isinstance(opciones, list) or (clave == "root" and not opciones):
 			fallos.append(f"{ruta}: {ident}:{clave}: sin opciones")
 			continue
 		for opcion in opciones:
@@ -80,6 +87,8 @@ def validar_conversacion(ruta: str, conv: dict, fallos: list[str]) -> dict:
 			etiqueta = opcion.get("label")
 			if not isinstance(etiqueta, str) or not etiqueta.strip():
 				fallos.append(f"{ruta}: {ident}:{clave}: opción sin etiqueta")
+			elif etiqueta.strip(" .!¡¿?").lower() in ETIQUETAS_VACIAS:
+				fallos.append(f"{ruta}: {ident}:{clave}: etiqueta genérica «{etiqueta}»")
 			siguiente = opcion.get("next", "")
 			if not isinstance(siguiente, str):
 				fallos.append(f"{ruta}: {ident}:{clave}: next no es texto")
@@ -112,13 +121,27 @@ def revisar_alcanzables(ruta: str, ident: str, nodos: dict, fallos: list[str]) -
 		fallos.append(f"{ruta}: {ident}: nodos inalcanzables: {', '.join(huerfanos)}")
 
 
+def validar_arboles(raiz: Path, nombres: list[str], fallos: list[str]) -> None:
+	"""Las preguntas fijas de cada raza siguen las mismas normas que sus charlas."""
+	ruta = raiz / ARBOLES
+	if not ruta.exists():
+		fallos.append(f"{ARBOLES}: no existe")
+		return
+	arboles = json.loads(ruta.read_text(encoding="utf-8"))
+	for especie in nombres:
+		validar_conversacion(ARBOLES, {"id": especie, "nodes": arboles.get(especie)}, fallos)
+
+
 def comprobar(raiz: Path) -> tuple[int, list[str], list[str]]:
 	"""Valida todos los catálogos. Devuelve (conversaciones, avisos, fallos)."""
 	fallos: list[str] = []
 	avisos: list[str] = []
 	total = 0
 	aperturas: dict[str, str] = {}
-	for especie in especies(raiz, fallos):
+	nombres = especies(raiz, fallos)
+	if nombres:
+		validar_arboles(raiz, nombres, fallos)
+	for especie in nombres:
 		ruta_rel = f"{CONVERSACIONES}/live_{especie}.json"
 		ruta = raiz / ruta_rel
 		if not ruta.exists():

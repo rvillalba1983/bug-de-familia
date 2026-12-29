@@ -5,6 +5,7 @@ extends CanvasLayer
 const DATA_PATH: String = "res://data/ui/controls.json"
 const PLATE: Rect2 = Rect2(230.0, 120.0, 1460.0, 840.0)
 const OPTIONS_X: float = 980.0
+const CREDITS_AT: Vector2 = Vector2(OPTIONS_X, 768.0)
 const TILT: float = -0.012
 const COLOR_DIM: Color = Color(0.0, 0.0, 0.0, 0.6)
 const COLOR_PLATE: Color = Color("#2b2f38")
@@ -96,6 +97,14 @@ func _build_options() -> void:
 	_options.add_theme_constant_override(&"separation", 5)
 	_plate.add_child(_options)
 	_refresh_options()
+	var credits: Button = Button.new()
+	credits.text = tr("UI_MENU_CREDITS")
+	credits.theme = _options.theme
+	credits.position = CREDITS_AT
+	credits.custom_minimum_size = Vector2(_options.custom_minimum_size.x, 0.0)
+	credits.add_theme_font_size_override(&"font_size", 22)
+	credits.pressed.connect(_show_credits)
+	_plate.add_child(credits)
 
 
 func _refresh_options() -> void:
@@ -165,6 +174,10 @@ func _cycle_music() -> void:
 func _cycle_voice() -> void:
 	GameSettings.voice_volume = GameSettings.cycle(GameSettings.VOLUMES, GameSettings.voice_volume)
 	_changed()
+
+
+func _show_credits() -> void:
+	add_child(CreditsScreen.new())
 
 
 func _cell(text: String, color: Color) -> Label:

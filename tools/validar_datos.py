@@ -2072,6 +2072,22 @@ def validar_controles(informe: Informe) -> None:
             informe.error(rel, "%s: falta o no es una lista" % seccion)
 
 
+def validar_creditos(informe: Informe) -> None:
+    """Créditos: cada obra ajena lleva título, autores y enlace, como pide CC BY."""
+    ruta = DATA / "ui" / "credits.json"
+    rel = ruta.relative_to(RAIZ).as_posix()
+    creditos = cargar_json(ruta, informe)
+    informe.cuenta(rel)
+    if not isinstance(creditos, dict) or not isinstance(creditos.get("sections"), list):
+        informe.error(rel, "sections: falta o no es una lista")
+        return
+    for seccion in creditos["sections"]:
+        for obra in seccion.get("works", []):
+            for campo in ("use", "title", "authors", "url"):
+                if not obra.get(campo):
+                    informe.error(rel, "%s: falta %s" % (obra.get("title", "obra"), campo))
+
+
 def validar_formato(informe: Informe) -> None:
     """UTF-8 sin BOM y finales de linea LF en todos los JSON de data/."""
     for ruta in sorted(DATA.rglob("*.json")):
@@ -2189,6 +2205,7 @@ def main(argv: list[str]) -> int:
     conteos.update(validar_comentarios(informe))
     conteos.update(validar_i18n(informe))
     validar_controles(informe)
+    validar_creditos(informe)
     conteos["zones"] = len(list((DATA / "zones").glob("*.json"))) if (DATA / "zones").is_dir() else 0
     validar_formato(informe)
 

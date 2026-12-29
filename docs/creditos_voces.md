@@ -3,7 +3,8 @@
 Las voces de `audio/voices/` las genera `tools/audio/gen_voces.py` con modelos de voz de
 [Piper](https://huggingface.co/rhasspy/piper-voices), en local. No son grabaciones: son frases inventadas dichas con
 esos modelos, y los susurros llevan además un filtro propio. Las licencias CC BY obligan a nombrar al autor si se
-publica el juego. Se han dejado fuera las voces no comerciales, las de licencia desconocida y las derivadas de ellas.
+publica el juego: se ven dentro de él, en «Créditos» (`data/ui/credits.json`, ADR 0110). Si cambia una voz de esta
+tabla, cambia también ese archivo; `tests/ui/credits_screen_test.gd` avisa si falta una. Se han dejado fuera las voces no comerciales, las de licencia desconocida y las derivadas de ellas.
 
 | Acento | Modelo | Licencia de la voz | Origen |
 |---|---|---|---|
@@ -34,7 +35,7 @@ publica el juego. Se han dejado fuera las voces no comerciales, las de licencia 
 | escoces, irlandes, indio, sudafricano, australiano, norirlandes | `en_GB-vctk-medium` | CC BY 4.0 | https://datashare.ed.ac.uk/handle/10283/3443 |
 | vasco | `eu_ES-antton-medium` | CC BY 4.0 | https://huggingface.co/datasets/itzune/antton-dataset |
 | ucraniano | `uk_UA-ukrainian_tts-medium` | CC0 | https://github.com/OHF-Voice/voice-datasets |
-| gales | `cy_GB-bu_tts-medium` | CC-BY | https://huggingface.co/datasets/techiaith/bu-tts-cy-en |
+| gales | `cy_GB-bu_tts-medium` | CC0 | https://huggingface.co/datasets/techiaith/bu-tts-cy-en |
 | arabe | `ar_JO-clartts-medium` | CC BY 4.0 | https://www.clartts.com/ |
 | estonio | `et_EE-news-medium` | CC-BY | https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/ |
 | tartaro | `tt_RU-issai_female-medium` | CC BY 4.0 | https://github.com/IS2AI/TatarTTS |
@@ -45,3 +46,6 @@ publica el juego. Se han dejado fuera las voces no comerciales, las de licencia 
 
 Muchos de esos modelos parten de una de estas dos voces base: `rdh` (CC0) o `hifi_tts_92` (CC BY 4.0, *Hi-Fi
 Multi-Speaker English TTS Dataset*, NVIDIA Corporation).
+
+Comprobado en su fuente el 29-dic: la ficha de Piper da BU-TTS (galés) como CC BY, pero su artículo y su página dicen
+CC0. TatarTTS figura como MIT en su página y como CC BY 4.0 en la ficha de Piper: se cita igual.

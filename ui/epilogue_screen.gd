@@ -45,6 +45,7 @@ func turn_page() -> void:
 		show_options([
 			[epilogue.data["keep"], func() -> void: finished.emit(false)],
 			[epilogue.data["finish"], func() -> void: finished.emit(true)],
+			[tr("UI_MENU_CREDITS"), func() -> void: add_child(CreditsScreen.new())],
 		])
 	else:
 		show_options([[epilogue.data["next"], turn_page]])

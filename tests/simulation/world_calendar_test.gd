@@ -39,3 +39,23 @@ func test_old_save_migrates_to_current_schema() -> void:
 	assert_int(loaded["status"]).is_equal(SaveSystem.Status.OK)
 	assert_dict(loaded["data"]["world"]).is_empty()
 	assert_int(int(loaded["data"]["version"])).is_equal(SaveSystem.SCHEMA_VERSION)
+
+
+## ADR 0102: las 36 fechas son las mismas en todas partes, pero cada raza celebra la suya.
+func test_every_race_hosts_festivals_in_the_zones_where_it_lives() -> void:
+	var calendar: WorldCalendar = WorldCalendar.new()
+	var hosted: Dictionary = {}
+	for id: String in ZoneRegistry.load_default().ids():
+		var races: Array[String] = ZoneRegistry.load_default().zone(id).active_species()
+		var names: Dictionary = {}
+		for day: int in range(20454, 20454 + 365):
+			var entry: Dictionary = calendar.festival_for(day, races)
+			assert_bool(entry.is_empty()).is_equal(calendar.festival_on(day).is_empty())
+			if entry.is_empty():
+				continue
+			assert_bool(races.has(entry["host"])).override_failure_message("%s: %s sin anfitrión" % [id, entry["id"]]).is_true()
+			hosted[entry["host"]] = int(hosted.get(entry["host"], 0)) + 1
+			names[entry["name"]] = true
+		assert_int(names.size()).is_greater(5)
+	assert_int(hosted.size()).is_equal(6)
+	assert_dict(calendar.festival_for(20454, [] as Array[String])).is_equal(calendar.festival_on(20454))

@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "nanoacero"
+    },
+    {
+      "id": "sombrero_que_te_hace_invisible_a_los_que_no_te_quieren",
+      "material": "sombrero_que_te_hace_invisible_a_los_que_no_te_quieren"
+    },
+    {
+      "id": "grapadora_que_solo_grapa_en_el_vacio",
+      "material": "grapadora_que_solo_grapa_en_el_vacio"
     }
   ],
   "geometry": {
@@ -417,6 +425,14 @@
     "ronda_fuera": [
       1100,
       200
+    ],
+    "sombrero_que_te_hace_invisible_a_los_que_no_te_quieren": [
+      1640,
+      860
+    ],
+    "grapadora_que_solo_grapa_en_el_vacio": [
+      2360,
+      3440
     ]
   },
   "id": "taller",
@@ -440,6 +456,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "sombrero_que_te_hace_invisible_a_los_que_no_te_quieren",
+      "id": "sombrero_que_te_hace_invisible_a_los_que_no_te_quieren",
+      "type": "crate"
+    },
+    {
+      "at": "grapadora_que_solo_grapa_en_el_vacio",
+      "id": "grapadora_que_solo_grapa_en_el_vacio",
+      "type": "crate"
     }
   ],
   "name": "Talleres de Abuela RAM",
@@ -537,7 +563,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "mohocrata",
-      "hostile": true
+      "hostile": true,
+      "weapon": "escupitajo_esporas"
     }
   ],
   "climate": {

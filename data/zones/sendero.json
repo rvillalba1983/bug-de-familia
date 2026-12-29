@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+      "material": "cable_usb_que_solo_funciona_si_lo_giras_3_veces"
+    },
+    {
+      "id": "papelera_que_te_devuelve_lo_que_tiras",
+      "material": "papelera_que_te_devuelve_lo_que_tiras"
     }
   ],
   "geometry": {
@@ -375,6 +383,14 @@
     "ronda_fuera": [
       200,
       2700
+    ],
+    "cable_usb_que_solo_funciona_si_lo_giras_3_veces": [
+      640,
+      2900
+    ],
+    "papelera_que_te_devuelve_lo_que_tiras": [
+      2900,
+      2920
     ]
   },
   "homes": {
@@ -408,6 +424,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+      "id": "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
+      "type": "crate"
+    },
+    {
+      "at": "papelera_que_te_devuelve_lo_que_tiras",
+      "id": "papelera_que_te_devuelve_lo_que_tiras",
+      "type": "crate"
     }
   ],
   "name": "Sendero del Pliegue",
@@ -495,7 +521,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "manada",
-      "hostile": true
+      "hostile": true,
+      "weapon": "paquete"
     }
   ],
   "changes": [

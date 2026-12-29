@@ -64,6 +64,8 @@ var knockback: Knockback = Knockback.new()
 var noise_bus: NoiseBus
 ## Lo que frena el suelo que pisa, por ejemplo una zona inundada.
 var ground_factor: float = 1.0
+## Lo que le hace un fenómeno extraordinario (ADR 0105).
+var odd_speed: float = 1.0
 var in_danger: bool = false
 var tail_color: Color = Color("#404050")
 var tail_speaking: bool = false
@@ -370,7 +372,7 @@ func current_speed() -> float:
 		speed *= body.multiplier("panic_speed")
 	if slow_time > 0.0:
 		speed *= SLOW_FACTOR
-	return speed * ground_factor
+	return speed * ground_factor * odd_speed
 
 
 ## Parte del alcance de visión enemigo que se aplica a este personaje.

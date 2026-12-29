@@ -552,7 +552,7 @@ func _hit() -> void:
 func _badmouth() -> void:
 	npc.feel("ira", BADMOUTH_ANGER)
 	if not is_external():
-		world.sim.change_species_relation(BADMOUTH_RELATION)
+		world.sim.relations.change(npc.species, SpeciesCatalog.rival(npc.species), BADMOUTH_RELATION)
 		world.provocations += 1
 		if world.provocations >= PROVOCATIONS_NEEDED:
 			world.provocations = 0

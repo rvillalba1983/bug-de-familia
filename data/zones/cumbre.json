@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "fibra_fotonica"
+    },
+    {
+      "id": "silla_que_se_mueve_sola",
+      "material": "silla_que_se_mueve_sola"
+    },
+    {
+      "id": "tenedor_que_solo_pincha_lo_que_te_gusta",
+      "material": "tenedor_que_solo_pincha_lo_que_te_gusta"
     }
   ],
   "geometry": {
@@ -441,6 +449,14 @@
     "camara_at": [
       3420,
       1940
+    ],
+    "silla_que_se_mueve_sola": [
+      500,
+      1420
+    ],
+    "tenedor_que_solo_pincha_lo_que_te_gusta": [
+      1040,
+      560
     ]
   },
   "id": "cumbre",
@@ -464,6 +480,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "silla_que_se_mueve_sola",
+      "id": "silla_que_se_mueve_sola",
+      "type": "crate"
+    },
+    {
+      "at": "tenedor_que_solo_pincha_lo_que_te_gusta",
+      "id": "tenedor_que_solo_pincha_lo_que_te_gusta",
+      "type": "crate"
     }
   ],
   "name": "Cumbre de los Pliegues",
@@ -551,7 +577,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "plegado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "avion_papel"
     }
   ],
   "climate": {

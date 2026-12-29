@@ -26,7 +26,7 @@ func update(sim: WorldSim) -> bool:
 	if today == day:
 		return false
 	day = today
-	current = sim.calendar.festival_on(today)
+	current = sim.calendar.festival_for(today, sim.active_species)
 	joined = false
 	ruined = ruined_days.has(today)
 	if is_running():
@@ -37,7 +37,7 @@ func update(sim: WorldSim) -> bool:
 ## Lo que pasó mientras no se jugaba deja restos y nada más.
 func collect_traces(sim: WorldSim, last_seen: int) -> Array:
 	var added: Array = []
-	for entry: Dictionary in sim.calendar.missed_between(last_seen, WorldCalendar.today()):
+	for entry: Dictionary in sim.calendar.missed_between(last_seen, WorldCalendar.today(), sim.active_species):
 		traces.append({"id": entry["id"], "name": entry["name"], "text": entry["trace"], "read": false})
 		added.append(traces[-1])
 	while traces.size() > MAX_TRACES:
@@ -81,7 +81,7 @@ func restore(sim: WorldSim, data: Dictionary) -> void:
 	ruined_days = (data["ruined_days"] as Array).map(func(d: Variant) -> int: return int(d))
 	traces = data["traces"]
 	if day == WorldCalendar.today():
-		current = sim.calendar.festival_on(day)
+		current = sim.calendar.festival_for(day, sim.active_species)
 
 
 func _gathering_point(sim: WorldSim, host: String) -> Vector2:

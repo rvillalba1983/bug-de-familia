@@ -9,6 +9,8 @@ const SECONDS_PER_DAY: int = 86400
 static var forced_local_unix: int = -1
 
 var festivals: Array[Dictionary] = []
+## Fiestas propias de las razas que no organizan ninguna de las 36 (ADR 0102).
+var local: Dictionary = {}
 
 
 func _init() -> void:
@@ -18,6 +20,7 @@ func _init() -> void:
 		return
 	for entry: Variant in (data as Dictionary)["festivals"]:
 		festivals.append(entry as Dictionary)
+	local = (data as Dictionary).get("local", {})
 	for problem: String in validate():
 		push_error("%s: %s" % [PATH, problem])
 
@@ -68,12 +71,31 @@ func festival_on(day: int) -> Dictionary:
 	return {}
 
 
+## La misma fecha, celebrada por quien vive en la zona: las razas se turnan de fiesta en fiesta.
+func festival_for(day: int, races: Array[String]) -> Dictionary:
+	var entry: Dictionary = festival_on(day)
+	if entry.is_empty() or races.is_empty():
+		return entry
+	var hosts: Array[String] = races.filter(
+		func(race: String) -> bool: return race == entry["host"] or local.has(race))
+	if hosts.is_empty():
+		return entry
+	hosts.sort()
+	var turn: int = festivals.find(entry)
+	var host: String = hosts[turn % hosts.size()]
+	if host == entry["host"]:
+		return entry
+	var own: Dictionary = local[host][floori(float(turn) / hosts.size()) % (local[host] as Array).size()].duplicate()
+	own.merge({"host": host, "month": entry["month"], "day": entry["day"]})
+	return own
+
+
 ## Festividades de los días sin jugar: posteriores a `after` y anteriores a `before`.
-func missed_between(after: int, before: int) -> Array[Dictionary]:
+func missed_between(after: int, before: int, races: Array[String] = []) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var first: int = maxi(after + 1, before - 366)
 	for day: int in range(first, before):
-		var entry: Dictionary = festival_on(day)
+		var entry: Dictionary = festival_for(day, races)
 		if not entry.is_empty():
 			result.append(entry)
 	return result

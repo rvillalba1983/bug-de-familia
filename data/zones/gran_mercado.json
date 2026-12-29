@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "gel_memoria"
+    },
+    {
+      "id": "altavoz_que_solo_reproduce_silencio",
+      "material": "altavoz_que_solo_reproduce_silencio"
+    },
+    {
+      "id": "batidora_que_solo_bate_en_silencio",
+      "material": "batidora_que_solo_bate_en_silencio"
     }
   ],
   "geometry": {
@@ -447,6 +455,14 @@
     "ronda_fuera": [
       2200,
       1400
+    ],
+    "altavoz_que_solo_reproduce_silencio": [
+      820,
+      2660
+    ],
+    "batidora_que_solo_bate_en_silencio": [
+      2000,
+      3660
     ]
   },
   "id": "gran_mercado",
@@ -470,6 +486,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "altavoz_que_solo_reproduce_silencio",
+      "id": "altavoz_que_solo_reproduce_silencio",
+      "type": "crate"
+    },
+    {
+      "at": "batidora_que_solo_bate_en_silencio",
+      "id": "batidora_que_solo_bate_en_silencio",
+      "type": "crate"
     }
   ],
   "name": "Gran Mercado",
@@ -577,7 +603,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "grux",
-      "hostile": true
+      "hostile": true,
+      "weapon": "dentadura"
     }
   ],
   "changes": [

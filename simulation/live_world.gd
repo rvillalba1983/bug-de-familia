@@ -9,17 +9,17 @@ const DIRECT_INTERVAL: float = 1.0
 const ROOM_PER_PERSON: float = 25000.0
 const ROAM_TRIES: int = 8
 const ROAM_BORDER: float = 80.0
-const STROLL: float = 90.0
 const HEAR_RANGE: float = 620.0
 const BUBBLE_TIME: float = 3.2
-const WANDER_CHANCE: float = 0.08
 const SEE_RANGE: float = 700.0
 const BUBBLE_SPACING: float = 260.0
 const CALL_RANGE: float = 320.0
 const CALL_INTERVAL: float = 25.0
 const FEST_NOISE: float = 700.0
 const FEST_RANGE: float = 320.0
-const FEST_REACH: float = 170.0
+## Los invitados se reparten en anillos alrededor de los adornos.
+const FEST_RING: Vector2 = Vector2(80.0, 230.0)
+const FEST_REACH: float = 24.0
 const FEST_LINE_CHANCE: float = 0.05
 const ID_TRACE: String = "rastro_"
 const ID_LOST: String = "perdido_"
@@ -29,6 +29,8 @@ var provocations: int = 0
 var level: ZoneBase
 var sim: WorldSim = WorldSim.new()
 var dialogue: LiveDialogue
+## Paseos, saludos y reuniones de quien no tiene nada mejor que hacer.
+var life: DailyLife
 var citizens: Dictionary = {}
 var started: bool = false
 ## El golpe que cae ahora viene de una batalla, no del jugador.
@@ -90,6 +92,11 @@ func start(data: Dictionary) -> void:
 	_build_festival_view(added_traces)
 	for mission: Dictionary in sim.missions.open_missions():
 		_show_mission_item(mission)
+	life = DailyLife.new(self)
+	life.start(data.is_empty())
+	var actors: Dictionary = level.strolling_actors()
+	for id: String in actors:
+		life.adopt_actor(id, actors[id][0], actors[id][1])
 	started = true
 
 
@@ -111,6 +118,7 @@ func _physics_process(delta: float) -> void:
 	if not started or get_tree().paused:
 		return
 	sim.tick(delta)
+	life.advance(delta)
 	_direct_time -= delta
 	_direct_some(delta)
 	if _direct_time <= 0.0:
@@ -235,6 +243,8 @@ func _show_citizen(npc: NpcState) -> void:
 
 func _forget_citizen(id: String) -> void:
 	citizens.erase(id)
+	if life != null:
+		life.forget(id)
 	_talk_items.erase(id)
 	_bubbles.erase(id)
 
@@ -245,6 +255,7 @@ func _start_round() -> void:
 	_direct_festival = _festival_running()
 	_direct_queue = citizens.keys()
 	_direct_debt = 0.0
+	life.round()
 
 
 func _direct_some(delta: float) -> void:
@@ -263,6 +274,7 @@ func _direct_one(id: String) -> void:
 	if level.battles != null and level.battles.is_fighter(id):
 		return
 	if is_borrowed(id):
+		life.release(id)
 		return
 	if guard.state in [Guard.State.PATROL, Guard.State.WAIT, Guard.State.LOOK_AROUND]:
 		_direct(npc, guard, Motivation.choose(sim, npc, _direct_festival))
@@ -321,23 +333,29 @@ func _start_mourning(record: Dictionary, at: Vector2) -> void:
 func _direct(npc: NpcState, guard: Guard, activity: String) -> void:
 	if npc.mourn_until > sim.elapsed:
 		npc.activity = "duelo"
+		life.release(npc.id)
 		if npc.pos.distance_to(npc.mourn_at) > MOURN_REACH:
 			guard.investigate(npc.mourn_at)
-		elif guard.state in [Guard.State.PATROL, Guard.State.WAIT]:
-			guard.velocity = Vector2.ZERO
+		else:
+			guard.stand(npc.mourn_at, &"triste")
 		if sim.rng.randf() < 0.02:
 			_speak(npc, _random_line(npc, "sad"))
 		return
 	npc.activity = activity
 	match activity:
 		"cotillear":
-			var target: NpcState = _nearest_unaware(npc)
-			if target != null:
-				guard.investigate(target.pos)
+			life.gossip(npc, guard, _nearest_unaware(npc))
+		"llorar":
+			life.release(npc.id)
+			guard.stand(npc.pos + Vector2.DOWN, &"triste")
 		"fiesta":
-			if npc.pos.distance_to(sim.festivals.spot) > FEST_REACH:
-				guard.investigate(sim.festivals.spot + _spread(npc))
-			elif sim.rng.randf() < FEST_LINE_CHANCE:
+			life.release(npc.id)
+			var place: Vector2 = _party_place(npc)
+			if npc.pos.distance_to(place) > FEST_REACH:
+				guard.stroll(level.nav.find_walk(npc.pos, place), DailyLife.HURRY_PACE)
+				return
+			guard.stand(sim.festivals.spot, &"bailar" if npc.trait_value("sociabilidad") > 50.0 else &"aplaudir")
+			if sim.rng.randf() < FEST_LINE_CHANCE:
 				var said: Array = sim.festivals.current["lines"]
 				_speak(npc, said[sim.rng.randi_range(0, said.size() - 1)])
 		"huir":
@@ -346,19 +364,7 @@ func _direct(npc: NpcState, guard: Guard, activity: String) -> void:
 			var lines: Array = sim.species_data[npc.species]["weird"]
 			_speak(npc, lines[sim.rng.randi_range(0, lines.size() - 1)])
 		"trabajar":
-			var away: bool = not roam_of(npc.species).has_point(npc.pos)
-			if away or sim.rng.randf() < WANDER_CHANCE:
-				_stroll(guard, _roam_point(npc.species))
-
-
-## Va a otro sitio del barrio y se queda a rondar por allí.
-func _stroll(guard: Guard, point: Vector2) -> void:
-	var aside: Vector2 = point + Vector2(STROLL, 0.0)
-	var round_trip: Array[Vector2] = [point]
-	if is_open(aside):
-		round_trip.append(aside)
-	guard.settle_at(round_trip)
-	guard.investigate(point)
+			life.direct(npc, guard)
 
 
 func roam_of(species: String) -> Rect2:
@@ -416,9 +422,15 @@ func _nearest_unaware(npc: NpcState) -> NpcState:
 	return best
 
 
-func _spread(npc: NpcState) -> Vector2:
+## Cada invitado tiene su sitio en la fiesta, siempre el mismo.
+func _party_place(npc: NpcState) -> Vector2:
 	var seed_value: int = absi(npc.id.hash())
-	return Vector2(float(seed_value % 240) - 120.0, float(seed_value % 170) - 85.0)
+	var far: float = lerpf(FEST_RING.x, FEST_RING.y, float(seed_value % 97) / 96.0)
+	var side: Vector2 = Vector2.from_angle(TAU * float(seed_value % 360) / 360.0) * Vector2(1.0, 0.7)
+	for share: float in [1.0, 0.7, 0.45]:
+		if is_open(sim.festivals.spot + side * far * share):
+			return sim.festivals.spot + side * far * share
+	return sim.festivals.spot
 
 
 ## Nunca dos bocadillos encima: si alguien cerca ya habla, este se calla.

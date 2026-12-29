@@ -25,6 +25,8 @@ const ENCOUNTER_RANGE: float = 170.0
 const GROUP_SPEED: float = 70.0
 ## Provisional: un grupo engañado se marcha más deprisa de lo que patrulla.
 const GROUP_LEAVE_SPEED: float = 150.0
+const NPC_ROOM: float = 110.0
+const NPC_SPEED: float = 42.0
 const RAMON_YIELD_HEALTH: float = 30.0
 const RAMON_YIELD_STUN: float = 6.0
 const WRONG_CODE_NOISE: float = 900.0
@@ -392,7 +394,7 @@ func _move_groups(delta: float) -> void:
 		node.position = node.position.move_toward(route[index], GROUP_SPEED * delta)
 		if node.position.is_equal_approx(route[index]):
 			_group_index[id] = (index + 1) % route.size()
-	## NPCs conversables móviles: patrullan entre 2 puntos cercanos.
+	## Los personajes con conversación pasean cerca de su sitio (ADR 0091).
 	_move_conversable_npcs(delta)
 
 
@@ -408,8 +410,7 @@ func _move_conversable_npcs(delta: float) -> void:
 			var node: Node2D = raw as Node2D
 			if not is_instance_valid(node):
 				continue
-			var p: Vector2 = node.position
-			_npc_patrol[npc_id] = {"points": [p, p + Vector2(60.0, 0.0)], "index": 0, "speed": 20.0}
+			_npc_patrol[npc_id] = Amble.new(level.nav, node.position, NPC_ROOM, NPC_SPEED, npc_id)
 	for npc_id: String in _npc_patrol.keys():
 		var raw: Variant = level.investigation.npc_nodes.get(npc_id)
 		if not is_instance_valid(raw):
@@ -419,14 +420,7 @@ func _move_conversable_npcs(delta: float) -> void:
 		if not is_instance_valid(node):
 			_npc_patrol.erase(npc_id)
 			continue
-		var data: Dictionary = _npc_patrol[npc_id]
-		var points: Array = data["points"]
-		var index: int = int(data["index"])
-		var speed: float = float(data["speed"])
-		node.position = node.position.move_toward(points[index], speed * delta)
-		if node.position.is_equal_approx(points[index]):
-			data["index"] = (index + 1) % points.size()
-			_npc_patrol[npc_id] = data
+		(_npc_patrol[npc_id] as Amble).step(node, delta)
 
 
 ## Se va andando hasta donde le han dicho; al llegar deja de estar en la zona.

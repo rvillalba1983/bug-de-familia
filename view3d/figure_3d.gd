@@ -10,6 +10,9 @@ static var _built: int = 0
 
 ## Dibujo entero de quien no tiene esqueleto.
 var flat: MeshInstance3D
+## Lo que lleva en la cabeza.
+var load_card: MeshInstance3D
+var load_art: String = ""
 ## Muerte extraña del vecino, que sustituye a su cuerpo.
 var strange: StrangeDeath3D
 
@@ -56,6 +59,7 @@ func pieces(view: int, mirrored: bool) -> Array:
 		_shown = view
 	if not _guard.is_down():
 		rig.scale.x = absf(rig.scale.x) * (-1.0 if mirrored else 1.0)
+	rig.rhythm = _guard.rhythm()
 	rig.show_animation(_animation())
 	return _sprites[view]
 
@@ -66,7 +70,7 @@ func _animation() -> StringName:
 	var own: EnemyRig = _guard.visual.rig
 	if own != null and own.player.active and own.current() == EnemyRig.ALERT:
 		return EnemyRig.ALERT
-	return EnemyRig.WALK if _guard.velocity.length() > 1.0 else EnemyRig.IDLE
+	return GuardVisual.calm_animation(_guard)
 
 
 func _build(view: int) -> bool:
@@ -96,6 +100,8 @@ func show_strange(host: Node3D, face: Basis) -> void:
 		free_rigs()
 		if flat != null:
 			flat.visible = false
+		if load_card != null:
+			load_card.visible = false
 		strange = StrangeDeath3D.new()
 		strange.setup(_guard)
 		host.add_child(strange)
@@ -109,6 +115,8 @@ func rest() -> void:
 		strange.visible = false
 	if flat != null:
 		flat.visible = false
+	if load_card != null:
+		load_card.visible = false
 	if _shown >= 0:
 		_rigs[_shown].player.active = false
 
@@ -133,3 +141,5 @@ func free_all() -> void:
 		strange.queue_free()
 	if flat != null:
 		flat.queue_free()
+	if load_card != null:
+		load_card.queue_free()

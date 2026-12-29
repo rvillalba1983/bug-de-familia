@@ -677,11 +677,14 @@ func snapshot() -> Dictionary:
 	return data
 
 
+## Aquí los personajes con nombre guardan sitios de los retos: siguen con sus rondas.
+func strolling_actors() -> Dictionary:
+	return {}
+
+
 ## Pone en escena a un habitante del mundo vivo. Admite nacimientos en plena partida.
-func add_citizen(id: String, species: String, at: Vector2, home: Rect2) -> Guard:
-	var route: Array[Vector2] = [at, at + Vector2(90.0, 0.0)]
-	route[1] = route[1].clamp(home.position, home.end)
-	var enemy: Guard = _add_guard(id, route, _species_look(species))
+func add_citizen(id: String, species: String, at: Vector2, _home: Rect2) -> Guard:
+	var enemy: Guard = _add_guard(id, [at] as Array[Vector2], _species_look(species))
 	enemy.set_passive(true)
 	_add_convertible(id, enemy, str(_materials.get(enemy, "")))
 	fight.track(enemy)

@@ -1,4 +1,4 @@
-# ADR 0089: los objetos graciosos, repartidos por las zonas
+# ADR 0090: los objetos graciosos, repartidos por las zonas
 
 Estado: aprobado por el director el 29-dic-2026 (programar lo pedido que faltaba). Falta que lo juegue.
 

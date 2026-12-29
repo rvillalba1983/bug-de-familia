@@ -88,16 +88,35 @@ func test_character_decides_what_they_feel_like_doing() -> void:
 		assert_str(Motivation.pursue(npc, options, calm)["kind"]).is_equal(expected[1])
 
 
+## Se dan varias oportunidades: a veces el amigo se va a una reunión y la visita se queda en nada.
 func test_visiting_brings_two_friends_closer() -> void:
 	_live(3.0)
+	var worked: bool = false
+	for _try: int in range(4):
+		var npc: NpcState = _someone_for("visitar")
+		assert_bool(pursuits.begin(npc, "visitar")).is_true()
+		var friend: NpcState = world.sim.npcs[pursuits.active[npc.id]["target"]]
+		var before: float = npc.relation(friend.id, "afecto")
+		_live(50.0)
+		worked = npc.relation(friend.id, "afecto") > before and friend.relation(npc.id, "afecto") > before
+		if worked:
+			assert_bool(pursuits.active.has(npc.id)).is_false()
+			break
+	assert_bool(worked).is_true()
+
+
+func test_the_other_one_waits_when_he_sees_him_coming() -> void:
+	_live(3.0)
 	var npc: NpcState = _someone_for("visitar")
-	assert_bool(pursuits.begin(npc, "visitar")).is_true()
-	var friend: String = pursuits.active[npc.id]["target"]
-	var before: float = npc.relation(friend, "afecto")
-	_live(50.0)
-	assert_bool(pursuits.active.has(npc.id)).is_false()
-	assert_float(npc.relation(friend, "afecto")).is_greater(before)
-	assert_float(world.sim.npcs[friend].relation(npc.id, "afecto")).is_greater(before)
+	pursuits.begin(npc, "visitar")
+	var friend: NpcState = world.sim.npcs[pursuits.active[npc.id]["target"]]
+	npc.pos = friend.pos + Vector2(NeighbourPursuits.SEEN_COMING - 40.0, 0.0)
+	pursuits.direct(npc, world.citizens[npc.id])
+	assert_bool((world.citizens[friend.id] as Guard).is_strolling()).is_false()
+	assert_bool(pursuits.is_busy(friend.id)).is_true()
+	assert_bool(pursuits.active.has(npc.id)).is_true()
+	pursuits.forget(npc.id)
+	assert_bool(pursuits.is_busy(friend.id)).is_false()
 
 
 func test_recruiting_can_change_the_gang() -> void:

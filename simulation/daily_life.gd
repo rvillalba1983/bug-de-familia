@@ -549,6 +549,9 @@ func _leave_together(people: Array, gathering: Gathering) -> void:
 	if lead["goal"] == Vector2.INF:
 		return
 	var path: PackedVector2Array = _world.level.nav.find_walk(gathering.center, lead["goal"])
+	if path.is_empty():
+		lead["goal"] = Vector2.INF
+		return
 	for index: int in range(people.size()):
 		var id: String = people[index]
 		if not _can_attend(id):

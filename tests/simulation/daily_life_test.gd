@@ -190,3 +190,19 @@ func test_named_characters_stay_near_where_they_are_looked_for() -> void:
 	for id: String in actors:
 		var room: Rect2 = zone.live_world.life._actors[id]["room"]
 		assert_bool(room.grow(DailyLife.PLACE_RING.y).has_point((actors[id][0] as Guard).global_position)).is_true()
+
+
+## Si no hay camino hasta donde querían ir juntos, cada uno sigue por su lado.
+func test_a_group_with_no_way_out_just_splits() -> void:
+	var zone: ZoneBase = _mount()
+	var life: DailyLife = zone.live_world.life
+	var gathering: Gathering = Gathering.new()
+	gathering.species = zone.live_world.sim.active_species[0]
+	var people: Array = zone.live_world.citizens.keys().filter(
+		func(id: String) -> bool: return zone.live_world.sim.npcs[id].species == gathering.species).slice(0, 2)
+	gathering.center = zone.start_point()
+	var cell: Vector2i = zone.nav._to_cell(gathering.center)
+	zone.nav._grid.fill_solid_region(Rect2i(cell - Vector2i.ONE * 2, Vector2i.ONE * 5), true)
+	zone.nav._grid.set_point_solid(cell, false)
+	life._leave_together(people, gathering)
+	assert_vector(life._plan_of(people[0], false)["goal"]).is_equal(Vector2.INF)

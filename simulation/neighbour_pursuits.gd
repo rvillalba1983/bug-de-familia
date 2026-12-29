@@ -14,6 +14,9 @@ const REST: float = 90.0
 const NEAR_PLAYER: float = 1100.0
 const FAR_TARGET: float = 1300.0
 const REACH: float = 62.0
+## A esta distancia el otro lo ve venir y se para a esperarle.
+const SEEN_COMING: float = 380.0
+const WAIT_TIME: float = 8.0
 const REPLY_AFTER: float = 3.4
 const TALK_TIME: float = 7.0
 const LOOK_TIME: float = 6.0
@@ -89,6 +92,8 @@ func forget(id: String) -> void:
 	_held.erase(id)
 	if not active.has(id):
 		return
+	if bool(active[id].get("waited", false)):
+		_held.erase(active[id].get("witness", active[id]["target"]))
 	active.erase(id)
 	_rested[id] = _clock + REST
 	var guard: Variant = _world.citizens.get(id)
@@ -239,17 +244,32 @@ func _meet(npc: NpcState, guard: Guard, plan: Dictionary) -> void:
 
 ## Va hacia el otro. Cierto cuando ya lo tiene delante y puede escucharle.
 func _approach(npc: NpcState, guard: Guard, plan: Dictionary, other: NpcState) -> bool:
-	if other == null or not other.alive or not _world.life.is_free(other.id):
+	if not _is_available(plan, other):
 		forget(npc.id)
 		return false
-	if npc.pos.distance_to(other.pos) <= REACH:
+	var gap: float = npc.pos.distance_to(other.pos)
+	if gap <= REACH:
 		return true
+	if gap <= SEEN_COMING:
+		_world.life.release(other.id)
+		_held[other.id] = _clock + WAIT_TIME
+		(_world.citizens[other.id] as Guard).stand(npc.pos, &"mirar")
+		plan["waited"] = true
 	plan["tries"] += 1
 	if int(plan["tries"]) > 6:
 		forget(npc.id)
 		return false
 	_walk(guard, other.pos.move_toward(npc.pos, REACH * 0.6))
 	return false
+
+
+## Libre, o parado esperando a quien lleva este plan.
+func _is_available(plan: Dictionary, other: NpcState) -> bool:
+	if other == null or not other.alive:
+		return false
+	if bool(plan.get("waited", false)) and _held.has(other.id):
+		return _world.free_citizen(other.id) != null
+	return _world.life.is_free(other.id)
 
 
 func _talk(npc: NpcState, other: NpcState, lines: Dictionary, gesture: StringName) -> void:
@@ -331,10 +351,10 @@ func _investigate(npc: NpcState, guard: Guard, plan: Dictionary) -> void:
 				plan["witness"] = near[0]
 				plan["tries"] = 0
 			var other: NpcState = _npc(plan["witness"])
-			if other.alive and _world.life.is_free(other.id) and _approach(npc, guard, plan, other):
+			if _is_available(plan, other) and _approach(npc, guard, plan, other):
 				_talk(npc, other, words["ask"][_rng.randi_range(0, words["ask"].size() - 1)], &"hablar")
 				_next_stage(plan, TALK_TIME)
-			elif active.has(npc.id) and not (other.alive and _world.life.is_free(other.id)):
+			elif active.has(npc.id) and not _is_available(plan, other):
 				_next_stage(plan, 0.0)
 		2:
 			if _clock >= float(plan["until"]):

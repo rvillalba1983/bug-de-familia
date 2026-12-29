@@ -26,6 +26,11 @@ dentro de cada raza ni nadie que investigara por su cuenta.
 
 De 0,08 a 0,4 ms de media una vez por segundo, con picos de 1,6 ms. Sin medir en el equipo del director.
 
+## Esperar al que viene
+
+Quien ve venir a otro a menos de 380 unidades se para a esperarle: sin eso, muchas visitas perseguían a alguien
+que seguía paseando y acababan en nada.
+
 ## Límites
 
 Todos los valores son provisionales.

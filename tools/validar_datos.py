@@ -32,6 +32,9 @@ ESPECIE_RAIZ: str = "res://art/shared/"
 ## y fachadas de edificio (P-53, ADR 0034). Un corredor declara una u otra.
 DELIMITADORES: tuple[str, ...] = ("walls", "facades")
 
+## Lo que ocupa un personaje grande, como un jefe, alrededor de un sitio abierto.
+MARGEN_ABIERTO: int = 75
+
 
 class Informe:
     """Acumula errores y avisos de la validacion."""
@@ -958,6 +961,14 @@ def validar_zonas(informe: Informe) -> None:
                     informe.error(
                         rel, "geometry.%s[%d]: se esperaba [x, y]" % (seccion, posicion_indice)
                     )
+
+        for punto in geometria.get("open_spots", []):
+            for muro in geometria.get("shape_blocks", []) + geometria.get("walls", []):
+                if (
+                    muro[0] - MARGEN_ABIERTO < punto[0] < muro[0] + muro[2] + MARGEN_ABIERTO
+                    and muro[1] - MARGEN_ABIERTO < punto[1] < muro[1] + muro[3] + MARGEN_ABIERTO
+                ):
+                    informe.error(rel, "geometry.open_spots: %s cae dentro o pegado a %s" % (punto, muro))
 
         zona_especies = zona.get("species")
         if not isinstance(zona_especies, list):

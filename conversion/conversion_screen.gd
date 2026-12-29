@@ -6,12 +6,17 @@ extends CanvasLayer
 
 const BACKDROP_SHADER: Shader = preload("res://conversion/conversion_backdrop.gdshader")
 const VIEW_SIZE: Vector2 = Vector2(1920.0, 1080.0)
-const PANEL_HALF_WIDTH: float = 540.0
-const PANEL_MARGIN: float = 180.0
+## Reparto de la pantalla (ADR 0118): a la izquierda siguen las ventanas del HUD; arriba,
+## las piezas que llevas; en el centro, bocadillo, objeto y opciones; a la derecha, las IAs.
+const CENTER_LEFT: float = 515.0
+const CENTER_RIGHT: float = 1495.0
+const PANEL_MARGIN: float = 24.0
 const FADE_TIME: float = 0.18
-const TAUNT_WIDTH: float = 1080.0
-const TAUNT_TOP: float = 240.0
-const TAUNT_FONT_SIZE: int = 38
+const TAUNT_WIDTH: float = 930.0
+const TAUNT_TOP: float = 150.0
+const TAUNT_GAP: float = 20.0
+const TAUNT_TILT: float = -1.0
+const TAUNT_FONT_SIZE: int = 34
 const REMARK_FONT_SIZE: int = 30
 const TIMER_WIDTH: float = 130.0
 const TWO_COLUMNS_FROM: int = 5
@@ -20,9 +25,9 @@ const PANIC_FRACTION: float = 0.45
 const PANIC_SHAKE: float = 9.0
 const VERDICT_SHAKE: float = 16.0
 const SHAKE_DECAY: float = 60.0
-const INVENTORY_X: float = 455.0
-const INVENTORY_Y: float = 24.0
-const INVENTORY_CELL: float = 200.0
+const INVENTORY_X: float = 515.0
+const INVENTORY_Y: float = 16.0
+const INVENTORY_CELL: float = 189.0
 const INVENTORY_FONT: int = 19
 
 ## Segundos que muestra la cuenta atrás; Nihil.0 los alarga.
@@ -37,6 +42,7 @@ var _options: GridContainer
 var _bar: ColorRect
 var _count: Label
 var _taunt: PanelContainer
+var _strip: GridContainer
 var _panel_style: StyleBoxFlat
 var _shake: float = 0.0
 var _theme: Theme
@@ -85,6 +91,9 @@ func show_inventory(rows: Array) -> void:
 	_shaker.add_child(strip)
 	for row: Variant in rows:
 		strip.add_child(_inventory_cell(row))
+	_strip = strip
+	strip.resized.connect(_place_taunt)
+	_place_taunt()
 
 
 func _inventory_cell(row: Dictionary) -> PanelContainer:
@@ -152,11 +161,21 @@ func show_taunt(speaker: String, text: String, color: Color) -> void:
 	label.add_theme_font_size_override(&"font_size", GameSettings.font_size(TAUNT_FONT_SIZE))
 	_taunt.add_child(label)
 	_shaker.add_child(_taunt)
-	_taunt.position = Vector2((VIEW_SIZE.x - TAUNT_WIDTH) * 0.5, TAUNT_TOP)
-	_taunt.rotation = deg_to_rad(-1.5)
+	_place_taunt()
+	_taunt.rotation = deg_to_rad(TAUNT_TILT)
 	_taunt.scale = Vector2.ZERO
 	_taunt.pivot_offset = Vector2(TAUNT_WIDTH * 0.5, 50.0)
 	create_tween().tween_property(_taunt, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## El bocadillo va siempre por debajo de la tira de piezas, crezca lo que crezca su texto.
+func _place_taunt() -> void:
+	if _taunt == null:
+		return
+	var top: float = TAUNT_TOP
+	if _strip != null:
+		top = maxf(top, _strip.position.y + _strip.size.y + TAUNT_GAP)
+	_taunt.position = Vector2(CENTER_LEFT + (CENTER_RIGHT - CENTER_LEFT - TAUNT_WIDTH) * 0.5 - 12.0, top)
 
 
 ## Cuenta atrás: cuanto menos queda, más roja, más grande y más nerviosa.
@@ -215,10 +234,10 @@ func _reset(title: String) -> void:
 	_panel = PanelContainer.new()
 	_panel_style = _flat(Palette.INK, Palette.BERENJENA, 5, 18.0)
 	_panel.add_theme_stylebox_override(&"panel", _panel_style)
-	_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_panel.offset_left = -PANEL_HALF_WIDTH
-	_panel.offset_right = PANEL_HALF_WIDTH
+	_panel.offset_left = CENTER_LEFT
+	_panel.offset_right = CENTER_RIGHT
 	_panel.offset_bottom = -PANEL_MARGIN
 	_panel.offset_top = -PANEL_MARGIN
 	_shaker.add_child(_panel)
@@ -238,6 +257,7 @@ func _reset(title: String) -> void:
 		if _spectres == null:
 			_spectres = AiSpectres.new()
 			_spectres.team = _spectres_team
+			_spectres.use_column()
 			add_child(_spectres)
 		_spectres.set_shown(true)
 
@@ -321,6 +341,7 @@ func _clear() -> void:
 	_bar = null
 	_count = null
 	_taunt = null
+	_strip = null
 	_options = null
 	_box = null
 	_panel = null

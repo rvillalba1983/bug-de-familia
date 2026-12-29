@@ -170,3 +170,35 @@ func test_la_conversion_ensena_los_fantasmas_de_las_ias() -> void:
 	sandbox.pause.end_modal()
 	assert_bool(view.visible).is_false()
 	assert_bool(get_tree().paused).is_false()
+
+
+## Nada puede tapar las piezas, las opciones ni el bocadillo (ADR 0118), tampoco con la letra al máximo.
+func test_nada_se_tapa_al_elegir_para_que_es_la_pieza() -> void:
+	var scale_before: float = GameSettings.text_scale
+	for text_scale: float in [1.0, 1.5]:
+		GameSettings.text_scale = text_scale
+		var sandbox: Sandbox = _scene()
+		sandbox.conversion.begin_on(_target(sandbox, Sandbox.ID_CRATE))
+		var screen: ConversionScreen = sandbox.conversion.screen
+		screen.show_taunt("Pánico", "Esa pieza la he visto en una pesadilla y explotaba en trocitos muy pequeños.", Color.RED)
+		screen.add_remark("Mamá: esa no te sienta nada bien con el abrigo, cariño.", -1)
+		for frame: int in range(30):
+			await get_tree().process_frame
+		screen._taunt.scale = Vector2.ONE
+		var rects: Array[Rect2] = [
+			screen._strip.get_global_rect(), screen._panel.get_global_rect(),
+			screen._taunt.get_global_transform() * Rect2(Vector2.ZERO, screen._taunt.size),
+		]
+		for index: int in range(AiSpectres.SPEAKERS):
+			rects.append(screen._spectres.slot_rect(index))
+		for first: int in range(rects.size()):
+			assert_bool(Rect2(Vector2.ZERO, ConversionScreen.VIEW_SIZE).encloses(rects[first])).override_failure_message(
+				"El bloque %d se sale: %s" % [first, rects[first]]
+			).is_true()
+			for second: int in range(first + 1, rects.size()):
+				assert_bool(rects[first].intersects(rects[second])).override_failure_message(
+					"Letra %s: el bloque %d %s tapa al %d %s" % [text_scale, first, rects[first], second, rects[second]]
+				).is_false()
+		screen.close()
+		get_tree().paused = false
+	GameSettings.text_scale = scale_before

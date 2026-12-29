@@ -1865,6 +1865,22 @@ def validar_dialogos_progenitores(informe: Informe) -> dict[str, Any]:
     return conteos
 
 
+def validar_voces(voces: dict[str, Any], informe: Informe) -> int:
+    """Cada acento tiene sus susurros, y cada IA y el protagonista, su voz normal (ADR 0088)."""
+    rel = "data/audio/library.json"
+    acentos = voces.get("whispers", [])
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    if set(voces.get("normal", {})) != set(ias) | {"protagonista"}:
+        informe.error(rel, "voices.normal: no coincide con las IAs y el protagonista")
+    tomas = [(a, "susurro", voces.get("whisper_takes", 0)) for a in acentos]
+    tomas += [(a, "voz", voces.get("normal_takes", 0)) for a in voces.get("normal", {}).values()]
+    for acento, tipo, cuantas in tomas:
+        for toma in range(cuantas):
+            nombre = "%s_%s_%d.ogg" % (acento, tipo, toma)
+            comprobar_fichero_existe(RAIZ / "audio" / "voices" / nombre, rel, "voices", informe)
+    return len(acentos)
+
+
 def validar_audio(informe: Informe) -> dict[str, Any]:
     """Banco de musica y voces."""
     conteos: dict[str, Any] = {}
@@ -1875,7 +1891,7 @@ def validar_audio(informe: Informe) -> dict[str, Any]:
         pistas = biblioteca.get("tracks")
         voces = biblioteca.get("voices")
         conteos["library_pistas"] = len(pistas) if isinstance(pistas, list) else 0
-        conteos["library_voces"] = len(voces) if isinstance(voces, list) else 0
+        conteos["library_voces"] = validar_voces(voces, informe) if isinstance(voces, dict) else 0
         if isinstance(pistas, list):
             for indice, pista in enumerate(pistas):
                 if not isinstance(pista, dict):

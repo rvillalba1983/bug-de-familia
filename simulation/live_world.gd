@@ -2,6 +2,8 @@ class_name LiveWorld
 extends Node
 ## Une la simulación lógica con la escena: pone a cada habitante en el mapa y le da órdenes.
 
+signal spoke(npc_id: String, who: Node2D)
+
 const DIRECT_INTERVAL: float = 1.0
 ## Provisional: suelo que le toca a cada habitante. El barrio crece con su gente.
 const ROOM_PER_PERSON: float = 25000.0
@@ -430,6 +432,7 @@ func _speak(npc: NpcState, text: String) -> void:
 		return
 	if npc.pos.distance_to(level.player.global_position) <= HEAR_RANGE:
 		(_bubbles[npc.id] as SpeechBubble).say(text, Color.BLACK, BUBBLE_TIME)
+		spoke.emit(npc.id, citizens[npc.id])
 
 
 func _random_line(npc: NpcState, key: String) -> String:

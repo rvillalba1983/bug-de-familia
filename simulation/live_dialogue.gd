@@ -4,6 +4,7 @@ extends Node
 
 ## Se ha empezado a hablar con un habitante.
 signal opened(npc_id: String)
+signal spoke(npc_id: String, at: Vector2)
 
 const REFUSE_STANDING: float = -12.0
 const INSULT_STANDING: float = -4.0
@@ -340,6 +341,7 @@ func _say(text: String) -> void:
 	if bubble == null or not is_instance_valid(bubble):
 		return
 	bubble.say(text, Color.BLACK, 3600.0)
+	spoke.emit(npc.id, bubble.global_position)
 
 
 ## Permite a otros sistemas responder y seguir la conversación.

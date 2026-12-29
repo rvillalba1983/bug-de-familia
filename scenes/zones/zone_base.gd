@@ -258,6 +258,7 @@ const GROUP_REACT_MAX: int = 6
 
 var definition: ZoneDefinition = null
 var live_world: LiveWorld = null
+var whispers: NeighbourWhispers
 var battles: BattleDirector = null
 var music: MusicDirector = null
 ## Solo en las zonas cuyo JSON declara `case` (ruta del caso con sus retos).
@@ -1114,6 +1115,9 @@ func _build_investigation() -> void:
 	live_world = LiveWorld.new()
 	live_world.level = self
 	add_child(live_world)
+	whispers = NeighbourWhispers.new()
+	whispers.level = self
+	add_child(whispers)
 	_build_battles()
 	_build_hazards()
 	_build_climate()

@@ -330,6 +330,8 @@ genéricas. Coste: 0 créditos; síntesis local, sin servicios externos.
 - **Cada IA tiene un timbre propio**: radio rota, eco o distorsión, además del timbre normal.
 - **Sin generar más voces**: el timbre se aplica con filtros de audio sobre los clips grabados
   que ya hay, no con archivos nuevos.
+- **Voces con acento humano y palabras inventadas** (28-dic, ADR 0088): los vecinos cuchichean y las IAs hablan
+  en voz normal. Nunca dicen palabras reales.
 - Godot 4.7.2 no tiene oclusión de audio: se calcula con un rayo contra los muros.
 - Implementado en esta rama. Ver `adr/0031-sonido-direccional-y-timbre-ia.md`.
 - Registrado como **P-29** en `01_CONFLICTOS_Y_PENDIENTES.md`.

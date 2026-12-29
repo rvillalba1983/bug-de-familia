@@ -59,6 +59,7 @@ Paquete unificado creado el 8 de noviembre de 2026. Cada tema vive en un solo si
 | `35_normas_codigo.md` | Normas de GDScript, calidad y dependencias |
 | `36_pipeline_graficos.md` | Producción gráfica |
 | `37_audio.md` | Música y voces |
+| `creditos_voces.md` | Modelos y licencias de las voces |
 
 ## Herramientas
 Los scripts de medición y captura viven en `tools/`. Para medir el rendimiento en la gráfica real del director con Windows: `tools/medir_windows/MEDIR.bat`. Capturas de partida: `tools/capture_helper.gd` y `tools/captura_partida.gd`. Qué herramienta se usa en cada fase: `03_ESTADO.md`.

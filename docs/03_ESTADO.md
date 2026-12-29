@@ -4,6 +4,9 @@
 > - **Estado (29-dic, revisión general, primera tanda):** las peleas siguen solas con el siguiente
 >   rival, los rumores duran sus 4 minutos, los Jubilados ya no atacan al amanecer y las reglas
 >   que solo iban en la primera ciudad valen en las 24 zonas (**ADR 0095**).
+> - **Estado (29-dic, muertes extrañas):** las doce muertes de P-27 se rehacen: ahora se rompe, se congela o
+>   sale volando el propio cuerpo, con grito y restos, en las dos vistas (**ADR 0096**). El director no
+>   las había visto porque eran diminutas. Falta que las vea jugando.
 > - **Estado (29-dic, conversaciones):** rehechas todas las charlas de vecinos y progenitores; cada opción tiene su
 >   respuesta y despedirse ya no acaba en pelea (**ADR 0090**). Falta que el director las lea jugando.
 > - **Estado (29-dic, jefes):** cada jefe tiene dibujo propio y ninguno queda dentro de un edificio

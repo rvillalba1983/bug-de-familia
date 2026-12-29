@@ -10,6 +10,8 @@ static var _built: int = 0
 
 ## Dibujo entero de quien no tiene esqueleto.
 var flat: MeshInstance3D
+## Muerte extraña del vecino, que sustituye a su cuerpo.
+var strange: StrangeDeath3D
 
 var _guard: Guard
 var _stash: Node2D
@@ -89,8 +91,22 @@ static func _collect(node: Node, into: Array) -> void:
 		_collect(child, into)
 
 
+func show_strange(host: Node3D, face: Basis) -> void:
+	if strange == null:
+		free_rigs()
+		if flat != null:
+			flat.visible = false
+		strange = StrangeDeath3D.new()
+		strange.setup(_guard)
+		host.add_child(strange)
+	strange.visible = true
+	strange.follow(face)
+
+
 ## Fuera de la vista no se anima.
 func rest() -> void:
+	if strange != null:
+		strange.visible = false
 	if flat != null:
 		flat.visible = false
 	if _shown >= 0:
@@ -113,5 +129,7 @@ func free_rigs() -> void:
 
 func free_all() -> void:
 	free_rigs()
+	if strange != null:
+		strange.queue_free()
 	if flat != null:
 		flat.queue_free()

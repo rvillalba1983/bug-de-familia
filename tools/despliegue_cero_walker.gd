@@ -135,7 +135,7 @@ func _find_ramon() -> void:
 	var found: String = DespliegueCeroChallenges.FIND
 	while limit > 0.0 and not _case().has_flag(found) and not zone.player.body.is_dead:
 		if is_instance_valid(zone.ramon):
-			zone.player.set_path(zone.nav.find_path(zone.player.global_position, zone.ramon.global_position))
+			zone.player.set_path(_path_to(zone.ramon.global_position))
 		await _tick(1.0)
 		limit -= 1.0
 
@@ -161,14 +161,37 @@ func _go_near_node(node: Node2D) -> void:
 
 func _go(point: Vector2, tolerance: float = 30.0) -> void:
 	var limit: float = WALK_LIMIT
-	zone.player.set_path(zone.nav.find_path(zone.player.global_position, point))
+	zone.player.set_path(_path_to(point))
 	while limit > 0.0 and zone.player.global_position.distance_to(point) > tolerance and not zone.player.body.is_dead:
 		if not zone.player.has_path():
-			zone.player.set_path(zone.nav.find_path(zone.player.global_position, point))
+			zone.player.set_path(_path_to(point))
 		await _tick(0.25)
 		limit -= 0.25
 	if limit <= 0.0:
 		log_lines.append("NO LLEGA a %s; se queda en %s" % [point, zone.player.global_position])
+
+
+## Las minas se ven: quien juega las rodea. Pisar las cinco del camino recto mataba o no
+## según qué pieza tocara, y la prueba fallaba a ratos.
+func _path_to(point: Vector2) -> PackedVector2Array:
+	var feet: Vector2 = zone.player.global_position
+	var path: PackedVector2Array = zone.nav.find_path(feet, point)
+	var danger: Array[Rect2] = []
+	for node: Node in zone.actors.get_children():
+		if node is PetanqueMine:
+			danger.append(Rect2((node as Node2D).global_position, Vector2.ZERO).grow(PetanqueMine.TRIGGER_RADIUS))
+	var is_mined: bool = danger.any(func(spot: Rect2) -> bool:
+		for step: Vector2 in path:
+			if spot.has_point(step):
+				return true
+		return false)
+	if not is_mined:
+		return path
+	danger.append_array(zone._all_blockers())
+	if not zone.door_open():
+		danger.append_array(zone.door_rects())
+	var around: PackedVector2Array = NavGrid.new(zone.floor_rect(), danger, Player.RADIUS).find_path(feet, point)
+	return path if around.is_empty() else around
 
 
 func _wait(seconds: float) -> void:

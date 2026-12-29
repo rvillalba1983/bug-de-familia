@@ -63,7 +63,9 @@ static func restore(level: Sandbox, data: Dictionary) -> bool:
 		level.rng.state = int(str(data["rng_state"]))
 	var start: Vector2 = level.start_point()
 	var at: Dictionary = data.get("player", {})
-	level.player.global_position = Vector2(float(at.get("x", start.x)), float(at.get("y", start.y)))
+	var feet: Vector2 = Vector2(float(at.get("x", start.x)), float(at.get("y", start.y)))
+	# El plano de la zona puede haber cambiado desde que se guardó (ADR 0106).
+	level.player.global_position = feet if level.nav.is_walkable(feet) else start
 	_restore_entities(level, data)
 	if data.get("door_open", false):
 		level.open_door()

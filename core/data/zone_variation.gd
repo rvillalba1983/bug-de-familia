@@ -19,6 +19,8 @@ static func generate(zone: ZoneDefinition, case_data: Dictionary, seed_value: in
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash("reparto_%s_%d" % [zone.id, seed_value])
 	var layout: Dictionary = {"swap_secret": case_data.has("secret") and rng.randf() < 0.5}
+	if zone.data.has("plan"):
+		layout["plan"] = int(zone.data["plan"])
 	if spec.is_empty():
 		return layout
 	var spots: Array = _shuffled(spec["spots"], rng)

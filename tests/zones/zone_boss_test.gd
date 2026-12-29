@@ -120,6 +120,9 @@ func test_running_away_resets_the_fight() -> void:
 func test_the_president_calls_his_neighbours() -> void:
 	var enemy: Guard = _fight("desguace")
 	var crowd: Array[Guard] = zone.citizens_near("jubilado", enemy.global_position, 9000.0)
+	# Vive entre los suyos: se aparta a los demás para saber a quién llama.
+	for neighbour: Guard in crowd:
+		neighbour.global_position = enemy.global_position + Vector2(3000.0, 0.0)
 	crowd[0].global_position = enemy.global_position + Vector2(200.0, 0.0)
 	boss._start_trick()
 	assert_bool(crowd[0].is_alert()).is_true()
@@ -190,3 +193,21 @@ func test_the_hat_repairs_every_piece() -> void:
 	body.equipped(ModularBody.Slot.LEG_LEFT).durability = 50.0
 	body.tick(10.0)
 	assert_float(body.equipped(ModularBody.Slot.LEG_LEFT).durability).is_greater(50.0)
+
+
+## Tapados por un edificio no se les veía, aunque se llegara a su lado (ADR 0089).
+func test_each_boss_waits_in_the_open_with_its_own_look(zone_id: String, test_parameters := [
+	["desguace"], ["asamblea"], ["cumbre"], ["gran_mercado"], ["canon"], ["poligono"],
+]) -> void:
+	_start(zone_id)
+	assert_float(boss._home.distance_to(zone.start_point())).is_greater(400.0)
+	for turn: int in range(8):
+		assert_bool(zone.nav.is_walkable(boss._home + Vector2.from_angle(TAU * turn / 8.0) * 60.0)).is_true()
+	var art: String = ZoneBoss.ART % boss.data["race"]
+	var node: Interactable = zone.investigation.npc_nodes[ZoneBoss.ID]
+	assert_str(node.art_entry[0]).contains(art)
+	boss.start_fight()
+	assert_int(boss.fighter.visual.art_views.size()).is_equal(GuardVisual.VIEW_SUFFIX.size())
+	for view: Texture2D in boss.fighter.visual.art_views:
+		assert_str(view.resource_path).contains(art)
+	assert_float(boss.fighter.visual.art_height()).is_equal_approx(ZoneBoss.ART_SIZE, 0.1)

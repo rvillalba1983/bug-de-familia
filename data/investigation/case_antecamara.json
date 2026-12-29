@@ -40,6 +40,26 @@
         "res://art/shared/eco.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "tictoc_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "tictoc_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "tictoc_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "centinel_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "centinel_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "centinel_guerra"
+        }
       ]
     },
     {

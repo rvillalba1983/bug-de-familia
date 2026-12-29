@@ -8,7 +8,27 @@
         1450,
         720
       ],
-      "dialogue": "paca_start"
+      "dialogue": "paca_start",
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "paca_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "paca_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "paca_guerra"
+        }
+      ]
     },
     {
       "id": "eusebio",
@@ -28,7 +48,27 @@
         1500,
         1680
       ],
-      "dialogue": "seta_start"
+      "dialogue": "seta_start",
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "seta_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "seta_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "seta_guerra"
+        }
+      ]
     },
     {
       "id": "anselmo",
@@ -448,6 +488,15 @@
       "text": "¿Fertilizante? Qué vergüenza. Trato hecho.",
       "options": [
         {
+          "text": "Necesito cruzar la tierra de nadie.",
+          "next": "paca_pase",
+          "sets": [],
+          "forbids": [
+            "salvoconducto"
+          ],
+          "requires": []
+        },
+        {
           "text": "Adiós.",
           "next": "",
           "requires": [],
@@ -460,6 +509,15 @@
       "speaker": "paca",
       "text": "¡Lo sabía! ¡Eusebio, saca las minas de petanca!",
       "options": [
+        {
+          "text": "Necesito cruzar la tierra de nadie.",
+          "next": "paca_pase",
+          "sets": [],
+          "forbids": [
+            "salvoconducto"
+          ],
+          "requires": []
+        },
         {
           "text": "Uy.",
           "next": "",
@@ -621,6 +679,30 @@
       "text": "Moción aprobada a la tercera: devolvemos el sombrero y pedimos perdón por si acaso.",
       "options": [
         {
+          "text": "Necesito cruzar la tierra de nadie.",
+          "next": "seta_pase",
+          "sets": [],
+          "forbids": [
+            "salvoconducto"
+          ],
+          "requires": []
+        },
+        {
+          "text": "Esa bobina no es chatarra, es correo. Lo pone en la etiqueta y en vuestra propia acta.",
+          "next": "seta_voto",
+          "requires": [
+            "e_etiqueta",
+            "e_acta"
+          ],
+          "forbids": [
+            "voto_bobina",
+            "guerra"
+          ],
+          "sets": [
+            "voto_bobina"
+          ]
+        },
+        {
           "text": "Adiós.",
           "next": "",
           "requires": [],
@@ -633,6 +715,15 @@
       "speaker": "seta",
       "text": "Moción de guerra. Primera votación: sí. Vuelve dentro de tres votaciones para verlo.",
       "options": [
+        {
+          "text": "Necesito cruzar la tierra de nadie.",
+          "next": "seta_pase",
+          "sets": [],
+          "forbids": [
+            "salvoconducto"
+          ],
+          "requires": []
+        },
         {
           "text": "Uy.",
           "next": "",
@@ -1146,23 +1237,82 @@
     },
     "rumor_extra": {
       "speaker": "paca",
-      "text": "Rumor nuevo: algo se mueve en la zona.",
+      "text": "Que los hongos votaron algo sobre Manolo y lo apuntaron en un acta. Yo no la leo: huele a compost.",
       "options": [
         {
-          "text": "Contarlo",
+          "text": "Buscaré esa acta.",
           "next": "",
-          "requires": [],
-          "forbids": [],
           "sets": [
             "oido_rumor"
+          ],
+          "requires": [],
+          "forbids": []
+        },
+        {
+          "text": "Serán habladurías.",
+          "next": "",
+          "sets": [],
+          "requires": [],
+          "forbids": []
+        }
+      ]
+    },
+    "paca_paz": {
+      "speaker": "paca",
+      "text": "Ha vuelto el sombrero. Vacío, pero planchado. Manolo estaría orgulloso, si no estuviera apagado.",
+      "options": [
+        {
+          "text": "Necesito cruzar la tierra de nadie.",
+          "next": "paca_pase",
+          "sets": [],
+          "forbids": [
+            "salvoconducto"
+          ],
+          "requires": []
+        },
+        {
+          "text": "De nada.",
+          "next": "",
+          "sets": [],
+          "requires": [],
+          "forbids": []
+        }
+      ]
+    },
+    "seta_tregua": {
+      "speaker": "seta",
+      "text": "Ya ha llegado el fertilizante. Hemos votado repetir. Y repetir la votación.",
+      "options": [
+        {
+          "text": "Necesito cruzar la tierra de nadie.",
+          "next": "seta_pase",
+          "sets": [],
+          "forbids": [
+            "salvoconducto"
+          ],
+          "requires": []
+        },
+        {
+          "text": "Esa bobina no es chatarra, es correo. Lo pone en la etiqueta y en vuestra propia acta.",
+          "next": "seta_voto",
+          "requires": [
+            "e_etiqueta",
+            "e_acta"
+          ],
+          "forbids": [
+            "voto_bobina",
+            "guerra"
+          ],
+          "sets": [
+            "voto_bobina"
           ]
         },
         {
-          "text": "Callar",
+          "text": "Que aproveche.",
           "next": "",
+          "sets": [],
           "requires": [],
-          "forbids": [],
-          "sets": []
+          "forbids": []
         }
       ]
     }

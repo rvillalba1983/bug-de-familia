@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "remedios_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "remedios_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "remedios_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "colmillo_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "colmillo_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "colmillo_guerra"
+        }
       ]
     },
     {

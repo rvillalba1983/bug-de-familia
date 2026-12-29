@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "mortaja_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "mortaja_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "mortaja_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "rosario_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "rosario_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "rosario_guerra"
+        }
       ]
     },
     {

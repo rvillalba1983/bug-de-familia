@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, sucesos extraordinarios):** seis fenómenos de gravedad, tiempo, espacio y luz, con
+>   una causa que se puede encontrar (**ADR 0105**). Falta que el director lo juegue.
 > - **Estado (29-dic, relaciones):** cada pareja de razas tiene su propia relación y se nota en sucesos y
 >   fama (**ADR 0104**). Falta que el director lo juegue.
 > - **Estado (29-dic, pelea con una IA):** las de mal genio se salen de tu cabeza a pegarte; tumbarlas es

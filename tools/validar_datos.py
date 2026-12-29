@@ -739,6 +739,22 @@ def _comprobar_relaciones(informe: Informe) -> None:
         informe.error(rel, "states: umbrales en orden desde -100")
 
 
+def _comprobar_fenomenos(informe: Informe) -> None:
+    """Fenómenos extraordinarios, scenes/zones/zone_phenomena.gd (ADR 0105)."""
+    rel = "data/world/phenomena.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "phenomena.json", informe) or {}
+    razas = set(cargar_json(DATA / "world" / "species.json", informe) or {})
+    ids_unicos(datos.get("phenomena", []), "id", rel, informe, "phenomena")
+    for dato in datos.get("phenomena", []):
+        if not all(dato.get(c) for c in ("kind", "name", "color", "start", "report", "cause", "blame", "effect")):
+            informe.error(rel, "%s: le falta un campo" % dato.get("id"))
+        if set(dato.get("lines", {})) != razas:
+            informe.error(rel, "%s: cada raza necesita su frase" % dato.get("id"))
+        if "{a}" not in dato.get("blame", "") or "{b}" not in dato.get("blame", ""):
+            informe.error(rel, "%s: la culpa nombra a {a} y a {b}" % dato.get("id"))
+
+
 def _comprobar_peleas(informe: Informe) -> None:
     """IAs que pegan, scenes/zones/zone_brawl.gd (ADR 0103)."""
     rel = "data/ai/brawls.json"
@@ -1268,6 +1284,7 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_recuerdos(informe)
     _comprobar_votos(informe)
     _comprobar_peleas(informe)
+    _comprobar_fenomenos(informe)
     _comprobar_relaciones(informe)
     _comprobar_prensa(informe)
     _comprobar_final(informe)

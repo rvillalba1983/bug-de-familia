@@ -79,6 +79,8 @@ var hearing: float = 1.0
 var wall_hearing: float = 0.5
 var trait_speed: float = 1.0
 var trait_hurt: float = 1.0
+## Lo que le hace un fenómeno extraordinario (ADR 0105).
+var odd_speed: float = 1.0
 var only_right: bool = false
 var can_strike: bool = true
 ## Alerta pero quieto, por ejemplo mientras vota.
@@ -520,7 +522,7 @@ func _steer(point: Vector2, speed: float, delta: float) -> void:
 	if only_right and not _turn_right(direction.angle(), delta):
 		velocity = Vector2.ZERO
 		return
-	velocity = direction * speed * ground_factor * trait_speed
+	velocity = direction * speed * ground_factor * trait_speed * odd_speed
 	detector.facing_angle = direction.angle()
 	var step: float = get_physics_process_delta_time()
 	if delta <= step * 1.5:

@@ -338,6 +338,27 @@
    "observe": "Se están dando la espalda con muchísimo esfuerzo. Ha sido precioso."
   },
   {
+   "id": "fenomeno",
+   "category": "extraordinario",
+   "cast": "notice",
+   "weight": 0,
+   "cooldown": 0,
+   "importance": 85,
+   "text": "{a} vio {x} en {w}",
+   "things": [
+    "flotar a medio barrio",
+    "a todo el mundo pegado al suelo",
+    "el mismo minuto varias veces",
+    "cambiar de sitio a dos vecinos sin moverse",
+    "una lluvia de tuercas",
+    "una luz que se podía untar"
+   ],
+   "feel_all": {
+    "miedo": 20
+   },
+   "observe": ""
+  },
+  {
    "id": "el_sobrante_mata",
    "category": "social",
    "cast": "reported",

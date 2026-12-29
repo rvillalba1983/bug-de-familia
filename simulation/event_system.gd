@@ -58,8 +58,9 @@ func stage(sim: WorldSim, type: String, cause: int, depth: int) -> bool:
 
 
 ## Un hecho ya ocurrido fuera del catálogo automático, como una muerte a manos del jugador.
-func report(sim: WorldSim, type: String, a: String, b: String, place: Vector2) -> Dictionary:
-	return _apply(sim, type, [a] if b.is_empty() else [a, b], place, -1, 1)
+## Con `thing`, se sabe qué cosa ha sido; si no, sale una del catálogo.
+func report(sim: WorldSim, type: String, a: String, b: String, place: Vector2, thing: String = "") -> Dictionary:
+	return _apply(sim, type, [a] if b.is_empty() else [a, b], place, -1, 1, thing)
 
 
 func text_for(type: String, belief: Dictionary) -> String:
@@ -252,7 +253,7 @@ func _name_of(sim: WorldSim, id: String) -> String:
 
 
 func _apply(
-	sim: WorldSim, type: String, actors: Array, place: Vector2, cause: int, depth: int
+	sim: WorldSim, type: String, actors: Array, place: Vector2, cause: int, depth: int, thing: String = ""
 ) -> Dictionary:
 	var spec: Dictionary = catalog[type]
 	var things: Array = spec["things"]
@@ -264,7 +265,7 @@ func _apply(
 		"depth": depth, "time": sim.elapsed, "px": place.x, "py": place.y,
 		"importance": float(spec["importance"]), "where": sim.place_name(place),
 		"a": _name_of(sim, actors[0]), "b": _name_of(sim, actors[1]) if actors.size() > 1 else NOBODY,
-		"x": things[sim.rng.randi_range(0, things.size() - 1)],
+		"x": things[sim.rng.randi_range(0, things.size() - 1)] if thing.is_empty() else thing,
 		"witnesses": [], "victim": "", "killer": "",
 	})
 	_apply_victim(sim, spec, record, actors)

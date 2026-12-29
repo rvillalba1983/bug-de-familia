@@ -25,6 +25,8 @@ de nepalí y persa no se usan por la escritura: ahí las palabras son más larga
 Solo voces CC0 o CC BY 4.0. `docs/creditos_voces.md` tiene la lista. **Antes de publicar el juego hay que enseñar
 esos créditos dentro de él.**
 
+**Volumen de los susurros:** el director lo bajó a la mitad (10 dB) el 29-dic tras oír el vídeo.
+
 ## Provisional
 
 Distancia, pausas y volúmenes (constantes de `NeighbourWhispers` y `BlablaVoice`) y qué acento le toca a cada IA

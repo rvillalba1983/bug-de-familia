@@ -12,8 +12,9 @@ const GAP_MAX: float = 2.4
 const REST_MIN: float = 9.0
 const REST_MAX: float = 18.0
 const MURMURS: int = 3
-const MURMUR_DB: float = -6.0
-const TALK_DB: float = -3.0
+## Diez decibelios menos que al principio: se oyen la mitad (director, 29-dic).
+const MURMUR_DB: float = -16.0
+const TALK_DB: float = -13.0
 const PITCH_MIN: float = 0.94
 const PITCH_MAX: float = 1.08
 

@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, objetos graciosos):** los 51 están repartidos por las 24 zonas, al aire libre
+>   (**ADR 0089**). Falta que el director los encuentre jugando.
 > - **Estado (28-dic, voces):** 40 acentos con palabras inventadas: los vecinos cuchichean y las IAs hablan en
 >   voz normal (**ADR 0088**). Falta que el director lo oiga jugando.
 > - **Los carteles, la lápida y el altar se ven más pequeños**, en proporción a los vecinos

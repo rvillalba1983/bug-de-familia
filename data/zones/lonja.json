@@ -7,6 +7,18 @@
     {
       "id": "crate_b",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "impresora_que_solo_imprime_en_invisible",
+      "material": "impresora_que_solo_imprime_en_invisible"
+    },
+    {
+      "id": "tostador_que_solo_tuesta_por_un_lado",
+      "material": "tostador_que_solo_tuesta_por_un_lado"
+    },
+    {
+      "id": "telefono_que_solo_llama_a_numeros_inventados",
+      "material": "telefono_que_solo_llama_a_numeros_inventados"
     }
   ],
   "geometry": {
@@ -373,6 +385,18 @@
     "ronda_fuera": [
       2700,
       3600
+    ],
+    "impresora_que_solo_imprime_en_invisible": [
+      2580,
+      3620
+    ],
+    "tostador_que_solo_tuesta_por_un_lado": [
+      1340,
+      2840
+    ],
+    "telefono_que_solo_llama_a_numeros_inventados": [
+      2160,
+      600
     ]
   },
   "homes": {
@@ -406,6 +430,21 @@
       "at": "pickup_arm",
       "id": "pickup_arm_1",
       "type": "arm"
+    },
+    {
+      "at": "impresora_que_solo_imprime_en_invisible",
+      "id": "impresora_que_solo_imprime_en_invisible",
+      "type": "crate"
+    },
+    {
+      "at": "tostador_que_solo_tuesta_por_un_lado",
+      "id": "tostador_que_solo_tuesta_por_un_lado",
+      "type": "crate"
+    },
+    {
+      "at": "telefono_que_solo_llama_a_numeros_inventados",
+      "id": "telefono_que_solo_llama_a_numeros_inventados",
+      "type": "crate"
     }
   ],
   "name": "Lonja de los Dientes",

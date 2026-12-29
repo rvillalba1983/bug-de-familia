@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "cepillo_de_dientes_con_bluetooth",
+      "material": "cepillo_de_dientes_con_bluetooth"
+    },
+    {
+      "id": "reloj_de_pulsera_que_marca_la_hora_en_la_que_deberias_haber_llegado",
+      "material": "reloj_de_pulsera_que_marca_la_hora_en_la_que_deberias_haber_llegado"
     }
   ],
   "geometry": {
@@ -369,6 +377,14 @@
     "ronda_fuera": [
       2700,
       200
+    ],
+    "cepillo_de_dientes_con_bluetooth": [
+      3660,
+      1320
+    ],
+    "reloj_de_pulsera_que_marca_la_hora_en_la_que_deberias_haber_llegado": [
+      2500,
+      1720
     ]
   },
   "homes": {
@@ -402,6 +418,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "cepillo_de_dientes_con_bluetooth",
+      "id": "cepillo_de_dientes_con_bluetooth",
+      "type": "crate"
+    },
+    {
+      "at": "reloj_de_pulsera_que_marca_la_hora_en_la_que_deberias_haber_llegado",
+      "id": "reloj_de_pulsera_que_marca_la_hora_en_la_que_deberias_haber_llegado",
+      "type": "crate"
     }
   ],
   "name": "Cámara de Resonancia",

@@ -133,6 +133,16 @@
       "id": "crate_2",
       "material": "madera_cuantica",
       "node": "item"
+    },
+    {
+      "id": "drone_que_solo_vuela_hacia_abajo",
+      "material": "drone_que_solo_vuela_hacia_abajo",
+      "node": "item"
+    },
+    {
+      "id": "vaso_que_nunca_se_vacia",
+      "material": "vaso_que_nunca_se_vacia",
+      "node": "item"
     }
   ],
   "geometry": {
@@ -1229,6 +1239,14 @@
     "banco_descanso": [
       1500.0,
       1500.0
+    ],
+    "drone_que_solo_vuela_hacia_abajo": [
+      3500,
+      3500
+    ],
+    "vaso_que_nunca_se_vacia": [
+      1620,
+      2600
     ]
   },
   "homes": {
@@ -1307,6 +1325,16 @@
       "reusable": true,
       "type": "named",
       "art": "res://art/shared/props/silla_de_oficina_que_se_mueve_sola.svg"
+    },
+    {
+      "at": "drone_que_solo_vuela_hacia_abajo",
+      "id": "drone_que_solo_vuela_hacia_abajo",
+      "type": "crate"
+    },
+    {
+      "at": "vaso_que_nunca_se_vacia",
+      "id": "vaso_que_nunca_se_vacia",
+      "type": "crate"
     }
   ],
   "mine_material": "antimateria",

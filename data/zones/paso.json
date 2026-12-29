@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "aleacion_magnetica"
+    },
+    {
+      "id": "router_que_solo_conecta_a_redes_inventadas",
+      "material": "router_que_solo_conecta_a_redes_inventadas"
+    },
+    {
+      "id": "grapadora_que_grapas_en_el_aire",
+      "material": "grapadora_que_grapas_en_el_aire"
     }
   ],
   "geometry": {
@@ -391,6 +399,14 @@
     "ronda_fuera": [
       2700,
       200
+    ],
+    "router_que_solo_conecta_a_redes_inventadas": [
+      3680,
+      2700
+    ],
+    "grapadora_que_grapas_en_el_aire": [
+      3600,
+      1360
     ]
   },
   "id": "paso",
@@ -414,6 +430,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "router_que_solo_conecta_a_redes_inventadas",
+      "id": "router_que_solo_conecta_a_redes_inventadas",
+      "type": "crate"
+    },
+    {
+      "at": "grapadora_que_grapas_en_el_aire",
+      "id": "grapadora_que_grapas_en_el_aire",
+      "type": "crate"
     }
   ],
   "name": "Paso de las Nueve",

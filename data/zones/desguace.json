@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "nanoacero"
+    },
+    {
+      "id": "espejo_que_te_hace_mas_guapo",
+      "material": "espejo_que_te_hace_mas_guapo"
+    },
+    {
+      "id": "plato_que_se_limpia_solo_pero_solo_si_le_cantas",
+      "material": "plato_que_se_limpia_solo_pero_solo_si_le_cantas"
     }
   ],
   "geometry": {
@@ -413,6 +421,14 @@
         2980,
         2440
       ]
+    ],
+    "espejo_que_te_hace_mas_guapo": [
+      3160,
+      520
+    ],
+    "plato_que_se_limpia_solo_pero_solo_si_le_cantas": [
+      940,
+      2960
     ]
   },
   "id": "desguace",
@@ -436,6 +452,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "espejo_que_te_hace_mas_guapo",
+      "id": "espejo_que_te_hace_mas_guapo",
+      "type": "crate"
+    },
+    {
+      "at": "plato_que_se_limpia_solo_pero_solo_si_le_cantas",
+      "id": "plato_que_se_limpia_solo_pero_solo_si_le_cantas",
+      "type": "crate"
     }
   ],
   "name": "Desguace de las Nueve",

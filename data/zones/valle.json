@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "zapatos_que_te_llevan_donde_quieren",
+      "material": "zapatos_que_te_llevan_donde_quieren"
+    },
+    {
+      "id": "mesa_que_se_inclina_cuando_estas_triste",
+      "material": "mesa_que_se_inclina_cuando_estas_triste"
     }
   ],
   "geometry": {
@@ -465,6 +473,14 @@
     "ronda_fuera": [
       2200,
       1400
+    ],
+    "zapatos_que_te_llevan_donde_quieren": [
+      2240,
+      380
+    ],
+    "mesa_que_se_inclina_cuando_estas_triste": [
+      3120,
+      1100
     ]
   },
   "homes": {
@@ -502,6 +518,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "zapatos_que_te_llevan_donde_quieren",
+      "id": "zapatos_que_te_llevan_donde_quieren",
+      "type": "crate"
+    },
+    {
+      "at": "mesa_que_se_inclina_cuando_estas_triste",
+      "id": "mesa_que_se_inclina_cuando_estas_triste",
+      "type": "crate"
     }
   ],
   "name": "Valle de las Esquinas",

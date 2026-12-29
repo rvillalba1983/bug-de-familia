@@ -15,6 +15,10 @@
     {
       "id": "paraguas_rebelde",
       "material": "paraguas_rebelde"
+    },
+    {
+      "id": "reloj_que_marca_la_hora_en_base_7",
+      "material": "reloj_que_marca_la_hora_en_base_7"
     }
   ],
   "geometry": {
@@ -399,6 +403,10 @@
     "ronda_fuera": [
       1100,
       200
+    ],
+    "reloj_que_marca_la_hora_en_base_7": [
+      2720,
+      520
     ]
   },
   "id": "atajo",
@@ -431,6 +439,11 @@
     {
       "at": "paraguas_rebelde",
       "id": "paraguas_rebelde",
+      "type": "crate"
+    },
+    {
+      "at": "reloj_que_marca_la_hora_en_base_7",
+      "id": "reloj_que_marca_la_hora_en_base_7",
       "type": "crate"
     }
   ],

@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "guantes_que_escriben_lo_que_dices",
+      "material": "guantes_que_escriben_lo_que_dices"
+    },
+    {
+      "id": "silla_de_oficina_que_se_mueve_sola",
+      "material": "silla_de_oficina_que_se_mueve_sola"
     }
   ],
   "geometry": {
@@ -447,6 +455,14 @@
         2680,
         2740
       ]
+    ],
+    "guantes_que_escriben_lo_que_dices": [
+      2280,
+      260
+    ],
+    "silla_de_oficina_que_se_mueve_sola": [
+      3580,
+      2380
     ]
   },
   "homes": {
@@ -480,6 +496,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "guantes_que_escriben_lo_que_dices",
+      "id": "guantes_que_escriben_lo_que_dices",
+      "type": "crate"
+    },
+    {
+      "at": "silla_de_oficina_que_se_mueve_sola",
+      "id": "silla_de_oficina_que_se_mueve_sola",
+      "type": "crate"
     }
   ],
   "name": "La Última Ruta",

@@ -7,6 +7,14 @@
     {
       "id": "crate_b",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "teclado_que_escribe_lo_que_piensas",
+      "material": "teclado_que_escribe_lo_que_piensas"
+    },
+    {
+      "id": "sarten_que_cocina_sola",
+      "material": "sarten_que_cocina_sola"
     }
   ],
   "geometry": {
@@ -445,6 +453,14 @@
     "camara_at": [
       2740,
       2860
+    ],
+    "teclado_que_escribe_lo_que_piensas": [
+      2580,
+      700
+    ],
+    "sarten_que_cocina_sola": [
+      720,
+      1160
     ]
   },
   "homes": {
@@ -486,6 +502,16 @@
       "reusable": true,
       "type": "named",
       "art": "res://art/shared/props/panel.svg"
+    },
+    {
+      "at": "teclado_que_escribe_lo_que_piensas",
+      "id": "teclado_que_escribe_lo_que_piensas",
+      "type": "crate"
+    },
+    {
+      "at": "sarten_que_cocina_sola",
+      "id": "sarten_que_cocina_sola",
+      "type": "crate"
     }
   ],
   "name": "El Enchufe",

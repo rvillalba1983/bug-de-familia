@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "restos"
+    },
+    {
+      "id": "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+      "material": "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay"
+    },
+    {
+      "id": "microondas_que_solo_calienta_en_el_centro",
+      "material": "microondas_que_solo_calienta_en_el_centro"
     }
   ],
   "geometry": {
@@ -431,6 +439,14 @@
         3104,
         2564
       ]
+    ],
+    "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay": [
+      920,
+      1240
+    ],
+    "microondas_que_solo_calienta_en_el_centro": [
+      900,
+      3520
     ]
   },
   "id": "gran_cruce",
@@ -454,6 +470,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+      "id": "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+      "type": "crate"
+    },
+    {
+      "at": "microondas_que_solo_calienta_en_el_centro",
+      "id": "microondas_que_solo_calienta_en_el_centro",
+      "type": "crate"
     }
   ],
   "name": "El Gran Cruce",

@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "paraguas_que_solo_abre_cuando_no_llueve",
+      "material": "paraguas_que_solo_abre_cuando_no_llueve"
+    },
+    {
+      "id": "cinturon_que_se_afloja_cuando_comes",
+      "material": "cinturon_que_se_afloja_cuando_comes"
     }
   ],
   "geometry": {
@@ -479,6 +487,14 @@
     "ronda_fuera": [
       1600,
       600
+    ],
+    "paraguas_que_solo_abre_cuando_no_llueve": [
+      2500,
+      600
+    ],
+    "cinturon_que_se_afloja_cuando_comes": [
+      840,
+      340
     ]
   },
   "id": "asamblea",
@@ -502,6 +518,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "paraguas_que_solo_abre_cuando_no_llueve",
+      "id": "paraguas_que_solo_abre_cuando_no_llueve",
+      "type": "crate"
+    },
+    {
+      "at": "cinturon_que_se_afloja_cuando_comes",
+      "id": "cinturon_que_se_afloja_cuando_comes",
+      "type": "crate"
     }
   ],
   "name": "Asamblea de las Esporas",
@@ -599,7 +625,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "mohocrata",
-      "hostile": true
+      "hostile": true,
+      "weapon": "escupitajo_esporas"
     }
   ],
   "changes": [

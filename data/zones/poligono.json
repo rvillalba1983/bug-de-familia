@@ -7,6 +7,18 @@
     {
       "id": "caja_2",
       "material": "restos"
+    },
+    {
+      "id": "bateria_que_se_carga_con_aplausos",
+      "material": "bateria_que_se_carga_con_aplausos"
+    },
+    {
+      "id": "boligrafo_que_solo_escribe_en_invisible",
+      "material": "boligrafo_que_solo_escribe_en_invisible"
+    },
+    {
+      "id": "fax_que_envia_a_otra_dimension",
+      "material": "fax_que_envia_a_otra_dimension"
     }
   ],
   "geometry": {
@@ -435,6 +447,18 @@
         1656,
         2804
       ]
+    ],
+    "bateria_que_se_carga_con_aplausos": [
+      3460,
+      940
+    ],
+    "boligrafo_que_solo_escribe_en_invisible": [
+      2840,
+      3380
+    ],
+    "fax_que_envia_a_otra_dimension": [
+      2460,
+      260
     ]
   },
   "id": "poligono",
@@ -458,6 +482,21 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "bateria_que_se_carga_con_aplausos",
+      "id": "bateria_que_se_carga_con_aplausos",
+      "type": "crate"
+    },
+    {
+      "at": "boligrafo_que_solo_escribe_en_invisible",
+      "id": "boligrafo_que_solo_escribe_en_invisible",
+      "type": "crate"
+    },
+    {
+      "at": "fax_que_envia_a_otra_dimension",
+      "id": "fax_que_envia_a_otra_dimension",
+      "type": "crate"
     }
   ],
   "name": "Polígono de Reparto",
@@ -555,7 +594,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "jubilado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "bola_petanca"
     }
   ],
   "changes": [

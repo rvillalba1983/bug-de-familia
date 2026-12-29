@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "tostadora_filosofica",
+      "material": "tostadora_filosofica"
+    },
+    {
+      "id": "gafas_que_ven_el_futuro_pero_solo_el_pasado",
+      "material": "gafas_que_ven_el_futuro_pero_solo_el_pasado"
     }
   ],
   "geometry": {
@@ -377,6 +385,14 @@
         2500,
         2360
       ]
+    ],
+    "tostadora_filosofica": [
+      2720,
+      1800
+    ],
+    "gafas_que_ven_el_futuro_pero_solo_el_pasado": [
+      3260,
+      2560
     ]
   },
   "homes": {
@@ -410,6 +426,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "tostadora_filosofica",
+      "id": "tostadora_filosofica",
+      "type": "crate"
+    },
+    {
+      "at": "gafas_que_ven_el_futuro_pero_solo_el_pasado",
+      "id": "gafas_que_ven_el_futuro_pero_solo_el_pasado",
+      "type": "crate"
     }
   ],
   "name": "La Antecámara",
@@ -503,7 +529,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "plegado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "avion_papel"
     }
   ],
   "climate": {

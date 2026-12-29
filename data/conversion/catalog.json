@@ -1156,9 +1156,10 @@
    "name": "Sabor repugnante",
    "positive": true,
    "effects": {
-    "damage_taken": 0.95
+    "damage_taken": 0.95,
+    "bad_taste": 1
    },
-   "desc": "Sabe fatal. Los Grux aún no están aquí: solo aguanta un poco más."
+   "desc": "Sabe fatal. Aguanta un poco más y ningún Grux se atreve a robarte."
   },
   "p031": {
    "name": "Potencia absurda",
@@ -1248,9 +1249,10 @@
    "name": "Hipotecada",
    "positive": true,
    "effects": {
-    "damage_taken": 0.7
+    "damage_taken": 0.7,
+    "mortgaged": 1
    },
-   "desc": "Dura mucho. Los Grux vendrán a cobrar, algún día."
+   "desc": "Dura mucho. Los Grux pasarán a cobrarla: paga un repuesto o morderán la pieza."
   },
   "p045": {
    "name": "Reparto garantizado",

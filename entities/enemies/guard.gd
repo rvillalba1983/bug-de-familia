@@ -3,6 +3,8 @@ extends CharacterBody2D
 ## Guardia con patrulla, investigación de ruidos y persecución.
 
 signal attacked
+## Uno de sus golpes o disparos ha llegado al jugador.
+signal struck
 signal alert_started
 signal alert_ended
 signal fell(guard: Guard)
@@ -38,6 +40,9 @@ const STUCK_SHARE: float = 0.25
 const STUCK_TIME: float = 0.5
 const FLEE_DISTANCE: float = 260.0
 const MAX_HEALTH: float = 100.0
+## Quien solo gira a la derecha da la vuelta entera si lo suyo queda más a la izquierda que esto.
+const LEFT_ALLOWED: float = 0.9
+const TURN_SPEED: float = 9.0
 
 var state: State = State.PATROL
 var detector: Detector = Detector.new(VIEW_RANGE, VIEW_HALF_ANGLE, true)
@@ -75,6 +80,18 @@ var _passive_by_day: bool = false
 var knockback: Knockback = Knockback.new()
 ## Lo que frena el suelo que pisa, por ejemplo una zona inundada.
 var ground_factor: float = 1.0
+## Rasgos de su raza (ADR 0101). Los pone y los cambia `ZoneTraits`.
+var hearing: float = 1.0
+var wall_hearing: float = 0.5
+var trait_speed: float = 1.0
+var trait_hurt: float = 1.0
+## Lo que le hace un fenómeno extraordinario (ADR 0105).
+var odd_speed: float = 1.0
+var only_right: bool = false
+var can_strike: bool = true
+## Alerta pero quieto, por ejemplo mientras vota.
+var hold_time: float = 0.0
+var _turning: bool = false
 var visual: GuardVisual
 var attack: GuardAttack
 var impacts: GuardImpacts
@@ -303,10 +320,10 @@ func restore_fallen() -> void:
 func hear(origin: Vector2, radius: float) -> void:
 	if passive or state == State.ALERT or state == State.STUNNED or state == State.DOWN:
 		return
-	var heard: float = radius
+	var heard: float = radius * hearing
 	var world: World2D = get_world_2d()
 	if Detector.ray_end(global_position, origin, world, PhysicsLayers.WALLS) != origin:
-		heard *= 0.5
+		heard *= wall_hearing
 	if global_position.distance_to(origin) <= heard:
 		investigate(origin)
 
@@ -419,6 +436,10 @@ func _tick_alert(delta: float) -> void:
 		alert_ended.emit()
 		investigate(point)
 		return
+	if hold_time > 0.0:
+		hold_time -= delta
+		velocity = Vector2.ZERO
+		return
 	if attack.handle_windup(delta):
 		return
 	var distance: float = global_position.distance_to(target.global_position)
@@ -523,7 +544,10 @@ func _move_toward_point(point: Vector2, speed: float, delta: float, on_arrive: C
 
 func _steer(point: Vector2, speed: float, delta: float) -> void:
 	var direction: Vector2 = global_position.direction_to(point)
-	velocity = direction * speed * ground_factor
+	if only_right and not _turn_right(direction.angle(), delta):
+		velocity = Vector2.ZERO
+		return
+	velocity = direction * speed * ground_factor * trait_speed * odd_speed
 	detector.facing_angle = direction.angle()
 	var step: float = get_physics_process_delta_time()
 	if delta <= step * 1.5:
@@ -535,3 +559,17 @@ func _steer(point: Vector2, speed: float, delta: float) -> void:
 	velocity = (walking * delta).limit_length(global_position.distance_to(point)) / step
 	move_and_slide()
 	velocity = walking
+
+
+## La Manada no sabe girar a la izquierda: si le toca, da la vuelta por la derecha sin avanzar.
+## Devuelve si ya mira hacia donde tiene que ir.
+func _turn_right(goal: float, delta: float) -> bool:
+	var gap: float = angle_difference(detector.facing_angle, goal)
+	if not _turning and gap >= -LEFT_ALLOWED:
+		return true
+	_turning = true
+	if absf(gap) <= maxf(TURN_SPEED * delta, 0.05):
+		_turning = false
+		return true
+	detector.facing_angle = wrapf(detector.facing_angle + TURN_SPEED * delta, -PI, PI)
+	return false

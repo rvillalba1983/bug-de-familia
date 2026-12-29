@@ -288,6 +288,13 @@ var zone_cult: ZoneCult
 var zone_knower: ZoneKnower
 var zone_critter: ZoneCritter
 var dares: AiDares
+## Rasgos de cada raza y robos de los Grux (ADR 0101).
+var zone_traits: ZoneTraits
+var zone_grux: ZoneGrux
+## Gravedad, tiempo y demás cosas que se estropean (ADR 0105).
+var zone_phenomena: ZonePhenomena
+## La IA que se sale de tu cabeza a pegarte (ADR 0103).
+var zone_brawl: ZoneBrawl
 var combos: PieceCombos
 var opinions: PieceOpinions
 var rare_pieces: RarePieces
@@ -468,6 +475,11 @@ func _build_wanderers() -> void:
 		zone_press.manager = zone_manager
 		add_child(zone_press)
 		zone_press.build()
+		zone_grux = ZoneGrux.new()
+		zone_grux.level = self
+		zone_grux.manager = zone_manager
+		add_child(zone_grux)
+		zone_grux.build()
 		zone_shadow = ZoneShadow.new()
 		zone_cult = ZoneCult.new()
 		zone_knower = ZoneKnower.new()
@@ -477,6 +489,16 @@ func _build_wanderers() -> void:
 			oddity.set("manager", zone_manager)
 			add_child(oddity)
 			oddity.call("build")
+	zone_brawl = ZoneBrawl.new()
+	zone_brawl.level = self
+	zone_brawl.manager = zone_manager
+	add_child(zone_brawl)
+	zone_brawl.build()
+	zone_phenomena = ZonePhenomena.new()
+	zone_phenomena.level = self
+	zone_phenomena.manager = zone_manager
+	add_child(zone_phenomena)
+	zone_phenomena.build()
 	zone_votes = ZoneVotes.new()
 	zone_votes.level = self
 	add_child(zone_votes)
@@ -491,6 +513,9 @@ func _ready() -> void:
 	views = ViewSwitcher.new()
 	views.zone = self
 	add_child(views)
+	zone_traits = ZoneTraits.new()
+	zone_traits.level = self
+	add_child(zone_traits)
 	gags = ViewGags.new()
 	gags.level = self
 	add_child(gags)

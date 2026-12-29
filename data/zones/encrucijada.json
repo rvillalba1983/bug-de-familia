@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "aleacion_magnetica"
+    },
+    {
+      "id": "raton_de_ordenador_que_huye",
+      "material": "raton_de_ordenador_que_huye"
+    },
+    {
+      "id": "nevera_que_te_juzga_por_lo_que_comes",
+      "material": "nevera_que_te_juzga_por_lo_que_comes"
     }
   ],
   "geometry": {
@@ -463,6 +471,14 @@
         3104,
         2564
       ]
+    ],
+    "raton_de_ordenador_que_huye": [
+      2240,
+      3040
+    ],
+    "nevera_que_te_juzga_por_lo_que_comes": [
+      480,
+      1580
     ]
   },
   "id": "encrucijada",
@@ -486,6 +502,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "raton_de_ordenador_que_huye",
+      "id": "raton_de_ordenador_que_huye",
+      "type": "crate"
+    },
+    {
+      "at": "nevera_que_te_juzga_por_lo_que_comes",
+      "id": "nevera_que_te_juzga_por_lo_que_comes",
+      "type": "crate"
     }
   ],
   "name": "La Encrucijada",
@@ -594,7 +620,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "grux",
-      "hostile": true
+      "hostile": true,
+      "weapon": "dentadura"
     }
   ],
   "changes": [

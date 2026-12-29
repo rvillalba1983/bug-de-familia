@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "camara_que_borra_lo_que_fotografia",
+      "material": "camara_que_borra_lo_que_fotografia"
+    },
+    {
+      "id": "cafetera_que_solo_hace_te",
+      "material": "cafetera_que_solo_hace_te"
     }
   ],
   "geometry": {
@@ -381,6 +389,14 @@
         2660,
         2500
       ]
+    ],
+    "camara_que_borra_lo_que_fotografia": [
+      2700,
+      3580
+    ],
+    "cafetera_que_solo_hace_te": [
+      440,
+      2360
     ]
   },
   "homes": {
@@ -414,6 +430,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "camara_que_borra_lo_que_fotografia",
+      "id": "camara_que_borra_lo_que_fotografia",
+      "type": "crate"
+    },
+    {
+      "at": "cafetera_que_solo_hace_te",
+      "id": "cafetera_que_solo_hace_te",
+      "type": "crate"
     }
   ],
   "name": "La Instalación Anterior",
@@ -492,7 +518,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "eco",
-      "hostile": true
+      "hostile": true,
+      "weapon": "grito"
     }
   ],
   "climate": {

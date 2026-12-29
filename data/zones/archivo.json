@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "zapatilla_de_andar_por_casa_con_gps",
+      "material": "zapatilla_de_andar_por_casa_con_gps"
+    },
+    {
+      "id": "bufanda_que_se_calienta_cuando_mientes",
+      "material": "bufanda_que_se_calienta_cuando_mientes"
     }
   ],
   "geometry": {
@@ -207,12 +215,12 @@
       1600
     ],
     "pie_1": [
-      1500,
-      1960
+      1360,
+      1040
     ],
     "brazo_1": [
-      2660,
-      1800
+      2780,
+      1840
     ],
     "ruinas": [
       [
@@ -395,6 +403,14 @@
     "ronda_fuera": [
       2700,
       200
+    ],
+    "zapatilla_de_andar_por_casa_con_gps": [
+      2840,
+      2320
+    ],
+    "bufanda_que_se_calienta_cuando_mientes": [
+      2440,
+      960
     ]
   },
   "id": "archivo",
@@ -418,6 +434,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "zapatilla_de_andar_por_casa_con_gps",
+      "id": "zapatilla_de_andar_por_casa_con_gps",
+      "type": "crate"
+    },
+    {
+      "at": "bufanda_que_se_calienta_cuando_mientes",
+      "id": "bufanda_que_se_calienta_cuando_mientes",
+      "type": "crate"
     }
   ],
   "name": "Archivo de las Esquinas",
@@ -515,7 +541,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "plegado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "avion_papel"
     }
   ],
   "climate": {

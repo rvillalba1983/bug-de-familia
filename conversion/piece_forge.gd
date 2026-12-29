@@ -10,7 +10,7 @@ const MULTIPLIERS: Array[String] = [
 	"damage_taken", "wear", "run_noise", "cooldown", "use_wear", "crouch_speed", "panic_speed",
 	"one_leg", "night_off",
 ]
-const FLAGS: Array[String] = ["clingy", "acid_proof", "head_guard", "tick_noise", "worry_noise", "excuse"]
+const FLAGS: Array[String] = ["clingy", "acid_proof", "head_guard", "tick_noise", "worry_noise", "excuse", "bad_taste", "mortgaged"]
 
 
 ## score va de 0 (todo mal) a 1 (todo bien y rápido).

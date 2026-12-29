@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "tostadora_que_solo_tuesta_por_un_lado",
+      "material": "tostadora_que_solo_tuesta_por_un_lado"
+    },
+    {
+      "id": "anillo_que_se_agranda_cuando_estas_nervioso",
+      "material": "anillo_que_se_agranda_cuando_estas_nervioso"
     }
   ],
   "geometry": {
@@ -405,6 +413,14 @@
     "ronda_fuera": [
       200,
       2700
+    ],
+    "tostadora_que_solo_tuesta_por_un_lado": [
+      2360,
+      580
+    ],
+    "anillo_que_se_agranda_cuando_estas_nervioso": [
+      820,
+      2580
     ]
   },
   "homes": {
@@ -438,6 +454,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "tostadora_que_solo_tuesta_por_un_lado",
+      "id": "tostadora_que_solo_tuesta_por_un_lado",
+      "type": "crate"
+    },
+    {
+      "at": "anillo_que_se_agranda_cuando_estas_nervioso",
+      "id": "anillo_que_se_agranda_cuando_estas_nervioso",
+      "type": "crate"
     }
   ],
   "name": "Camino de los Dientes",
@@ -516,7 +542,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "grux",
-      "hostile": true
+      "hostile": true,
+      "weapon": "dentadura"
     }
   ],
   "changes": [

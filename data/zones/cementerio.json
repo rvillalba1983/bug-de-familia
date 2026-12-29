@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "mando_a_distancia_que_solo_funciona_si_gritas",
+      "material": "mando_a_distancia_que_solo_funciona_si_gritas"
+    },
+    {
+      "id": "calcetines_que_se_emparejan_solos",
+      "material": "calcetines_que_se_emparejan_solos"
     }
   ],
   "geometry": {
@@ -417,6 +425,14 @@
         2300,
         960
       ]
+    ],
+    "mando_a_distancia_que_solo_funciona_si_gritas": [
+      3100,
+      860
+    ],
+    "calcetines_que_se_emparejan_solos": [
+      2940,
+      3560
     ]
   },
   "id": "cementerio",
@@ -440,6 +456,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "mando_a_distancia_que_solo_funciona_si_gritas",
+      "id": "mando_a_distancia_que_solo_funciona_si_gritas",
+      "type": "crate"
+    },
+    {
+      "at": "calcetines_que_se_emparejan_solos",
+      "id": "calcetines_que_se_emparejan_solos",
+      "type": "crate"
     }
   ],
   "name": "Cementerio de Robots",
@@ -538,7 +564,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "jubilado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "bola_petanca"
     }
   ],
   "climate": {

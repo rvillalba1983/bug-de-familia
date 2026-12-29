@@ -45,6 +45,8 @@ var perks: AiPerks = AiPerks.new(team)
 ## Devuelven los datos de los avisos de zona; sin ellos, esas IAs no los dan.
 var route_hint: Callable = Callable()
 var treason_hint: Callable = Callable()
+## Reta a pelear a la IA que ya no aguanta más. Devuelve si es de las que pegan (ADR 0103).
+var brawl: Callable = Callable()
 var nicknames: Nicknames = Nicknames.new()
 var bubble: SpeechBubble
 var voice: BlablaVoice
@@ -249,6 +251,8 @@ func on_all_wrong() -> void:
 		return
 	var id: String = options[level.rng.randi_range(0, options.size() - 1)]
 	_enqueue(id, "offended")
+	if team.is_last_straw(id) and brawl.is_valid() and brawl.call(id):
+		return
 	if team.offend(id, level.rng):
 		ai_lost_forever.emit()
 

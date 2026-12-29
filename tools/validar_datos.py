@@ -58,6 +58,12 @@ class Informe:
 # ---------------------------------------------------------------------------
 
 
+# Tipos de paso entre zonas (ADR 0109).
+ESTILOS_DE_PASO = {
+    "sendero", "tunel", "cueva", "escalera", "puente", "tuberia", "verja", "boca", "cinta", "pasillo",
+}
+
+
 def cargar_json(ruta: Path, informe: Informe) -> Any:
     """Carga un JSON y avisa si el archivo esta roto."""
     rel = ruta.relative_to(RAIZ).as_posix()
@@ -417,6 +423,8 @@ def _comprobar_camino(
     es_punto = lambda valor: (
         isinstance(valor, list) and len(valor) == 2 and all(isinstance(n, (int, float)) for n in valor)
     )
+    if corredor.get("style", "sendero") not in ESTILOS_DE_PASO:
+        informe.error(rel, "%s.style: %r no es un paso conocido" % (campo, corredor.get("style")))
     camino = corredor.get("trail")
     if not isinstance(camino, list) or len(camino) < 4 or not all(es_punto(punto) for punto in camino):
         informe.error(rel, "%s.trail: se esperaban al menos cuatro puntos [x, y]" % campo)

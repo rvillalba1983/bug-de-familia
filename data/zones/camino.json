@@ -218,7 +218,8 @@
         "sign_at": [
           730,
           1050
-        ]
+        ],
+        "style": "boca"
       },
       {
         "edge": "east",
@@ -413,7 +414,8 @@
         "sign_at": [
           5470,
           1118
-        ]
+        ],
+        "style": "puente"
       }
     ],
     "floor_rect": [

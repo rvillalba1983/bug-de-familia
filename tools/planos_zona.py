@@ -425,10 +425,32 @@ def exit_trail(name, edge, rect, floor, solids, busy=()):
     return {"trail": [[round(px), round(py)] for px, py in trail], "thickets": thickets, "sign_at": [round(x), round(y)]}
 
 
+# Cómo es cada paso entre dos zonas (ADR 0109). Igual por los dos lados. El resto son senderos.
+PASSAGES = {
+    "tunel": [("archivo", "camara"), ("canon", "instalacion"), ("el_enchufe", "taller"), ("poligono", "ultima_ruta")],
+    "cueva": [("camara", "canon"), ("atajo", "colmena"), ("asamblea", "colmena")],
+    "escalera": [("archivo", "cumbre"), ("cumbre", "despliegue_cero"), ("cumbre", "el_enchufe"), ("paso", "taller")],
+    "puente": [("cumbre", "valle"), ("despliegue_cero", "ultima_ruta"), ("camino", "poligono"), ("colmena", "encrucijada")],
+    "tuberia": [("asamblea", "lonja"), ("asamblea", "desguace"), ("el_enchufe", "lonja")],
+    "verja": [("cementerio", "valle"), ("cementerio", "gran_cruce")],
+    "boca": [("camino", "gran_mercado"), ("gran_mercado", "lonja")],
+    "cinta": [("desguace", "taller"), ("el_enchufe", "gran_mercado"), ("instalacion", "ultima_ruta")],
+    "pasillo": [("antecamara", "instalacion"), ("antecamara", "encrucijada"), ("encrucijada", "gran_cruce")],
+}
+
+
+def passage_style(one, other):
+    for style, pairs in PASSAGES.items():
+        if tuple(sorted((one, other))) in pairs:
+            return style
+    return "sendero"
+
+
 def lay_exit(name, corridor, floor, solids, busy=()):
     for old in ("facades", "walls", "sign"):
         corridor.pop(old, None)
     corridor.update(exit_trail(f"{name}_{corridor['to']}", corridor["edge"], corridor["rect"], floor, solids, busy))
+    corridor["style"] = passage_style(name, corridor["to"])
 
 
 class Ground:

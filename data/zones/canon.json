@@ -194,7 +194,8 @@
         "sign_at": [
           1382,
           730
-        ]
+        ],
+        "style": "cueva"
       },
       {
         "edge": "south",
@@ -365,7 +366,8 @@
         "sign_at": [
           1118,
           4910
-        ]
+        ],
+        "style": "tunel"
       }
     ],
     "floor_rect": [

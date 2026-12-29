@@ -242,7 +242,8 @@
         "sign_at": [
           2232,
           730
-        ]
+        ],
+        "style": "escalera"
       },
       {
         "edge": "south",
@@ -437,7 +438,8 @@
         "sign_at": [
           1968,
           3670
-        ]
+        ],
+        "style": "tunel"
       },
       {
         "edge": "east",
@@ -650,7 +652,8 @@
         "sign_at": [
           3670,
           3620
-        ]
+        ],
+        "style": "sendero"
       }
     ],
     "floor_rect": [

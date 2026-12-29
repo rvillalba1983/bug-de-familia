@@ -18,11 +18,14 @@ const JUNK: Array[String] = ["ciudad", "taller", "barro", "archivo", "mercado"]
 var footprint: Rect2
 ## El dibujo, que la tercera persona pone de pie.
 var shape: PolyBatch = PolyBatch.new()
+## Con volumen propio si no es maleza; si lo es, null.
+var model: SolidModel
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
-func setup(area: Rect2, biome: String) -> void:
+## `style` es el tipo de paso (ADR 0109): fuera de los senderos no hay maleza, sino lo suyo.
+func setup(area: Rect2, biome: String, style: String = "sendero") -> void:
 	footprint = area
 	position = Vector2(area.get_center().x, area.end.y)
 	collision_layer = PhysicsLayers.WALLS
@@ -34,9 +37,14 @@ func setup(area: Rect2, biome: String) -> void:
 	collider.position = Vector2(0.0, -area.size.y * 0.5)
 	add_child(collider)
 	_rng.seed = hash(area)
-	_grow(area.size, LEAF[biome], JUNK.has(biome))
 	var drawing: MeshInstance2D = MeshInstance2D.new()
-	drawing.mesh = shape.build()
+	if style == "sendero":
+		_grow(area.size, LEAF[biome], JUNK.has(biome))
+		drawing.mesh = shape.build()
+	else:
+		model = PassageStructures.new().build(StringName(style), area, 0)
+		drawing.mesh = model.build_2d()
+		drawing.position = Vector2(-area.size.x * 0.5, -area.size.y)
 	add_child(drawing)
 
 

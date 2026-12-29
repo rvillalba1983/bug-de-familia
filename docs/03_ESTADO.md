@@ -3,7 +3,10 @@
 > **TRASPASO (actualizar en cada sesión):**
 > - **Estado (29-dic, estructuras):** los bloques oscuros de las 23 zonas son ahora estructuras con su historia
 >   (montañas, chatarra, tumbas, muelas, archivadores...), iguales en las dos vistas (**ADR 0108**). Falta que el
->   director lo juegue. Siguiente: salidas distintas según la zona, no siempre senderos.
+>   director lo juegue.
+> - **Estado (29-dic, salidas):** además de senderos hay túneles, cuevas, escaleras, puentes, tuberías, verjas, una
+>   boca, cintas y pasillos (**ADR 0109**). Siguiente, elegido por el director: dos misiones cortas por zona, cada una
+>   con su recinto, y que el recinto del caso deje de ser igual en todas.
 > - **Estado (29-dic, planos y caminos):** las 23 zonas que compartían plano tienen el suyo (**ADR 0106**) y las
 >   salidas de las 24 son caminos sinuosos entre maleza, con carteles viejos (**ADR 0107**). Todo sale de
 >   `tools/planos_zona.py`. Falta que el director lo juegue.

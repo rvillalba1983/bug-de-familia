@@ -218,7 +218,8 @@
         "sign_at": [
           2168,
           730
-        ]
+        ],
+        "style": "tunel"
       },
       {
         "edge": "south",
@@ -431,7 +432,8 @@
         "sign_at": [
           2432,
           3670
-        ]
+        ],
+        "style": "escalera"
       },
       {
         "edge": "east",
@@ -620,7 +622,8 @@
         "sign_at": [
           3870,
           2088
-        ]
+        ],
+        "style": "cinta"
       }
     ],
     "floor_rect": [

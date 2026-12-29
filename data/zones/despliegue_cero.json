@@ -298,7 +298,8 @@
         "sign_at": [
           2032,
           430
-        ]
+        ],
+        "style": "escalera"
       },
       {
         "edge": "south",
@@ -511,7 +512,8 @@
         "sign_at": [
           1472,
           3170
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "south",
@@ -748,7 +750,8 @@
         "sign_at": [
           2360,
           3170
-        ]
+        ],
+        "style": "puente"
       },
       {
         "edge": "east",
@@ -937,7 +940,8 @@
         "sign_at": [
           3170,
           1105
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "east",
@@ -1108,7 +1112,8 @@
         "sign_at": [
           3170,
           1825
-        ]
+        ],
+        "style": "sendero"
       }
     ],
     "cracked_mark": [

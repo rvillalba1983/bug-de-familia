@@ -177,17 +177,28 @@ func _build_structures() -> void:
 	_structure_look = ShaderMaterial.new()
 	_structure_look.shader = STRUCTURE_SHADER
 	for node: Node in _zone.actors.get_children():
-		if not node is ZoneStructure:
-			continue
-		var structure: ZoneStructure = node
-		var tool: SurfaceTool = SurfaceTool.new()
-		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-		structure.model.build_3d(tool, structure.footprint.position, structure.rise())
-		var shape: MeshInstance3D = MeshInstance3D.new()
-		shape.mesh = tool.commit()
-		shape.material_override = _structure_look
-		shape.scale = _walls.scale
-		add_child(shape)
+		if node is ZoneStructure:
+			var structure: ZoneStructure = node
+			_raise(structure.model, structure.footprint.position, structure.rise())
+		elif node is PassageGate:
+			_raise((node as PassageGate).model, (node as PassageGate).corner, PassageGate.RISE)
+		elif node is Thicket and (node as Thicket).model != null:
+			var piece: Thicket = node
+			var shape: MeshInstance3D = _raise(piece.model, piece.footprint.position, ZoneStructure.RISE)
+			shape.visibility_range_end = THICKET_SEEN * WorldView.SCALE
+			piece.tree_exiting.connect(shape.queue_free)
+
+
+func _raise(model: SolidModel, at: Vector2, rise: float) -> MeshInstance3D:
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	model.build_3d(tool, at, rise)
+	var shape: MeshInstance3D = MeshInstance3D.new()
+	shape.mesh = tool.commit()
+	shape.material_override = _structure_look
+	shape.scale = _walls.scale
+	add_child(shape)
+	return shape
 
 
 ## Los dibujos de las fachadas van pegados al volumen.
@@ -247,7 +258,7 @@ func _build_thickets() -> void:
 	look.distance_fade_max_distance = 240.0 * WorldView.SCALE
 	look.albedo_color = _zone.atmosphere.tone()
 	for node: Node in _zone.actors.get_children():
-		if not node is Thicket:
+		if not node is Thicket or (node as Thicket).model != null:
 			continue
 		var thicket: Thicket = node
 		var tool: SurfaceTool = SurfaceTool.new()

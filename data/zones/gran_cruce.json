@@ -236,7 +236,8 @@
         "sign_at": [
           2832,
           730
-        ]
+        ],
+        "style": "pasillo"
       },
       {
         "edge": "west",
@@ -437,7 +438,8 @@
         "sign_at": [
           730,
           1752
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "east",
@@ -608,7 +610,8 @@
         "sign_at": [
           4670,
           1520
-        ]
+        ],
+        "style": "verja"
       }
     ],
     "floor_rect": [

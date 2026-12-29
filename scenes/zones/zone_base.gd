@@ -412,7 +412,7 @@ func _build_look() -> void:
 	var biome: String = str(_floor_art()[0])
 	decor = ZoneDecor.new()
 	for corridor: Dictionary in _definition().corridors():
-		decor.add_trail(corridor["trail"], biome)
+		decor.add_trail(corridor["trail"], biome, corridor["style"])
 	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), decor_clear_points())
 	var casters: Array[Dictionary] = []
 	var lights: Array[Dictionary] = []
@@ -420,7 +420,11 @@ func _build_look() -> void:
 		if node is ZoneStructure:
 			var structure: ZoneStructure = node
 			casters.append({"footprint": structure.footprint, "height": ZoneStructure.SHADOW_HEIGHT})
-			lights.append_array(structure.night_lights())
+			lights.append_array(structure.model.lights_at(structure.footprint.position))
+		elif node is PassageGate:
+			lights.append_array((node as PassageGate).model.lights_at((node as PassageGate).corner))
+		elif node is Thicket and (node as Thicket).model != null:
+			lights.append_array((node as Thicket).model.lights_at((node as Thicket).footprint.position))
 		elif node is Wall:
 			var wall: Wall = node
 			if wall.kind != Wall.Kind.DOOR and not wall.is_tree():
@@ -461,7 +465,7 @@ func decor_clear_points() -> Array[Vector2]:
 			for step: int in range(3):
 				result.append(trail[index].lerp(trail[index + 1], float(step) / 3.0))
 	for node: Node in actors.get_children():
-		if node is Node2D and not (node is Wall or node is Thicket or node is ZoneStructure or node is Guard):
+		if node is Node2D and not (node is Wall or node is Thicket or node is ZoneStructure or node is PassageGate or node is Guard):
 			result.append((node as Node2D).position)
 	return result
 
@@ -524,8 +528,12 @@ func _build_corridors() -> void:
 func _build_trail(corridor: Dictionary) -> void:
 	for area: Rect2 in corridor["thickets"]:
 		var thicket: Thicket = Thicket.new()
-		thicket.setup(area, str(_floor_art()[0]))
+		thicket.setup(area, str(_floor_art()[0]), corridor["style"])
 		actors.add_child(thicket)
+	if corridor["style"] != "sendero":
+		var gate: PassageGate = PassageGate.new()
+		gate.setup(corridor["style"], corridor["rect"], corridor["edge"])
+		actors.add_child(gate)
 	var trail: PackedVector2Array = corridor["trail"]
 	var to_zone: String = str(corridor["to"])
 	var sign_post: OldSign = OldSign.new()
@@ -1383,6 +1391,8 @@ func _all_blockers() -> Array[Rect2]:
 	for corridor: Dictionary in _definition().corridors():
 		for area: Rect2 in corridor["thickets"]:
 			result.append(area)
+		if corridor["style"] != "sendero":
+			result.append_array(PassageGate.flanks(corridor["rect"], corridor["edge"]))
 	return result
 
 

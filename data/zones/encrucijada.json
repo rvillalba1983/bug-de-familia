@@ -206,7 +206,8 @@
         "sign_at": [
           2368,
           730
-        ]
+        ],
+        "style": "puente"
       },
       {
         "edge": "south",
@@ -407,7 +408,8 @@
         "sign_at": [
           2632,
           4070
-        ]
+        ],
+        "style": "pasillo"
       },
       {
         "edge": "west",
@@ -608,7 +610,8 @@
         "sign_at": [
           730,
           2085
-        ]
+        ],
+        "style": "pasillo"
       },
       {
         "edge": "east",
@@ -809,7 +812,8 @@
         "sign_at": [
           4270,
           2052
-        ]
+        ],
+        "style": "sendero"
       }
     ],
     "floor_rect": [

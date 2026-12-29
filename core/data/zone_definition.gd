@@ -206,6 +206,7 @@ func corridors() -> Array[Dictionary]:
 			"rect": _to_rect(corridor.get("rect", [0.0, 0.0, 0.0, 0.0])),
 			"trail": trail,
 			"thickets": _to_rects(corridor["thickets"]),
+			"style": str(corridor.get("style", "sendero")),
 			"sign_at": Vector2(float(corridor["sign_at"][0]), float(corridor["sign_at"][1])),
 			"distance": int(corridor.get("distance", 0)),
 		})

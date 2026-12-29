@@ -32,8 +32,8 @@
       "name": "Cipriano Bulón (Jubilado)",
       "race": "jubilado",
       "pos": [
-        2290,
-        2990
+        3370,
+        2450
       ],
       "dialogue": "cipriano_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Zarpa Kilómetro (Manada)",
       "race": "manada",
       "pos": [
-        4210,
-        1610
+        2650,
+        1510
       ],
       "dialogue": "zarpa_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "Rauda, repartidora con un paquete",
       "race": "manada",
       "pos": [
-        1370,
-        2150
+        2690,
+        3590
       ],
       "dialogue": "repartidora_start",
       "art": [
@@ -159,8 +159,8 @@
       "id": "e_etiquetas",
       "name": "Rollo de etiquetas",
       "pos": [
-        2010,
-        1270
+        2130,
+        3450
       ],
       "art": [
         "etiqueta",
@@ -174,8 +174,8 @@
       "id": "e_acta",
       "name": "Acta del club que no existe",
       "pos": [
-        510,
-        290
+        1630,
+        2590
       ],
       "art": [
         "acta",
@@ -880,9 +880,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3180,
+        3160,
         3060,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -892,7 +892,7 @@
       "id": "hueco_sala",
       "rect": [
         3440,
-        2850,
+        2860,
         40,
         80
       ],
@@ -964,8 +964,8 @@
       "id": "paquete_igual",
       "name": "Caja vacía con lazo",
       "pos": [
-        870,
-        2470
+        1390,
+        1610
       ],
       "art": [
         "caja",
@@ -983,8 +983,8 @@
       "id": "cambiazo",
       "name": "Pila de paquetes de Rauda",
       "pos": [
-        4410,
-        2930
+        1450,
+        2730
       ],
       "art": [
         "caja",
@@ -1059,10 +1059,10 @@
       "name": "Entrar en el club que no existe",
       "goal": {
         "area": [
-          3040,
-          2740,
-          400,
-          320
+          3120,
+          2820,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el club que no existe.",

@@ -32,8 +32,8 @@
       "name": "Casimiro Engranaje (Jubilado)",
       "race": "jubilado",
       "pos": [
-        1410,
-        3870
+        90,
+        3090
       ],
       "dialogue": "casimiro_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Índice Arruga (Plegada)",
       "race": "plegado",
       "pos": [
-        2490,
-        1030
+        1430,
+        350
       ],
       "dialogue": "indice_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Ronda del Índice (Plegados)",
       "race": "plegado",
       "pos": [
-        220,
-        2210
+        900,
+        2230
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_etiqueta_cajon",
       "name": "Copia de la etiqueta",
       "pos": [
-        3790,
-        450
+        2130,
+        1750
       ],
       "art": [
         "etiqueta",
@@ -194,8 +194,8 @@
       "id": "e_ficha_perdida",
       "name": "Ficha de objeto perdido",
       "pos": [
-        4010,
-        870
+        2350,
+        4070
       ],
       "art": [
         "acta",
@@ -922,7 +922,7 @@
       "rect": [
         3700,
         3110,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         3500,
-        2900,
+        2910,
         40,
         80
       ],
@@ -1012,8 +1012,8 @@
       "id": "piedra",
       "name": "Piedra sin ficha",
       "pos": [
-        2650,
-        2910
+        1770,
+        3510
       ],
       "art": [
         "objeto_perdido",
@@ -1131,10 +1131,10 @@
       "name": "Entrar en la sala del cajón X",
       "goal": {
         "area": [
-          3540,
-          2790,
-          400,
-          320
+          3620,
+          2870,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala del cajón X.",

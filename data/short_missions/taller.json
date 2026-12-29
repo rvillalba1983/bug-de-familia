@@ -1,0 +1,904 @@
+{
+  "enclosures": [
+    {
+      "id": "m_sopa",
+      "skin": "engranaje",
+      "walls": [
+        [
+          340,
+          100,
+          160,
+          40
+        ],
+        [
+          180,
+          140,
+          200,
+          40
+        ],
+        [
+          460,
+          140,
+          120,
+          40
+        ],
+        [
+          180,
+          180,
+          40,
+          40
+        ],
+        [
+          540,
+          180,
+          40,
+          40
+        ],
+        [
+          100,
+          220,
+          120,
+          40
+        ],
+        [
+          540,
+          220,
+          120,
+          40
+        ],
+        [
+          100,
+          260,
+          40,
+          80
+        ],
+        [
+          620,
+          260,
+          40,
+          80
+        ],
+        [
+          100,
+          340,
+          120,
+          40
+        ],
+        [
+          540,
+          340,
+          120,
+          40
+        ],
+        [
+          180,
+          380,
+          40,
+          40
+        ],
+        [
+          540,
+          380,
+          40,
+          40
+        ],
+        [
+          180,
+          420,
+          120,
+          40
+        ],
+        [
+          420,
+          420,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          380,
+          140,
+          80,
+          280
+        ],
+        [
+          220,
+          180,
+          160,
+          240
+        ],
+        [
+          460,
+          180,
+          80,
+          240
+        ],
+        [
+          140,
+          260,
+          80,
+          80
+        ],
+        [
+          540,
+          260,
+          80,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_pierna",
+      "skin": "chatarra",
+      "walls": [
+        [
+          220,
+          3860,
+          280,
+          40
+        ],
+        [
+          140,
+          3900,
+          120,
+          40
+        ],
+        [
+          460,
+          3900,
+          120,
+          40
+        ],
+        [
+          140,
+          3940,
+          40,
+          40
+        ],
+        [
+          540,
+          3940,
+          40,
+          40
+        ],
+        [
+          100,
+          3980,
+          80,
+          40
+        ],
+        [
+          300,
+          3980,
+          120,
+          40
+        ],
+        [
+          540,
+          3980,
+          80,
+          40
+        ],
+        [
+          100,
+          4020,
+          40,
+          80
+        ],
+        [
+          300,
+          4020,
+          40,
+          80
+        ],
+        [
+          380,
+          4020,
+          40,
+          80
+        ],
+        [
+          580,
+          4020,
+          40,
+          80
+        ],
+        [
+          100,
+          4100,
+          80,
+          40
+        ],
+        [
+          300,
+          4100,
+          120,
+          40
+        ],
+        [
+          540,
+          4100,
+          80,
+          40
+        ],
+        [
+          140,
+          4140,
+          40,
+          40
+        ],
+        [
+          540,
+          4140,
+          40,
+          40
+        ],
+        [
+          140,
+          4180,
+          120,
+          40
+        ],
+        [
+          500,
+          4180,
+          80,
+          40
+        ],
+        [
+          220,
+          4220,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          260,
+          3900,
+          200,
+          80
+        ],
+        [
+          180,
+          3940,
+          80,
+          240
+        ],
+        [
+          460,
+          3940,
+          80,
+          240
+        ],
+        [
+          260,
+          3980,
+          40,
+          240
+        ],
+        [
+          420,
+          3980,
+          40,
+          200
+        ],
+        [
+          140,
+          4020,
+          40,
+          80
+        ],
+        [
+          340,
+          4020,
+          40,
+          80
+        ],
+        [
+          540,
+          4020,
+          40,
+          80
+        ],
+        [
+          300,
+          4140,
+          120,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_sopa_da",
+      "patient": true,
+      "name": "Nieto Diésel (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        640,
+        520
+      ],
+      "dialogue": "m_sopa_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_sopa_fin0"
+          ],
+          "dialogue": "m_sopa_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_sopa_fin1"
+          ],
+          "dialogue": "m_sopa_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_pierna_da",
+      "patient": true,
+      "name": "Ambrosio Muelle (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        120,
+        4240
+      ],
+      "dialogue": "m_pierna_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_pierna_fin0"
+          ],
+          "dialogue": "m_pierna_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_pierna_fin1"
+          ],
+          "dialogue": "m_pierna_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_pierna_dentro",
+      "patient": true,
+      "name": "La pierna de Ambrosio",
+      "race": "maquina",
+      "pos": [
+        240,
+        4120
+      ],
+      "dialogue": "m_pierna_dentro",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        40,
+        40
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_pierna_fin0"
+          ],
+          "dialogue": "m_pierna_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_pierna_fin1"
+          ],
+          "dialogue": "m_pierna_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_sopa_visto",
+      "name": "Olla de la abuela",
+      "pos": [
+        320,
+        320
+      ],
+      "art": [
+        "cafetera_que_solo_hace_te",
+        64,
+        70
+      ],
+      "text": "Sopa de tornillos, tibia, once años después. En el fondo hay una nota: «Es de sobre».",
+      "observation": "Cuidado con las recetas de familia. Mira cómo saliste tú."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_sopa_a",
+      "name": "Válvula que llora",
+      "pos": [
+        240,
+        520
+      ],
+      "art": [
+        "generador",
+        50,
+        56
+      ],
+      "sets": [
+        "m_sopa_a"
+      ],
+      "requires": [
+        "m_sopa_b"
+      ],
+      "missing": "Sollozas tú antes que ella. Aún no es su turno.",
+      "done": "La válvula llora a gusto. Se le pasa enseguida."
+    },
+    {
+      "id": "m_sopa_b",
+      "name": "Válvula que protesta",
+      "pos": [
+        360,
+        520
+      ],
+      "art": [
+        "generador",
+        50,
+        56
+      ],
+      "sets": [
+        "m_sopa_b"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "¡Ñiiic! Era la que protestaba. Sigue protestando, pero abierta."
+    },
+    {
+      "id": "m_sopa_c",
+      "name": "Válvula callada",
+      "pos": [
+        480,
+        520
+      ],
+      "art": [
+        "generador",
+        50,
+        56
+      ],
+      "sets": [
+        "m_sopa_c",
+        "m_sopa_D"
+      ],
+      "requires": [
+        "m_sopa_a"
+      ],
+      "missing": "Ni se inmuta. Está esperando a que acaben las otras dos.",
+      "done": "No dice nada. La puerta de la cocina, sí: clonc."
+    },
+    {
+      "id": "m_pierna_a",
+      "name": "Timbre a ras de suelo",
+      "pos": [
+        440,
+        4280
+      ],
+      "art": [
+        "panel",
+        44,
+        40
+      ],
+      "sets": [
+        "m_pierna_a",
+        "m_pierna_d"
+      ],
+      "requires": [],
+      "missing": "Está a la altura de un pie. Contestan tres pisotones: «de día, no».",
+      "done": "Llamas con la punta del pie. Al otro lado alguien contesta con el talón.",
+      "when": [
+        "night"
+      ]
+    },
+    {
+      "id": "m_pierna_b",
+      "name": "Bisagra floja",
+      "pos": [
+        560,
+        4280
+      ],
+      "art": [
+        "grieta",
+        46,
+        34
+      ],
+      "sets": [
+        "m_pierna_b",
+        "m_pierna_d"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Le das una patada a la puerta de una pierna. Lo ha tomado como un saludo.",
+      "noise": 1100
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_sopa_puerta_D",
+      "rect": [
+        300,
+        420,
+        120,
+        40
+      ],
+      "flag": "m_sopa_D",
+      "name": "La sopa de Abuela RAM"
+    },
+    {
+      "id": "m_pierna_puerta_d",
+      "rect": [
+        420,
+        4180,
+        80,
+        40
+      ],
+      "flag": "m_pierna_d",
+      "name": "La pierna que no quiere volver"
+    }
+  ],
+  "dialogue": {
+    "m_sopa_fin0_dicho": {
+      "speaker": "m_sopa_da",
+      "text": "De sobre. Once años. ¿Y qué sobre? ¿Lo venden? ¡Pues ya está! ¡La abuela era práctica!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sopa_fin0_luego": {
+      "speaker": "m_sopa_da",
+      "text": "He comprado cuarenta sobres. Huele a infancia y a conservante.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sopa_fin1_dicho": {
+      "speaker": "m_sopa_da",
+      "text": "Lo sabía. ¿Y eso cuánto se echa? ¿A ojo? Voy a gastar una fortuna.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sopa_fin1_luego": {
+      "speaker": "m_sopa_da",
+      "text": "Le he puesto kilo y medio de cariño y sabe a llave inglesa. Está perfecta.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sopa_da": {
+      "speaker": "m_sopa_da",
+      "text": "¿Hueles eso? Yo tampoco. Ese es el drama.",
+      "options": [
+        {
+          "text": "Lo siento. Era de sobre.",
+          "next": "m_sopa_fin0_dicho",
+          "requires": [
+            "m_sopa_visto"
+          ],
+          "forbids": [
+            "m_sopa_hecha"
+          ],
+          "sets": [
+            "m_sopa_hecha",
+            "m_sopa_fin0"
+          ],
+          "ending": {
+            "mission": "m_sopa",
+            "standing": {
+              "jubilado": 3
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "El ingrediente secreto era el cariño.",
+          "next": "m_sopa_fin1_dicho",
+          "requires": [
+            "m_sopa_visto"
+          ],
+          "forbids": [
+            "m_sopa_hecha"
+          ],
+          "sets": [
+            "m_sopa_hecha",
+            "m_sopa_fin1"
+          ],
+          "ending": {
+            "mission": "m_sopa",
+            "standing": {
+              "jubilado": 4
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué tendría que oler?",
+          "next": "m_sopa_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_sopa_da_cuenta": {
+      "speaker": "m_sopa_da",
+      "text": "La sopa de tornillos de la abuela. Dejó la olla cerrada con tres válvulas y murió sin decir el orden. Bueno, lo dijo: «primero la que protesta, luego la que llora y al final la que se calla». Llevo once años escuchando válvulas.",
+      "options": [
+        {
+          "text": "Yo pongo la cuchara.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_sopa_oido"
+          ]
+        }
+      ]
+    },
+    "m_pierna_fin0_otro": {
+      "speaker": "m_pierna_da",
+      "text": "¡Ha vuelto! Pero ahora manda ella. Salimos mañana para el mar. No sé nadar. Ella tampoco.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_fin1_otro": {
+      "speaker": "m_pierna_da",
+      "text": "Me ha dejado por alguien con más mundo. Lo entiendo. La echo de menos en el lado izquierdo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_da": {
+      "speaker": "m_pierna_da",
+      "text": "Perdone que no me levante. Me levanté ayer y mire.",
+      "options": [
+        {
+          "text": "¿Dónde está la otra pierna?",
+          "next": "m_pierna_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_da_cuenta": {
+      "speaker": "m_pierna_da",
+      "text": "Se fue. La traje a revisión y se ha encerrado en el banco de pruebas, dando vueltas. Dice que conmigo solo iba al bar. Dejó dicho que solo abriría a alguien que ande de noche, que es cuando se anda de verdad.",
+      "options": [
+        {
+          "text": "Aquí le espero. A la fuerza.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_pierna_oido"
+          ]
+        }
+      ]
+    },
+    "m_pierna_dentro": {
+      "speaker": "m_pierna_dentro",
+      "text": "Zapatea dos veces. Está en forma. Ha hecho más kilómetros esta semana que en cuarenta años.",
+      "options": [
+        {
+          "text": "¿Por qué te fuiste?",
+          "next": "m_pierna_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_fin0_dicho": {
+      "speaker": "m_pierna_dentro",
+      "text": "Lo piensa. Da un saltito. Sale corriendo y a los diez pasos espera, por educación.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_fin0_luego": {
+      "speaker": "m_pierna_dentro",
+      "text": "En el polvo hay una huella y un cubito de playa.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_fin1_dicho": {
+      "speaker": "m_pierna_dentro",
+      "text": "Te mide de arriba abajo. Te da un golpecito en la espinilla. Trato hecho.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_fin1_luego": {
+      "speaker": "m_pierna_dentro",
+      "text": "Solo quedan las marcas de las vueltas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pierna_dentro_cuenta": {
+      "speaker": "m_pierna_dentro",
+      "text": "Dibuja en el polvo un bar. Luego otro bar. Luego el mismo bar. Luego un mar, con mucho cuidado.",
+      "options": [
+        {
+          "text": "Vuelve, pero que te lleve al mar.",
+          "next": "m_pierna_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_pierna_hecha"
+          ],
+          "sets": [
+            "m_pierna_hecha",
+            "m_pierna_fin0"
+          ],
+          "ending": {
+            "mission": "m_pierna",
+            "standing": {
+              "jubilado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quédate conmigo. Yo ando mucho.",
+          "next": "m_pierna_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_pierna_hecha"
+          ],
+          "sets": [
+            "m_pierna_hecha",
+            "m_pierna_fin1"
+          ],
+          "ending": {
+            "mission": "m_pierna",
+            "standing": {
+              "jubilado": -3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Entiendo. Más o menos.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_sopa",
+      "name": "La sopa de Abuela RAM",
+      "done": "La receta de la abuela tiene dueño.",
+      "ai": "Una familia unida por una mentira caliente. Me recuerda a alguien. A ti.",
+      "goal": {
+        "flags": [
+          "m_sopa_hecha"
+        ]
+      },
+      "at": [
+        640,
+        520
+      ],
+      "heard": "m_sopa_oido"
+    },
+    {
+      "id": "m_pierna",
+      "name": "La pierna que no quiere volver",
+      "done": "La pierna ha tomado una decisión.",
+      "ai": "Una pierna con más planes que tú. Y menos cabeza, que ya es difícil.",
+      "goal": {
+        "flags": [
+          "m_pierna_hecha"
+        ]
+      },
+      "at": [
+        120,
+        4240
+      ],
+      "heard": "m_pierna_oido"
+    }
+  ]
+}

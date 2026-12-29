@@ -1,0 +1,824 @@
+{
+  "enclosures": [
+    {
+      "id": "m_perro",
+      "skin": "caja",
+      "walls": [
+        [
+          100,
+          5500,
+          120,
+          40
+        ],
+        [
+          340,
+          5500,
+          80,
+          40
+        ],
+        [
+          540,
+          5500,
+          120,
+          40
+        ],
+        [
+          100,
+          5540,
+          40,
+          120
+        ],
+        [
+          180,
+          5540,
+          200,
+          40
+        ],
+        [
+          420,
+          5540,
+          160,
+          40
+        ],
+        [
+          620,
+          5540,
+          40,
+          120
+        ],
+        [
+          100,
+          5660,
+          80,
+          40
+        ],
+        [
+          580,
+          5660,
+          80,
+          40
+        ],
+        [
+          140,
+          5700,
+          40,
+          40
+        ],
+        [
+          580,
+          5700,
+          40,
+          40
+        ],
+        [
+          140,
+          5740,
+          80,
+          40
+        ],
+        [
+          540,
+          5740,
+          80,
+          40
+        ],
+        [
+          180,
+          5780,
+          120,
+          40
+        ],
+        [
+          420,
+          5780,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          5540,
+          40,
+          120
+        ],
+        [
+          380,
+          5540,
+          40,
+          240
+        ],
+        [
+          580,
+          5540,
+          40,
+          120
+        ],
+        [
+          180,
+          5580,
+          200,
+          160
+        ],
+        [
+          420,
+          5580,
+          160,
+          160
+        ],
+        [
+          220,
+          5740,
+          160,
+          40
+        ],
+        [
+          420,
+          5740,
+          120,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_destinatario",
+      "skin": "ladrillo",
+      "walls": [
+        [
+          180,
+          100,
+          320,
+          40
+        ],
+        [
+          140,
+          140,
+          80,
+          40
+        ],
+        [
+          460,
+          140,
+          80,
+          40
+        ],
+        [
+          100,
+          180,
+          80,
+          40
+        ],
+        [
+          500,
+          180,
+          80,
+          40
+        ],
+        [
+          100,
+          220,
+          40,
+          120
+        ],
+        [
+          540,
+          220,
+          40,
+          120
+        ],
+        [
+          100,
+          340,
+          200,
+          40
+        ],
+        [
+          380,
+          340,
+          200,
+          40
+        ],
+        [
+          260,
+          380,
+          40,
+          40
+        ],
+        [
+          380,
+          380,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          220,
+          140,
+          240,
+          200
+        ],
+        [
+          180,
+          180,
+          40,
+          160
+        ],
+        [
+          460,
+          180,
+          40,
+          160
+        ],
+        [
+          140,
+          220,
+          40,
+          120
+        ],
+        [
+          500,
+          220,
+          40,
+          120
+        ],
+        [
+          300,
+          340,
+          80,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_perro_da",
+      "patient": true,
+      "name": "Sello Urgente (Manada)",
+      "race": "manada",
+      "pos": [
+        600,
+        5840
+      ],
+      "dialogue": "m_perro_da",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_perro_fin0"
+          ],
+          "dialogue": "m_perro_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_perro_fin1"
+          ],
+          "dialogue": "m_perro_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_perro_dentro",
+      "patient": true,
+      "name": "El buzón",
+      "race": "maquina",
+      "pos": [
+        360,
+        5680
+      ],
+      "dialogue": "m_perro_dentro",
+      "art": [
+        "terminal",
+        60,
+        76
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_perro_fin0"
+          ],
+          "dialogue": "m_perro_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_perro_fin1"
+          ],
+          "dialogue": "m_perro_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_destinatario_da",
+      "patient": true,
+      "name": "Cartero Hocico Largo (Manada)",
+      "race": "manada",
+      "pos": [
+        520,
+        440
+      ],
+      "dialogue": "m_destinatario_da",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_destinatario_fin0"
+          ],
+          "dialogue": "m_destinatario_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_destinatario_fin1"
+          ],
+          "dialogue": "m_destinatario_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_destinatario_visto",
+      "name": "Mesa puesta",
+      "pos": [
+        320,
+        240
+      ],
+      "art": [
+        "cafetera_que_solo_hace_te",
+        60,
+        66
+      ],
+      "text": "Dos tazas. Una nota: «Para quien traiga el paquete. Siéntese, vendrá cansado». La fecha es de hace sesenta años.",
+      "observation": "Alguien esperaba al cartero. No al paquete. Al cartero."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_perro_a",
+      "name": "Carta perfumada sin dirección",
+      "pos": [
+        200,
+        5880
+      ],
+      "art": [
+        "etiqueta",
+        48,
+        38
+      ],
+      "sets": [
+        "m_perro_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "«Para quien la necesite». Huele a violetas y a que alguien se rindió."
+    },
+    {
+      "id": "m_perro_b",
+      "name": "Rendija de la puerta",
+      "pos": [
+        360,
+        5840
+      ],
+      "art": [
+        "placa",
+        48,
+        44
+      ],
+      "sets": [
+        "m_perro_b",
+        "m_perro_D"
+      ],
+      "requires": [
+        "m_perro_a"
+      ],
+      "missing": "Metes la mano. Clac. La sacas entera de milagro: tenías otras.",
+      "done": "Pasas la carta por la rendija. Al otro lado se oye un ronroneo de lata."
+    },
+    {
+      "id": "m_destinatario_b",
+      "name": "Timbre con costumbres",
+      "pos": [
+        360,
+        440
+      ],
+      "art": [
+        "panel",
+        44,
+        52
+      ],
+      "sets": [
+        "m_destinatario_b",
+        "m_destinatario_D"
+      ],
+      "requires": [],
+      "missing": "Un cartelito: «Se recibe de noche. De día estamos siendo una casa».",
+      "done": "Ding. Dong. Una pausa. Dang. La puerta se abre con mucha ceremonia.",
+      "when": [
+        "night"
+      ]
+    },
+    {
+      "id": "m_destinatario_a",
+      "name": "Ventana que cierra mal",
+      "pos": [
+        200,
+        480
+      ],
+      "art": [
+        "grieta",
+        50,
+        40
+      ],
+      "sets": [
+        "m_destinatario_a",
+        "m_destinatario_D"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Empujas la ventana, cae un tiesto, ladra media zona y alguien abre la puerta «para acabar antes».",
+      "noise": 1200
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_perro_puerta_D",
+      "rect": [
+        300,
+        5780,
+        120,
+        40
+      ],
+      "flag": "m_perro_D",
+      "name": "El buzón que muerde"
+    },
+    {
+      "id": "m_destinatario_puerta_D",
+      "rect": [
+        300,
+        380,
+        80,
+        40
+      ],
+      "flag": "m_destinatario_D",
+      "name": "La casa del último destinatario"
+    }
+  ],
+  "dialogue": {
+    "m_perro_fin0_otro": {
+      "speaker": "m_perro_da",
+      "text": "¡Ya no muerde! Ahora escupe respuestas. Me ha preguntado por mi madre.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_fin1_otro": {
+      "speaker": "m_perro_da",
+      "text": "Los Grux han recibido mil doscientas facturas. Las están pagando por orgullo. Toma, tu parte.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_da": {
+      "speaker": "m_perro_da",
+      "text": "Diecisiete cartas le llevo echadas. Y tres dedos.",
+      "options": [
+        {
+          "text": "¿A quién?",
+          "next": "m_perro_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_da_cuenta": {
+      "speaker": "m_perro_da",
+      "text": "Al buzón del patio. Era un buzón normal y ahora muerde. Lo hemos encerrado con paquetes. Si le llevas algo que huela a carta de amor, se ablanda: mis compañeros dicen que solo recibe facturas.",
+      "options": [
+        {
+          "text": "Ten cuidado. Empieza por los meñiques.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_perro_oido"
+          ]
+        }
+      ]
+    },
+    "m_perro_dentro": {
+      "speaker": "m_perro_dentro",
+      "text": "Gruñe con la tapa. Tiene la boca llena de facturas y los ojos, si los tuviera, llorosos.",
+      "options": [
+        {
+          "text": "Mirarle dentro, con cuidado.",
+          "next": "m_perro_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_fin0_dicho": {
+      "speaker": "m_perro_dentro",
+      "text": "Se la traga. Silencio. Levanta la banderita. La baja. La levanta. No para.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_fin0_luego": {
+      "speaker": "m_perro_dentro",
+      "text": "Tiene la postal pegada por dentro. La enseña cuando pasas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_fin1_dicho": {
+      "speaker": "m_perro_dentro",
+      "text": "Escupe mil doscientas facturas de golpe. Suspira. Pesa la mitad y se le nota.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_fin1_luego": {
+      "speaker": "m_perro_dentro",
+      "text": "Está ligero. Se balancea un poco con el viento.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_perro_dentro_cuenta": {
+      "speaker": "m_perro_dentro",
+      "text": "Mil doscientas facturas, un folleto de alfombras y ni una carta. En el fondo, escrito con óxido: «¿Y para mí?».",
+      "options": [
+        {
+          "text": "Escribirle una postal: «Hola. ¿Qué tal todo?»",
+          "next": "m_perro_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_perro_hecha"
+          ],
+          "sets": [
+            "m_perro_hecha",
+            "m_perro_fin0"
+          ],
+          "ending": {
+            "mission": "m_perro",
+            "standing": {
+              "manada": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Vaciarle las facturas en el buzón de los Grux.",
+          "next": "m_perro_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_perro_hecha"
+          ],
+          "sets": [
+            "m_perro_hecha",
+            "m_perro_fin1"
+          ],
+          "ending": {
+            "mission": "m_perro",
+            "standing": {
+              "manada": 3,
+              "grux": -4
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Sacar la mano despacio.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_destinatario_fin0_dicho": {
+      "speaker": "m_destinatario_da",
+      "text": "¿Para mí? ¿Con platito? …Nunca me había invitado nadie. Se me ha caído el paquete. Da igual, ¿no?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_destinatario_fin0_luego": {
+      "speaker": "m_destinatario_da",
+      "text": "Me he sentado. Es una silla normal. Es lo mejor que me ha pasado.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_destinatario_fin1_dicho": {
+      "speaker": "m_destinatario_da",
+      "text": "¿Continúa? ¡CONTINÚA! ¡Todo recto y a la derecha! ¡Gracias! ¡Quédate con las propinas!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_destinatario_fin1_luego": {
+      "speaker": "m_destinatario_da",
+      "text": "¿Otra vez esta casa? Qué curioso. Sigo ruta.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_destinatario_da": {
+      "speaker": "m_destinatario_da",
+      "text": "Es la última puerta de la última ruta. Llevo dos meses delante. No me atrevo.",
+      "options": [
+        {
+          "text": "Entra. Hay una taza para ti.",
+          "next": "m_destinatario_fin0_dicho",
+          "requires": [
+            "m_destinatario_visto"
+          ],
+          "forbids": [
+            "m_destinatario_hecha"
+          ],
+          "sets": [
+            "m_destinatario_hecha",
+            "m_destinatario_fin0"
+          ],
+          "ending": {
+            "mission": "m_destinatario",
+            "standing": {
+              "manada": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "No hay nadie. Sigue buscando, la ruta continúa.",
+          "next": "m_destinatario_fin1_dicho",
+          "requires": [
+            "m_destinatario_visto"
+          ],
+          "forbids": [
+            "m_destinatario_hecha"
+          ],
+          "sets": [
+            "m_destinatario_hecha",
+            "m_destinatario_fin1"
+          ],
+          "ending": {
+            "mission": "m_destinatario",
+            "standing": {
+              "manada": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿A qué no te atreves?",
+          "next": "m_destinatario_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_destinatario_da_cuenta": {
+      "speaker": "m_destinatario_da",
+      "text": "A llamar. Si entrego, se acaba la ruta. ¿Y luego qué soy? ¿Un perro con zapatos? Encima dentro hay luz. El timbre no funciona de día: es una casa de costumbres. O la ventana, que cierra mal.",
+      "options": [
+        {
+          "text": "Llama tú. Yo miro para la derecha.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_destinatario_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_perro",
+      "name": "El buzón que muerde",
+      "done": "El buzón ha dejado de morder.",
+      "ai": "Muerde porque nadie le escribe. Yo hago lo mismo contigo, pero con palabras.",
+      "goal": {
+        "flags": [
+          "m_perro_hecha"
+        ]
+      },
+      "at": [
+        600,
+        5840
+      ],
+      "heard": "m_perro_oido"
+    },
+    {
+      "id": "m_destinatario",
+      "name": "La casa del último destinatario",
+      "done": "La última puerta ya no está cerrada.",
+      "ai": "Tener miedo de llegar. Eso sí que no te pasa: tú llegas siempre, y rompes algo.",
+      "goal": {
+        "flags": [
+          "m_destinatario_hecha"
+        ]
+      },
+      "at": [
+        520,
+        440
+      ],
+      "heard": "m_destinatario_oido"
+    }
+  ]
+}

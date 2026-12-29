@@ -1,0 +1,873 @@
+{
+  "enclosures": [
+    {
+      "id": "m_escalon",
+      "skin": "roca",
+      "walls": [
+        [
+          140,
+          4460,
+          200,
+          40
+        ],
+        [
+          100,
+          4500,
+          80,
+          40
+        ],
+        [
+          300,
+          4500,
+          120,
+          40
+        ],
+        [
+          100,
+          4540,
+          40,
+          160
+        ],
+        [
+          380,
+          4540,
+          160,
+          40
+        ],
+        [
+          500,
+          4580,
+          120,
+          40
+        ],
+        [
+          580,
+          4620,
+          80,
+          40
+        ],
+        [
+          620,
+          4660,
+          40,
+          80
+        ],
+        [
+          100,
+          4700,
+          80,
+          40
+        ],
+        [
+          140,
+          4740,
+          200,
+          40
+        ],
+        [
+          460,
+          4740,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          180,
+          4500,
+          120,
+          240
+        ],
+        [
+          140,
+          4540,
+          40,
+          160
+        ],
+        [
+          300,
+          4540,
+          80,
+          200
+        ],
+        [
+          380,
+          4580,
+          120,
+          160
+        ],
+        [
+          500,
+          4620,
+          80,
+          120
+        ],
+        [
+          580,
+          4660,
+          40,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_eco_queja",
+      "skin": "nieve",
+      "walls": [
+        [
+          3000,
+          4380,
+          160,
+          40
+        ],
+        [
+          2840,
+          4420,
+          200,
+          40
+        ],
+        [
+          3120,
+          4420,
+          200,
+          40
+        ],
+        [
+          2800,
+          4460,
+          80,
+          40
+        ],
+        [
+          3280,
+          4460,
+          80,
+          40
+        ],
+        [
+          2760,
+          4500,
+          80,
+          40
+        ],
+        [
+          3280,
+          4500,
+          120,
+          40
+        ],
+        [
+          2760,
+          4540,
+          40,
+          80
+        ],
+        [
+          2960,
+          4540,
+          80,
+          40
+        ],
+        [
+          3120,
+          4540,
+          80,
+          40
+        ],
+        [
+          3360,
+          4540,
+          40,
+          80
+        ],
+        [
+          2760,
+          4620,
+          80,
+          40
+        ],
+        [
+          3320,
+          4620,
+          80,
+          40
+        ],
+        [
+          2800,
+          4660,
+          120,
+          40
+        ],
+        [
+          3240,
+          4660,
+          120,
+          40
+        ],
+        [
+          2880,
+          4700,
+          120,
+          40
+        ],
+        [
+          3080,
+          4700,
+          200,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          3040,
+          4420,
+          80,
+          280
+        ],
+        [
+          2880,
+          4460,
+          160,
+          80
+        ],
+        [
+          3120,
+          4460,
+          160,
+          80
+        ],
+        [
+          2840,
+          4500,
+          40,
+          160
+        ],
+        [
+          2800,
+          4540,
+          40,
+          80
+        ],
+        [
+          2880,
+          4540,
+          80,
+          120
+        ],
+        [
+          3200,
+          4540,
+          160,
+          80
+        ],
+        [
+          2960,
+          4580,
+          80,
+          120
+        ],
+        [
+          3120,
+          4580,
+          80,
+          120
+        ],
+        [
+          3200,
+          4620,
+          120,
+          40
+        ],
+        [
+          2920,
+          4660,
+          40,
+          40
+        ],
+        [
+          3200,
+          4660,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_escalon_da",
+      "patient": true,
+      "name": "Peldaño Mayor Teodoro (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        160,
+        4840
+      ],
+      "dialogue": "m_escalon_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_escalon_fin0"
+          ],
+          "dialogue": "m_escalon_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_escalon_fin1"
+          ],
+          "dialogue": "m_escalon_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_escalon_dentro",
+      "patient": true,
+      "name": "El quinto escalón",
+      "race": "maquina",
+      "pos": [
+        280,
+        4640
+      ],
+      "dialogue": "m_escalon_dentro",
+      "art": [
+        "placa",
+        80,
+        50
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_escalon_fin0"
+          ],
+          "dialogue": "m_escalon_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_escalon_fin1"
+          ],
+          "dialogue": "m_escalon_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_eco_queja_da",
+      "patient": true,
+      "name": "Votante Escarcha (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        2780,
+        4760
+      ],
+      "dialogue": "m_eco_queja_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_eco_queja_fin0"
+          ],
+          "dialogue": "m_eco_queja_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_eco_queja_fin1"
+          ],
+          "dialogue": "m_eco_queja_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_eco_queja_visto",
+      "name": "Montaña de quejas",
+      "pos": [
+        3060,
+        4600
+      ],
+      "art": [
+        "restos_fiesta",
+        90,
+        70
+      ],
+      "text": "La primera de todas, abajo del todo, dice: «Qué vista tan bonita, y yo sin nadie a quien decírselo». Lo demás le cayó encima.",
+      "observation": "La queja de abajo no era una queja. Suele pasar."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_escalon_a",
+      "name": "Felpudo sin estrenar",
+      "pos": [
+        600,
+        4880
+      ],
+      "art": [
+        "toldo",
+        60,
+        40
+      ],
+      "sets": [
+        "m_escalon_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Pone «Bienvenido». Nunca se lo ha podido decir a nadie."
+    },
+    {
+      "id": "m_escalon_b",
+      "name": "Puerta bajita",
+      "pos": [
+        400,
+        4840
+      ],
+      "art": [
+        "placa",
+        54,
+        40
+      ],
+      "sets": [
+        "m_escalon_b",
+        "m_escalon_D"
+      ],
+      "requires": [
+        "m_escalon_a"
+      ],
+      "missing": {
+        "m_escalon_a": "«¿Traes algo blando?», pregunta una voz de piedra. No llevas nada blando. Ni el carácter.",
+        "crouch": "«Más abajo», dice la voz. «Donde vivo yo»."
+      },
+      "done": "Te agachas y enseñas el felpudo. La puerta se aparta con un suspiro de gravilla.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_eco_queja_a",
+      "name": "Queja congelada",
+      "pos": [
+        3180,
+        4800
+      ],
+      "art": [
+        "etiqueta",
+        50,
+        44
+      ],
+      "sets": [
+        "m_eco_queja_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "«Mi vecino es feliz y se le oye». La tocas y te sube una por la garganta."
+    },
+    {
+      "id": "m_eco_queja_b",
+      "name": "Verja que escucha",
+      "pos": [
+        3020,
+        4760
+      ],
+      "art": [
+        "panel",
+        48,
+        56
+      ],
+      "sets": [
+        "m_eco_queja_b",
+        "m_eco_queja_D"
+      ],
+      "requires": [
+        "m_eco_queja_a"
+      ],
+      "missing": "«No estoy mal», dices. La verja bosteza. Eso no es una queja: es una excusa.",
+      "done": "«¡QUINCE PADRES Y NI UN CUMPLEAÑOS!». La verja se abre. Se le ha caído un tornillo de pena.",
+      "noise": 600
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_escalon_puerta_D",
+      "rect": [
+        340,
+        4740,
+        120,
+        40
+      ],
+      "flag": "m_escalon_D",
+      "name": "El escalón cansado"
+    },
+    {
+      "id": "m_eco_queja_puerta_D",
+      "rect": [
+        3000,
+        4700,
+        80,
+        40
+      ],
+      "flag": "m_eco_queja_D",
+      "name": "El mirador de las quejas"
+    }
+  ],
+  "dialogue": {
+    "m_escalon_fin0_otro": {
+      "speaker": "m_escalon_da",
+      "text": "¡Ha vuelto el quinto! Ahora todos se paran a leerlo. El sexto está celoso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_fin1_otro": {
+      "speaker": "m_escalon_da",
+      "text": "Donde el quinto hemos puesto un cartel: «Salte». La gente salta. Es lo más divertido del Paso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_da": {
+      "speaker": "m_escalon_da",
+      "text": "Falta uno. Lo noto en la rodilla: el pie baja y no hay nadie.",
+      "options": [
+        {
+          "text": "¿Falta un escalón?",
+          "next": "m_escalon_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_da_cuenta": {
+      "speaker": "m_escalon_da",
+      "text": "El quinto. Se ha metido en esa cueva y dice que no aguanta más pisotones. Ha puesto una puerta que solo cede si te pones a su altura. Y no le lleve flores: le crecen solas. Llévele algo blando.",
+      "options": [
+        {
+          "text": "Yo me salto el hueco. Con cariño.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_escalon_oido"
+          ]
+        }
+      ]
+    },
+    "m_escalon_dentro": {
+      "speaker": "m_escalon_dentro",
+      "text": "Cuidado con… ah. No me has pisado. Es la primera vez.",
+      "options": [
+        {
+          "text": "¿Por qué lo dejaste?",
+          "next": "m_escalon_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_fin0_dicho": {
+      "speaker": "m_escalon_dentro",
+      "text": "¿«Bienvenido»? ¿Pone «bienvenido»? …Ayúdame a levantarme. Peso, pero tengo ganas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_fin0_luego": {
+      "speaker": "m_escalon_dentro",
+      "text": "Solo queda polvo, y una marca más clara con forma de escalón.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_fin1_dicho": {
+      "speaker": "m_escalon_dentro",
+      "text": "Un banco. Que se sienten y se queden. ¿Eso se puede? Siéntate. Prueba. …Gracias.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_fin1_luego": {
+      "speaker": "m_escalon_dentro",
+      "text": "Hoy se ha sentado alguien. Ha dicho «qué bien se está». Se refería a mí.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_escalon_dentro_cuenta": {
+      "speaker": "m_escalon_dentro",
+      "text": "Todo el mundo sube. Nadie se queda. «Uf, ya queda menos», dicen, encima de mí. ¿Menos de qué? Yo soy el sitio donde estabas.",
+      "options": [
+        {
+          "text": "Vuelve, con felpudo. Que se limpien antes.",
+          "next": "m_escalon_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_escalon_hecha"
+          ],
+          "sets": [
+            "m_escalon_hecha",
+            "m_escalon_fin0"
+          ],
+          "ending": {
+            "mission": "m_escalon",
+            "standing": {
+              "jubilado": 4,
+              "mohocrata": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quédate aquí. Sé un banco.",
+          "next": "m_escalon_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_escalon_hecha"
+          ],
+          "sets": [
+            "m_escalon_hecha",
+            "m_escalon_fin1"
+          ],
+          "ending": {
+            "mission": "m_escalon",
+            "standing": {
+              "mohocrata": 4,
+              "jubilado": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Te dejo descansar.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_eco_queja_fin0_dicho": {
+      "speaker": "m_eco_queja_da",
+      "text": "¿Bonita? Me quejo de que… de que… oye. Es verdad. ¡Es verdad! ¡Me quejo de no haber venido antes!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_eco_queja_fin0_luego": {
+      "speaker": "m_eco_queja_da",
+      "text": "Subimos cada tarde. No decimos nada. Nos quejamos al bajar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_eco_queja_fin1_dicho": {
+      "speaker": "m_eco_queja_da",
+      "text": "¡Alud de quejas! ¡Cuarenta años de golpe! ¡Y todas con acuse de recibo! Eres de los nuestros.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_eco_queja_fin1_luego": {
+      "speaker": "m_eco_queja_da",
+      "text": "Los Jubilados están contestándolas una por una. Les hemos dado trabajo hasta enero.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_eco_queja_da": {
+      "speaker": "m_eco_queja_da",
+      "text": "Me quejo de que tardes. Ya está. Ahora tú.",
+      "options": [
+        {
+          "text": "La primera decía que la vista es bonita. Sube a verla.",
+          "next": "m_eco_queja_fin0_dicho",
+          "requires": [
+            "m_eco_queja_visto"
+          ],
+          "forbids": [
+            "m_eco_queja_hecha"
+          ],
+          "sets": [
+            "m_eco_queja_hecha",
+            "m_eco_queja_fin0"
+          ],
+          "ending": {
+            "mission": "m_eco_queja",
+            "standing": {
+              "mohocrata": 4,
+              "jubilado": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "He empujado un poco. Cae hacia los Jubilados.",
+          "next": "m_eco_queja_fin1_dicho",
+          "requires": [
+            "m_eco_queja_visto"
+          ],
+          "forbids": [
+            "m_eco_queja_hecha"
+          ],
+          "sets": [
+            "m_eco_queja_hecha",
+            "m_eco_queja_fin1"
+          ],
+          "ending": {
+            "mission": "m_eco_queja",
+            "standing": {
+              "mohocrata": 4,
+              "jubilado": -4
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Por qué hay que quejarse?",
+          "next": "m_eco_queja_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_eco_queja_da_cuenta": {
+      "speaker": "m_eco_queja_da",
+      "text": "Es el mirador. Allí las quejas se congelan antes de caer y hacen montaña. Está a punto de venirse abajo. La verja se abre con una queja fresca, propia y sentida. Las de los demás están ya duras. Lee alguna para inspirarte.",
+      "options": [
+        {
+          "text": "Me quejo de que te vayas.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_eco_queja_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_escalon",
+      "name": "El escalón cansado",
+      "done": "El quinto escalón está donde quiere estar.",
+      "ai": "Todos pasan por encima y nadie se queda. Bienvenido al club. Yo llevo el acta.",
+      "goal": {
+        "flags": [
+          "m_escalon_hecha"
+        ]
+      },
+      "at": [
+        160,
+        4840
+      ],
+      "heard": "m_escalon_oido"
+    },
+    {
+      "id": "m_eco_queja",
+      "name": "El mirador de las quejas",
+      "done": "La montaña de quejas ya no amenaza a nadie.",
+      "ai": "Sobre lo del cumpleaños. Fue un martes. Yo sí me acordé. No dije nada.",
+      "goal": {
+        "flags": [
+          "m_eco_queja_hecha"
+        ]
+      },
+      "at": [
+        2780,
+        4760
+      ],
+      "heard": "m_eco_queja_oido"
+    }
+  ]
+}

@@ -32,8 +32,8 @@
       "name": "Molar Barrera (Grux)",
       "race": "grux",
       "pos": [
-        1650,
-        2250
+        2030,
+        1170
       ],
       "dialogue": "peajero_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Bisagra Tarifa (Plegada)",
       "race": "plegado",
       "pos": [
-        1150,
-        1130
+        3310,
+        1510
       ],
       "dialogue": "escuadrita_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Peaje Móvil (Grux)",
       "race": "grux",
       "pos": [
-        2860,
-        2350
+        120,
+        150
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_tasacion_puesto",
       "name": "Ofensa histórica",
       "pos": [
-        5470,
-        510
+        4230,
+        1390
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_libros",
       "name": "Copia de los libros",
       "pos": [
-        4590,
-        770
+        890,
+        1670
       ],
       "art": [
         "etiqueta",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2930,
+        2910,
         2060,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         3190,
-        1850,
+        1860,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en la caja común",
       "goal": {
         "area": [
-          2790,
-          1740,
-          400,
-          320
+          2870,
+          1820,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la caja común.",

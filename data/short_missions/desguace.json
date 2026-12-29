@@ -1,0 +1,804 @@
+{
+  "enclosures": [
+    {
+      "id": "m_coche",
+      "skin": "chatarra",
+      "walls": [
+        [
+          140,
+          3460,
+          160,
+          40
+        ],
+        [
+          380,
+          3460,
+          160,
+          40
+        ],
+        [
+          100,
+          3500,
+          80,
+          40
+        ],
+        [
+          260,
+          3500,
+          160,
+          40
+        ],
+        [
+          500,
+          3500,
+          80,
+          40
+        ],
+        [
+          100,
+          3540,
+          40,
+          160
+        ],
+        [
+          540,
+          3540,
+          80,
+          40
+        ],
+        [
+          580,
+          3580,
+          40,
+          120
+        ],
+        [
+          100,
+          3700,
+          80,
+          40
+        ],
+        [
+          500,
+          3700,
+          120,
+          40
+        ],
+        [
+          140,
+          3740,
+          80,
+          40
+        ],
+        [
+          300,
+          3740,
+          240,
+          40
+        ],
+        [
+          180,
+          3780,
+          40,
+          40
+        ],
+        [
+          300,
+          3780,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          180,
+          3500,
+          80,
+          240
+        ],
+        [
+          420,
+          3500,
+          80,
+          240
+        ],
+        [
+          140,
+          3540,
+          40,
+          160
+        ],
+        [
+          260,
+          3540,
+          160,
+          200
+        ],
+        [
+          500,
+          3540,
+          40,
+          160
+        ],
+        [
+          540,
+          3580,
+          40,
+          120
+        ],
+        [
+          220,
+          3740,
+          80,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_iman",
+      "skin": "ladrillo",
+      "walls": [
+        [
+          500,
+          740,
+          520,
+          40
+        ],
+        [
+          500,
+          780,
+          40,
+          160
+        ],
+        [
+          660,
+          780,
+          40,
+          80
+        ],
+        [
+          820,
+          780,
+          40,
+          80
+        ],
+        [
+          980,
+          780,
+          40,
+          160
+        ],
+        [
+          500,
+          940,
+          240,
+          40
+        ],
+        [
+          820,
+          940,
+          200,
+          40
+        ],
+        [
+          700,
+          980,
+          40,
+          120
+        ],
+        [
+          820,
+          980,
+          40,
+          120
+        ]
+      ],
+      "inside": [
+        [
+          540,
+          780,
+          120,
+          160
+        ],
+        [
+          700,
+          780,
+          120,
+          160
+        ],
+        [
+          860,
+          780,
+          120,
+          160
+        ],
+        [
+          660,
+          860,
+          40,
+          80
+        ],
+        [
+          820,
+          860,
+          40,
+          80
+        ],
+        [
+          740,
+          940,
+          80,
+          120
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_coche_da",
+      "patient": true,
+      "name": "Remigio Freno (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        720,
+        3640
+      ],
+      "dialogue": "m_coche_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_coche_fin0"
+          ],
+          "dialogue": "m_coche_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_coche_fin1"
+          ],
+          "dialogue": "m_coche_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_coche_dentro",
+      "patient": true,
+      "name": "Coche con el motor encendido",
+      "race": "maquina",
+      "pos": [
+        360,
+        3640
+      ],
+      "dialogue": "m_coche_dentro",
+      "art": [
+        "caja",
+        90,
+        70
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_coche_fin0"
+          ],
+          "dialogue": "m_coche_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_coche_fin1"
+          ],
+          "dialogue": "m_coche_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_iman_da",
+      "patient": true,
+      "name": "Zapatilla Exprés (Manada)",
+      "race": "manada",
+      "pos": [
+        960,
+        1040
+      ],
+      "dialogue": "m_iman_da",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_iman_fin0"
+          ],
+          "dialogue": "m_iman_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_iman_fin1"
+          ],
+          "dialogue": "m_iman_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_iman_visto",
+      "name": "Montón de cosas atraídas",
+      "pos": [
+        760,
+        880
+      ],
+      "art": [
+        "restos_fiesta",
+        90,
+        60
+      ],
+      "text": "Tapas, cucharas, el primo de alguien y un paquete con una nota: «Para el imán. De una admiradora».",
+      "observation": "Mira tú. Al final el paquete sí iba para él."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_coche_a",
+      "name": "Claxon viejo",
+      "pos": [
+        160,
+        3880
+      ],
+      "art": [
+        "altavoz_que_solo_reproduce_silencio",
+        48,
+        44
+      ],
+      "sets": [
+        "m_coche_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "¡Pi, pi-pii! La melodía. Se te queda pegada, como todo lo de aquí.",
+      "noise": 700
+    },
+    {
+      "id": "m_coche_b",
+      "name": "Barrera que tiembla",
+      "pos": [
+        400,
+        3800
+      ],
+      "art": [
+        "panel",
+        48,
+        54
+      ],
+      "sets": [
+        "m_coche_b",
+        "m_coche_D"
+      ],
+      "requires": [
+        "m_coche_a"
+      ],
+      "missing": "Silbas lo primero que se te ocurre. La barrera baja un poco más, decepcionada.",
+      "done": "Silbas «pi, pi-pii». La barrera se levanta tan deprisa que se hace daño."
+    },
+    {
+      "id": "m_iman_a",
+      "name": "Nevera muy guapa",
+      "pos": [
+        600,
+        1040
+      ],
+      "art": [
+        "nevera_que_te_juzga_por_lo_que_comes",
+        54,
+        78
+      ],
+      "sets": [
+        "m_iman_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Le sacas brillo y la giras hacia el almacén. Se oye un suspiro magnético."
+    },
+    {
+      "id": "m_iman_b",
+      "name": "Puerta pegada",
+      "pos": [
+        800,
+        1120
+      ],
+      "art": [
+        "panel",
+        46,
+        54
+      ],
+      "sets": [
+        "m_iman_b",
+        "m_iman_D"
+      ],
+      "requires": [
+        "m_iman_a"
+      ],
+      "missing": "Tiras. El imán tira. El imán lleva más tiempo en esto.",
+      "done": "El imán está mirando a la nevera. La puerta cede sin que nadie la eche de menos."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_coche_puerta_D",
+      "rect": [
+        220,
+        3780,
+        80,
+        40
+      ],
+      "flag": "m_coche_D",
+      "name": "El coche que aún espera"
+    },
+    {
+      "id": "m_iman_puerta_D",
+      "rect": [
+        740,
+        1060,
+        80,
+        40
+      ],
+      "flag": "m_iman_D",
+      "name": "El imán enamorado"
+    }
+  ],
+  "dialogue": {
+    "m_coche_fin0_otro": {
+      "speaker": "m_coche_da",
+      "text": "Ha pasado por la puerta con las ventanillas bajadas. Iba cantando el parte del tiempo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_fin1_otro": {
+      "speaker": "m_coche_da",
+      "text": "Le ha dicho que es él. Le mira y no se parece en nada. Da igual. A esa edad ya no se ve bien.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_da": {
+      "speaker": "m_coche_da",
+      "text": "Baje la voz. Está escuchando si es él.",
+      "options": [
+        {
+          "text": "¿Quién escucha?",
+          "next": "m_coche_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_da_cuenta": {
+      "speaker": "m_coche_da",
+      "text": "El coche. Lo dejaron aquí hace treinta años con un «ahora vuelvo». Tiene el motor encendido desde entonces. No deja acercarse a nadie que no silbe como el dueño. La melodía era cortita: está en el claxon viejo.",
+      "options": [
+        {
+          "text": "Vaya. Y si pregunta la hora, mienta.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_coche_oido"
+          ]
+        }
+      ]
+    },
+    "m_coche_dentro": {
+      "speaker": "m_coche_dentro",
+      "text": "Enciende los faros. Los apaga. No eres él. Los vuelve a encender, por si acaso.",
+      "options": [
+        {
+          "text": "¿Cuánto llevas esperando?",
+          "next": "m_coche_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_fin0_dicho": {
+      "speaker": "m_coche_dentro",
+      "text": "El motor se calla por primera vez en treinta años. Luego arranca. Pone el intermitente. Qué educado.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_fin0_luego": {
+      "speaker": "m_coche_dentro",
+      "text": "Solo queda una mancha de aceite con forma de adiós.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_fin1_dicho": {
+      "speaker": "m_coche_dentro",
+      "text": "Los limpiaparabrisas van a toda velocidad. No llueve. Te abre la guantera: te había guardado algo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_fin1_luego": {
+      "speaker": "m_coche_dentro",
+      "text": "Ronronea. Cada vez que pasas, te abre la puerta y te da con ella.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_coche_dentro_cuenta": {
+      "speaker": "m_coche_dentro",
+      "text": "En la radio suena un parte del tiempo de hace treinta años. En el asiento hay un bocadillo que ya es una piedra. El intermitente marca a la derecha: iba a salir.",
+      "options": [
+        {
+          "text": "No va a volver. Puedes ir tú.",
+          "next": "m_coche_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_coche_hecha"
+          ],
+          "sets": [
+            "m_coche_hecha",
+            "m_coche_fin0"
+          ],
+          "ending": {
+            "mission": "m_coche",
+            "standing": {
+              "manada": 3,
+              "jubilado": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Soy yo. Perdona el retraso.",
+          "next": "m_coche_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_coche_hecha"
+          ],
+          "sets": [
+            "m_coche_hecha",
+            "m_coche_fin1"
+          ],
+          "ending": {
+            "mission": "m_coche",
+            "standing": {
+              "jubilado": 3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Espera un poco más.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_iman_fin0_dicho": {
+      "speaker": "m_iman_da",
+      "text": "¿Entregado? ¿ENTREGADO? ¡Es mi primera entrega! ¡Voy a llorar por la derecha!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_iman_fin0_luego": {
+      "speaker": "m_iman_da",
+      "text": "Me han dado una medalla. Se la ha quedado el imán.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_iman_fin1_dicho": {
+      "speaker": "m_iman_da",
+      "text": "Ah. El primo. Vale. Ese no estaba en la hoja de ruta, pero gracias.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_iman_fin1_luego": {
+      "speaker": "m_iman_da",
+      "text": "Mi primo dice que allí se estaba bien. Que se sentía querido.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_iman_da": {
+      "speaker": "m_iman_da",
+      "text": "¡Guau de entrega! Perdona. Es que se me ha ido el paquete volando. Volando de verdad.",
+      "options": [
+        {
+          "text": "El paquete era para el imán. Entregado está.",
+          "next": "m_iman_fin0_dicho",
+          "requires": [
+            "m_iman_visto"
+          ],
+          "forbids": [
+            "m_iman_hecha"
+          ],
+          "sets": [
+            "m_iman_hecha",
+            "m_iman_fin0"
+          ],
+          "ending": {
+            "mission": "m_iman",
+            "standing": {
+              "manada": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "He sacado a tu primo. El paquete, me lo quedo.",
+          "next": "m_iman_fin1_dicho",
+          "requires": [
+            "m_iman_visto"
+          ],
+          "forbids": [
+            "m_iman_hecha"
+          ],
+          "sets": [
+            "m_iman_hecha",
+            "m_iman_fin1"
+          ],
+          "ending": {
+            "mission": "m_iman",
+            "standing": {
+              "manada": -2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Volando a dónde?",
+          "next": "m_iman_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_iman_da_cuenta": {
+      "speaker": "m_iman_da",
+      "text": "Al almacén del imán grande. Se lo lleva todo: tapas, cucharas, a mi primo. Tiene un corazón pintado. La puerta es de hierro y no la suelta: tira de ella desde dentro. Habría que distraerlo con algo que le guste más.",
+      "options": [
+        {
+          "text": "Yo no entro. Llevo chapa.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_iman_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_coche",
+      "name": "El coche que aún espera",
+      "done": "El coche ha dejado de esperar.",
+      "ai": "A mí también me dijeron «ahora vuelvo». Eras tú. Fuiste al baño.",
+      "goal": {
+        "flags": [
+          "m_coche_hecha"
+        ]
+      },
+      "at": [
+        720,
+        3640
+      ],
+      "heard": "m_coche_oido"
+    },
+    {
+      "id": "m_iman",
+      "name": "El imán enamorado",
+      "done": "El paquete ha llegado a donde tenía que llegar.",
+      "ai": "Alguien que atrae cosas sin arrancárselas a nadie. Toma nota.",
+      "goal": {
+        "flags": [
+          "m_iman_hecha"
+        ]
+      },
+      "at": [
+        960,
+        1040
+      ],
+      "heard": "m_iman_oido"
+    }
+  ]
+}

@@ -223,6 +223,23 @@
      "Asisten quince padres. Nadie se atribuye al muchacho."
     ]
    ]
+  },
+  "mision": {
+   "tone": "bueno",
+   "texts": [
+    [
+     "HACE UN RECADO Y SOBREVIVE",
+     "Van {n}. Los vecinos preguntan si también sube la compra."
+    ],
+    [
+     "RESUELVE UN PROBLEMA EN {zona}",
+     "El problema no se había quejado. Pide que se lo devuelvan."
+    ],
+    [
+     "SE METE DONDE NO LE LLAMAN",
+     "Le habían llamado, pero queda peor así."
+    ]
+   ]
   }
  },
  "talk": {

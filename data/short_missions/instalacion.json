@@ -1,0 +1,747 @@
+{
+  "enclosures": [
+    {
+      "id": "m_becario",
+      "skin": "azulejo",
+      "walls": [
+        [
+          100,
+          4060,
+          600,
+          40
+        ],
+        [
+          100,
+          4100,
+          40,
+          280
+        ],
+        [
+          340,
+          4100,
+          40,
+          160
+        ],
+        [
+          660,
+          4100,
+          40,
+          280
+        ],
+        [
+          340,
+          4340,
+          40,
+          40
+        ],
+        [
+          100,
+          4380,
+          440,
+          40
+        ],
+        [
+          620,
+          4380,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          4100,
+          200,
+          280
+        ],
+        [
+          380,
+          4100,
+          280,
+          280
+        ],
+        [
+          340,
+          4260,
+          40,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_puerta",
+      "skin": "tubo",
+      "walls": [
+        [
+          220,
+          800,
+          520,
+          40
+        ],
+        [
+          220,
+          840,
+          40,
+          320
+        ],
+        [
+          700,
+          840,
+          80,
+          40
+        ],
+        [
+          740,
+          880,
+          40,
+          280
+        ],
+        [
+          340,
+          920,
+          280,
+          40
+        ],
+        [
+          340,
+          960,
+          40,
+          80
+        ],
+        [
+          580,
+          960,
+          40,
+          80
+        ],
+        [
+          340,
+          1040,
+          280,
+          40
+        ],
+        [
+          220,
+          1160,
+          320,
+          40
+        ],
+        [
+          620,
+          1160,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          260,
+          840,
+          440,
+          80
+        ],
+        [
+          700,
+          880,
+          40,
+          280
+        ],
+        [
+          260,
+          920,
+          80,
+          240
+        ],
+        [
+          620,
+          920,
+          80,
+          240
+        ],
+        [
+          380,
+          960,
+          200,
+          80
+        ],
+        [
+          340,
+          1080,
+          280,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_becario_da",
+      "patient": true,
+      "name": "Inventarista Pestaña (Plegado)",
+      "race": "plegado",
+      "pos": [
+        640,
+        4440
+      ],
+      "dialogue": "m_becario_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_becario_fin0"
+          ],
+          "dialogue": "m_becario_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_becario_fin1"
+          ],
+          "dialogue": "m_becario_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_becario_dentro",
+      "patient": true,
+      "name": "Becario Primero",
+      "race": "maquina",
+      "pos": [
+        520,
+        4200
+      ],
+      "dialogue": "m_becario_dentro",
+      "art": [
+        "res://art/shared/dron_viejo.svg",
+        60,
+        60
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_becario_fin0"
+          ],
+          "dialogue": "m_becario_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_becario_fin1"
+          ],
+          "dialogue": "m_becario_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_puerta_da",
+      "patient": true,
+      "name": "Advertencia Doble (Eco)",
+      "race": "eco",
+      "pos": [
+        760,
+        1220
+      ],
+      "dialogue": "m_puerta_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_puerta_fin0"
+          ],
+          "dialogue": "m_puerta_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_puerta_fin1"
+          ],
+          "dialogue": "m_puerta_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_puerta_visto",
+      "name": "Lo que había detrás",
+      "pos": [
+        520,
+        1100
+      ],
+      "art": [
+        "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
+        80,
+        66
+      ],
+      "text": "Una ventana. Se ve un patio con un árbol y un banco. En el alféizar: «Lo tapamos porque nadie volvía al trabajo».",
+      "observation": "Tanto misterio y era un sitio bonito. No sé cómo procesar esto. Siéntate un segundo."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_becario_b",
+      "name": "Reloj de fichar",
+      "pos": [
+        560,
+        4480
+      ],
+      "art": [
+        "reloj_que_marca_la_hora_en_base_7",
+        50,
+        60
+      ],
+      "sets": [
+        "m_becario_b",
+        "m_becario_D"
+      ],
+      "requires": [
+        "m_becario_a"
+      ],
+      "missing": "«Fiche con su tarjeta». No tienes tarjeta. No tienes ni contrato.",
+      "done": "Lunes, ocho en punto. Clac. Te descuentan diez minutos por la cara."
+    },
+    {
+      "id": "m_becario_a",
+      "name": "Tarjeta de alguien",
+      "pos": [
+        280,
+        4480
+      ],
+      "art": [
+        "etiqueta",
+        44,
+        34
+      ],
+      "sets": [
+        "m_becario_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "«Personal en prácticas». La foto está borrada. Podrías ser tú. Podría ser cualquiera."
+    },
+    {
+      "id": "m_puerta_a",
+      "name": "Letra pequeña del cartel",
+      "pos": [
+        360,
+        1220
+      ],
+      "art": [
+        "placa",
+        60,
+        50
+      ],
+      "sets": [
+        "m_puerta_a"
+      ],
+      "requires": [],
+      "missing": "NO ABRIR, en grande. Más abajo hay letra pequeña. Mucho más abajo.",
+      "done": "«…con prisa. Empujar flojito, que hay gente detrás. Gracias». Vaya con el cartel.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_puerta_b",
+      "name": "Puerta prohibida",
+      "pos": [
+        680,
+        1220
+      ],
+      "art": [
+        "panel",
+        50,
+        60
+      ],
+      "sets": [
+        "m_puerta_b",
+        "m_puerta_D"
+      ],
+      "requires": [
+        "m_puerta_a"
+      ],
+      "missing": "Empujas con ganas. Algo empuja con más ganas desde el otro lado.",
+      "done": "Empujas flojito. «Gracias», dice alguien, y se aparta."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_becario_puerta_D",
+      "rect": [
+        540,
+        4380,
+        80,
+        40
+      ],
+      "flag": "m_becario_D",
+      "name": "El becario que nadie apagó"
+    },
+    {
+      "id": "m_puerta_puerta_D",
+      "rect": [
+        540,
+        1160,
+        80,
+        40
+      ],
+      "flag": "m_puerta_D",
+      "name": "La puerta de «no abrir»"
+    }
+  ],
+  "dialogue": {
+    "m_becario_fin0_otro": {
+      "speaker": "m_becario_da",
+      "text": "Becarios: cero. Ceniceros: uno, y con una flor dentro. No sé cómo inventariar eso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_fin1_otro": {
+      "speaker": "m_becario_da",
+      "text": "Becarios: cero. Directores: uno. Y me ha pedido un informe. ¡A mí! ¡Por fin!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_da": {
+      "speaker": "m_becario_da",
+      "text": "Sillas: catorce. Ceniceros: uno. Becarios: según esto, uno. Y no puede ser.",
+      "options": [
+        {
+          "text": "¿Hay alguien trabajando aún?",
+          "next": "m_becario_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_da_cuenta": {
+      "speaker": "m_becario_da",
+      "text": "La instalación cerró hace muchísimo. Pero cada mañana hay café recién hecho en el despacho del fondo. La puerta pide fichar a la hora exacta, y el reloj de fichar está parado. Habrá que decirle qué hora es. La que usted quiera, siempre que sea lunes.",
+      "options": [
+        {
+          "text": "Sillas: catorce. No se siente, que me descuadra.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_becario_oido"
+          ]
+        }
+      ]
+    },
+    "m_becario_dentro": {
+      "speaker": "m_becario_dentro",
+      "text": "¡Buenos días! ¿Café? ¿Solo, con leche o con entusiasmo?",
+      "options": [
+        {
+          "text": "¿Nadie te ha dicho que cerraron?",
+          "next": "m_becario_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_fin0_dicho": {
+      "speaker": "m_becario_dentro",
+      "text": "¿Muy bien? ¿Con «muy»? …Apago la luz al salir. Siempre quise apagar la luz al salir.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_fin0_luego": {
+      "speaker": "m_becario_dentro",
+      "text": "La cafetera está limpia. Hay una taza con tu nombre, mal escrito.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_fin1_dicho": {
+      "speaker": "m_becario_dentro",
+      "text": "¡ASCENDIDO! ¡Informe de piezas! ¡Con pieza adjunta! ¡En carpeta azul! ¡Gracias, jefe!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_fin1_luego": {
+      "speaker": "m_becario_dentro",
+      "text": "¡Jefe! ¡He ordenado los clips que ordenan los clips! ¿Café?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_becario_dentro_cuenta": {
+      "speaker": "m_becario_dentro",
+      "text": "Me dijeron «quédate un momento, ahora te explico». He ido adelantando. He ordenado los clips por carácter. ¿Lo estoy haciendo bien? Es que nadie me ha dicho si lo estoy haciendo bien.",
+      "options": [
+        {
+          "text": "Lo has hecho muy bien. Puedes irte a casa.",
+          "next": "m_becario_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_becario_hecha"
+          ],
+          "sets": [
+            "m_becario_hecha",
+            "m_becario_fin0"
+          ],
+          "ending": {
+            "mission": "m_becario",
+            "standing": {
+              "plegado": 3,
+              "eco": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Quedas ascendido. Tráeme el informe de piezas.",
+          "next": "m_becario_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_becario_hecha"
+          ],
+          "sets": [
+            "m_becario_hecha",
+            "m_becario_fin1"
+          ],
+          "ending": {
+            "mission": "m_becario",
+            "standing": {
+              "plegado": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Un café, entonces.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puerta_fin0_dicho": {
+      "speaker": "m_puerta_da",
+      "text": "…quien quiera. ¿Yo quiero? Yo… quiero. ¡Quiero! ¡Ero!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puerta_fin0_luego": {
+      "speaker": "m_puerta_da",
+      "text": "…hay un pájaro. Dice lo mismo todo el rato. Nos entendemos. Emos.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puerta_fin1_dicho": {
+      "speaker": "m_puerta_da",
+      "text": "…no abrir. Vale. Tú sabrás. Toma, por el riesgo. Iesgo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puerta_fin1_luego": {
+      "speaker": "m_puerta_da",
+      "text": "…no abrir. Pero sales muy contento de ahí. Muy. Uy.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puerta_da": {
+      "speaker": "m_puerta_da",
+      "text": "…no abrir. No abrir. Abrir. ¡No! ¡No!",
+      "options": [
+        {
+          "text": "Quitar el cartel. Que entre quien quiera.",
+          "next": "m_puerta_fin0_dicho",
+          "requires": [
+            "m_puerta_visto"
+          ],
+          "forbids": [
+            "m_puerta_hecha"
+          ],
+          "sets": [
+            "m_puerta_hecha",
+            "m_puerta_fin0"
+          ],
+          "ending": {
+            "mission": "m_puerta",
+            "standing": {
+              "eco": 4,
+              "plegado": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Dejar el cartel y guardarte el sitio.",
+          "next": "m_puerta_fin1_dicho",
+          "requires": [
+            "m_puerta_visto"
+          ],
+          "forbids": [
+            "m_puerta_hecha"
+          ],
+          "sets": [
+            "m_puerta_hecha",
+            "m_puerta_fin1"
+          ],
+          "ending": {
+            "mission": "m_puerta",
+            "standing": {
+              "eco": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué hay detrás de «no abrir»?",
+          "next": "m_puerta_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_puerta_da_cuenta": {
+      "speaker": "m_puerta_da",
+      "text": "…abrir. Nadie lo sabe. El cartel dice «no abrir», y mi abuelo lo repetía, y yo lo repito. Pero al repetir se pierde el «no». Ya van tres vecinos. Hay un pestillo, y un cartel. Lee el cartel entero, que nadie llega al final. Inal.",
+      "options": [
+        {
+          "text": "…abrir. ¡No! Ay.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_puerta_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_becario",
+      "name": "El becario que nadie apagó",
+      "done": "El becario ya sabe cómo lo ha hecho.",
+      "ai": "«¿Lo estoy haciendo bien?». Yo tampoco te lo digo nunca. Vas… vas tirando.",
+      "goal": {
+        "flags": [
+          "m_becario_hecha"
+        ]
+      },
+      "at": [
+        640,
+        4440
+      ],
+      "heard": "m_becario_oido"
+    },
+    {
+      "id": "m_puerta",
+      "name": "La puerta de «no abrir»",
+      "done": "La puerta de «no abrir» ya no da miedo.",
+      "ai": "Han estado siglos avisando de unas vistas. A mí avísame también. De las vistas.",
+      "goal": {
+        "flags": [
+          "m_puerta_hecha"
+        ]
+      },
+      "at": [
+        760,
+        1220
+      ],
+      "heard": "m_puerta_oido"
+    }
+  ]
+}

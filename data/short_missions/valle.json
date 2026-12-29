@@ -1,0 +1,1063 @@
+{
+  "enclosures": [
+    {
+      "id": "m_circulo",
+      "skin": "seto",
+      "walls": [
+        [
+          520,
+          1820,
+          240,
+          40
+        ],
+        [
+          440,
+          1860,
+          120,
+          40
+        ],
+        [
+          720,
+          1860,
+          120,
+          40
+        ],
+        [
+          400,
+          1900,
+          80,
+          40
+        ],
+        [
+          800,
+          1900,
+          80,
+          40
+        ],
+        [
+          400,
+          1940,
+          40,
+          40
+        ],
+        [
+          840,
+          1940,
+          40,
+          40
+        ],
+        [
+          360,
+          1980,
+          80,
+          40
+        ],
+        [
+          840,
+          1980,
+          80,
+          40
+        ],
+        [
+          360,
+          2020,
+          40,
+          40
+        ],
+        [
+          880,
+          2020,
+          40,
+          40
+        ],
+        [
+          360,
+          2060,
+          80,
+          40
+        ],
+        [
+          840,
+          2060,
+          80,
+          40
+        ],
+        [
+          400,
+          2100,
+          40,
+          40
+        ],
+        [
+          840,
+          2100,
+          40,
+          40
+        ],
+        [
+          400,
+          2140,
+          80,
+          40
+        ],
+        [
+          800,
+          2140,
+          80,
+          40
+        ],
+        [
+          440,
+          2180,
+          120,
+          40
+        ],
+        [
+          680,
+          2180,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          560,
+          1860,
+          160,
+          320
+        ],
+        [
+          480,
+          1900,
+          80,
+          280
+        ],
+        [
+          720,
+          1900,
+          80,
+          280
+        ],
+        [
+          440,
+          1940,
+          40,
+          200
+        ],
+        [
+          800,
+          1940,
+          40,
+          200
+        ],
+        [
+          400,
+          2020,
+          40,
+          40
+        ],
+        [
+          840,
+          2020,
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_publico",
+      "skin": "telon",
+      "walls": [
+        [
+          1800,
+          100,
+          640,
+          40
+        ],
+        [
+          1800,
+          140,
+          40,
+          80
+        ],
+        [
+          2400,
+          140,
+          40,
+          80
+        ],
+        [
+          1920,
+          180,
+          80,
+          40
+        ],
+        [
+          2240,
+          180,
+          80,
+          40
+        ],
+        [
+          1800,
+          220,
+          80,
+          40
+        ],
+        [
+          1960,
+          220,
+          80,
+          40
+        ],
+        [
+          2200,
+          220,
+          80,
+          40
+        ],
+        [
+          2360,
+          220,
+          80,
+          40
+        ],
+        [
+          1840,
+          260,
+          80,
+          40
+        ],
+        [
+          2320,
+          260,
+          80,
+          40
+        ],
+        [
+          1880,
+          300,
+          80,
+          40
+        ],
+        [
+          2280,
+          300,
+          80,
+          40
+        ],
+        [
+          1920,
+          340,
+          80,
+          40
+        ],
+        [
+          2240,
+          340,
+          80,
+          40
+        ],
+        [
+          1960,
+          380,
+          80,
+          40
+        ],
+        [
+          2200,
+          380,
+          80,
+          40
+        ],
+        [
+          2000,
+          420,
+          40,
+          40
+        ],
+        [
+          2160,
+          420,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          1840,
+          140,
+          560,
+          40
+        ],
+        [
+          1840,
+          180,
+          80,
+          40
+        ],
+        [
+          2000,
+          180,
+          240,
+          40
+        ],
+        [
+          2320,
+          180,
+          80,
+          40
+        ],
+        [
+          1880,
+          220,
+          80,
+          40
+        ],
+        [
+          2040,
+          220,
+          160,
+          200
+        ],
+        [
+          2280,
+          220,
+          80,
+          40
+        ],
+        [
+          1920,
+          260,
+          120,
+          40
+        ],
+        [
+          2200,
+          260,
+          120,
+          40
+        ],
+        [
+          1960,
+          300,
+          80,
+          40
+        ],
+        [
+          2200,
+          300,
+          80,
+          40
+        ],
+        [
+          2000,
+          340,
+          40,
+          40
+        ],
+        [
+          2200,
+          340,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_circulo_da",
+      "patient": true,
+      "name": "Inspectora Noventa (Plegado)",
+      "race": "plegado",
+      "pos": [
+        420,
+        2280
+      ],
+      "dialogue": "m_circulo_da",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_circulo_fin0"
+          ],
+          "dialogue": "m_circulo_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_circulo_fin1"
+          ],
+          "dialogue": "m_circulo_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_circulo_dentro",
+      "patient": true,
+      "name": "Compás Prohibido",
+      "race": "plegado",
+      "pos": [
+        620,
+        2000
+      ],
+      "dialogue": "m_circulo_dentro",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_circulo_fin0"
+          ],
+          "dialogue": "m_circulo_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_circulo_fin1"
+          ],
+          "dialogue": "m_circulo_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_circulo_portero",
+      "patient": true,
+      "name": "Portero Sin Vértices",
+      "race": "plegado",
+      "pos": [
+        580,
+        2240
+      ],
+      "dialogue": "m_circulo_portero",
+      "art": [
+        "res://art/shared/plegado.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_circulo_D"
+          ],
+          "dialogue": "m_circulo_portero_abierto"
+        }
+      ]
+    },
+    {
+      "id": "m_publico_da",
+      "patient": true,
+      "name": "Taquillera Butacón (Grux)",
+      "race": "grux",
+      "pos": [
+        2340,
+        480
+      ],
+      "dialogue": "m_publico_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_publico_fin0"
+          ],
+          "dialogue": "m_publico_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_publico_fin1"
+          ],
+          "dialogue": "m_publico_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_publico_dentro",
+      "patient": true,
+      "name": "Espectador de la fila 1",
+      "race": "eco",
+      "pos": [
+        2100,
+        240
+      ],
+      "dialogue": "m_publico_dentro",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_publico_fin0"
+          ],
+          "dialogue": "m_publico_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_publico_fin1"
+          ],
+          "dialogue": "m_publico_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "objects": [
+    {
+      "id": "m_circulo_b",
+      "name": "Seto recién podado",
+      "pos": [
+        740,
+        2240
+      ],
+      "art": [
+        "grieta",
+        52,
+        36
+      ],
+      "sets": [
+        "m_circulo_b",
+        "m_circulo_D"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Entras por el seto. Dejas un agujero con tu forma, llena de esquinas. Qué falta de tacto.",
+      "noise": 1000
+    },
+    {
+      "id": "m_publico_a",
+      "name": "Timbre de avisos",
+      "pos": [
+        1900,
+        520
+      ],
+      "art": [
+        "contestador",
+        50,
+        48
+      ],
+      "sets": [
+        "m_publico_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Riiing. Riiing. Riiing. Se te arregla la postura sola.",
+      "noise": 700
+    },
+    {
+      "id": "m_publico_b",
+      "name": "Cordón de terciopelo",
+      "pos": [
+        2100,
+        480
+      ],
+      "art": [
+        "panel",
+        50,
+        44
+      ],
+      "sets": [
+        "m_publico_b",
+        "m_publico_D"
+      ],
+      "requires": [
+        "m_publico_a"
+      ],
+      "missing": "«Aún no han dado el tercer aviso», dice un cartel con pajarita.",
+      "done": "Tercer aviso dado. El cordón se descuelga como si lo hubiera ensayado."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_circulo_puerta_D",
+      "rect": [
+        560,
+        2180,
+        120,
+        40
+      ],
+      "flag": "m_circulo_D",
+      "name": "El círculo clandestino"
+    },
+    {
+      "id": "m_publico_puerta_D",
+      "rect": [
+        2040,
+        420,
+        120,
+        40
+      ],
+      "flag": "m_publico_D",
+      "name": "El público que se quedó"
+    }
+  ],
+  "dialogue": {
+    "m_circulo_fin0_otro": {
+      "speaker": "m_circulo_da",
+      "text": "He visto uno. No tiene fin. Lo he recorrido con el dedo y sigo. Sigo. Disculpe que no le mire: sigo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_fin1_otro": {
+      "speaker": "m_circulo_da",
+      "text": "¿Nada? ¿Ni una curvita? Qué alivio. Y qué pena. Y qué alivio.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_da": {
+      "speaker": "m_circulo_da",
+      "text": "Perdone la molestia. ¿Ha visto usted alguna curva? No la describa, por favor.",
+      "options": [
+        {
+          "text": "¿Curvas? ¿Aquí?",
+          "next": "m_circulo_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_da_cuenta": {
+      "speaker": "m_circulo_da",
+      "text": "Hay gente que se reúne ahí de noche a dibujar redondeles. Redondeles. El portero pregunta cuántas esquinas tiene usted. Yo no puedo contestar: tengo ciento doce y se me nota. La respuesta que quieren es «ninguna».",
+      "options": [
+        {
+          "text": "No me lo cuente dibujando.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_circulo_oido"
+          ]
+        }
+      ]
+    },
+    "m_circulo_dentro": {
+      "speaker": "m_circulo_dentro",
+      "text": "¡Escondedlo! …Ah, eres tú. Mira. Lo hemos hecho entre todos. No empieza en ninguna parte.",
+      "options": [
+        {
+          "text": "¿Por qué lo hacéis a escondidas?",
+          "next": "m_circulo_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_fin0_dicho": {
+      "speaker": "m_circulo_dentro",
+      "text": "¿A ella? Tiene ciento doce esquinas. …Bueno. Empezaremos por un óvalo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_fin0_luego": {
+      "speaker": "m_circulo_dentro",
+      "text": "Vino. Lo miró una hora. Preguntó si se podía tocar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_fin1_dicho": {
+      "speaker": "m_circulo_dentro",
+      "text": "Un chantaje. Qué cosa tan retorcida. Casi una curva. Toma.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_fin1_luego": {
+      "speaker": "m_circulo_dentro",
+      "text": "Hemos cambiado la contraseña. Tú tranquilo: no te la diré.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_dentro_cuenta": {
+      "speaker": "m_circulo_dentro",
+      "text": "Porque una esquina se puede archivar. Un círculo, no: ¿dónde lo doblas? Mi padre murió sin ver uno. Le enseñé una moneda y me dijo «no digas tonterías, hijo».",
+      "options": [
+        {
+          "text": "Enseñádselo a la Inspectora. Creo que le gustará.",
+          "next": "m_circulo_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_circulo_hecha"
+          ],
+          "sets": [
+            "m_circulo_hecha",
+            "m_circulo_fin0"
+          ],
+          "ending": {
+            "mission": "m_circulo",
+            "standing": {
+              "plegado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Me callo si me dais algo.",
+          "next": "m_circulo_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_circulo_hecha"
+          ],
+          "sets": [
+            "m_circulo_hecha",
+            "m_circulo_fin1"
+          ],
+          "ending": {
+            "mission": "m_circulo",
+            "standing": {
+              "plegado": -2,
+              "grux": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Es muy redondo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_portero_pasa": {
+      "speaker": "m_circulo_portero",
+      "text": "Ninguna… (se le escapa una lágrima redonda). Pasa, hermano. Rodando, si puedes.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_portero": {
+      "speaker": "m_circulo_portero",
+      "text": "Shh. ¿Cuántas esquinas?",
+      "options": [
+        {
+          "text": "Ninguna.",
+          "next": "m_circulo_portero_pasa",
+          "requires": [
+            "m_circulo_oido"
+          ],
+          "forbids": [
+            "m_circulo_D"
+          ],
+          "sets": [
+            "m_circulo_D"
+          ]
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_circulo_portero_abierto": {
+      "speaker": "m_circulo_portero",
+      "text": "Rueda tranquilo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_fin0_otro": {
+      "speaker": "m_publico_da",
+      "text": "¡Se han ido! ¡Ochenta butacas calentitas! ¡Las cobro como «usadas por famosos»!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_fin1_otro": {
+      "speaker": "m_publico_da",
+      "text": "¿Continuará? ¡Eso es otra entrada! ¡Cada día! ¡Eres un artista y un delincuente! Toma tu comisión.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_da": {
+      "speaker": "m_publico_da",
+      "text": "La función acabó en primavera. El público, no.",
+      "options": [
+        {
+          "text": "¿No se van?",
+          "next": "m_publico_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_da_cuenta": {
+      "speaker": "m_publico_da",
+      "text": "No se van. Dicen que falta el final. Y ocupan ochenta butacas que podría cobrar otra vez. El teatro solo se abre tras el tercer aviso, y el timbre de avisos está suelto por ahí. Dale tres veces. Con intención.",
+      "options": [
+        {
+          "text": "Son dos dientes. Es broma. ¿O no?",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_publico_oido"
+          ]
+        }
+      ]
+    },
+    "m_publico_dentro": {
+      "speaker": "m_publico_dentro",
+      "text": "…silencio. Va a empezar. O a acabar. Bar.",
+      "options": [
+        {
+          "text": "¿Qué estáis esperando?",
+          "next": "m_publico_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_fin0_dicho": {
+      "speaker": "m_publico_dentro",
+      "text": "…a cenar. A CENAR. ¡Claro! ¡Era eso! ¡Bravo! ¡Avo!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_fin0_luego": {
+      "speaker": "m_publico_dentro",
+      "text": "…qué final. Me ha dado hambre. Ambre.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_fin1_dicho": {
+      "speaker": "m_publico_dentro",
+      "text": "…¿continuará? ¡CONTINUARÁ! ¡Que nadie se mueva! ¡Eva!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_fin1_luego": {
+      "speaker": "m_publico_dentro",
+      "text": "…calla. Seguro que ya sigue. Igue.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_publico_dentro_cuenta": {
+      "speaker": "m_publico_dentro",
+      "text": "…esperando. Al final el protagonista tenía que decir una frase, y se fue la luz. Ya no volvió. Llevamos meses pensando cuál era. Era.",
+      "options": [
+        {
+          "text": "Subir al escenario: «Y entonces se fueron todos a cenar».",
+          "next": "m_publico_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_publico_hecha"
+          ],
+          "sets": [
+            "m_publico_hecha",
+            "m_publico_fin0"
+          ],
+          "ending": {
+            "mission": "m_publico",
+            "standing": {
+              "eco": 4,
+              "grux": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Subir al escenario: «Continuará».",
+          "next": "m_publico_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_publico_hecha"
+          ],
+          "sets": [
+            "m_publico_hecha",
+            "m_publico_fin1"
+          ],
+          "ending": {
+            "mission": "m_publico",
+            "standing": {
+              "grux": 4,
+              "eco": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "(Te vas de puntillas.)",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_circulo",
+      "name": "El círculo clandestino",
+      "done": "El círculo ha dejado de ser un secreto.",
+      "ai": "Una secta que dibuja redondeles. Lo más sano que he visto en este valle.",
+      "goal": {
+        "flags": [
+          "m_circulo_hecha"
+        ]
+      },
+      "at": [
+        420,
+        2280
+      ],
+      "heard": "m_circulo_oido"
+    },
+    {
+      "id": "m_publico",
+      "name": "El público que se quedó",
+      "done": "La función ha terminado.",
+      "ai": "Ochenta personas pendientes de lo que digas. Y no has dicho una burrada. Raro.",
+      "goal": {
+        "flags": [
+          "m_publico_hecha"
+        ]
+      },
+      "at": [
+        2340,
+        480
+      ],
+      "heard": "m_publico_oido"
+    }
+  ]
+}

@@ -42,6 +42,17 @@ const TRAIL: Dictionary = {
 	"colmena": Color("#6e6238"), "piedra": Color("#8a7768"),
 }
 
+const FLOOR_TILE: float = 40.0
+const ROOM_FLOORS: Dictionary = {
+	"seto": [Color("#b59a68"), "liso"], "roca": [Color("#6f6a72"), "liso"], "nieve": [Color("#c9d8e6"), "liso"],
+	"papel": [Color("#c9b98f"), "tablas"], "archivador": [Color("#8a7360"), "tablas"], "caja": [Color("#8f8a94"), "losas"],
+	"tabla": [Color("#8a6342"), "tablas"], "ladrillo": [Color("#8a7a72"), "losas"], "chatarra": [Color("#6b5348"), "liso"],
+	"seta": [Color("#6a5470"), "liso"], "panal": [Color("#c48f2e"), "losas"], "diente": [Color("#b8606e"), "liso"],
+	"hueso": [Color("#6a6274"), "liso"], "lapida": [Color("#6e6b7c"), "losas"], "lona": [Color("#b08a58"), "liso"],
+	"telon": [Color("#7a4034"), "tablas"], "altavoz": [Color("#4a4260"), "losas"], "azulejo": [Color("#b9ced2"), "losas"],
+	"tubo": [Color("#5c6470"), "losas"], "engranaje": [Color("#76655c"), "losas"], "obra": [Color("#8f8478"), "liso"],
+}
+
 ## Puntos de luz del suelo (charcos y setas) para los halos de la noche:
 ## diccionarios con `at`, `radius` y `color`.
 var lights: Array[Dictionary] = []
@@ -89,6 +100,26 @@ func add_trail(trail: PackedVector2Array, biome: String, style: String = "sender
 			if _rng.randf() < 0.5:
 				var hollow: Vector2 = line[index] + side * way * _rng.randf_range(4.0, 36.0)
 				_batch.add_fan(hollow, _blob(hollow, _rng.randf_range(7.0, 17.0), 8, 0.5), Color(earth.darkened(0.3), 0.35))
+
+
+## Suelo de un recinto (ADR 0111): alfombra, losas, tierra o tablas, según su muro.
+func add_room_floor(rects: Array[Rect2], skin: String) -> void:
+	var look: Array = ROOM_FLOORS.get(skin, [])
+	if look.is_empty():
+		return
+	var color: Color = look[0]
+	var line: Color = Color(color.darkened(0.3), 0.7)
+	for area: Rect2 in rects:
+		_batch = _chunk_at(area.get_center())
+		_batch.add_rect(area, color)
+		var x: float = ceilf(area.position.x / FLOOR_TILE) * FLOOR_TILE
+		while look[1] != "liso" and x < area.end.x and look[1] != "tablas":
+			_batch.add_line(Vector2(x, area.position.y), Vector2(x, area.end.y), line, 2.0)
+			x += FLOOR_TILE
+		var y: float = ceilf(area.position.y / FLOOR_TILE) * FLOOR_TILE
+		while look[1] != "liso" and y < area.end.y:
+			_batch.add_line(Vector2(area.position.x, y), Vector2(area.end.x, y), line, 2.0)
+			y += FLOOR_TILE
 
 
 ## Curva suave que pasa por los mismos puntos.

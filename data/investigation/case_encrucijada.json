@@ -32,8 +32,8 @@
       "name": "Caries Portazgo (Grux)",
       "race": "grux",
       "pos": [
-        330,
-        3290
+        1170,
+        1910
       ],
       "dialogue": "caries_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Cortesía Fuelle (Plegada)",
       "race": "plegado",
       "pos": [
-        3950,
-        4410
+        570,
+        730
       ],
       "dialogue": "cortesia_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_voces",
       "name": "Quejas por cortesía",
       "pos": [
-        4770,
-        3930
+        2110,
+        4490
       ],
       "art": [
         "acta",
@@ -143,8 +143,8 @@
       "id": "e_tes",
       "name": "Cuatro tés fríos",
       "pos": [
-        4650,
-        3450
+        3890,
+        4270
       ],
       "art": [
         "vaso_que_nunca_se_vacia",
@@ -798,9 +798,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2180,
+        2160,
         2440,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         2440,
-        2230,
+        2240,
         40,
         80
       ],
@@ -990,10 +990,10 @@
       "name": "Entrar en la garita del cruce",
       "goal": {
         "area": [
-          2040,
           2120,
-          400,
-          320
+          2200,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la garita del cruce.",

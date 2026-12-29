@@ -1,0 +1,959 @@
+{
+  "enclosures": [
+    {
+      "id": "m_caries",
+      "skin": "diente",
+      "walls": [
+        [
+          5580,
+          100,
+          200,
+          40
+        ],
+        [
+          5860,
+          100,
+          200,
+          40
+        ],
+        [
+          5540,
+          140,
+          80,
+          40
+        ],
+        [
+          5740,
+          140,
+          160,
+          40
+        ],
+        [
+          6020,
+          140,
+          80,
+          40
+        ],
+        [
+          5540,
+          180,
+          40,
+          120
+        ],
+        [
+          6060,
+          180,
+          40,
+          120
+        ],
+        [
+          5540,
+          300,
+          80,
+          40
+        ],
+        [
+          6020,
+          300,
+          80,
+          40
+        ],
+        [
+          5580,
+          340,
+          40,
+          80
+        ],
+        [
+          5700,
+          340,
+          80,
+          40
+        ],
+        [
+          5860,
+          340,
+          80,
+          40
+        ],
+        [
+          6020,
+          340,
+          40,
+          80
+        ],
+        [
+          5660,
+          380,
+          80,
+          40
+        ],
+        [
+          5900,
+          380,
+          80,
+          40
+        ],
+        [
+          5580,
+          420,
+          120,
+          40
+        ],
+        [
+          5940,
+          420,
+          120,
+          40
+        ],
+        [
+          5660,
+          460,
+          80,
+          40
+        ],
+        [
+          5860,
+          460,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          5620,
+          140,
+          120,
+          200
+        ],
+        [
+          5900,
+          140,
+          120,
+          200
+        ],
+        [
+          5580,
+          180,
+          40,
+          120
+        ],
+        [
+          5740,
+          180,
+          160,
+          160
+        ],
+        [
+          6020,
+          180,
+          40,
+          120
+        ],
+        [
+          5620,
+          340,
+          80,
+          40
+        ],
+        [
+          5780,
+          340,
+          80,
+          120
+        ],
+        [
+          5940,
+          340,
+          80,
+          40
+        ],
+        [
+          5620,
+          380,
+          40,
+          40
+        ],
+        [
+          5740,
+          380,
+          40,
+          80
+        ],
+        [
+          5860,
+          380,
+          40,
+          80
+        ],
+        [
+          5980,
+          380,
+          40,
+          40
+        ],
+        [
+          5700,
+          420,
+          40,
+          40
+        ],
+        [
+          5900,
+          420,
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_hada",
+      "skin": "ladrillo",
+      "walls": [
+        [
+          220,
+          1960,
+          280,
+          40
+        ],
+        [
+          180,
+          2000,
+          80,
+          40
+        ],
+        [
+          460,
+          2000,
+          80,
+          40
+        ],
+        [
+          140,
+          2040,
+          80,
+          40
+        ],
+        [
+          500,
+          2040,
+          80,
+          40
+        ],
+        [
+          100,
+          2080,
+          80,
+          40
+        ],
+        [
+          540,
+          2080,
+          80,
+          40
+        ],
+        [
+          100,
+          2120,
+          40,
+          80
+        ],
+        [
+          580,
+          2120,
+          40,
+          80
+        ],
+        [
+          100,
+          2200,
+          120,
+          40
+        ],
+        [
+          340,
+          2200,
+          80,
+          40
+        ],
+        [
+          540,
+          2200,
+          80,
+          40
+        ],
+        [
+          180,
+          2240,
+          40,
+          80
+        ],
+        [
+          300,
+          2240,
+          40,
+          80
+        ],
+        [
+          420,
+          2240,
+          40,
+          80
+        ],
+        [
+          540,
+          2240,
+          40,
+          80
+        ]
+      ],
+      "inside": [
+        [
+          260,
+          2000,
+          200,
+          200
+        ],
+        [
+          220,
+          2040,
+          40,
+          240
+        ],
+        [
+          460,
+          2040,
+          40,
+          240
+        ],
+        [
+          180,
+          2080,
+          40,
+          120
+        ],
+        [
+          500,
+          2080,
+          40,
+          200
+        ],
+        [
+          140,
+          2120,
+          40,
+          80
+        ],
+        [
+          540,
+          2120,
+          40,
+          80
+        ],
+        [
+          260,
+          2200,
+          80,
+          40
+        ],
+        [
+          420,
+          2200,
+          40,
+          40
+        ],
+        [
+          260,
+          2240,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_caries_da",
+      "patient": true,
+      "name": "Doctora Encía (Grux)",
+      "race": "grux",
+      "pos": [
+        6040,
+        520
+      ],
+      "dialogue": "m_caries_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_caries_fin0"
+          ],
+          "dialogue": "m_caries_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_caries_fin1"
+          ],
+          "dialogue": "m_caries_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_hada_da",
+      "patient": true,
+      "name": "Barón Colmillete (Grux)",
+      "race": "grux",
+      "pos": [
+        640,
+        2340
+      ],
+      "dialogue": "m_hada_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_hada_fin0"
+          ],
+          "dialogue": "m_hada_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_hada_fin1"
+          ],
+          "dialogue": "m_hada_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_hada_dentro",
+      "patient": true,
+      "name": "El Ratón",
+      "race": "maquina",
+      "pos": [
+        360,
+        2100
+      ],
+      "dialogue": "m_hada_dentro",
+      "art": [
+        "raton_de_ordenador_que_huye",
+        60,
+        50
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_hada_fin0"
+          ],
+          "dialogue": "m_hada_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_hada_fin1"
+          ],
+          "dialogue": "m_hada_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_caries_visto",
+      "name": "Fondo de la caries",
+      "pos": [
+        5800,
+        280
+      ],
+      "art": [
+        "restos_fiesta",
+        80,
+        56
+      ],
+      "text": "Un pueblecito diminuto. Con farolas. Las bacterias te saludan y sacan una pancarta: «NO AL EMPASTE».",
+      "observation": "Tienen alcalde. Y está sonriendo. No le devuelvas la sonrisa, que se muda."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_caries_a",
+      "name": "Bidón de menta",
+      "pos": [
+        5640,
+        520
+      ],
+      "art": [
+        "aceite",
+        50,
+        62
+      ],
+      "sets": [
+        "m_caries_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Te cargas un cubo de menta. No notas la lengua. Las IAs, tampoco. Qué paz."
+    },
+    {
+      "id": "m_caries_b",
+      "name": "Encía inflamada",
+      "pos": [
+        5840,
+        520
+      ],
+      "art": [
+        "grieta",
+        60,
+        38
+      ],
+      "sets": [
+        "m_caries_b",
+        "m_caries_D"
+      ],
+      "requires": [
+        "m_caries_a"
+      ],
+      "missing": "La tocas y todo el camino dice «¡AY!». Se te cae un cartel encima.",
+      "done": "Menta. El camino suspira y abre la boca. Un poco más. Ahí."
+    },
+    {
+      "id": "m_hada_b",
+      "name": "Almohada en la puerta",
+      "pos": [
+        560,
+        2340
+      ],
+      "art": [
+        "calcetines_que_se_emparejan_solos",
+        56,
+        40
+      ],
+      "sets": [
+        "m_hada_b",
+        "m_hada_D"
+      ],
+      "requires": [],
+      "missing": "Hay que dejar algo del cuerpo debajo de la almohada. No llevas ninguna pieza de repuesto.",
+      "done": "Dejas una pieza de repuesto bajo la almohada. No es un diente, pero la intención es de leche.",
+      "when": [
+        "spare"
+      ],
+      "cost_piece": true
+    },
+    {
+      "id": "m_hada_a",
+      "name": "Ratonera",
+      "pos": [
+        160,
+        2340
+      ],
+      "art": [
+        "grieta",
+        46,
+        34
+      ],
+      "sets": [
+        "m_hada_a",
+        "m_hada_d"
+      ],
+      "requires": [],
+      "missing": "Es un agujero de ratón. De un ratón próspero, pero de ratón.",
+      "done": "Cabes. No preguntas cómo. Huele a queso caro.",
+      "when": [
+        "crouch"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_caries_puerta_D",
+      "rect": [
+        5740,
+        460,
+        120,
+        40
+      ],
+      "flag": "m_caries_D",
+      "name": "La caries del camino"
+    },
+    {
+      "id": "m_hada_puerta_D",
+      "rect": [
+        460,
+        2280,
+        80,
+        40
+      ],
+      "flag": "m_hada_D",
+      "name": "El ratón que cobraba dientes"
+    },
+    {
+      "id": "m_hada_puerta_d",
+      "rect": [
+        220,
+        2280,
+        80,
+        40
+      ],
+      "flag": "m_hada_d",
+      "name": "El ratón que cobraba dientes"
+    }
+  ],
+  "dialogue": {
+    "m_caries_fin0_dicho": {
+      "speaker": "m_caries_da",
+      "text": "¿Gente? ¿Pagan alquiler? …¡Una corona de oro con vistas! ¡Es usted un genio inmobiliario!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_caries_fin0_luego": {
+      "speaker": "m_caries_da",
+      "text": "Están encantados. Tienen lista de espera y piscina. No pregunte de qué.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_caries_fin1_dicho": {
+      "speaker": "m_caries_da",
+      "text": "¡A empastar! …¿Ha oído una vocecita? Yo tampoco. Tenga, lo que sobró del molde.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_caries_fin1_luego": {
+      "speaker": "m_caries_da",
+      "text": "El camino mastica de maravilla. De noche se oye un himno muy bajito.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_caries_da": {
+      "speaker": "m_caries_da",
+      "text": "Diga «ah». No, usted no. El suelo.",
+      "options": [
+        {
+          "text": "Vive gente ahí. Póngale una corona y déjelos.",
+          "next": "m_caries_fin0_dicho",
+          "requires": [
+            "m_caries_visto"
+          ],
+          "forbids": [
+            "m_caries_hecha"
+          ],
+          "sets": [
+            "m_caries_hecha",
+            "m_caries_fin0"
+          ],
+          "ending": {
+            "mission": "m_caries",
+            "standing": {
+              "grux": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Empaste. Rápido y sin mirar.",
+          "next": "m_caries_fin1_dicho",
+          "requires": [
+            "m_caries_visto"
+          ],
+          "forbids": [
+            "m_caries_hecha"
+          ],
+          "sets": [
+            "m_caries_hecha",
+            "m_caries_fin1"
+          ],
+          "ending": {
+            "mission": "m_caries",
+            "standing": {
+              "grux": 2,
+              "plegado": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Le pasa algo al suelo?",
+          "next": "m_caries_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_caries_da_cuenta": {
+      "speaker": "m_caries_da",
+      "text": "Este camino es una mandíbula. Y ahí debajo hay una caries del tamaño de mi cuñado. La muela está sensible: solo se abre si la anestesias. Con frío. Hay un bidón de menta que quita el sentido.",
+      "options": [
+        {
+          "text": "Y enjuáguese.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_caries_oido"
+          ]
+        }
+      ]
+    },
+    "m_hada_fin0_otro": {
+      "speaker": "m_hada_da",
+      "text": "¿Jubilado? ¡Con mis ochocientos! …¿Tú sabes si el queso cotiza?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_fin1_otro": {
+      "speaker": "m_hada_da",
+      "text": "¡Ochocientos! ¡Existe! ¡He llorado! Me he cobrado la lágrima.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_da": {
+      "speaker": "m_hada_da",
+      "text": "¿Tú crees en el Ratón? Yo no. Pero me debe ochocientos.",
+      "options": [
+        {
+          "text": "¿Qué ratón?",
+          "next": "m_hada_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_da_cuenta": {
+      "speaker": "m_hada_da",
+      "text": "El que cambia dientes por monedas. Lleva siglos sin pagar y tiene la mansión ahí: dos agujeros, uno para la gente y otro para él. La puerta de la gente pide un diente de leche. Yo no tengo: nací con todos.",
+      "options": [
+        {
+          "text": "Si te paga, me avisas. Si no, también.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_hada_oido"
+          ]
+        }
+      ]
+    },
+    "m_hada_dentro": {
+      "speaker": "m_hada_dentro",
+      "text": "¡No tengo cambio! ¡No tengo cambio! …Ah. No eres Grux. Pasa. Limpia los pies.",
+      "options": [
+        {
+          "text": "¿Para qué quieres tantos dientes?",
+          "next": "m_hada_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_fin0_dicho": {
+      "speaker": "m_hada_dentro",
+      "text": "¿Se puede? ¿Dejarlo así, sin más? …Coge lo que quieras. Yo me voy a un sitio con queso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_fin0_luego": {
+      "speaker": "m_hada_dentro",
+      "text": "En la puerta hay una nota: «Cerrado por felicidad».",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_fin1_dicho": {
+      "speaker": "m_hada_dentro",
+      "text": "Ochocientos. Contados. Con lo que cuesta contar con estas manitas. Bueno: el espectáculo debe continuar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_fin1_luego": {
+      "speaker": "m_hada_dentro",
+      "text": "¿Traes diente? ¿No? Pues circulando, que hay cola.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_hada_dentro_cuenta": {
+      "speaker": "m_hada_dentro",
+      "text": "Para nada. Al principio era un detalle bonito con los niños. Luego vinieron los adultos con el recibo. Ahora hay un mercado, una lonja y un camino entero. Todo por un detalle.",
+      "options": [
+        {
+          "text": "Jubílate. Que cada uno se quede sus dientes.",
+          "next": "m_hada_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_hada_hecha"
+          ],
+          "sets": [
+            "m_hada_hecha",
+            "m_hada_fin0"
+          ],
+          "ending": {
+            "mission": "m_hada",
+            "standing": {
+              "jubilado": 3,
+              "grux": -3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Págale al Barón y seguid con el negocio.",
+          "next": "m_hada_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_hada_hecha"
+          ],
+          "sets": [
+            "m_hada_hecha",
+            "m_hada_fin1"
+          ],
+          "ending": {
+            "mission": "m_hada",
+            "standing": {
+              "grux": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Qué responsabilidad.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_caries",
+      "name": "La caries del camino",
+      "done": "La caries del camino está resuelta.",
+      "ai": "Un pueblo entero viviendo de lo que se pudre. Me suena. Vivo en tu cabeza.",
+      "goal": {
+        "flags": [
+          "m_caries_hecha"
+        ]
+      },
+      "at": [
+        6040,
+        520
+      ],
+      "heard": "m_caries_oido"
+    },
+    {
+      "id": "m_hada",
+      "name": "El ratón que cobraba dientes",
+      "done": "El Ratón ha saldado su cuenta.",
+      "ai": "Hizo algo bonito y le montaron una economía encima. Nunca hagas nada bonito.",
+      "goal": {
+        "flags": [
+          "m_hada_hecha"
+        ]
+      },
+      "at": [
+        640,
+        2340
+      ],
+      "heard": "m_hada_oido"
+    }
+  ]
+}

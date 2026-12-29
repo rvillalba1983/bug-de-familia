@@ -5,9 +5,9 @@ extends Node
 ##
 ## Secciones que lee del caso, todas opcionales salvo `challenges`:
 ## - `challenges`: {id, name, done, ai, goal}. `goal` es {flags} y/o {area: [x, y, w, h]};
-##   si están las dos, hacen falta las dos.
+##   si están las dos, hacen falta las dos. `at` dice hacia dónde mandar al jugador.
 ## - `objects`: {id, name, pos, sets, requires, forbids, crouch, missing, done, noise, art,
-##   reusable}. `missing` es un texto o {marca que falta: texto}, con «crouch» para agacharse.
+##   reusable, when, cost_piece}. `when` son condiciones de `ZoneShortMissions`. `missing` es un texto o {marca que falta: texto}, con «crouch» para agacharse.
 ## - `doors`: {id, rect, flag, name, noise}. Se abren al ponerse su marca.
 ## - `noises`: {flag, at, radius}. Ruido al ponerse una marca, por ejemplo desde un diálogo.
 ## - `gone`: {actor, flag, notice}. Marca al caer o convertirse un personaje guionado.
@@ -42,6 +42,9 @@ func build() -> void:
 	for entry: Dictionary in case_data.get("doors", []):
 		var door: Wall = level.add_case_door(_to_rect(entry["rect"]), DOOR_HEIGHT)
 		door.label_key = str(entry["name"])
+		var skin: String = _skin_of(entry["id"])
+		if not skin.is_empty():
+			door.dress(skin)
 		doors[entry["id"]] = door
 	for entry: Dictionary in case_data.get("objects", []):
 		var at: Array = entry["pos"]
@@ -53,6 +56,14 @@ func build() -> void:
 		level.actors.add_child(item)
 		item.activated.connect(_use_object.bind(entry))
 		objects[entry["id"]] = item
+
+
+## Las puertas de una misión corta llevan su nombre delante; las demás son del recinto del caso.
+func _skin_of(door_id: String) -> String:
+	for room: Dictionary in case_data.get("enclosures", []):
+		if door_id.begins_with(str(room["id"]) + "_"):
+			return str(room["skin"])
+	return level.zone_definition().wall_skin()
 
 
 func ids() -> Array[String]:
@@ -111,7 +122,7 @@ func next_route() -> Dictionary:
 	for entry: Dictionary in case_data["challenges"]:
 		if is_done(entry["id"]):
 			continue
-		var at: Variant = _place_of(entry["goal"])
+		var at: Variant = _place_of_challenge(entry)
 		if at != null:
 			return {"meta": str(entry["name"]).to_lower(), "dir": _compass((at as Vector2) - level.player.global_position)}
 	return {}
@@ -126,6 +137,10 @@ func _place_of(goal: Dictionary) -> Variant:
 			if (entry.get("sets", []) as Array).has(flag):
 				return Vector2(float(entry["pos"][0]), float(entry["pos"][1]))
 	return _to_rect(goal["area"]).get_center() if goal.has("area") else null
+
+
+func _place_of_challenge(entry: Dictionary) -> Variant:
+	return Vector2(float(entry["at"][0]), float(entry["at"][1])) if entry.has("at") else _place_of(entry["goal"])
 
 
 func _compass(to: Vector2) -> String:
@@ -224,6 +239,8 @@ func _use_object(item: Interactable, entry: Dictionary) -> void:
 		return
 	level.show_notice(str(entry["done"]))
 	_make_noise(item.global_position, entry)
+	if entry.get("cost_piece", false):
+		level.investigation.pay_one_spare()
 	for flag: String in entry.get("sets", []):
 		level.investigation.flags[flag] = true
 	level.investigation.announce_flags()
@@ -237,6 +254,8 @@ func _missing_text(entry: Dictionary) -> String:
 			lacking = flag
 	if lacking.is_empty() and entry.get("crouch", false) and not level.player.is_crouching:
 		lacking = "crouch"
+	if lacking.is_empty():
+		lacking = level.short_missions.first_unmet(entry.get("when", []))
 	if lacking.is_empty() and not level.investigation.meets(entry):
 		lacking = "forbids"
 	if lacking.is_empty():
@@ -263,6 +282,9 @@ func indoor_rects() -> Array[Rect2]:
 	for entry: Dictionary in case_data["challenges"]:
 		if (entry["goal"] as Dictionary).has("area"):
 			result.append(_to_rect(entry["goal"]["area"]))
+	for room: Dictionary in case_data.get("enclosures", []):
+		for part: Array in room["inside"]:
+			result.append(_to_rect(part))
 	_indoors = result
 	return result
 

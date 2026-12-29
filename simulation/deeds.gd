@@ -19,6 +19,7 @@ const MEMORY: String = "recuerdo"
 const REUNION: String = "reunion"
 const CULT: String = "culto"
 const CRITTER: String = "bichito"
+const ERRAND: String = "mision"
 ## Provisional: hazañas recientes que se recuerdan una a una.
 const MAX_LOG: int = 60
 

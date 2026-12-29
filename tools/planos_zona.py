@@ -15,6 +15,8 @@ import pathlib
 import random
 import sys
 
+import recintos
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CELL = 20
 CLEAR = 46  # Hueco libre alrededor de lo que se coloca solo.
@@ -464,22 +466,36 @@ class Ground:
         self.mines = []
         self.keep_out = keep_out
         self.solids = solids
-        free = {
+        self.start = (int(plan["start"][0] // CELL), int(plan["start"][1] // CELL))
+        self.free = {
             (cx, cy)
             for cx in range(self.size[0] // CELL) for cy in range(self.size[1] // CELL)
             if self.is_clear((cx + 0.5) * CELL, (cy + 0.5) * CELL, CLEAR)
         }
-        first = (int(plan["start"][0] // CELL), int(plan["start"][1] // CELL))
-        assert first in free, f"{zone_id}: el inicio está tapado"
-        self.reached = {first}
-        queue = collections.deque([first])
+        assert self.start in self.free, f"{zone_id}: el inicio está tapado"
+        self.reached = self.flood(self.free)
+        self.cells = sorted(self.reached)
+
+    def flood(self, free):
+        reached = {self.start}
+        queue = collections.deque([self.start])
         while queue:
             cx, cy = queue.popleft()
             for step in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
-                if step in free and step not in self.reached:
-                    self.reached.add(step)
+                if step in free and step not in reached:
+                    reached.add(step)
                     queue.append(step)
-        self.cells = sorted(self.reached)
+        return reached
+
+    def reached_with(self, walls):
+        """Casillas a las que se llegaría con estos muros de más."""
+        shut = set()
+        for x, y, w, h in walls:
+            for cx in range(int((x - CLEAR) // CELL), int((x + w + CLEAR) // CELL) + 1):
+                for cy in range(int((y - CLEAR) // CELL), int((y + h + CLEAR) // CELL) + 1):
+                    if x - CLEAR < (cx + 0.5) * CELL < x + w + CLEAR and y - CLEAR < (cy + 0.5) * CELL < y + h + CLEAR:
+                        shut.add((cx, cy))
+        return self.flood(self.free - shut)
 
     def is_clear(self, x, y, margin):
         if not (margin + 20 <= x <= self.size[0] - margin - 20 and margin + 20 <= y <= self.size[1] - margin - 20):
@@ -564,13 +580,13 @@ def apply(zone_id):
     wide, high = plan["size"]
 
     # El recinto del caso se muda entero: muros, puertas, guardias y lo que hay dentro o al lado.
-    left, top = min(w[0] for w in shape["walls"]), min(w[1] for w in shape["walls"])
+    left, top = shape.get("room_at") or (min(w[0] for w in shape["walls"]), min(w[1] for w in shape["walls"]))
     by = [plan["room"][0] - left, plan["room"][1] - top]
     guards = [p for key in ("celadora_1_route", "celadora_2_route", "portero_route") for p in shape[key]]
     xs = [p[0] for p in guards] + [left, left + 480]
     around = [min(xs) - 60, top - 20, max(xs) - min(xs) + 120, 520]
     in_room = lambda p: around[0] <= p[0] <= around[0] + around[2] and around[1] <= p[1] <= around[1] + around[3]
-    for key in ("walls", "celadora_1_route", "celadora_2_route", "portero_route"):
+    for key in ("celadora_1_route", "celadora_2_route", "portero_route"):
         shape[key] = moved(shape[key], by)
     if "camara_at" in shape:
         shape["camara_at"] = moved(shape["camara_at"], by)
@@ -578,9 +594,7 @@ def apply(zone_id):
         door["rect"] = moved(door["rect"], by)
     for noise in case["noises"]:
         noise["at"] = moved(noise["at"], by)
-    for challenge in case["challenges"]:
-        if "area" in challenge["goal"]:
-            challenge["goal"]["area"] = moved(challenge["goal"]["area"], by)
+    recintos.lay_room(zone_id, shape, case, plan["room"])
     loose, rounds = [], {}
     meetings = {entry["npc"]: entry for entry in hazards.get("encounters", [])}
     for group in ("npcs", "evidence", "objects"):
@@ -594,7 +608,7 @@ def apply(zone_id):
             else:
                 loose.append(entry)
 
-    zone["plan"] = 2
+    zone["plan"] = 3
     shape["world_size"], shape["floor_rect"] = [wide, high], [0, 0, wide, high]
     shape["shape_blocks"] = plan["blocks"]
     shape["start"] = plan["start"]
@@ -612,7 +626,14 @@ def apply(zone_id):
         lay_exit(zone_id, corridor, [0, 0, wide, high], solids + [room], busy)
     trails = [at for corridor in shape["corridors"] for at in along(corridor["trail"], 60)]
     solids += [area for corridor in shape["corridors"] for area in corridor["thickets"]]
-    ground = Ground(zone_id, plan, solids, [room])
+    fixed_homes = [area for area in plan.get("homes", {}).values()]
+    placed = recintos.place(zone_id, lambda s, k: Ground(zone_id, plan, s, k), solids, [room], busy + trails, fixed_homes)
+    zone["short_missions"] = recintos.write(zone_id, placed)
+    keep_out = [room]
+    for _, site, at in placed:
+        solids += [recintos.shifted(area, at) for area in site.walls + site.doors["D"] + site.doors["d"]]
+        keep_out.append([at[0] - 40, at[1] - 40, site.size[0] + 80, site.size[1] + 80])
+    ground = Ground(zone_id, plan, solids, keep_out)
     for key in ("celadora_1_route", "celadora_2_route", "portero_route"):
         for at in shape[key]:
             assert ground.is_reached(at), f"{zone_id}: {key} {at} no es alcanzable"
@@ -627,7 +648,7 @@ def apply(zone_id):
     ground.taken += trails
 
     # Lo que el plano fija a mano.
-    done = {"walls", "corridors", "world_size", "floor_rect", "shape_blocks", "start", "refugios", "open_spots", "save_points",
+    done = {"walls", "wall_skin", "room_at", "room_inside", "corridors", "world_size", "floor_rect", "shape_blocks", "start", "refugios", "open_spots", "save_points",
             "celadora_1_route", "celadora_2_route", "portero_route", "camara_at"}
     fixed = list(plan.get("fixed", {}).values()) + plan.get("open_spots", [])[1:] + plan.get("save_points", [])
     for key, value in plan.get("points", {}).items():
@@ -673,7 +694,10 @@ def apply(zone_id):
 
     for entry in meetings.values():
         if entry["route"] not in done:
-            x, y = ground.area([420, 60], gates, 250)
+            # Media ronda más lo que alcanza a ver: lejos de donde el jugador habla o guarda.
+            stands = [[at[0] + mark[0], at[1] + mark[1]] for _, site, at in placed for mark in site.marks.values()]
+            stands += [[room[0] + dx, room[1] + dy] for dx in (0, room[2]) for dy in (0, room[3] + 80)]
+            x, y = ground.area([420, 60], gates + stands + shape["save_points"], 400)
             shape[entry["route"]] = [[x, y + 30], [x + 420, y + 30]]
             shape[entry["away"]] = ground.spot((60, 60), shape[entry["route"]], 700)
             ground.taken += along(shape[entry["route"]], 60)

@@ -361,7 +361,7 @@ genéricas. Coste: 0 créditos; síntesis local, sin servicios externos.
 - **29-dic:** las salidas no tienen por qué ser siempre senderos: varían con la zona. Ver
   `adr/0109-pasos-distintos-entre-zonas.md`.
 - **29-dic:** los recintos varían de forma según la historia del mapa y su papel en la misión, y hay más por zona:
-  **dos misiones cortas por zona**, cada una con el suyo.
+  **dos misiones cortas por zona**, cada una con el suyo. Ver `adr/0111-misiones-cortas-y-recintos.md`.
 - Decisión del director: **cada zona tiene su propio plano** (`adr/0106-planos-propios-por-zona.md`).
 
 ## Corredores delimitados por edificios (post-beta, 17-nov) — SUSTITUIDA el 29-dic

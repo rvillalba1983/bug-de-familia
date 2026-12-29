@@ -32,8 +32,8 @@
       "name": "Mortaja Muelas (Grux)",
       "race": "grux",
       "pos": [
-        150,
-        2470
+        2430,
+        3090
       ],
       "dialogue": "mortaja_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Rosario Tuerca (Jubilada)",
       "race": "jubilado",
       "pos": [
-        2850,
-        2230
+        1430,
+        4530
       ],
       "dialogue": "rosario_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_hoja_40",
       "name": "Copia del programa",
       "pos": [
-        1810,
-        4050
+        2570,
+        110
       ],
       "art": [
         "acta",
@@ -158,8 +158,8 @@
       "id": "e_tarifa",
       "name": "Tarifas del entierro",
       "pos": [
-        3330,
-        4090
+        3690,
+        70
       ],
       "art": [
         "placa",
@@ -798,9 +798,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2030,
+        2010,
         3780,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         2290,
-        3570,
+        3580,
         40,
         80
       ],
@@ -990,10 +990,10 @@
       "name": "Entrar en la capilla",
       "goal": {
         "area": [
-          1890,
-          3460,
-          400,
-          320
+          1970,
+          3540,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la capilla.",

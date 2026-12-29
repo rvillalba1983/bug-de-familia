@@ -32,8 +32,8 @@
       "name": "Eusebia Remache (Jubilada)",
       "race": "jubilado",
       "pos": [
-        4870,
-        1130
+        330,
+        1110
       ],
       "dialogue": "eusebia_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Trotona Albarán (Manada)",
       "race": "manada",
       "pos": [
-        1110,
-        3710
+        1150,
+        4030
       ],
       "dialogue": "trotona_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_expediente",
       "name": "Expediente de la ruta 9",
       "pos": [
-        4170,
-        2890
+        4270,
+        450
       ],
       "art": [
         "acta",
@@ -158,8 +158,8 @@
       "id": "e_medida_firma",
       "name": "Medidas de la firma",
       "pos": [
-        610,
-        450
+        3090,
+        3930
       ],
       "art": [
         "etiqueta",
@@ -800,7 +800,7 @@
       "rect": [
         2800,
         2160,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         2600,
-        1950,
+        1960,
         40,
         80
       ],
@@ -990,10 +990,10 @@
       "name": "Entrar en el almacén de la ruta 9",
       "goal": {
         "area": [
-          2640,
-          1840,
-          400,
-          320
+          2720,
+          1920,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el almacén de la ruta 9.",

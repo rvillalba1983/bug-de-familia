@@ -32,8 +32,8 @@
       "name": "Remedios Tuerca (Jubilada)",
       "race": "jubilado",
       "pos": [
-        4630,
-        1090
+        3270,
+        1430
       ],
       "dialogue": "remedios_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Colmillo Alzado (Grux)",
       "race": "grux",
       "pos": [
-        1350,
-        1530
+        3030,
+        2450
       ],
       "dialogue": "colmillo_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Cobradores de la Lonja (Grux)",
       "race": "grux",
       "pos": [
-        2120,
-        150
+        2020,
+        130
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_indice",
       "name": "Tablón del índice",
       "pos": [
-        3430,
-        1390
+        3270,
+        370
       ],
       "art": [
         "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
@@ -179,8 +179,8 @@
       "id": "e_recibo",
       "name": "Recibo sin titular",
       "pos": [
-        3030,
-        110
+        570,
+        1850
       ],
       "art": [
         "acta",
@@ -922,7 +922,7 @@
       "rect": [
         2700,
         2010,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         2500,
-        1800,
+        1810,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en el almacén de empeños",
       "goal": {
         "area": [
-          2540,
-          1690,
-          400,
-          320
+          2620,
+          1770,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el almacén de empeños.",

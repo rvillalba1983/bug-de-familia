@@ -4,6 +4,9 @@
 > - **Estado (29-dic, revisión general, primera tanda):** las peleas siguen solas con el siguiente
 >   rival, los rumores duran sus 4 minutos, los Jubilados ya no atacan al amanecer y las reglas
 >   que solo iban en la primera ciudad valen en las 24 zonas (**ADR 0095**).
+> - **Estado (29-dic, jefes):** cada jefe tiene dibujo propio y ninguno queda dentro de un edificio
+>   (**ADR 0089**). Falta que el director los vea jugando.
+> - **Carteles, lápida y altar pequeños fusionados en `main`** (PR #86, merge `3bb4444`; CI verde).
 > - **Estado (28-dic, voces):** 40 acentos con palabras inventadas: los vecinos cuchichean y las IAs hablan en
 >   voz normal (**ADR 0088**). Falta que el director lo oiga jugando.
 > - **Los carteles, la lápida y el altar se ven más pequeños**, en proporción a los vecinos

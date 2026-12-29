@@ -38,6 +38,8 @@ var rig_folder: String = ""
 var body_color: Color = Color.TRANSPARENT
 ## Escala visual individual (solo habitantes); no altera colisiones ni alcances.
 var individual_scale: float = 1.0
+## Deformación pasajera de quien no tiene esqueleto, por ejemplo al plegarse.
+var bend: Vector2 = Vector2.ONE
 ## Esqueleto de la vista actual. Hay uno por vista y se crean al necesitarlos.
 var rig: EnemyRig
 ## Fotograma de la acción actual para el atlas (P-25, provisional).
@@ -267,11 +269,11 @@ func _draw_art() -> void:
 		_draw_placeholder()
 		return
 	var height: float = art_height()
-	var size: Vector2 = Vector2(height * art.get_size().aspect(), height)
+	var size: Vector2 = Vector2(height * art.get_size().aspect(), height) * bend
 	if is_mirrored(direction):
 		size.x = -size.x
 	_draw_shadow()
-	var at: Vector2 = Vector2(-size.x * 0.5, -height * ART_FEET)
+	var at: Vector2 = Vector2(-size.x * 0.5, -size.y * ART_FEET)
 	_guard.draw_texture_rect(art, Rect2(at, size), false, tint())
 
 

@@ -1,4 +1,4 @@
-"""Recintos dibujados con letras y misiones cortas (ADR 0110). Los coloca tools/planos_zona.py.
+"""Recintos dibujados con letras y misiones cortas (ADR 0111). Los coloca tools/planos_zona.py.
 
 Cada letra es una casilla de 40. `#` muro, `D` y `d` puertas; el resto se explica en
 tools/misiones/uno.py. Los textos y los planos de las misiones están en tools/misiones/.

@@ -2,9 +2,11 @@
 
 > **TRASPASO (actualizar en cada sesión):**
 > - **Estado (29-dic, misiones cortas):** 46 misiones cortas, dos por zona, cada una con su recinto, y el recinto del
->   caso con planta y muro propios en las 23 zonas (**ADR 0110**). Falta que el director lo juegue. Siguiente, aprobado:
+>   caso con planta y muro propios en las 23 zonas (**ADR 0111**). Falta que el director lo juegue. Siguiente, aprobado:
 >   memoria de los errantes, reparto de la primera ciudad, motivaciones de los vecinos, humor de una raza tras un
 >   suceso gordo y más objetos de fondo.
+> - **Estado (29-dic, créditos):** el juego enseña dentro los créditos y las licencias de voces, letra y motor: menú de
+>   inicio, F1 y final (**ADR 0110**). Si se añade material ajeno, va en `data/ui/credits.json`.
 > - **Estado (29-dic, estructuras):** los bloques oscuros de las 23 zonas son ahora estructuras con su historia
 >   (montañas, chatarra, tumbas, muelas, archivadores...), iguales en las dos vistas (**ADR 0108**). Falta que el
 >   director lo juegue.

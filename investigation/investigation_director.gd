@@ -27,7 +27,7 @@ const COLOR_EVIDENCE_NEAR: float = 1.0
 
 var level: Sandbox
 var case_path: String = CASE_PATH
-## Misiones cortas de la zona (ADR 0110); vacío si no tiene.
+## Misiones cortas de la zona (ADR 0111); vacío si no tiene.
 var missions_path: String = ""
 ## Comprueba las condiciones `when` de una respuesta: devuelve la que falla, o vacío.
 var unmet: Callable = Callable()

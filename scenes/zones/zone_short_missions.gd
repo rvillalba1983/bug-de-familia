@@ -1,6 +1,6 @@
 class_name ZoneShortMissions
 extends Node
-## Lo que las misiones cortas (ADR 0110) añaden al caso: condiciones para entrar en un recinto y
+## Lo que las misiones cortas (ADR 0111) añaden al caso: condiciones para entrar en un recinto y
 ## consecuencias de la decisión final. Lo demás son datos que ya entienden el caso y los retos.
 ##
 ## Condiciones (`when` en objetos y respuestas): «night», «day», «crouch», «still» (quieto un

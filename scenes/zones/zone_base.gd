@@ -180,7 +180,7 @@ func wall_rects() -> Array[Rect2]:
 	return result
 
 
-## Aspecto de cada muro, en el mismo orden que `wall_rects` (ADR 0110). Vacío: edificio corriente.
+## Aspecto de cada muro, en el mismo orden que `wall_rects` (ADR 0111). Vacío: edificio corriente.
 func wall_skins() -> Array[String]:
 	var result: Array[String] = []
 	if _definition().has("walls"):
@@ -1020,7 +1020,7 @@ func case_data() -> Dictionary:
 	return _case_data
 
 
-## Suelo de cada recinto: {rects, skin} (ADR 0110).
+## Suelo de cada recinto: {rects, skin} (ADR 0111).
 func room_floors() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if _definition().has("room_inside"):

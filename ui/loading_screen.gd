@@ -14,6 +14,8 @@ const SIGN_ICONS: Array[String] = [
 ]
 const MENU_WIDTH: float = 500.0
 const ROW_HEIGHT: float = 84.0
+## Los créditos van aparte, en la esquina: no compiten con las tres opciones de jugar.
+const CREDITS_AREA: Rect2 = Rect2(1640.0, 984.0, 240.0, 72.0)
 
 var _progress: float = 0.0
 var _timer: float = 0.0
@@ -131,6 +133,14 @@ func _show_menu_buttons() -> void:
 			Vector2(MENU_WIDTH, ROW_HEIGHT), SIGN_ICONS[i]
 		)
 		_menu_buttons.append(btn)
+	var corner: Control = Control.new()
+	corner.position = CREDITS_AREA.position
+	add_child(corner)
+	MenuButtonStyle.make_button(corner, 0, tr("UI_MENU_CREDITS"), _show_credits, CREDITS_AREA.size)
+
+
+func _show_credits() -> void:
+	add_child(CreditsScreen.new())
 
 
 func menu_button_count() -> int:

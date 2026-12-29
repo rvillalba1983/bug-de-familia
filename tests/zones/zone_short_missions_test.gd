@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Misiones cortas (ADR 0110). Cada una se resuelve de verdad: se busca qué pone cada marca, se
+## Misiones cortas (ADR 0111). Cada una se resuelve de verdad: se busca qué pone cada marca, se
 ## cumplen sus condiciones y se usa el objeto o se habla con quien toca.
 
 const NOON: int = 1798372800

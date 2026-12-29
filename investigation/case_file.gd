@@ -1,6 +1,6 @@
 class_name CaseFile
 extends RefCounted
-## Lee el caso de una zona con sus misiones cortas ya dentro (ADR 0110): para el resto del juego
+## Lee el caso de una zona con sus misiones cortas ya dentro (ADR 0111): para el resto del juego
 ## son más personajes, objetos, puertas y diálogos del mismo caso.
 
 

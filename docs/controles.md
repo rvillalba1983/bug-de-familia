@@ -25,6 +25,7 @@ Basados en los de World of Warcraft, adaptados a una cámara de ángulo fijo. Ap
 | Recoger repuestos | Pasar por encima |
 | Abrir piezas | C |
 | Abrir la ayuda con teclado y ratón dibujados | F1 |
+| Ver los créditos | Botón «Créditos» del menú de inicio, de F1 o del final |
 | Aceptar el reto de una IA | Y |
 | Rechazarlo, o rendirse a mitad | N |
 | Vista de estrategia durante una batalla | M |

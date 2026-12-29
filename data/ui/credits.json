@@ -1,0 +1,86 @@
+{
+	"title": "Créditos",
+	"close": "Volver",
+	"show_licences": "Licencias completas",
+	"show_credits": "Ver los créditos",
+	"sections": [
+		{
+			"title": "Bug de Familia",
+			"text": "Idea y dirección: Lito.\nPrograma, dibujos, música y textos hechos con ayuda de Claude y OpenCode."
+		},
+		{
+			"title": "Las voces",
+			"text": "Nadie ha grabado estas voces para el juego. Las frases, inventadas, las dicen modelos de voz de Piper (https://huggingface.co/rhasspy/piper-voices) y después se han retocado: volumen, recortes y, en los susurros, un filtro propio. Quienes grabaron o reunieron las voces originales no avalan este juego ni lo que dicen en él sus personajes.\n\nLos trabajos de esta lista se usan, modificados, con licencia Creative Commons Atribución 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+		},
+		{
+			"works": [
+				{
+					"use": "Acentos escocés, irlandés, norirlandés, indio, sudafricano y australiano",
+					"title": "CSTR VCTK Corpus (versión 0.92)",
+					"authors": "Junichi Yamagishi, Christophe Veaux y Kirsten MacDonald. Universidad de Edimburgo, CSTR",
+					"url": "https://datashare.ed.ac.uk/handle/10283/3443"
+				},
+				{
+					"use": "Acento islandés",
+					"title": "Talrómur 1 (21.02)",
+					"authors": "Atli Þór Sigurgeirsson, Þorsteinn Daði Gunnarsson, Gunnar Thor Örnólfsson, Ragnheiður Þórhallsdóttir, Eydís Huld Magnúsdóttir y Jón Guðnason. Universidad de Reikiavik",
+					"url": "http://hdl.handle.net/20.500.12537/104"
+				},
+				{
+					"use": "Acento vasco",
+					"title": "Antton Dataset",
+					"authors": "Itzune, con la voz Antton de HiTZ, laboratorio Aholab, y frases de Mozilla Common Voice",
+					"url": "https://huggingface.co/datasets/itzune/antton-dataset"
+				},
+				{
+					"use": "Acento árabe",
+					"title": "ClArTTS: An Open-Source Classical Arabic Text-to-Speech Corpus",
+					"authors": "Ajinkya Kulkarni, Atharva Kulkarni, Sara Abedalmonem Mohammad Shatnawi y Hanan Aldarmaki",
+					"url": "https://www.clartts.com/"
+				},
+				{
+					"use": "Acento estonio",
+					"title": "Speech Corpus of Estonian News Sentences",
+					"authors": "Liisa Rätsep, Liisi Piits, Hille Pajupuu, Indrek Hein y Mark Fišel (autores del estudio que lo presenta)",
+					"url": "https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/"
+				},
+				{
+					"use": "Acento tártaro",
+					"title": "TatarTTS: An Open-Source Text-to-Speech Synthesis Dataset for the Tatar Language",
+					"authors": "Daniil Orel, Askat Kuzdeuov, Rinat Gilmullin, Bulat Khakimov y Huseyin Atakan Varol. ISSAI, Universidad Nazarbáyev",
+					"url": "https://github.com/IS2AI/TatarTTS"
+				},
+				{
+					"use": "Acento kazajo",
+					"title": "KazakhTTS y KazakhTTS2",
+					"authors": "Saida Mussakhojayeva, Aigerim Janaliyeva, Almas Mirzakhmetov, Yerbolat Khassanov y Huseyin Atakan Varol. ISSAI, Universidad Nazarbáyev",
+					"url": "https://github.com/IS2AI/Kazakh_TTS"
+				},
+				{
+					"use": "Acentos asamés y oriya",
+					"title": "Rasa: Building Expressive Speech Synthesis Systems for Indian Languages in Low-resource Settings",
+					"authors": "Praveen Srinivasa Varadhan, Ashwin Sankar, Giri Raju y Mitesh M. Khapra. AI4Bharat",
+					"url": "https://huggingface.co/datasets/ai4bharat/Rasa"
+				},
+				{
+					"use": "Voz de partida de varios modelos",
+					"title": "Hi-Fi Multi-Speaker English TTS Dataset",
+					"authors": "Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg y Yang Zhang. NVIDIA. Lectura de Cori Samuel",
+					"url": "https://www.openslr.org/109/"
+				}
+			]
+		},
+		{
+			"title": "Otras voces, de dominio público",
+			"text": "No obligan a citarlas, pero gracias igualmente: OHF-Voice, Thorsten Müller, CSS10, Språkbanken (Biblioteca Nacional de Noruega), BU-TTS (Stephen Russell, Dewi Jones y Delyth Prys, Universidad de Bangor), Edon Seki, Datacula y Kokoro Speech Dataset."
+		},
+		{
+			"title": "Letra",
+			"text": "Bangers. Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers). Licencia SIL Open Font License 1.1."
+		},
+		{
+			"title": "Motor",
+			"text": "Este juego usa Godot Engine (https://godotengine.org), con licencia MIT.\nCopyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.\nGodot incluye trabajos de otras personas: están todos en «Licencias completas»."
+		}
+	]
+}

@@ -38,7 +38,7 @@ var kind: Kind = Kind.SOLID
 var is_open: bool = false
 var label_key: String = ""
 
-## Muro con aspecto propio (ADR 0110); null si es un edificio corriente.
+## Muro con aspecto propio (ADR 0111); null si es un edificio corriente.
 var model: SolidModel
 
 var _collider: CollisionShape2D

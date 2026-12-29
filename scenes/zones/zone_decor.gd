@@ -102,7 +102,7 @@ func add_trail(trail: PackedVector2Array, biome: String, style: String = "sender
 				_batch.add_fan(hollow, _blob(hollow, _rng.randf_range(7.0, 17.0), 8, 0.5), Color(earth.darkened(0.3), 0.35))
 
 
-## Suelo de un recinto (ADR 0110): alfombra, losas, tierra o tablas, según su muro.
+## Suelo de un recinto (ADR 0111): alfombra, losas, tierra o tablas, según su muro.
 func add_room_floor(rects: Array[Rect2], skin: String) -> void:
 	var look: Array = ROOM_FLOORS.get(skin, [])
 	if look.is_empty():

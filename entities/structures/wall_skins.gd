@@ -1,6 +1,6 @@
 class_name WallSkins
 extends StructureKit
-## Muros de los recintos (ADR 0110): cada misión levanta el suyo con lo que pega con su historia.
+## Muros de los recintos (ADR 0111): cada misión levanta el suyo con lo que pega con su historia.
 ## Una huella es una tira de casillas de 40, a lo ancho o a lo largo.
 
 const TILE: float = 40.0

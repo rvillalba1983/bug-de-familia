@@ -1,6 +1,10 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, pelea con una IA):** las de mal genio se salen de tu cabeza a pegarte; tumbarlas es
+>   perderlas para siempre (**ADR 0103**). Falta que el director lo juegue.
+> - **Estado (29-dic, fiestas):** las seis razas tienen fiestas propias en las mismas 36 fechas
+>   (**ADR 0102**). Falta que el director lo juegue.
 > - **Estado (29-dic, rasgos de las razas):** cada raza tiene su manía, sus sentidos y su arma a distancia, y los
 >   Grux roban y cobran (**ADR 0101**). Falta que el director lo juegue.
 > - **Estado (29-dic, objetos graciosos):** los 51 están repartidos por las 24 zonas, al aire libre

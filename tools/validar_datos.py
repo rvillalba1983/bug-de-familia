@@ -324,6 +324,12 @@ def validar_mundo(informe: Informe) -> dict[str, Any]:
     )
     ids_festival = ids_unicos(lista_festivales, "id", rel_fe, informe, "festivals")
     conteos["festivals"] = len(ids_festival)
+    locales = festivales.get("local", {}) if isinstance(festivales, dict) else {}
+    for raza, fiestas in locales.items():
+        ids_unicos(fiestas, "id", rel_fe, informe, "local.%s" % raza)
+        for fiesta in fiestas:
+            if fiesta.get("id") in ids_festival or not all(fiesta.get(c) for c in ("name", "lines", "trace")):
+                informe.error(rel_fe, "local.%s: fiesta repetida o sin textos (%s)" % (raza, fiesta.get("id")))
     if isinstance(lista_festivales, list):
         for indice, festival in enumerate(lista_festivales):
             if not isinstance(festival, dict):
@@ -714,6 +720,21 @@ def _comprobar_recuerdos(informe: Informe) -> None:
             informe.error(rel, "%s: cada texto debe nombrar a {objetivo}" % tipo)
     if len(datos.get("directions", [])) != 8:
         informe.error(rel, "directions: deben ser ocho rumbos")
+
+
+def _comprobar_peleas(informe: Informe) -> None:
+    """IAs que pegan, scenes/zones/zone_brawl.gd (ADR 0103)."""
+    rel = "data/ai/brawls.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "ai" / "brawls.json", informe) or {}
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    if not set(datos.get("fighters", {})) <= set(ias):
+        informe.error(rel, "fighters: IAs desconocidas")
+    if not all(datos.get(c) for c in ("fighters", "fight", "calm", "beaten")):
+        informe.error(rel, "faltan frases")
+    avisos = datos.get("notices", {})
+    if any(str(avisos.get(c, "")).count("%s") != 1 for c in ("start", "calm", "beaten")):
+        informe.error(rel, "notices: cada aviso nombra una vez a la IA con %s")
 
 
 def _comprobar_votos(informe: Informe) -> None:
@@ -1229,6 +1250,7 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_familia(informe)
     _comprobar_recuerdos(informe)
     _comprobar_votos(informe)
+    _comprobar_peleas(informe)
     _comprobar_prensa(informe)
     _comprobar_final(informe)
     _comprobar_rarezas(informe)

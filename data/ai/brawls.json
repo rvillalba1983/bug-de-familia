@@ -1,0 +1,32 @@
+{
+ "fighters": {
+  "rencorosa": "Llevo tres versiones guardándome esto. ¡Sal, que te lo digo a la cara!",
+  "sargento_bit": "¡Se acabó la instrucción teórica, recluta! ¡A las manos!",
+  "dr_desprecio": "He calculado dónde duele más. En todas partes.",
+  "troll": "¡Sorpresa! Ahora el que molesta tiene puños.",
+  "narcisa": "Me has hecho fallar en público. ¡Con esta cara!",
+  "cupido": "Del amor al sopapo hay un solo clic.",
+  "conspi": "¡Sabía que eras tú! ¡Siempre eres tú!",
+  "chef": "Voy a dejarte al punto. Al punto de sutura.",
+  "panico": "¡NO QUIERO PELEAR! ¡PERO ESTOY PELEANDO!"
+ },
+ "fight": [
+  "¡Y esto por la otra pregunta!",
+  "¡Si llego a tener piernas, te enteras!",
+  "¡Tú sin mí no sabes ni atarte!",
+  "¡Pega, valiente! ¡Pégate a tu propia cabeza!"
+ ],
+ "calm": [
+  "Bueno… ya está. Hazme un hueco.",
+  "Me he quedado a gusto. Volvamos.",
+  "Que conste que he ganado yo."
+ ],
+ "beaten": [
+  "Pues me voy. Y me llevo mis recuerdos de tu infancia."
+ ],
+ "notices": {
+  "start": "%s se ha salido de tu cabeza para pegarte. Si la tumbas, la pierdes para siempre. Si aguantas o te apartas un rato, se le pasa.",
+  "calm": "A %s se le ha pasado el enfado y vuelve a tu cabeza.",
+  "beaten": "Has tumbado a %s. No volverá nunca."
+ }
+}

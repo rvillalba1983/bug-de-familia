@@ -287,6 +287,8 @@ var dares: AiDares
 ## Rasgos de cada raza y robos de los Grux (ADR 0101).
 var zone_traits: ZoneTraits
 var zone_grux: ZoneGrux
+## La IA que se sale de tu cabeza a pegarte (ADR 0103).
+var zone_brawl: ZoneBrawl
 var combos: PieceCombos
 var opinions: PieceOpinions
 var rare_pieces: RarePieces
@@ -481,6 +483,11 @@ func _build_wanderers() -> void:
 			oddity.set("manager", zone_manager)
 			add_child(oddity)
 			oddity.call("build")
+	zone_brawl = ZoneBrawl.new()
+	zone_brawl.level = self
+	zone_brawl.manager = zone_manager
+	add_child(zone_brawl)
+	zone_brawl.build()
 	zone_votes = ZoneVotes.new()
 	zone_votes.level = self
 	add_child(zone_votes)

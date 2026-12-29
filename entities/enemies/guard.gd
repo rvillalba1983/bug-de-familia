@@ -24,6 +24,8 @@ const VIEW_HALF_ANGLE: float = 35.0
 const REPATH_TIME: float = 0.4
 const RADIUS: float = 18.0
 const SCREEN_MARGIN: float = 120.0
+## Quien se queda en un sitio lo hace hasta que le digan otra cosa.
+const FOREVER: float = INF
 ## Quien no vigila no enseña cono: basta con lo que ocupan el personaje y su sombra.
 const PASSIVE_MARGIN: float = 200.0
 ## Un habitante lejos de la cámara se mueve una de cada tantas veces, con el tiempo junto.
@@ -58,6 +60,10 @@ var _detour: bool = false
 var _timer: float = 0.0
 var _path: PackedVector2Array = PackedVector2Array()
 var _path_index: int = 0
+## Va de paseo, a su paso, y al llegar se queda esperando en vez de ponerse a buscar.
+var _strolling: bool = false
+var _pace: float = PATROL_SPEED
+var _gesture: StringName = &""
 var _last_known: Vector2 = Vector2.ZERO
 var _lost_time: float = 0.0
 var _repath: float = 0.0
@@ -144,6 +150,8 @@ func _physics_process(delta: float) -> void:
 	delta = _pending
 	_pending = 0.0
 	attack.tick(delta)
+	if state >= State.ALERT:
+		visual.carry("")
 	if seen or visual.rig == null:
 		visual.update_rig()
 	visual.set_seen(seen)
@@ -179,7 +187,7 @@ func _physics_process(delta: float) -> void:
 		State.WAIT:
 			_tick_wait(delta)
 		State.INVESTIGATE:
-			_follow_path(INVESTIGATE_SPEED, delta, _on_investigate_done)
+			_follow_path(_pace if _strolling else INVESTIGATE_SPEED, delta, _on_investigate_done)
 		State.LOOK_AROUND:
 			_tick_look(delta)
 		State.ALERT:
@@ -294,8 +302,50 @@ func set_night_rest(resting: bool) -> void:
 
 ## Cambia el sitio de la ronda sin mandarlo todavía allí.
 func settle_at(points: Array[Vector2]) -> void:
+	_detour = false
 	_patrol = points
 	_patrol_index = 0
+
+
+## Anda por ese camino a su paso, sin buscar nada (ADR 0091).
+func stroll(path: PackedVector2Array, pace: float) -> void:
+	if state >= State.ALERT or path.is_empty():
+		return
+	settle_at([path[-1]] as Array[Vector2])
+	_path = path
+	_path_index = 0
+	_pace = pace
+	_strolling = true
+	_gesture = &""
+	state = State.INVESTIGATE
+
+
+func is_strolling() -> bool:
+	return _strolling and state == State.INVESTIGATE
+
+
+## Se queda donde está, mirando hacia ese punto y con ese gesto.
+func stand(toward: Vector2, gesture: StringName = &"") -> void:
+	if state >= State.ALERT:
+		return
+	settle_at([global_position] as Array[Vector2])
+	velocity = Vector2.ZERO
+	if not toward.is_equal_approx(global_position):
+		detector.facing_angle = global_position.angle_to_point(toward)
+	_strolling = false
+	_gesture = gesture
+	_timer = FOREVER
+	state = State.WAIT
+
+
+## Lo que está haciendo quien se ha quedado en un sitio; vacío si no hace nada especial.
+func gesture() -> StringName:
+	return _gesture if state == State.WAIT else &""
+
+
+## Para que dos vecinos con el mismo gesto no se muevan a la vez.
+func rhythm() -> float:
+	return float(_turn) / float(FAR_STEPS)
 
 
 ## Solo se puede convertir a quien está inmovilizado o derrotado.
@@ -496,6 +546,7 @@ func _fall() -> void:
 
 
 func _spawn_death_effect() -> void:
+	visual.carry("")
 	if not StrangeDeath.can_play(death, self):
 		return
 	visual.strange = StrangeDeath.new()
@@ -511,6 +562,11 @@ func _on_patrol_point() -> void:
 
 
 func _on_investigate_done() -> void:
+	if _strolling:
+		_strolling = false
+		_timer = FOREVER
+		state = State.WAIT
+		return
 	_timer = LOOK_TIME
 	state = State.LOOK_AROUND
 
@@ -519,6 +575,8 @@ func _set_path_to(point: Vector2) -> void:
 	_detour = false
 	_path = nav.find_path(global_position, point)
 	_path_index = 0
+	_strolling = false
+	_gesture = &""
 
 
 func _follow_path(speed: float, delta: float, on_done: Callable) -> void:

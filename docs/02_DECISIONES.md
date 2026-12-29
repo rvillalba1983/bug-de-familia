@@ -4,6 +4,11 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Paseos y reuniones (29-dic, ADR 0091)
+
+- **Decidido por el director:** los vecinos pasean por el mapa o van de un sitio a otro, sin repetir el
+  mismo ir y venir, y en las reuniones se les ve haciendo algo. Actividades y tiempos son provisionales.
+
 ## Zonas que cambian para siempre (28-dic, ADR 0060)
 
 - **Decidido por el director:** lo que haces deja huella en la zona y se queda así en la partida,

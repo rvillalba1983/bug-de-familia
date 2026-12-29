@@ -3,6 +3,8 @@ extends RefCounted
 ## Rutas sobre rejilla para el movimiento con clic.
 
 const CELL_SIZE: float = 16.0
+## Celdas que se intenta saltar de una vez al enderezar un paseo.
+const WALK_STRIDE: int = 32
 
 var _grid: AStarGrid2D = AStarGrid2D.new()
 var _area: Rect2
@@ -39,6 +41,31 @@ func find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	if start.x < 0 or goal.x < 0:
 		return PackedVector2Array()
 	return _grid.get_point_path(start, goal)
+
+
+## Camino de paseo: el mismo, pero sin los quiebros de la rejilla.
+func find_walk(from: Vector2, to: Vector2) -> PackedVector2Array:
+	var path: PackedVector2Array = find_path(from, to)
+	if path.size() < 3:
+		return path
+	var result: PackedVector2Array = [path[0]]
+	var index: int = 0
+	while index < path.size() - 1:
+		var reach: int = mini(index + WALK_STRIDE, path.size() - 1)
+		while reach > index + 1 and not is_clear(path[index], path[reach]):
+			reach = index + maxi((reach - index) >> 1, 1)
+		result.append(path[reach])
+		index = reach
+	return result
+
+
+## Se puede ir en línea recta de un punto a otro sin pisar nada cerrado.
+func is_clear(from: Vector2, to: Vector2) -> bool:
+	var steps: int = maxi(ceili(from.distance_to(to) / (CELL_SIZE * 0.5)), 1)
+	for step: int in range(steps + 1):
+		if not is_walkable(from.lerp(to, float(step) / float(steps))):
+			return false
+	return true
 
 
 ## Libera las celdas de un obstáculo que ya no bloquea, como una puerta abierta.

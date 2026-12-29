@@ -52,7 +52,7 @@ func test_decor_does_not_touch_the_game_rng_and_repeats() -> void:
 
 func test_glowing_decor_stays_away_from_things_to_use() -> void:
 	var zone: ZoneBase = await _mount("poligono")
-	var points: Array[Vector2] = zone._decor_clear_points()
+	var points: Array[Vector2] = zone.decor_clear_points()
 	assert_int(points.size()).is_greater(6)
 	for mine: Variant in zone.zone_hazards.mines.values():
 		assert_array(points).contains([(mine as Node2D).position])

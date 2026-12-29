@@ -35,7 +35,13 @@ Las pruebas pasaban, pero jugando fallaban cosas decididas:
 - Diez objetos de la Colmena, las rutas de dos personajes del Cementerio y varias piezas del
   Archivo, el Atajo, la Asamblea y la Lonja estaban dentro de edificios. Se han movido al sitio
   libre más cercano. También los objetos que caían encima del punto de inicio.
-- Un vecino que pasea en línea recta y choca con una pared sigue por la rejilla a los 0,5 s
+- Quien patrulla en línea recta y choca con una pared rodea por la rejilla a los 0,5 s, sin pararse a mirar
   (`Guard.STUCK_TIME`, provisional).
 - Comprobado en las 24 zonas, con las puertas de los retos abiertas: a todo se llega a menos de
   `Interactable.RANGE` y nadie se queda atascado en 25 s.
+
+## Tercera tanda: leer y llegar
+
+- El chat de las IAs quita mensajes viejos hasta que cabe el nuevo; las opciones de conversación ya no lo tapan.
+- Los avisos largos siguen en otra línea y llevan borde. El menú de viaje se reparte en columnas.
+- Lo perdido de una misión nunca cae dentro de una pared.

@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "tasajo_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "tasajo_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "tasajo_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/manada.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "lazarilla_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "lazarilla_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "lazarilla_guerra"
+        }
       ]
     },
     {

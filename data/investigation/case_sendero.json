@@ -40,6 +40,26 @@
         "res://art/shared/manada.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "colleja_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "colleja_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "colleja_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "dobladillo_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "dobladillo_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "dobladillo_guerra"
+        }
       ]
     },
     {

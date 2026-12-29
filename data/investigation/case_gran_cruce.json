@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "bombilla_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "bombilla_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "bombilla_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "expediente_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "expediente_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "expediente_guerra"
+        }
       ]
     },
     {

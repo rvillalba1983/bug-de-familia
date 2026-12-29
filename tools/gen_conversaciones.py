@@ -2,9 +2,17 @@
 """Genera las conversaciones de P-42 en data/conversation/live_<especie>.json.
 
 Cada especie tiene un banco en tools/conversaciones/<especie>.py con 15 temas y
-10 aperturas. De cada tema salen 10 conversaciones de estructuras distintas (pregunta
-suelta, cadenas de 3 y 4 pasos, bifurcación, regalo de pieza, enfado con pelea contra
-el protagonista y enfado con pelea entre razas), así que cada especie queda con 150.
+10 aperturas. De cada tema salen 10 conversaciones, así que cada especie queda con 150.
+
+Norma (ADR 0090): el vecino abre con una afirmación y el jugador responde con frases
+propias de ese tema. Cada pregunta del jugador va escrita junto a su respuesta (`talk`),
+de modo que ninguna etiqueta genérica («Sí», «Vale», «Sigue») puede quedar descolgada.
+Un nodo sin opciones es un final: el juego añade «Cambiar de tema» y «Me largo.».
+
+Claves de cada tema: `talk` son cinco parejas [pregunta, respuesta], en el orden en que
+se pueden preguntar; `jab` es una pulla del jugador y `angry` lo que provoca; `compliment`
+es un elogio del jugador y `praise` cómo se agradece; `offer` y `gift` son el regalo de
+una pieza; `battle` es una queja contra la raza rival.
 
 Uso:
 	python tools/gen_conversaciones.py              # escribe los seis JSON
@@ -24,6 +32,8 @@ SPECIES = ["jubilado", "mohocrata", "plegado", "eco", "grux", "manada"]
 VARIANTES = 10
 TEMAS = 15
 LARGO_MAXIMO = 160
+PREGUNTAS = 5
+ETIQUETA_MAXIMA = 70
 
 
 def cargar_banco(especie):
@@ -41,28 +51,33 @@ def validar_banco(especie, banco):
 	fallos = []
 	if banco.SPECIES != especie:
 		fallos.append("SPECIES es %r y debería ser %r" % (banco.SPECIES, especie))
-	if not isinstance(banco.GREETING, str) or not banco.GREETING.strip():
-		fallos.append("GREETING vacío")
 	aberturas = getattr(banco, "OPENERS", [])
 	if not isinstance(aberturas, list) or len(aberturas) != VARIANTES:
 		fallos.append("OPENERS debe tener %d líneas" % VARIANTES)
 	temas = getattr(banco, "TOPICS", [])
 	if not isinstance(temas, list) or len(temas) != TEMAS:
 		fallos.append("TOPICS debe tener %d temas" % TEMAS)
-	claves_lista = {"ask": 3, "fact": 3, "payoff": 2, "deflect": 2}
-	claves_texto = ["hot", "offer", "gift", "battle", "praise"]
+	claves_texto = [
+		"jab", "angry", "compliment", "praise", "offer", "gift", "battle",
+	]
+	for nombre in ("NO_GIFT", "CALM", "PEACE", "PLAN"):
+		if len(getattr(banco, nombre, [])) < 2:
+			fallos.append("%s necesita al menos dos líneas" % nombre)
 	vistos = set()
 	for indice, tema in enumerate(temas):
 		if not isinstance(tema, dict):
 			fallos.append("el tema %d no es un diccionario" % indice)
 			continue
-		for clave, cuantas in claves_lista.items():
-			lineas = tema.get(clave)
-			if not isinstance(lineas, list) or len(lineas) != cuantas:
-				fallos.append("el tema %d necesita %s con %d líneas" % (indice, clave, cuantas))
-				continue
-			for linea in lineas:
-				fallos.append(_revisar_texto(indice, clave, linea, vistos))
+		charla = tema.get("talk")
+		if not isinstance(charla, list) or len(charla) != PREGUNTAS:
+			fallos.append("el tema %d necesita talk con %d parejas" % (indice, PREGUNTAS))
+			continue
+		for pregunta, respuesta in charla:
+			fallos.append(_revisar_texto(indice, "talk", respuesta, vistos))
+			if not pregunta.endswith("?") or len(pregunta) > ETIQUETA_MAXIMA:
+				fallos.append("tema %d: pregunta mal escrita: %s" % (indice, pregunta))
+		if not str(tema.get("offer", "")).endswith("?"):
+			fallos.append("tema %d: offer debe acabar en pregunta" % indice)
 		for clave in claves_texto:
 			fallos.append(_revisar_texto(indice, clave, tema.get(clave), vistos))
 	for linea in aberturas:
@@ -104,79 +119,112 @@ def nodo(texto, *opciones):
 	return {"text": texto, "options": list(opciones)}
 
 
-def construir(tema, variante, abertura):
+# Nombres propios que abren frase y conservan la mayúscula tras los dos puntos.
+PROPIOS = ("Abuela", "Don", "Doña", "Santa", "San")
+
+
+def abrir(apertura, frase):
+	"""Une la muletilla con la frase; tras dos puntos sigue en minúscula."""
+	inicio = next(i for i, letra in enumerate(frase) if letra.isalpha())
+	if apertura.endswith(":") and frase.split()[0] not in PROPIOS:
+		frase = frase[:inicio] + frase[inicio].lower() + frase[inicio + 1:]
+	return "%s %s" % (apertura, frase)
+
+
+class Charla:
+	"""Monta los nodos de una conversación a partir de un tema del banco."""
+
+	def __init__(self, banco, indice, variante):
+		self.banco = banco
+		self.tema = banco.TOPICS[indice]
+		self.turno = indice + variante
+		self.apertura = banco.OPENERS[variante]
+		self.nodos = {}
+
+	def frase(self, nombre):
+		lineas = getattr(self.banco, nombre)
+		return lineas[self.turno % len(lineas)]
+
+	def cadena(self, abre, sigue, lados):
+		"""Abre con una respuesta del tema y encadena las preguntas de `sigue`.
+
+		`lados` dice en qué paso se puede soltar una pulla, un elogio o pedir una pieza.
+		"""
+		charla = self.tema["talk"]
+		textos = [abrir(self.apertura, charla[abre][1])] + [charla[i][1] for i in sigue]
+		for paso, texto in enumerate(textos):
+			opciones = []
+			if paso < len(sigue):
+				opciones.append(opcion(charla[sigue[paso]][0], "n%d" % (paso + 1)))
+			siguiente = list(opciones)
+			for lado in lados.get(paso, []):
+				opciones.append(getattr(self, lado)(siguiente))
+			self.nodos["root" if paso == 0 else "n%d" % paso] = nodo(texto, *opciones)
+		return self.nodos
+
+	def pulla(self, _siguiente):
+		self.nodos["pulla"] = nodo(self.tema["angry"],
+			opcion("Perdona, me he pasado.", "calma"),
+			opcion("Y te lo repito en la cara. (Pegarle)", "", "hit"))
+		self.nodos["calma"] = nodo(self.frase("CALM"))
+		return opcion(self.tema["jab"], "pulla", "insult")
+
+	def elogio(self, siguiente):
+		self.nodos["elogio"] = nodo(self.tema["praise"], *siguiente)
+		return opcion(self.tema["compliment"], "elogio", "praise")
+
+	def pieza(self, _siguiente):
+		self.regalo("oferta")
+		return opcion("¿No te sobrará alguna pieza?", "oferta")
+
+	def regalo(self, clave):
+		self.nodos[clave] = nodo(self.tema["offer"],
+			opcion("Sí, gracias.", "regalo", "gift_piece"),
+			opcion("No, gracias. Quédatela tú.", "rechazo"))
+		self.nodos["regalo"] = nodo(self.tema["gift"])
+		self.nodos["rechazo"] = nodo(self.frase("NO_GIFT"))
+		return self.nodos
+
+	def queja(self, con_plan):
+		"""Queja contra la raza rival: se puede calentar, enfriar o preguntar."""
+		salidas = [
+			opcion("Vamos. ¡A por ellos!", "", "provoke_battle"),
+			opcion("Déjalos en paz, anda.", "paz"),
+		]
+		tercera = opcion("¿Y qué propones?", "plan")
+		if not con_plan:
+			pregunta, respuesta = self.tema["talk"][0]
+			tercera = opcion("Mejor cambiemos de asunto. " + pregunta, "n1")
+			self.nodos["n1"] = nodo(respuesta)
+		else:
+			self.nodos["plan"] = nodo(self.frase("PLAN"), *salidas)
+		self.nodos["root"] = nodo(abrir(self.apertura, self.tema["battle"]), *salidas, tercera)
+		self.nodos["paz"] = nodo(self.frase("PEACE"))
+		return self.nodos
+
+
+def construir(banco, indice, variante):
 	"""Devuelve los nodos de la conversación del tema y la variante dados."""
-	pedir = tema["ask"]
-	dato = tema["fact"]
-	provecho = tema["payoff"]
-	esquiva = tema["deflect"]
-	asunto = "%s %s" % (abertura, pedir[variante % len(pedir)])
-	nodos = {}
+	charla = Charla(banco, indice, variante)
 	if variante == 0:
-		# Pregunta suelta con una respuesta que lleva a información interesante.
-		nodos["root"] = nodo(asunto, opcion("Sí", "n1"), opcion("No", "n2"))
-		nodos["n1"] = nodo(dato[0], opcion("¿Y luego?", "n3"))
-		nodos["n3"] = nodo(provecho[0], opcion("Gracias", "", "praise"))
-		nodos["n2"] = nodo(esquiva[0], opcion("Vale"))
-	elif variante == 1:
-		# Tres preguntas con final que se puede agradecer o despreciar.
-		nodos["root"] = nodo(asunto, opcion("Cuéntame", "n1"), opcion("No me interesa", "n3"))
-		nodos["n1"] = nodo(dato[1], opcion("Sigue", "n2"))
-		nodos["n2"] = nodo(provecho[1],
-			opcion("Gracias", "", "praise"), opcion("Qué aburrido", "", "insult"))
-		nodos["n3"] = nodo(esquiva[1], opcion("Vale"))
-	elif variante == 2:
-		# Cadena de cuatro pasos que acaba en el dato bueno.
-		nodos["root"] = nodo(asunto, opcion("Vamos allá", "n1"), opcion("Ahora no", "n4"))
-		nodos["n1"] = nodo(dato[2], opcion("¿Y eso?", "n2"))
-		nodos["n2"] = nodo(dato[0], opcion("¿Siempre?", "n3"))
-		nodos["n3"] = nodo(provecho[0], opcion("Gracias", "", "praise"))
-		nodos["n4"] = nodo(esquiva[0], opcion("Vale"))
-	elif variante == 3:
-		# Regalo de pieza: la pieza se entrega con la acción gift_piece.
-		nodos["root"] = nodo(tema["offer"], opcion("Sí", "n1"), opcion("No", "n2"))
-		nodos["n1"] = nodo(tema["gift"], opcion("Gracias", "", "gift_piece"))
-		nodos["n2"] = nodo(esquiva[1], opcion("Vale"))
-	elif variante == 4:
-		# Enfado que termina en pelea con el protagonista.
-		nodos["root"] = nodo(tema["hot"],
-			opcion("Sí, y lo repito", "n1"), opcion("No, era broma", "n2"))
-		nodos["n1"] = nodo(dato[1], opcion("Pues ya está", "", "hit"))
-		nodos["n2"] = nodo(tema["praise"], opcion("Vale"))
-	elif variante == 5:
-		# Enfado que termina en pelea entre razas.
-		nodos["root"] = nodo("%s %s" % (abertura, tema["battle"]),
-			opcion("Tienes razón", "n1"), opcion("Déjalos en paz", "n2"))
-		nodos["n1"] = nodo(dato[0], opcion("Que empiece", "", "provoke_battle"))
-		nodos["n2"] = nodo(esquiva[0], opcion("Vale"))
-	elif variante == 6:
-		# Pregunta suelta con una tercera opción impertinente.
-		nodos["root"] = nodo(asunto,
-			opcion("Sí", "n1"), opcion("No", "n2"), opcion("Vaya pregunta", "n3"))
-		nodos["n1"] = nodo(provecho[1], opcion("Gracias", "", "praise"))
-		nodos["n2"] = nodo(esquiva[1], opcion("Vale"))
-		nodos["n3"] = nodo(tema["hot"], opcion("Y lo mantengo", "", "insult"))
-	elif variante == 7:
-		# Bifurcación: dos caminos con reacción distinta.
-		nodos["root"] = nodo(asunto,
-			opcion("Por el principio", "n1"), opcion("Por el final", "n2"))
-		nodos["n1"] = nodo(dato[0], opcion("Interesante", "", "praise"))
-		nodos["n2"] = nodo(provecho[0], opcion("Qué tontería", "", "insult"))
-	elif variante == 8:
-		# Cadena de cuatro pasos que termina regalando una pieza.
-		nodos["root"] = nodo(asunto, opcion("Cuenta", "n1"), opcion("Otro día", "n4"))
-		nodos["n1"] = nodo(dato[1], opcion("Sigue", "n2"))
-		nodos["n2"] = nodo(provecho[0], opcion("¿Y qué gano?", "n3"))
-		nodos["n3"] = nodo(tema["offer"], opcion("Gracias", "", "gift_piece"))
-		nodos["n4"] = nodo(esquiva[0], opcion("Vale"))
-	else:
-		# Cadena que termina en pelea entre razas.
-		nodos["root"] = nodo("%s %s" % (abertura, tema["battle"]),
-			opcion("Claro que sí", "n1"), opcion("Ni hablar", "n2"))
-		nodos["n1"] = nodo(dato[2], opcion("¿Y los demás?", "n3"))
-		nodos["n3"] = nodo(provecho[1], opcion("Que empiece", "", "provoke_battle"))
-		nodos["n2"] = nodo(esquiva[1], opcion("Vale"))
-	return nodos
+		return charla.cadena(0, [1, 2, 3], {1: ["elogio"], 3: ["pulla"]})
+	if variante == 1:
+		return charla.cadena(1, [0, 2, 3], {0: ["pulla"], 2: ["elogio"]})
+	if variante == 2:
+		return charla.cadena(2, [0, 1, 3, 4], {4: ["elogio"]})
+	if variante == 3:
+		return charla.regalo("root")
+	if variante == 4:
+		return charla.cadena(0, [1, 2], {0: ["elogio", "pulla"]})
+	if variante == 5:
+		return charla.queja(False)
+	if variante == 6:
+		return charla.cadena(3, [0, 1, 2, 4], {0: ["elogio"], 3: ["pulla"]})
+	if variante == 7:
+		return charla.cadena(4, [0, 1, 2], {0: ["elogio", "pulla"]})
+	if variante == 8:
+		return charla.cadena(0, [1, 2, 3, 4], {2: ["elogio"], 4: ["pieza"]})
+	return charla.queja(True)
 
 
 def generar(especie, banco):
@@ -187,8 +235,7 @@ def generar(especie, banco):
 			numero = indice_tema * VARIANTES + variante
 			conversaciones.append({
 				"id": "%s_%03d" % (prefijo, numero),
-				"greeting": banco.GREETING,
-				"nodes": construir(tema, variante, banco.OPENERS[variante]),
+				"nodes": construir(banco, indice_tema, variante),
 			})
 	return {"species": especie, "conversations": conversaciones}
 

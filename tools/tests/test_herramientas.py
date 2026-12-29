@@ -459,14 +459,14 @@ class ConversacionesTest(unittest.TestCase):
                 "root": {
                     "text": "¿Sabes qué pasa aquí?",
                     "options": [
-                        {"label": "Sí", "next": "n1"},
-                        {"label": "No", "next": ""},
+                        {"label": "¿Qué pasa?", "next": "n1"},
+                        {"label": "Lo sé de sobra.", "next": ""},
                     ],
                 },
                 "n1": {
                     "text": "Pasa que todo suena.",
                     "options": [
-                        {"label": "Gracias", "next": "", "action": "praise"},
+                        {"label": "Qué bien lo cuentas.", "next": "", "action": "praise"},
                     ],
                 },
             },
@@ -492,6 +492,11 @@ class ConversacionesTest(unittest.TestCase):
         fallos = self.validar(conversacion)
         self.assertTrue(any("explotar" in fallo for fallo in fallos), fallos)
 
+    def test_etiqueta_generica(self) -> None:
+        conversacion = self.conversacion()
+        conversacion["nodes"]["root"]["options"][0]["label"] = "Sigue"
+        self.assertTrue(self.validar(conversacion))
+
     def test_texto_vacio(self) -> None:
         conversacion = self.conversacion()
         conversacion["nodes"]["n1"]["text"] = "   "
@@ -502,7 +507,7 @@ class ConversacionesTest(unittest.TestCase):
         conversacion = self.conversacion()
         conversacion["nodes"]["suelto"] = {
             "text": "Nadie llega aquí.",
-            "options": [{"label": "Vale", "next": ""}],
+            "options": [],
         }
         fallos = self.validar(conversacion)
         self.assertTrue(any("inalcanzables" in fallo for fallo in fallos), fallos)

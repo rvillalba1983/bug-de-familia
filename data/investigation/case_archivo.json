@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "casimiro_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "casimiro_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "casimiro_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "indice_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "indice_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "indice_guerra"
+        }
       ]
     },
     {

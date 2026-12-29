@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Los objetos graciosos (P-23) salen en las zonas, y ningún objeto queda dentro de un edificio (ADR 0090).
+## Los objetos graciosos (P-23) salen en las zonas, y ningún objeto queda dentro de un edificio (ADR 0100).
 
 const BASE_MATERIALS: Array[String] = [
 	"nanoacero", "cristal_plasma", "gel_memoria", "fibra_fotonica", "aleacion_magnetica",

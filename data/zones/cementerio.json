@@ -182,7 +182,8 @@
         "sign_at": [
           1968,
           730
-        ]
+        ],
+        "style": "verja"
       },
       {
         "edge": "west",
@@ -383,7 +384,8 @@
         "sign_at": [
           730,
           3068
-        ]
+        ],
+        "style": "verja"
       }
     ],
     "floor_rect": [

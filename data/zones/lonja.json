@@ -234,7 +234,8 @@
         "sign_at": [
           2532,
           2870
-        ]
+        ],
+        "style": "tuberia"
       },
       {
         "edge": "west",
@@ -405,7 +406,8 @@
         "sign_at": [
           730,
           2152
-        ]
+        ],
+        "style": "tuberia"
       },
       {
         "edge": "east",
@@ -606,7 +608,8 @@
         "sign_at": [
           4070,
           2152
-        ]
+        ],
+        "style": "boca"
       }
     ],
     "floor_rect": [

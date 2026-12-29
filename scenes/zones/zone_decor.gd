@@ -61,7 +61,7 @@ var _puddles: Array[Vector2] = []
 
 ## Tierra pisada de un camino, de fuera del mapa hacia dentro, donde se va perdiendo.
 ## Se llama antes que `scatter`, para que quede debajo de todo.
-func add_trail(trail: PackedVector2Array, biome: String) -> void:
+func add_trail(trail: PackedVector2Array, biome: String, style: String = "sendero") -> void:
 	_rng.seed = hash(trail)
 	_batch = _chunk_at(trail[trail.size() / 2])
 	var last: int = trail.size() - 1
@@ -69,6 +69,9 @@ func add_trail(trail: PackedVector2Array, biome: String) -> void:
 	line.append(trail[last] + (trail[last] - trail[last - 1]).limit_length(60.0) + Vector2(_rng.randf_range(-20.0, 20.0), 0.0))
 	line.append(line[last + 1] + (trail[last] - trail[last - 1]).normalized() * 90.0)
 	line = _smooth(line)
+	if style != "sendero":
+		TrailArt.new().paint(_batch, line, style, _rng)
+		return
 	var earth: Color = TRAIL[biome]
 	for layer: Array in [[70.0, earth.darkened(0.3), 0.45], [50.0, earth, 0.75], [22.0, earth.lightened(0.12), 0.6]]:
 		var widths: PackedFloat32Array = PackedFloat32Array()

@@ -84,3 +84,52 @@ func test_a_thicket_blocks_the_way_and_keeps_its_shape() -> void:
 	assert_int(first.collision_layer).is_equal(PhysicsLayers.WALLS)
 	assert_vector(first.position).is_equal(Vector2(355.0, 270.0))
 	assert_array(first.shape.all_points()).is_equal(second.shape.all_points())
+
+
+## ADR 0109: el mismo paso se ve igual desde las dos zonas, y no todos son senderos.
+func test_both_ends_of_a_passage_share_its_style() -> void:
+	var definitions: Array[ZoneDefinition] = _definitions()
+	var styles: Dictionary = {}
+	for definition: ZoneDefinition in definitions:
+		for corridor: Dictionary in definition.corridors():
+			styles["%s %s" % [definition.id, corridor["to"]]] = corridor["style"]
+	var kinds: Dictionary = {}
+	for key: String in styles:
+		var ends: PackedStringArray = key.split(" ")
+		assert_str(styles[key]).override_failure_message(key).is_equal(styles["%s %s" % [ends[1], ends[0]]])
+		kinds[styles[key]] = true
+	assert_int(kinds.size()).is_equal(10)
+
+
+## El portal cabe en su sitio, tiene volumen y solo choca a los lados de la salida.
+func test_every_gate_leaves_the_exit_open() -> void:
+	for definition: ZoneDefinition in _definitions():
+		for corridor: Dictionary in definition.corridors():
+			if corridor["style"] == "sendero":
+				continue
+			var name: String = "%s hacia %s" % [definition.id, corridor["to"]]
+			var rect: Rect2 = corridor["rect"]
+			var gate: PassageGate = auto_free(PassageGate.new())
+			gate.setup(corridor["style"], rect, corridor["edge"])
+			assert_int(gate.model.face_count()).override_failure_message(name).is_greater(20)
+			var near: Rect2 = rect.grow(120.0)
+			var drawn: Rect2 = gate.model.drawn_bounds()
+			drawn.position += gate.corner
+			assert_bool(near.encloses(drawn)).override_failure_message("%s dibuja %s" % [name, drawn]).is_true()
+			for area: Rect2 in PassageGate.flanks(rect, corridor["edge"]):
+				assert_bool(area.intersects(rect)).override_failure_message(name).is_false()
+
+
+func test_things_beside_a_passage_fit_their_place() -> void:
+	for definition: ZoneDefinition in _definitions():
+		for corridor: Dictionary in definition.corridors():
+			if corridor["style"] == "sendero":
+				continue
+			for area: Rect2 in corridor["thickets"]:
+				var piece: Thicket = auto_free(Thicket.new())
+				piece.setup(area, "ciudad", corridor["style"])
+				var drawn: Rect2 = piece.model.drawn_bounds()
+				var note: String = "%s %s %s" % [definition.id, corridor["style"], drawn]
+				assert_float(drawn.position.y).override_failure_message(note).is_greater(-45.0)
+				assert_float(drawn.position.x).override_failure_message(note).is_greater(-24.0)
+				assert_float(drawn.end.x).override_failure_message(note).is_less(area.size.x + 24.0)

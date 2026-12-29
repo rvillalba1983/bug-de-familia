@@ -53,13 +53,3 @@ func _maker() -> StructureKit:
 
 func rise() -> float:
 	return RISE_BY_ZONE.get(zone_id, RISE)
-
-
-## Halos de noche en coordenadas de la zona.
-func night_lights() -> Array[Dictionary]:
-	var result: Array[Dictionary] = []
-	for light: Dictionary in model.lights:
-		var placed: Dictionary = light.duplicate()
-		placed["at"] = footprint.position + light["at"]
-		result.append(placed)
-	return result

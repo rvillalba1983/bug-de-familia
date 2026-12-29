@@ -218,7 +218,8 @@
         "sign_at": [
           2532,
           3470
-        ]
+        ],
+        "style": "verja"
       },
       {
         "edge": "west",
@@ -419,7 +420,8 @@
         "sign_at": [
           730,
           1070
-        ]
+        ],
+        "style": "puente"
       },
       {
         "edge": "west",
@@ -608,7 +610,8 @@
         "sign_at": [
           730,
           2570
-        ]
+        ],
+        "style": "sendero"
       }
     ],
     "floor_rect": [

@@ -212,7 +212,8 @@
         "sign_at": [
           1832,
           730
-        ]
+        ],
+        "style": "puente"
       },
       {
         "edge": "south",
@@ -413,7 +414,8 @@
         "sign_at": [
           1568,
           5270
-        ]
+        ],
+        "style": "cinta"
       },
       {
         "edge": "east",
@@ -614,7 +616,8 @@
         "sign_at": [
           2670,
           3920
-        ]
+        ],
+        "style": "tunel"
       }
     ],
     "floor_rect": [

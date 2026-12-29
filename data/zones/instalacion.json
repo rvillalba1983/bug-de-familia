@@ -212,7 +212,8 @@
         "sign_at": [
           588,
           730
-        ]
+        ],
+        "style": "tunel"
       },
       {
         "edge": "north",
@@ -419,7 +420,8 @@
         "sign_at": [
           3552,
           730
-        ]
+        ],
+        "style": "cinta"
       },
       {
         "edge": "south",
@@ -548,7 +550,8 @@
         "sign_at": [
           1988,
           3870
-        ]
+        ],
+        "style": "pasillo"
       }
     ],
     "floor_rect": [

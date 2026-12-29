@@ -230,7 +230,8 @@
         "sign_at": [
           1968,
           730
-        ]
+        ],
+        "style": "escalera"
       },
       {
         "edge": "east",
@@ -425,7 +426,8 @@
         "sign_at": [
           3470,
           4120
-        ]
+        ],
+        "style": "sendero"
       }
     ],
     "floor_rect": [

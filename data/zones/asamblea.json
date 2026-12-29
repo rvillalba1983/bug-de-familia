@@ -218,7 +218,8 @@
         "sign_at": [
           2168,
           730
-        ]
+        ],
+        "style": "tuberia"
       },
       {
         "edge": "south",
@@ -413,7 +414,8 @@
         "sign_at": [
           2432,
           3670
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "west",
@@ -596,7 +598,8 @@
         "sign_at": [
           730,
           1318
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "west",
@@ -791,7 +794,8 @@
         "sign_at": [
           730,
           3082
-        ]
+        ],
+        "style": "tuberia"
       },
       {
         "edge": "east",
@@ -1004,7 +1008,8 @@
         "sign_at": [
           3870,
           2332
-        ]
+        ],
+        "style": "cueva"
       }
     ],
     "floor_rect": [

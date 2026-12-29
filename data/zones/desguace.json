@@ -230,7 +230,8 @@
         "sign_at": [
           2208,
           730
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "west",
@@ -395,7 +396,8 @@
         "sign_at": [
           610,
           2045
-        ]
+        ],
+        "style": "cinta"
       },
       {
         "edge": "east",
@@ -584,7 +586,8 @@
         "sign_at": [
           4070,
           1748
-        ]
+        ],
+        "style": "tuberia"
       }
     ],
     "floor_rect": [

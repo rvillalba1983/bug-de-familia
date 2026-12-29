@@ -76,8 +76,12 @@ func add_rod(from: Vector3, to: Vector3, width: float, color: Color, ink: bool =
 
 
 ## Lámina plana con cualquier forma: carteles, telas, cristales. Se ve por los dos lados.
-func add_sheet(points: PackedVector3Array, color: Color, glow: float = 0.0, ink: bool = true) -> void:
-	_faces.append({"points": points, "color": color, "glow": glow, "ink": ink, "sheet": true})
+## `hide_2d` es para las que desde arriba quedan de espaldas.
+func add_sheet(points: PackedVector3Array, color: Color, glow: float = 0.0, ink: bool = true, hide_2d: bool = false) -> void:
+	var face: Dictionary = {"points": points, "color": color, "glow": glow, "ink": ink, "sheet": true}
+	if hide_2d:
+		face["only_3d"] = true
+	_faces.append(face)
 
 
 ## Hoja de un cuerpo cerrado: se sombrea según mira y solo se ve por fuera.
@@ -123,6 +127,16 @@ static func oval(center: Vector2, reach: Vector2, sides: int) -> PackedVector2Ar
 	for index: int in range(sides):
 		points.append(center + Vector2.from_angle(TAU * (float(index) + 0.5) / float(sides)) * reach)
 	return points
+
+
+## Halos de noche con el origen puesto en `at`.
+func lights_at(at: Vector2) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for light: Dictionary in lights:
+		var placed: Dictionary = light.duplicate()
+		placed["at"] = at + light["at"]
+		result.append(placed)
+	return result
 
 
 ## Lo que ocupa el dibujo 2D, con el origen de los puntos en la esquina de arriba.

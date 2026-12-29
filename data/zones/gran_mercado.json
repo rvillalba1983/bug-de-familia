@@ -176,7 +176,8 @@
         "sign_at": [
           2168,
           3270
-        ]
+        ],
+        "style": "sendero"
       },
       {
         "edge": "west",
@@ -371,7 +372,8 @@
         "sign_at": [
           730,
           1382
-        ]
+        ],
+        "style": "cinta"
       },
       {
         "edge": "west",
@@ -518,7 +520,8 @@
         "sign_at": [
           730,
           2494
-        ]
+        ],
+        "style": "boca"
       },
       {
         "edge": "east",
@@ -665,7 +668,8 @@
         "sign_at": [
           4110,
           1800
-        ]
+        ],
+        "style": "boca"
       }
     ],
     "floor_rect": [

@@ -206,7 +206,8 @@
         "sign_at": [
           288,
           730
-        ]
+        ],
+        "style": "pasillo"
       },
       {
         "edge": "east",
@@ -419,7 +420,8 @@
         "sign_at": [
           4470,
           1288
-        ]
+        ],
+        "style": "pasillo"
       }
     ],
     "floor_rect": [

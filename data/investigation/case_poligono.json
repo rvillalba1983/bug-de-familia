@@ -13,8 +13,8 @@
       "name": "Don Hilario Traspalé",
       "race": "jubilado",
       "pos": [
-        1700,
-        3490
+        2940,
+        2250
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Eusebia Remache (Jubilada)",
       "race": "jubilado",
       "pos": [
-        1650,
-        2250
+        4870,
+        1130
       ],
       "dialogue": "eusebia_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Trotona Albarán (Manada)",
       "race": "manada",
       "pos": [
-        2350,
-        2250
+        1110,
+        3710
       ],
       "dialogue": "trotona_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El acuse y su vigilante",
       "race": "maquina",
       "pos": [
-        1600,
-        3210
+        2840,
+        1970
       ],
       "dialogue": "mesa_acuse_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_expediente",
       "name": "Expediente de la ruta 9",
       "pos": [
-        1750,
-        1750
+        4170,
+        2890
       ],
       "art": [
         "acta",
@@ -143,8 +143,8 @@
       "id": "e_mancha_suelo",
       "name": "Otra firma, en el suelo",
       "pos": [
-        1270,
-        3340
+        2510,
+        2100
       ],
       "art": [
         "placa",
@@ -158,8 +158,8 @@
       "id": "e_medida_firma",
       "name": "Medidas de la firma",
       "pos": [
-        2350,
-        1750
+        610,
+        450
       ],
       "art": [
         "etiqueta",
@@ -798,8 +798,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        1560,
-        3400,
+        2800,
+        2160,
         100,
         40
       ],
@@ -809,8 +809,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        1360,
-        3190,
+        2600,
+        1950,
         40,
         80
       ],
@@ -822,8 +822,8 @@
     {
       "flag": "crujido",
       "at": [
-        1600,
-        3210
+        2840,
+        1970
       ],
       "radius": 1800
     }
@@ -848,8 +848,8 @@
       "id": "cerradura",
       "name": "Cerradura del almacén",
       "pos": [
-        1540,
-        3460
+        2780,
+        2220
       ],
       "art": [
         "placa",
@@ -870,8 +870,8 @@
       "id": "hueco",
       "name": "Hueco entre palés",
       "pos": [
-        1340,
-        3230
+        2580,
+        1990
       ],
       "art": [
         "caja",
@@ -890,8 +890,8 @@
       "id": "cubo",
       "name": "Cubo vacío",
       "pos": [
-        1180,
-        3250
+        2420,
+        2010
       ],
       "art": [
         "papelera_que_te_devuelve_lo_que_tiras",
@@ -909,8 +909,8 @@
       "id": "gotera",
       "name": "Suelo bajo la grúa",
       "pos": [
-        1740,
-        3320
+        2980,
+        2080
       ],
       "art": [
         "etiqueta",
@@ -934,8 +934,8 @@
       "id": "atajo_final",
       "name": "Taco de acuses en blanco",
       "pos": [
-        940,
-        3180
+        2180,
+        1940
       ],
       "art": [
         "acta",
@@ -959,8 +959,8 @@
       "id": "fuerza_final",
       "name": "Sello de «entregado»",
       "pos": [
-        940,
-        3310
+        2180,
+        2070
       ],
       "art": [
         "generador",
@@ -990,8 +990,8 @@
       "name": "Entrar en el almacén de la ruta 9",
       "goal": {
         "area": [
-          1400,
-          3080,
+          2640,
+          1840,
           400,
           320
         ]

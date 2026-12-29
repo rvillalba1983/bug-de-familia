@@ -4,6 +4,9 @@ extends RefCounted
 ## sin pegar a nadie. Lo usan tools/recorrido_despliegue_cero.gd y tests/flows/.
 
 const WALK_LIMIT: float = 120.0
+## Fuera de la vista del dron, y hasta dónde vale salir tras él.
+const DRONE_WAIT: Vector2 = Vector2(2130.0, 571.0)
+const DRONE_PASSED: float = 2450.0
 const ROUTES: Array[String] = ["sigilo", "palabra", "fuerza", "mision", "fiesta"]
 
 var tree: SceneTree
@@ -51,6 +54,7 @@ func total_wear() -> float:
 
 func ruta_sigilo() -> void:
 	await _find_ramon()
+	await _follow_the_drone()
 	await _go(Vector2(2580.0, 590.0))
 	await _go(Vector2(2580.0, 730.0))
 	await _go(Vector2(2580.0, 590.0))
@@ -138,6 +142,21 @@ func _find_ramon() -> void:
 			zone.player.set_path(_path_to(zone.ramon.global_position))
 		await _tick(1.0)
 		limit -= 1.0
+
+
+## Quien va de sigilo entra detrás del dron. De frente da la alarma y salen a buscarlo dos patrullas.
+func _follow_the_drone() -> void:
+	await _go(DRONE_WAIT)
+	var limit: float = WALK_LIMIT
+	var before: float = zone.drone.global_position.x
+	while limit > 0.0:
+		await _tick(0.1)
+		limit -= 0.1
+		var now: float = zone.drone.global_position.x
+		if now > before and now < DRONE_PASSED:
+			return
+		before = now
+	log_lines.append("NO LLEGA el dron")
 
 
 func _leave_depot() -> void:

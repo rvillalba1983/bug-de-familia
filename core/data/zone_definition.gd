@@ -191,33 +191,22 @@ func shape_blocks() -> Array[Rect2]:
 	return result
 
 
-## Conexiones normalizadas: {to, edge, rect, walls, facades, sign}.
-##
-## `walls` y `facades` delimitan el pasillo con la misma interpretación: son
-## rectángulos `[x, y, w, h]` que no invaden el `rect` caminable. `walls` monta
-## muros (legacy) y `facades` monta edificios con fachada (P-53, ADR 0034). Un
-## corredor declara una u otra, nunca ambas: si las declara, avisa y se queda con
-## `facades`, que es la forma normal, para no montar los dos delimitadores.
+## Conexiones: {to, edge, rect, trail, thickets, sign_at, distance}. `rect` es la salida en el
+## borde; `trail`, el camino desde ella hacia dentro, y `thickets`, la maleza que lo estrecha.
 func corridors() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for entry: Variant in _geometry.get("corridors", []):
 		var corridor: Dictionary = entry
-		var walls: Array[Rect2] = _to_rects(corridor.get("walls", []))
-		var facades: Array[Rect2] = _to_rects(corridor.get("facades", []))
-		if not walls.is_empty() and not facades.is_empty():
-			var message: String = (
-				"%s: el corredor hacia %s declara walls y facades a la vez; "
-				+ "se delimita con facades (ADR 0034, P-53)"
-			)
-			push_error(message % [path, str(corridor.get("to", ""))])
-			walls = []
+		var trail: PackedVector2Array = PackedVector2Array()
+		for point: Array in corridor["trail"]:
+			trail.append(Vector2(float(point[0]), float(point[1])))
 		result.append({
 			"to": str(corridor.get("to", "")),
 			"edge": str(corridor.get("edge", "")),
 			"rect": _to_rect(corridor.get("rect", [0.0, 0.0, 0.0, 0.0])),
-			"walls": walls,
-			"facades": facades,
-			"sign": str(corridor.get("sign", "")),
+			"trail": trail,
+			"thickets": _to_rects(corridor["thickets"]),
+			"sign_at": Vector2(float(corridor["sign_at"][0]), float(corridor["sign_at"][1])),
 			"distance": int(corridor.get("distance", 0)),
 		})
 	return result

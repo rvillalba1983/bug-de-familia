@@ -13,8 +13,8 @@
       "name": "Rebote, portero de sala",
       "race": "eco",
       "pos": [
-        1060,
-        1890
+        2760,
+        2450
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Reverbero Segundo (Eco)",
       "race": "eco",
       "pos": [
-        2300,
-        1500
+        3850,
+        3210
       ],
       "dialogue": "reverbero_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Galope Certificado (Manada)",
       "race": "manada",
       "pos": [
-        1650,
-        2150
+        3590,
+        450
       ],
       "dialogue": "galope_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El timbre y su paquete",
       "race": "maquina",
       "pos": [
-        960,
-        1610
+        2660,
+        2170
       ],
       "dialogue": "boton_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Ronda de Silencio (Ecos)",
       "race": "eco",
       "pos": [
-        1780,
-        1120
+        80,
+        2570
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_albaran",
       "name": "Albarán sin firmar",
       "pos": [
-        1400,
-        2250
+        410,
+        4150
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_cable_timbre",
       "name": "Cable en la pared",
       "pos": [
-        630,
-        1740
+        2330,
+        2300
       ],
       "art": [
         "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
@@ -194,8 +194,8 @@
       "id": "e_programa",
       "name": "Programa de mano",
       "pos": [
-        2450,
-        1950
+        1350,
+        930
       ],
       "art": [
         "etiqueta",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        920,
-        1800,
+        2620,
+        2360,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        720,
-        1590,
+        2420,
+        2150,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "timbrazo",
       "at": [
-        960,
-        1610
+        2660,
+        2170
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        900,
-        1860
+        2600,
+        2420
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Boquete de la estampida",
       "pos": [
-        700,
-        1630
+        2400,
+        2190
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "paquete_blando",
       "name": "Paquete de espuma",
       "pos": [
-        540,
-        1650
+        2240,
+        2210
       ],
       "art": [
         "caja",
@@ -1031,8 +1031,8 @@
       "id": "cambio_boton",
       "name": "Pared bajo el botón",
       "pos": [
-        1100,
-        1720
+        2800,
+        2280
       ],
       "art": [
         "placa",
@@ -1056,8 +1056,8 @@
       "id": "atajo_final",
       "name": "Campana, por detrás",
       "pos": [
-        300,
-        1580
+        2000,
+        2140
       ],
       "art": [
         "placa",
@@ -1081,8 +1081,8 @@
       "id": "fuerza_final",
       "name": "Campana del timbre",
       "pos": [
-        300,
-        1710
+        2000,
+        2270
       ],
       "art": [
         "generador",
@@ -1112,8 +1112,8 @@
       "name": "Entrar en la sala del timbre",
       "goal": {
         "area": [
-          760,
-          1480,
+          2460,
+          2040,
           400,
           320
         ]

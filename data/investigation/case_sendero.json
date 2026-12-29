@@ -13,8 +13,8 @@
       "name": "Guía Collarín",
       "race": "manada",
       "pos": [
-        2240,
-        3460
+        4290,
+        2400
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Colleja Remite (Manada)",
       "race": "manada",
       "pos": [
-        1950,
-        2550
+        2310,
+        2510
       ],
       "dialogue": "colleja_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Don Entredós (Plegado)",
       "race": "plegado",
       "pos": [
-        1950,
-        1950
+        2910,
+        610
       ],
       "dialogue": "dobladillo_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El mapa y su guía",
       "race": "maquina",
       "pos": [
-        2340,
-        3180
+        4390,
+        2120
       ],
       "dialogue": "mapa_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Rastreadores de Buzones (Manada)",
       "race": "manada",
       "pos": [
-        1120,
-        1780
+        5080,
+        2730
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_cartas",
       "name": "Cartas sin repartir",
       "pos": [
-        1800,
-        2150
+        3030,
+        90
       ],
       "art": [
         "caja",
@@ -179,8 +179,8 @@
       "id": "e_huellas_salto",
       "name": "Huellas que saltan",
       "pos": [
-        2100,
-        1750
+        5050,
+        590
       ],
       "art": [
         "placa",
@@ -194,8 +194,8 @@
       "id": "e_mermelada",
       "name": "Tostada olvidada",
       "pos": [
-        2670,
-        3310
+        4720,
+        2250
       ],
       "art": [
         "etiqueta",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2280,
-        3370,
+        4330,
+        2310,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        2540,
-        3160,
+        4590,
+        2100,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "rasgon",
       "at": [
-        2340,
-        3180
+        4390,
+        2120
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la caseta",
       "pos": [
-        2400,
-        3430
+        4450,
+        2370
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Seto recortado",
       "pos": [
-        2600,
-        3200
+        4650,
+        2140
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "tetera",
       "name": "Tetera humeante",
       "pos": [
-        2760,
-        3220
+        4810,
+        2160
       ],
       "art": [
         "cafetera_que_solo_hace_te",
@@ -1031,8 +1031,8 @@
       "id": "doblez",
       "name": "Bulto del mapa",
       "pos": [
-        2200,
-        3290
+        4250,
+        2230
       ],
       "art": [
         "etiqueta",
@@ -1056,8 +1056,8 @@
       "id": "atajo_final",
       "name": "Mapa de repuesto",
       "pos": [
-        3000,
-        3150
+        5050,
+        2090
       ],
       "art": [
         "acta",
@@ -1081,8 +1081,8 @@
       "id": "fuerza_final",
       "name": "Marco del mapa",
       "pos": [
-        3000,
-        3280
+        5050,
+        2220
       ],
       "art": [
         "terminal",
@@ -1112,8 +1112,8 @@
       "name": "Entrar en la caseta del mapa",
       "goal": {
         "area": [
-          2140,
-          3050,
+          4190,
+          1990,
           400,
           320
         ]

@@ -229,7 +229,7 @@ El director aprobó el plan de arte presentado el 26-nov, **incluida la opción
 L3-B** y la petición de que `despliegue_cero` tenga fachadas propias. Coste:
 0 créditos; solo generadores locales, sin modelos ni servicios externos.
 
-- Las 24 zonas tienen **4 fachadas SVG propias** cada una (96 en total). Las 32
+- (Retiradas el 29-dic, ADR 0107.) Las 24 zonas tienen **4 fachadas SVG propias** cada una (96 en total). Las 32
   ya aprobadas se conservan sin cambios; las 64 restantes cubren las 15 zonas
   sin fachadas y `despliegue_cero`. Las 4 genéricas quedan como fallback.
 - Las 24 zonas tienen **bioma y tinte** declarados. Se reutilizan las 3 texturas
@@ -352,7 +352,13 @@ genéricas. Coste: 0 créditos; síntesis local, sin servicios externos.
   (`ZoneBase.chat_topic()`). Ver `adr/0030-retos-conocidos-en-el-chat.md`.
 - Registrado como **P-32** en `01_CONFLICTOS_Y_PENDIENTES.md`.
 
-## Corredores delimitados por edificios (post-beta, 17-nov)
+## Caminos entre zonas (29-dic, sustituye a los edificios de P-53)
+
+- Decisión del director: las salidas a otras zonas son **caminos sinuosos o semiescondidos, con carteles antiguos
+  y gastados**, no filas de edificios. Ver `adr/0107-caminos-entre-zonas.md`.
+- Decisión del director: **cada zona tiene su propio plano** (`adr/0106-planos-propios-por-zona.md`).
+
+## Corredores delimitados por edificios (post-beta, 17-nov) — SUSTITUIDA el 29-dic
 
 - Decisión del director (P-53): los caminos entre zonas se delimitan con **edificios con
   fachada**, no con muros. Las fachadas son la **forma normal**; los `walls` quedan como

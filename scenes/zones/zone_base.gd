@@ -15,193 +15,6 @@ const ART_FOLDER: String = "res://art/shared/"
 const FAST_TRAVEL_LABEL: String = "UI_FAST_TRAVEL"
 const FAST_TRAVEL_ITEM: String = "fast_travel_"
 const PROGENITOR_ITEM_PREFIX: String = "progenitor_"
-const SIGN_LABEL: String = "UI_ZONE_SIGN"
-const SIGN_SHOW_TIME: float = 3.0
-## Altura de los muros de corredor: por encima de las 48 u de las salas, para que
-## el frente oculte el tramo siguiente en la proyección y el pasillo tenga identidad.
-const CORRIDOR_WALL_HEIGHT: float = 200.0
-## Profundidad de la lengüeta del fondo de las bocas sur: la justa para que su
-## tejado no llegue a los pies de quien aparece en el pasillo.
-const BACKDROP_LIP: float = 16.0
-## Distancia de la señal de la boca hacia dentro de la sala.
-const SIGN_LIFT: float = 150.0
-## Catálogo de señales del director: `señal_01`..`señal_10`. Si el corredor no
-## declara `sign`, se elige una por el destino (ADR 0034).
-const SIGN_PREFIX: String = "señal_"
-const SIGN_COUNT: int = 10
-## Nombre de la zona destino que se superpone al cartel de la señal: tipografía
-## grande con contorno de tinta y fondo semitransparente para que se lea encima.
-const SIGN_NAME_SIZE: int = 26
-const SIGN_NAME_OUTLINE: int = 6
-## Desplazamiento del nombre respecto al ancla de la señal: 0 lo centra sobre el
-## cartel (la señal mide 200 × 125 u con la proporción 512 × 320).
-const SIGN_NAME_DROP: float = 0.0
-## Fondo del nombre: tinta semitransparente para que el cartel se siga viendo
-## detrás del texto, con el contorno de tinta del arte.
-const SIGN_NAME_BG_ALPHA: float = 0.35
-## Los textos de la boca van por encima de los muros; el nombre, sobre la señal.
-const SIGN_SPRITE_Z: int = 1
-const SIGN_NAME_Z: int = 2
-## Fachadas genéricas de corredor (P-53), dibujadas por el agente `arte` el 17-nov
-## (registro en `docs/36_pipeline_graficos.md`). Se alternan por orden de montaje.
-## Son el **fallback** de seguridad: desde el 26-nov las 24 zonas tienen catálogo
-## propio, pero se conserva para una zona todavía no registrada (ADR 0044).
-const CORRIDOR_FACADE_ART_DEFAULT: Array[String] = [
-	"res://art/shared/fachada_corredor_01.svg",
-	"res://art/shared/fachada_corredor_02.svg",
-	"res://art/shared/fachada_corredor_03.svg",
-	"res://art/shared/fachada_corredor_04.svg",
-]
-## Fachadas propias por zona (P-56 y ADR 0044): las 24 zonas declaran aquí sus
-## 4 SVGs. Si una zona no aparece, se usa `CORRIDOR_FACADE_ART_DEFAULT`.
-## Único punto donde cambiar el juego de fachadas de un zona: no se toca ni datos
-## (JSON) ni la lógica de montaje (`_build_corridor_facades`).
-const CORRIDOR_FACADE_ART_BY_ZONE: Dictionary = {
-	"cumbre": [
-		"res://art/shared/fachada_corredor_cumbre_01.svg",
-		"res://art/shared/fachada_corredor_cumbre_02.svg",
-		"res://art/shared/fachada_corredor_cumbre_03.svg",
-		"res://art/shared/fachada_corredor_cumbre_04.svg",
-	],
-	"desguace": [
-		"res://art/shared/fachada_corredor_desguace_01.svg",
-		"res://art/shared/fachada_corredor_desguace_02.svg",
-		"res://art/shared/fachada_corredor_desguace_03.svg",
-		"res://art/shared/fachada_corredor_desguace_04.svg",
-	],
-	"encrucijada": [
-		"res://art/shared/fachada_corredor_encrucijada_01.svg",
-		"res://art/shared/fachada_corredor_encrucijada_02.svg",
-		"res://art/shared/fachada_corredor_encrucijada_03.svg",
-		"res://art/shared/fachada_corredor_encrucijada_04.svg",
-	],
-	"gran_cruce": [
-		"res://art/shared/fachada_corredor_gran_cruce_01.svg",
-		"res://art/shared/fachada_corredor_gran_cruce_02.svg",
-		"res://art/shared/fachada_corredor_gran_cruce_03.svg",
-		"res://art/shared/fachada_corredor_gran_cruce_04.svg",
-	],
-	"gran_mercado": [
-		"res://art/shared/fachada_corredor_gran_mercado_01.svg",
-		"res://art/shared/fachada_corredor_gran_mercado_02.svg",
-		"res://art/shared/fachada_corredor_gran_mercado_03.svg",
-		"res://art/shared/fachada_corredor_gran_mercado_04.svg",
-	],
-	"paso": [
-		"res://art/shared/fachada_corredor_paso_01.svg",
-		"res://art/shared/fachada_corredor_paso_02.svg",
-		"res://art/shared/fachada_corredor_paso_03.svg",
-		"res://art/shared/fachada_corredor_paso_04.svg",
-	],
-	"poligono": [
-		"res://art/shared/fachada_corredor_poligono_01.svg",
-		"res://art/shared/fachada_corredor_poligono_02.svg",
-		"res://art/shared/fachada_corredor_poligono_03.svg",
-		"res://art/shared/fachada_corredor_poligono_04.svg",
-	],
-	"taller": [
-		"res://art/shared/fachada_corredor_taller_01.svg",
-		"res://art/shared/fachada_corredor_taller_02.svg",
-		"res://art/shared/fachada_corredor_taller_03.svg",
-		"res://art/shared/fachada_corredor_taller_04.svg",
-	],
-	"despliegue_cero": [
-		"res://art/shared/fachada_corredor_despliegue_cero_01.svg",
-		"res://art/shared/fachada_corredor_despliegue_cero_02.svg",
-		"res://art/shared/fachada_corredor_despliegue_cero_03.svg",
-		"res://art/shared/fachada_corredor_despliegue_cero_04.svg",
-	],
-	"antecamara": [
-		"res://art/shared/fachada_corredor_antecamara_01.svg",
-		"res://art/shared/fachada_corredor_antecamara_02.svg",
-		"res://art/shared/fachada_corredor_antecamara_03.svg",
-		"res://art/shared/fachada_corredor_antecamara_04.svg",
-	],
-	"archivo": [
-		"res://art/shared/fachada_corredor_archivo_01.svg",
-		"res://art/shared/fachada_corredor_archivo_02.svg",
-		"res://art/shared/fachada_corredor_archivo_03.svg",
-		"res://art/shared/fachada_corredor_archivo_04.svg",
-	],
-	"asamblea": [
-		"res://art/shared/fachada_corredor_asamblea_01.svg",
-		"res://art/shared/fachada_corredor_asamblea_02.svg",
-		"res://art/shared/fachada_corredor_asamblea_03.svg",
-		"res://art/shared/fachada_corredor_asamblea_04.svg",
-	],
-	"atajo": [
-		"res://art/shared/fachada_corredor_atajo_01.svg",
-		"res://art/shared/fachada_corredor_atajo_02.svg",
-		"res://art/shared/fachada_corredor_atajo_03.svg",
-		"res://art/shared/fachada_corredor_atajo_04.svg",
-	],
-	"camara": [
-		"res://art/shared/fachada_corredor_camara_01.svg",
-		"res://art/shared/fachada_corredor_camara_02.svg",
-		"res://art/shared/fachada_corredor_camara_03.svg",
-		"res://art/shared/fachada_corredor_camara_04.svg",
-	],
-	"camino": [
-		"res://art/shared/fachada_corredor_camino_01.svg",
-		"res://art/shared/fachada_corredor_camino_02.svg",
-		"res://art/shared/fachada_corredor_camino_03.svg",
-		"res://art/shared/fachada_corredor_camino_04.svg",
-	],
-	"canon": [
-		"res://art/shared/fachada_corredor_canon_01.svg",
-		"res://art/shared/fachada_corredor_canon_02.svg",
-		"res://art/shared/fachada_corredor_canon_03.svg",
-		"res://art/shared/fachada_corredor_canon_04.svg",
-	],
-	"cementerio": [
-		"res://art/shared/fachada_corredor_cementerio_01.svg",
-		"res://art/shared/fachada_corredor_cementerio_02.svg",
-		"res://art/shared/fachada_corredor_cementerio_03.svg",
-		"res://art/shared/fachada_corredor_cementerio_04.svg",
-	],
-	"colmena": [
-		"res://art/shared/fachada_corredor_colmena_01.svg",
-		"res://art/shared/fachada_corredor_colmena_02.svg",
-		"res://art/shared/fachada_corredor_colmena_03.svg",
-		"res://art/shared/fachada_corredor_colmena_04.svg",
-	],
-	"el_enchufe": [
-		"res://art/shared/fachada_corredor_el_enchufe_01.svg",
-		"res://art/shared/fachada_corredor_el_enchufe_02.svg",
-		"res://art/shared/fachada_corredor_el_enchufe_03.svg",
-		"res://art/shared/fachada_corredor_el_enchufe_04.svg",
-	],
-	"instalacion": [
-		"res://art/shared/fachada_corredor_instalacion_01.svg",
-		"res://art/shared/fachada_corredor_instalacion_02.svg",
-		"res://art/shared/fachada_corredor_instalacion_03.svg",
-		"res://art/shared/fachada_corredor_instalacion_04.svg",
-	],
-	"lonja": [
-		"res://art/shared/fachada_corredor_lonja_01.svg",
-		"res://art/shared/fachada_corredor_lonja_02.svg",
-		"res://art/shared/fachada_corredor_lonja_03.svg",
-		"res://art/shared/fachada_corredor_lonja_04.svg",
-	],
-	"sendero": [
-		"res://art/shared/fachada_corredor_sendero_01.svg",
-		"res://art/shared/fachada_corredor_sendero_02.svg",
-		"res://art/shared/fachada_corredor_sendero_03.svg",
-		"res://art/shared/fachada_corredor_sendero_04.svg",
-	],
-	"ultima_ruta": [
-		"res://art/shared/fachada_corredor_ultima_ruta_01.svg",
-		"res://art/shared/fachada_corredor_ultima_ruta_02.svg",
-		"res://art/shared/fachada_corredor_ultima_ruta_03.svg",
-		"res://art/shared/fachada_corredor_ultima_ruta_04.svg",
-	],
-	"valle": [
-		"res://art/shared/fachada_corredor_valle_01.svg",
-		"res://art/shared/fachada_corredor_valle_02.svg",
-		"res://art/shared/fachada_corredor_valle_03.svg",
-		"res://art/shared/fachada_corredor_valle_04.svg",
-	],
-}
 ## Suelos por lore (ADR 0044). Se reutilizan las tres texturas de la beta y se
 ## añaden cinco biomas horneados en local con `tools/art/ground_gen.py`. El tinte
 ## solo modula el dibujo: no cambia colisiones, alcances ni detección.
@@ -247,7 +60,6 @@ const FLOOR_ART_BY_ZONE: Dictionary = {
 const NIGHT_START: int = 21
 const NIGHT_PEACE_FRAMES: int = 10
 const NIGHT_END: int = 8
-const FACADE_GLOW: float = 130.0
 const DECOR_MARGIN: float = 14.0
 ## Provisional: distancia a la que un grupo se mete en la pelea de los suyos.
 ## Calidad provisional de la pieza que se gana en una batalla, de 0 a 1.
@@ -322,10 +134,7 @@ var _zone_materials: Dictionary = {}
 var _zone_progenitors: Dictionary = {}
 var _progenitor_bubbles: Dictionary = {}
 var _corridor_areas: Array[Area2D] = []
-## Edificios que delimitan los corredores (P-53). No van en `walls`: esa lista es
-## la que se atenúa al tapar a un personaje y estas fachadas nunca se atenúan.
-var corridor_facades: Array[CorridorFacade] = []
-## Nombre de la zona destino de cada boca, por id de la zona destino.
+## Cartel viejo de cada camino, por id de la zona destino.
 var _zone_signs: Dictionary = {}
 
 
@@ -602,6 +411,8 @@ func _build_world() -> void:
 func _build_look() -> void:
 	var biome: String = str(_floor_art()[0])
 	decor = ZoneDecor.new()
+	for corridor: Dictionary in _definition().corridors():
+		decor.add_trail(corridor["trail"], biome)
 	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), decor_clear_points())
 	var casters: Array[Dictionary] = []
 	var lights: Array[Dictionary] = []
@@ -610,16 +421,9 @@ func _build_look() -> void:
 	for node: Node in actors.get_children():
 		if node is Wall:
 			var wall: Wall = node
-			if wall.kind != Wall.Kind.BACKDROP and wall.kind != Wall.Kind.DOOR and not wall.is_tree():
+			if wall.kind != Wall.Kind.DOOR and not wall.is_tree():
 				casters.append({"footprint": wall.footprint, "height": wall.front_height})
 			lights.append_array(wall.lit_windows())
-	for index: int in range(corridor_facades.size()):
-		var facade: CorridorFacade = corridor_facades[index]
-		casters.append({"footprint": facade.footprint, "height": facade.front_height})
-		lights.append({
-			"at": Vector2(facade.footprint.get_center().x, facade.footprint.end.y - facade.front_height * 0.5),
-			"radius": FACADE_GLOW, "color": Palette.NEONES[index % Palette.NEONES.size()],
-		})
 	decor.cast_shadows(casters)
 	decor.finish()
 	ground.add_child(decor)
@@ -649,8 +453,13 @@ func _decor_keep_out() -> Array[Rect2]:
 func decor_clear_points() -> Array[Vector2]:
 	var result: Array[Vector2] = [start_point()]
 	result.append_array(save_point_positions())
+	for corridor: Dictionary in _definition().corridors():
+		var trail: PackedVector2Array = corridor["trail"]
+		for index: int in range(trail.size() - 1):
+			for step: int in range(3):
+				result.append(trail[index].lerp(trail[index + 1], float(step) / 3.0))
 	for node: Node in actors.get_children():
-		if node is Node2D and not (node is Wall or node is CorridorFacade or node is Guard):
+		if node is Node2D and not (node is Wall or node is Thicket or node is Guard):
 			result.append((node as Node2D).position)
 	return result
 
@@ -701,186 +510,23 @@ func _build_corridors() -> void:
 		area.body_entered.connect(_on_corridor_entered.bind(str(corridor["to"])))
 		add_child(area)
 		_corridor_areas.append(area)
-		_build_corridor_walls(corridor)
-		_build_corridor_facades(corridor)
-		_build_corridor_backdrop(corridor)
-		_build_zone_sign(corridor)
+		_build_trail(corridor)
 
 
-## Muros del pasillo físico: cierran el paso (blockers de NavGrid) y se dibujan
-## como muro real (oclusión y y-sort), a diferencia de los shape_blocks.
-## Es la forma legacy (ADR 0034); la forma normal desde P-53 son las fachadas.
-func _build_corridor_walls(corridor: Dictionary) -> void:
-	for wall_rect: Rect2 in corridor.get("walls", []):
-		_add_wall(wall_rect, CORRIDOR_WALL_HEIGHT, Wall.Kind.SOLID)
-
-
-## Delimitación por edificios (P-53): cada rect se monta como una fachada de
-## corredor del alto de los muros. Igual que ellos, colisiona y entra en
-## `_all_blockers()`, así que `NavGrid` la respeta; a diferencia de la fachada de
-## un edificio transitable, nunca se atenúa: tiene que ocultar lo que hay más allá
-## del pasillo. Las texturas son provisionales (ver `CORRIDOR_FACADE_ART`).
-func _build_corridor_facades(corridor: Dictionary) -> void:
-	for facade_rect: Rect2 in corridor.get("facades", []):
-		var facade: CorridorFacade = CorridorFacade.new()
-		facade.setup(facade_rect, CORRIDOR_WALL_HEIGHT, _corridor_facade_texture())
-		actors.add_child(facade)
-		corridor_facades.append(facade)
-
-
-## Catálogo de fachadas que toca a esta zona: el propio si tiene identidad visual
-## (P-56) y, si no, el fallback genérico (solo `despliegue_cero`).
-func _corridor_facade_art() -> Array:
-	var zone_id: String = ""
-	if definition != null:
-		zone_id = definition.id
-	if CORRIDOR_FACADE_ART_BY_ZONE.has(zone_id):
-		var value: Array = CORRIDOR_FACADE_ART_BY_ZONE[zone_id]
-		return value
-	return CORRIDOR_FACADE_ART_DEFAULT
-
-
-## Textura de la fachada de corredor: se alternan los modelos del catálogo para
-## que dos edificios seguidos no salgan iguales. Devuelve null si falta el SVG, y
-## la fachada se dibuja igualmente (el error queda visible en el registro).
-func _corridor_facade_texture() -> Texture2D:
-	var art: Array = _corridor_facade_art()
-	if art.is_empty():
-		push_error("ZoneBase: catálogo de fachadas vacío para %s" % (definition.id if definition != null else "?"))
-		return null
-	var index: int = corridor_facades.size() % art.size()
-	var path: String = art[index]
-	var texture: Texture2D = load(path) as Texture2D
-	if texture == null:
-		push_error("ZoneBase: no se encontro la fachada de corredor %s" % path)
-	return texture
-
-
-## Cierre visual de la boca en las salidas que la proyección no oculta.
-##
-## En esta proyección el frente de un muro se dibuja hacia el norte de su base
-## (`entities/world/wall.gd`), así que los muros laterales del pasillo no tapan
-## lo que queda al sur ni al este: por esas dos bocas se veía el pasillo cortado
-## en el borde del mapa, sin nada que cerrara la vista.
-##
-## El fondo es un muro real (entra en `walls` para la oclusión y en `actors` para
-## el y-sort) pero de tipo `BACKDROP`: no colisiona, porque el hueco del pasillo
-## tiene que seguir abierto y la transición ya la dispara el Area2D del corredor.
-## Su frente mide la dimensión Y del rect del corredor y arranca en el borde del
-## mapa, así que queda justo sobre ese rect en pantalla y cierra la vista.
-##
-## No entra en `_all_blockers()` a propósito: el rect del corredor tiene que
-## seguir siendo caminable en NavGrid (`test_corridor_walls_keep_gap_walkable`).
-##
-## Es opt-in: solo lo llevan los corredores que declaran algún delimitador
-## (`walls` legacy o `facades`), así que las zonas sin pasillos físicos no cambian.
-func _build_corridor_backdrop(corridor: Dictionary) -> void:
-	var edge: String = str(corridor.get("edge", ""))
-	if edge != "south" and edge != "east":
-		return
-	if (corridor.get("walls", []) as Array).is_empty() \
-			and (corridor.get("facades", []) as Array).is_empty():
-		return
-	var rect: Rect2 = corridor["rect"] as Rect2
-	var backdrop: Wall = _add_wall(
-		_backdrop_footprint(rect, edge), rect.size.y, Wall.Kind.BACKDROP
-	)
-	# Su frente no cubre a nadie: atenuarlo descubriría justo el corte que tapa.
-	backdrop.always_opaque = true
-
-
-## Huella del fondo. La salida sur gasta una lengüeta corta porque el tejado del
-## muro se dibuja hacia el norte, sobre el pasillo, y con la huella entera taparía
-## los pies de quien aparece en la boca (el punto de entrada está 48 u dentro). En
-## la salida este el tejado cae fuera del pasillo y puede ser el rect completo.
-func _backdrop_footprint(rect: Rect2, edge: String) -> Rect2:
-	if edge == "south":
-		var lip: float = minf(BACKDROP_LIP, rect.size.y)
-		return Rect2(rect.position.x, rect.end.y - lip, rect.size.x, lip)
-	return rect
-
-
-## Boca del pasillo: cartel SVG del director y, delante, el nombre de la zona
-## destino. Sustituye al panel de texto viejo («Bienvenido a… / Seguir el camino»),
-## que se retira (P-55). Toda boca lleva cartel, también las que no declaran `sign`
-## (despliegue_cero): se elige por el destino con el fallback del ADR 0034.
-func _build_zone_sign(corridor: Dictionary) -> void:
-	var sign_id: String = _corridor_sign_id(corridor)
-	_add_corridor_sign_sprite(sign_id, corridor)
-	_add_corridor_sign_name(corridor)
-
-
-## Señal de la boca: la que declara el corredor o, si falta, la que toca por el
-## destino (`hash(to_zone) % 10 + 1`), para que ninguna boca quede sin cartel.
-func _corridor_sign_id(corridor: Dictionary) -> String:
-	var declared: String = str(corridor.get("sign", ""))
-	if not declared.is_empty():
-		return declared
-	var index: int = posmod(hash(str(corridor["to"])), SIGN_COUNT) + 1
-	return SIGN_PREFIX + "%02d" % index
-
-
-func _add_corridor_sign_sprite(sign_id: String, corridor: Dictionary) -> void:
-	var path: String = "res://art/shared/fuentes/%s.svg" % sign_id
-	var texture: Texture2D = load(path) as Texture2D
-	if texture == null:
-		push_warning("ZoneBase: no se encontro la senal %s en %s" % [sign_id, path])
-		return
-	var sprite: Sprite2D = Sprite2D.new()
-	sprite.texture = texture
-	var target_width: float = 200.0
-	sprite.scale = Vector2(target_width / texture.get_width(), target_width / texture.get_width())
-	sprite.position = corridor_sign_position(corridor)
-	# Por encima de los muros del pasillo y de su fondo: si no, en las salidas
-	# norte y este queda tapada y la boca pierde su identidad.
-	sprite.z_index = SIGN_SPRITE_Z
-	actors.add_child(sprite)
-
-
-## Nombre de la zona destino superpuesto al cartel de la señal: el SVG queda
-## detrás y el texto delante (`z_index` mayor). Hijo de `actors` para el y-sort.
-func _add_corridor_sign_name(corridor: Dictionary) -> void:
+## Camino entre zonas (ADR 0107): maleza que lo estrecha y un cartel viejo donde empieza.
+## La tierra pisada la dibuja `ZoneDecor`.
+func _build_trail(corridor: Dictionary) -> void:
+	for area: Rect2 in corridor["thickets"]:
+		var thicket: Thicket = Thicket.new()
+		thicket.setup(area, str(_floor_art()[0]))
+		actors.add_child(thicket)
+	var trail: PackedVector2Array = corridor["trail"]
 	var to_zone: String = str(corridor["to"])
-	var label: Label = Label.new()
-	var destination: String = _destination_name(to_zone)
-	var distance: int = int(corridor.get("distance", 0))
-	if distance > 0:
-		label.text = "%s  →  %d m" % [destination, distance]
-	else:
-		label.text = destination
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_override(&"font", UiStyle.FONT_LOUD)
-	label.add_theme_font_size_override(&"font_size", SIGN_NAME_SIZE)
-	label.add_theme_color_override(&"font_color", Palette.HUESO)
-	label.add_theme_color_override(&"font_outline_color", Palette.INK)
-	label.add_theme_constant_override(&"outline_size", SIGN_NAME_OUTLINE)
-	label.add_theme_stylebox_override(&"normal", _sign_name_box())
-	label.size = label.get_combined_minimum_size()
-	label.position = corridor_sign_position(corridor) + Vector2(
-		0.0, SIGN_NAME_DROP
-	) - label.size * 0.5
-	label.z_index = SIGN_NAME_Z
-	label.add_to_group(Overlay3D.FLOATING)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	actors.add_child(label)
-	_zone_signs[to_zone] = label
-
-
-## Fondo del nombre: tinta semitransparente (el cartel se sigue viendo detrás) con
-## el contorno de tinta del arte.
-func _sign_name_box() -> StyleBoxFlat:
-	var box: StyleBoxFlat = StyleBoxFlat.new()
-	box.bg_color = Color(Palette.INK.r, Palette.INK.g, Palette.INK.b, SIGN_NAME_BG_ALPHA)
-	box.border_color = Color(Palette.INK.r, Palette.INK.g, Palette.INK.b, 0.85)
-	box.set_border_width_all(3)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(6.0)
-	box.content_margin_left = 12.0
-	box.content_margin_right = 12.0
-	box.content_margin_top = 2.0
-	box.content_margin_bottom = 2.0
-	return box
+	var sign_post: OldSign = OldSign.new()
+	sign_post.position = corridor["sign_at"]
+	sign_post.setup(_destination_name(to_zone), int(corridor["distance"]), trail[trail.size() - 2].x < sign_post.position.x)
+	actors.add_child(sign_post)
+	_zone_signs[to_zone] = sign_post
 
 
 ## Nombre de la zona destino: el del registro de zonas si la monta el gestor y, si
@@ -893,18 +539,6 @@ func _destination_name(to_zone: String) -> String:
 		return to_zone
 	var zone: ZoneDefinition = registry.zone(to_zone)
 	return zone.display_name if zone != null else to_zone
-
-
-## Posición de la señal de la boca: `SIGN_LIFT` unidades hacia dentro de la sala.
-## En las salidas norte el corredor está en el borde superior del mapa, así que el
-## desplazamiento va hacia el sur; con el desplazamiento hacia el norte la señal
-## caía fuera del límite de la cámara y no se veía nunca.
-func corridor_sign_position(corridor: Dictionary) -> Vector2:
-	var rect: Rect2 = corridor["rect"] as Rect2
-	var offset: float = -SIGN_LIFT
-	if str(corridor.get("edge", "")) == "north":
-		offset = SIGN_LIFT
-	return rect.get_center() + Vector2(0.0, offset)
 
 
 func _on_corridor_entered(body: Node2D, to_zone: String) -> void:
@@ -1250,14 +884,11 @@ func retire_hazard(part: String) -> void:
 	zone_hazards.retire(part)
 
 
-## Un paso a otra zona deja de poder cruzarse. Su nombre pasa a leerse en `edge`.
-func close_passage(to_zone: String, area: Rect2, edge: Vector2) -> void:
+## Un paso a otra zona deja de poder cruzarse. Su cartel lo avisa.
+func close_passage(to_zone: String, area: Rect2) -> void:
 	_add_blocker(area)
 	nav.block_rect(area, Player.RADIUS)
-	var label: Label = _zone_signs[to_zone]
-	label.text += " (%s)" % tr("ZONE_PASSAGE_CUT")
-	label.size = label.get_combined_minimum_size()
-	label.position = edge - label.size * 0.5
+	(_zone_signs[to_zone] as OldSign).note = tr("ZONE_PASSAGE_CUT")
 
 
 func add_hazard_convertible(id: String, node: Node2D, material_id: String) -> void:
@@ -1739,16 +1370,13 @@ func _shows_help_labels() -> bool:
 
 
 ## Los bloques de forma cierran el paso y deben estar en la rejilla de navegación.
-## Los delimitadores de los corredores (muros legacy y fachadas) también: así nadie
-## cruza el edificio ni el muro que separa el pasillo de la sala.
+## La maleza de los caminos también.
 func _all_blockers() -> Array[Rect2]:
 	var result: Array[Rect2] = super()
 	result.append_array(shape_blocks())
 	for corridor: Dictionary in _definition().corridors():
-		for wall_rect: Rect2 in corridor.get("walls", []):
-			result.append(wall_rect)
-		for facade_rect: Rect2 in corridor.get("facades", []):
-			result.append(facade_rect)
+		for area: Rect2 in corridor["thickets"]:
+			result.append(area)
 	return result
 
 
@@ -1764,7 +1392,7 @@ func battle_front() -> Vector2:
 	return center
 
 
-## Edificios que dibuja la vista de estrategia, sin contar las fachadas de corredor.
+## Edificios que dibuja la vista de estrategia, sin contar los caminos.
 func strategy_blocks() -> Array[Rect2]:
 	var result: Array[Rect2] = shape_blocks()
 	for side: String in battles.species:

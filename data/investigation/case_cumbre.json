@@ -13,8 +13,8 @@
       "name": "Sellador Matasellos",
       "race": "plegado",
       "pos": [
-        3740,
-        2590
+        2790,
+        2200
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Carpeta Severa (Archivista)",
       "race": "plegado",
       "pos": [
-        1700,
-        2150
+        4510,
+        2910
       ],
       "dialogue": "carpeta_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Solapa Abierta (Desplegadora)",
       "race": "plegado",
       "pos": [
-        2300,
-        2150
+        3130,
+        2510
       ],
       "dialogue": "solapa_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El medidor de la cumbre",
       "race": "plegado",
       "pos": [
-        3640,
-        2310
+        2690,
+        1920
       ],
       "dialogue": "medidor_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_esquina",
       "name": "Esquina que asoma",
       "pos": [
-        1750,
-        1750
+        170,
+        1310
       ],
       "art": [
         "etiqueta",
@@ -143,8 +143,8 @@
       "id": "e_medidas_cumbre",
       "name": "Libro de medidas",
       "pos": [
-        2300,
-        1750
+        2470,
+        2430
       ],
       "art": [
         "acta",
@@ -158,8 +158,8 @@
       "id": "e_roca",
       "name": "Marca en la roca",
       "pos": [
-        3310,
-        2440
+        2360,
+        2050
       ],
       "art": [
         "placa",
@@ -798,8 +798,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3600,
-        2500,
+        2650,
+        2110,
         100,
         40
       ],
@@ -809,8 +809,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3400,
-        2290,
+        2450,
+        1900,
         40,
         80
       ],
@@ -822,8 +822,8 @@
     {
       "flag": "alud",
       "at": [
-        3640,
-        2310
+        2690,
+        1920
       ],
       "radius": 1800
     }
@@ -848,8 +848,8 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        3580,
-        2560
+        2630,
+        2170
       ],
       "art": [
         "placa",
@@ -870,8 +870,8 @@
       "id": "hueco",
       "name": "Mesa de los sellos",
       "pos": [
-        3380,
-        2330
+        2430,
+        1940
       ],
       "art": [
         "grieta",
@@ -890,8 +890,8 @@
       "id": "taco_impresos",
       "name": "Taco de impresos",
       "pos": [
-        2550,
-        2450
+        1050,
+        2950
       ],
       "art": [
         "acta",
@@ -909,8 +909,8 @@
       "id": "regla",
       "name": "Regla de pliegues",
       "pos": [
-        3220,
-        2350
+        2270,
+        1960
       ],
       "art": [
         "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
@@ -928,8 +928,8 @@
       "id": "rendija",
       "name": "Rendija del suelo",
       "pos": [
-        3780,
-        2420
+        2830,
+        2030
       ],
       "art": [
         "grieta",
@@ -953,8 +953,8 @@
       "id": "atajo_final",
       "name": "Cartel de instrucciones",
       "pos": [
-        2980,
-        2280
+        2030,
+        1890
       ],
       "art": [
         "panel",
@@ -978,8 +978,8 @@
       "id": "fuerza_final",
       "name": "Sello de entrada",
       "pos": [
-        2980,
-        2410
+        2030,
+        2020
       ],
       "art": [
         "generador",
@@ -1009,8 +1009,8 @@
       "name": "Entrar en la sala de medidas",
       "goal": {
         "area": [
-          3440,
-          2180,
+          2490,
+          1790,
           400,
           320
         ]

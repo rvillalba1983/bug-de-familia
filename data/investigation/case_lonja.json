@@ -13,8 +13,8 @@
       "name": "Séptimo Incisivo, tasador de puerta",
       "race": "grux",
       "pos": [
-        1060,
-        3290
+        2840,
+        2100
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Remedios Tuerca (Jubilada)",
       "race": "jubilado",
       "pos": [
-        1700,
-        1600
+        4630,
+        1090
       ],
       "dialogue": "remedios_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Colmillo Alzado (Grux)",
       "race": "grux",
       "pos": [
-        2600,
-        2150
+        1350,
+        1530
       ],
       "dialogue": "colmillo_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "Eustaquio, enganchado al medidor",
       "race": "jubilado",
       "pos": [
-        960,
-        3010
+        2740,
+        1820
       ],
       "dialogue": "dormido_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Cobradores de la Lonja (Grux)",
       "race": "grux",
       "pos": [
-        1780,
-        2680
+        2120,
+        150
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_indice",
       "name": "Tablón del índice",
       "pos": [
-        2850,
-        2350
+        3430,
+        1390
       ],
       "art": [
         "pantalla_que_muestra_lo_que_quieres_ver_no_lo_que_hay",
@@ -179,8 +179,8 @@
       "id": "e_recibo",
       "name": "Recibo sin titular",
       "pos": [
-        2400,
-        2950
+        3030,
+        110
       ],
       "art": [
         "acta",
@@ -194,8 +194,8 @@
       "id": "e_cable",
       "name": "Cable que baja al almacén",
       "pos": [
-        630,
-        3140
+        2410,
+        1950
       ],
       "art": [
         "cable_usb_que_solo_funciona_si_lo_giras_3_veces",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        920,
-        3200,
+        2700,
+        2010,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        720,
-        2990,
+        2500,
+        1800,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "tiron",
       "at": [
-        960,
-        3010
+        2740,
+        1820
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura del almacén",
       "pos": [
-        900,
-        3260
+        2680,
+        2070
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Lona suelta tras los toldos",
       "pos": [
-        700,
-        3030
+        2480,
+        1840
       ],
       "art": [
         "toldo",
@@ -1012,8 +1012,8 @@
       "id": "clavija",
       "name": "Clavija del medidor",
       "pos": [
-        540,
-        3050
+        2320,
+        1860
       ],
       "art": [
         "panel",
@@ -1031,8 +1031,8 @@
       "id": "cable_suave",
       "name": "Cable de Eustaquio",
       "pos": [
-        1100,
-        3120
+        2880,
+        1930
       ],
       "art": [
         "placa",
@@ -1056,8 +1056,8 @@
       "id": "atajo_final",
       "name": "Rollo del medidor",
       "pos": [
-        300,
-        2980
+        2080,
+        1790
       ],
       "art": [
         "etiqueta",
@@ -1081,8 +1081,8 @@
       "id": "fuerza_final",
       "name": "Medidor de suspiros",
       "pos": [
-        300,
-        3110
+        2080,
+        1920
       ],
       "art": [
         "generador",
@@ -1112,8 +1112,8 @@
       "name": "Entrar en el almacén de empeños",
       "goal": {
         "area": [
-          760,
-          2880,
+          2540,
+          1690,
           400,
           320
         ]

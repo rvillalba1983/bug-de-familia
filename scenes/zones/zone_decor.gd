@@ -36,6 +36,12 @@ const GRASS: Dictionary = {
 	"bosque": Color("#1f8a5c"), "ciudad": Color("#4b7a5a"), "barro": Color("#8a7a3a"),
 	"mercado": Color("#a08a3c"), "colmena": Color("#7fae2a"), "piedra": Color("#7d8468"),
 }
+## Tierra de los caminos entre zonas.
+const TRAIL: Dictionary = {
+	"bosque": Color("#6a5238"), "ciudad": Color("#5d5265"), "barro": Color("#8a6a4a"),
+	"taller": Color("#6b5a4c"), "mercado": Color("#8c6a48"), "archivo": Color("#7d6c58"),
+	"colmena": Color("#6e6238"), "piedra": Color("#8a7768"),
+}
 
 ## Puntos de luz del suelo (charcos y setas) para los halos de la noche:
 ## diccionarios con `at`, `radius` y `color`.
@@ -52,6 +58,47 @@ var _plants: Array[Dictionary] = []
 var _batch: PolyBatch
 var _biome: String = "ciudad"
 var _puddles: Array[Vector2] = []
+
+
+## Tierra pisada de un camino, de fuera del mapa hacia dentro, donde se va perdiendo.
+## Se llama antes que `scatter`, para que quede debajo de todo.
+func add_trail(trail: PackedVector2Array, biome: String) -> void:
+	_rng.seed = hash(trail)
+	_batch = _chunk_at(trail[trail.size() / 2])
+	var last: int = trail.size() - 1
+	var line: PackedVector2Array = trail.duplicate()
+	line.append(trail[last] + (trail[last] - trail[last - 1]).limit_length(60.0) + Vector2(_rng.randf_range(-20.0, 20.0), 0.0))
+	line.append(line[last + 1] + (trail[last] - trail[last - 1]).normalized() * 90.0)
+	line = _smooth(line)
+	var earth: Color = TRAIL[biome]
+	for layer: Array in [[70.0, earth.darkened(0.3), 0.45], [50.0, earth, 0.75], [22.0, earth.lightened(0.12), 0.6]]:
+		var widths: PackedFloat32Array = PackedFloat32Array()
+		var colors: PackedColorArray = PackedColorArray()
+		for index: int in range(line.size()):
+			var fade: float = clampf(float(line.size() - 1 - index) / float(line.size()) * 4.0, 0.0, 1.0)
+			widths.append(float(layer[0]) * _rng.randf_range(0.76, 1.16) * lerpf(0.55, 1.0, fade))
+			colors.append(Color(layer[1] as Color, float(layer[2]) * fade))
+		_batch.add_ribbon(line, widths, colors)
+	for index: int in range(2, line.size() - 6):
+		var side: Vector2 = (line[index + 1] - line[index]).normalized().orthogonal()
+		for way: float in [-1.0, 1.0]:
+			if _rng.randf() < 0.45:
+				_rock(line[index] + side * way * _rng.randf_range(50.0, 74.0), _rng.randf_range(4.0, 10.0), Palette.HIERRO_OSCURO.lerp(Palette.HUESO, _rng.randf_range(0.1, 0.35)))
+			if _rng.randf() < 0.5:
+				var hollow: Vector2 = line[index] + side * way * _rng.randf_range(4.0, 36.0)
+				_batch.add_fan(hollow, _blob(hollow, _rng.randf_range(7.0, 17.0), 8, 0.5), Color(earth.darkened(0.3), 0.35))
+
+
+## Curva suave que pasa por los mismos puntos.
+func _smooth(points: PackedVector2Array) -> PackedVector2Array:
+	var result: PackedVector2Array = PackedVector2Array()
+	for index: int in range(points.size() - 1):
+		var before: Vector2 = points[maxi(index - 1, 0)]
+		var after: Vector2 = points[mini(index + 2, points.size() - 1)]
+		for step: int in range(3):
+			result.append(points[index].cubic_interpolate(points[index + 1], before, after, float(step) / 3.0))
+	result.append(points[points.size() - 1])
+	return result
 
 
 ## `keep_out` son rectángulos sin decoración y `points`, lo que se usa o se recoge.

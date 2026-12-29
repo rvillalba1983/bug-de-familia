@@ -91,3 +91,11 @@ func test_el_contestador_muerto_sigue_visible_y_no_reabre_dialogo() -> void:
 	item.activate()
 	await get_tree().process_frame
 	assert_bool(dialogue.is_open()).is_false()
+
+
+## El Contestador vive en su centralita: hubo otro andando encima de Don Ramón.
+func test_nadie_mas_hace_la_ruta_de_don_ramon() -> void:
+	for other: Guard in zone.guards():
+		if other != zone.ramon:
+			assert_bool(zone.id_of_guard(other) == DespliegueCeroZone.ID_CONTESTADOR).is_false()
+			assert_float(other.global_position.distance_to(zone.ramon.global_position)).is_greater(1.0)

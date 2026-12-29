@@ -22,5 +22,6 @@ distinto del resto del juego y 43 de las 75 vistas eran la de frente estirada o 
 
 ## Consecuencias
 - Los 75 SVG pasan de unos 24 MB a 2,4 MB. La textura que usa la partida mide lo mismo.
+- El Contestador solo existe en su centralita: la copia que hacía la ruta de Don Ramón se quitó el 29-dic.
 - Siguen siendo vistas planas, sin esqueleto. La lámina del lore (`20_los_quince_progenitores`) es
   una ilustración rupestre aparte y no cambia.

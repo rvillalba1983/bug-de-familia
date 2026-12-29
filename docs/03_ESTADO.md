@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Arreglo (29-dic, progenitores):** El Contestador salía dos veces en la primera ciudad, y la copia andaba encima
+>   de Don Ramón (dos vecinos pegados). Se quita la copia. Además, los vecinos sin esqueleto que miran a poniente ya no
+>   se dibujan separados de su sombra (`GuardVisual.art_rect`). Falta que el director lo juegue.
 > - **Estado (29-dic, objetos):** los 85 objetos y las seis piezas de los jefes están redibujados con volumen y en
 >   proporción a los personajes (**ADR 0117**). Falta que el director lo juegue.
 > - **Estado (29-dic, misiones cortas):** 46 misiones cortas, dos por zona, cada una con su recinto, y el recinto del

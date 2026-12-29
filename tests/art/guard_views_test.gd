@@ -113,3 +113,13 @@ func test_falling_keeps_the_view_where_the_guard_was_looking() -> void:
 	guard.state = Guard.State.DOWN
 	guard.visual.update_rig()
 	assert_int(guard.visual._rig_view).is_equal(view)
+
+
+## Volteado hacia poniente, el cuerpo sigue encima de sus pies y de su sombra.
+func test_el_dibujo_volteado_no_se_separa_de_los_pies() -> void:
+	var size: Vector2 = Vector2(60.0, 70.0)
+	var straight: Rect2 = GuardVisual.art_rect(size, false)
+	var flipped: Rect2 = GuardVisual.art_rect(size, true)
+	assert_vector(flipped.position).is_equal(straight.position)
+	assert_float(flipped.size.x).is_equal(-straight.size.x)
+	assert_float(straight.get_center().x).is_equal(0.0)

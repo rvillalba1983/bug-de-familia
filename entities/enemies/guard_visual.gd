@@ -236,6 +236,9 @@ func _draw_action_frame() -> void:
 		return
 	var lado: float = 26.0 * CharacterScale.value
 	var caja: Rect2 = Rect2(10.0 * CharacterScale.value, -46.0 * CharacterScale.value, lado, lado)
+	## Quien se voltea hacia poniente lo lleva en la otra mano, no flotando a su espalda.
+	if rig == null and not art_views.is_empty() and is_mirrored(Vector2.from_angle(_guard.detector.facing_angle)):
+		caja.position.x = -caja.end.x
 	_guard.draw_texture_rect_region(
 		PieceAtlas.texture(), caja, PieceAtlas.region(key), Color.WHITE, false
 	)
@@ -313,13 +316,17 @@ func _draw_art() -> void:
 		return
 	var height: float = art_height()
 	var size: Vector2 = Vector2(height * art.get_size().aspect(), height) * bend
-	if is_mirrored(direction):
-		size.x = -size.x
 	_draw_shadow()
-	var at: Vector2 = Vector2(-size.x * 0.5, -size.y * ART_FEET)
 	_guard.draw_set_transform_matrix(BodyPose.of(_guard))
-	_guard.draw_texture_rect(art, Rect2(at, size), false, tint())
+	_guard.draw_texture_rect(art, art_rect(size, is_mirrored(direction)), false, tint())
 	_guard.draw_set_transform(Vector2.ZERO)
+
+
+## El dibujo centrado sobre los pies. Godot voltea con el ancho negativo, pero no mueve la
+## esquina: si se le cambia también el signo, el cuerpo aparece al lado de su sombra.
+static func art_rect(size: Vector2, mirrored: bool) -> Rect2:
+	var corner: Vector2 = Vector2(-size.x * 0.5, -size.y * ART_FEET)
+	return Rect2(corner, Vector2(-size.x if mirrored else size.x, size.y))
 
 
 func _draw_placeholder() -> void:

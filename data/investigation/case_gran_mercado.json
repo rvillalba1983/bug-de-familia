@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "quilate_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "quilate_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "quilate_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "enmienda_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "enmienda_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "enmienda_guerra"
+        }
       ]
     },
     {

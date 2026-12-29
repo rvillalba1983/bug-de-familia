@@ -3,6 +3,14 @@
 > **TRASPASO (actualizar en cada sesión):**
 > - **Estado (29-dic, paseos y reuniones):** los vecinos pasean con destino y se reúnen a jugar a la petanca,
 >   votar, cantar, subastar... (**ADR 0091**, `simulation/daily_life.gd`). Falta que el director lo juegue.
+> - **Estado (29-dic, muertes extrañas):** las doce muertes de P-27 se rehacen: ahora se rompe, se congela o
+>   sale volando el propio cuerpo, con grito y restos, en las dos vistas (**ADR 0096**). El director no
+>   las había visto porque eran diminutas. Falta que las vea jugando.
+> - **Estado (29-dic, conversaciones):** rehechas todas las charlas de vecinos y progenitores; cada opción tiene su
+>   respuesta y despedirse ya no acaba en pelea (**ADR 0090**). Falta que el director las lea jugando.
+> - **Estado (29-dic, jefes):** cada jefe tiene dibujo propio y ninguno queda dentro de un edificio
+>   (**ADR 0089**). Falta que el director los vea jugando.
+> - **Carteles, lápida y altar pequeños fusionados en `main`** (PR #86, merge `3bb4444`; CI verde).
 > - **Estado (28-dic, voces):** 40 acentos con palabras inventadas: los vecinos cuchichean y las IAs hablan en
 >   voz normal (**ADR 0088**). Falta que el director lo oiga jugando.
 > - **Los carteles, la lápida y el altar se ven más pequeños**, en proporción a los vecinos

@@ -40,6 +40,26 @@
         "res://art/shared/grux.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "peajero_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "peajero_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "peajero_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "escuadrita_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "escuadrita_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "escuadrita_guerra"
+        }
       ]
     },
     {

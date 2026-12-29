@@ -1356,8 +1356,10 @@ func _build_boss() -> void:
 
 
 ## Un jefe (ADR 0071): no se convierte ni se anota entre los caídos, de eso se ocupa su caso.
-func add_boss(id: String, species: String, at: Vector2) -> Guard:
-	var enemy: Guard = _add_zone_guard(id, [at] as Array[Vector2], _species_look(species))
+func add_boss(id: String, species: String, at: Vector2, art: String) -> Guard:
+	var look: Dictionary = _species_look(species)
+	look["art"] = art
+	var enemy: Guard = _add_zone_guard(id, [at] as Array[Vector2], look)
 	entities[id] = enemy
 	fight.track(enemy)
 	enemy.corpse_expired.connect(func(_who: Guard) -> void: remove_entity(id))

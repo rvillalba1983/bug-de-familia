@@ -212,3 +212,22 @@ func test_the_game_is_the_same_in_both_views() -> void:
 	var flat: Array = await _play(false)
 	var third: Array = await _play(true)
 	assert_array(third).is_equal(flat)
+
+
+func test_strange_deaths_are_seen_in_third_person() -> void:
+	var zone: ZoneBase = await _mount("poligono")
+	zone.views.toggle()
+	var guard: Guard = null
+	for enemy: Guard in zone.guards():
+		if not enemy.visual.art_views.is_empty():
+			guard = enemy
+			break
+	guard.global_position = zone.player.global_position + Vector2(60.0, 0.0)
+	guard.death = DeathCatalog.entry("trozos")
+	guard.die_quietly()
+	zone.views.view._process(0.016)
+	var figure: Figure3D = zone.views.view.crowd._figures[guard]
+	assert_object(figure.strange).is_not_null()
+	assert_bool(figure.strange.visible).is_true()
+	assert_int(figure.strange.mesh.get_surface_count()).is_equal(1)
+	zone.free()

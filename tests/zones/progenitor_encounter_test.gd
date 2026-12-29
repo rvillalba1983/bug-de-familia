@@ -109,9 +109,9 @@ func test_abrir_dialogo_muestra_saludo_version_y_pista() -> void:
 	var root: Dictionary = ProgenitorDialogues.tree_for("biela")["root"]
 	assert_str(dialogue.progenitor_bubble.text).is_equal(str(root["text"]))
 	assert_int(dialogue.options().size()).is_greater_equal(4)
-	dialogue.choose(_option_index(dialogue, "¿Qué versión tienes?"))
+	dialogue.choose(_option_index(dialogue, "¿Qué pasó en el experimento?"))
 	assert_bool(dialogue.progenitor_bubble.text.contains("articulaciones")).is_true()
-	dialogue.choose(_option_index(dialogue, "¿Y una pista?"))
+	dialogue.choose(_option_index(dialogue, "¿Y qué sabes de mí?"))
 	assert_bool(dialogue.progenitor_bubble.text.contains("pieza")).is_true()
 	dialogue.close()
 	assert_bool(dialogue.is_open()).is_false()

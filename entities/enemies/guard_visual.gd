@@ -40,12 +40,16 @@ var rig_folder: String = ""
 var body_color: Color = Color.TRANSPARENT
 ## Escala visual individual (solo habitantes); no altera colisiones ni alcances.
 var individual_scale: float = 1.0
+## Deformación pasajera de quien no tiene esqueleto, por ejemplo al plegarse.
+var bend: Vector2 = Vector2.ONE
 ## Esqueleto de la vista actual. Hay uno por vista y se crean al necesitarlos.
 var rig: EnemyRig
 ## Fotograma de la acción actual para el atlas (P-25, provisional).
 var frames: ActionFrame = ActionFrame.new()
 ## Padre de los esqueletos, en los pies: deforma y destella a todos a la vez.
 var rig_root: Node2D
+## Muerte extraña en marcha o sus restos: se ve en lugar del cuerpo.
+var strange: StrangeDeath
 
 ## Lo que lleva en la cabeza de un sitio a otro; vacío si nada.
 var carried: String = ""
@@ -205,6 +209,7 @@ func set_seen(seen: bool) -> void:
 ## `visible` de cada vista ni el estado del `AnimationPlayer`. Seguro sin `rig_root`
 ## (especies sin esqueleto o guardia que aún no ha montado ninguno): no crea nada.
 func set_visible(value: bool) -> void:
+	value = value and strange == null
 	if rig_root == null or rig_root.visible == value:
 		return
 	rig_root.visible = value
@@ -263,6 +268,8 @@ func _draw_health() -> void:
 
 
 func _draw_down() -> void:
+	if strange != null:
+		return
 	if art_views.is_empty():
 		CircleDot.draw(_guard, Vector2.ZERO, Guard.BODY_HEIGHT * 0.42 * CharacterScale.value, COLOR_DOWN)
 		return
@@ -305,11 +312,11 @@ func _draw_art() -> void:
 		_draw_placeholder()
 		return
 	var height: float = art_height()
-	var size: Vector2 = Vector2(height * art.get_size().aspect(), height)
+	var size: Vector2 = Vector2(height * art.get_size().aspect(), height) * bend
 	if is_mirrored(direction):
 		size.x = -size.x
 	_draw_shadow()
-	var at: Vector2 = Vector2(-size.x * 0.5, -height * ART_FEET)
+	var at: Vector2 = Vector2(-size.x * 0.5, -size.y * ART_FEET)
 	_guard.draw_set_transform_matrix(BodyPose.of(_guard))
 	_guard.draw_texture_rect(art, Rect2(at, size), false, tint())
 	_guard.draw_set_transform(Vector2.ZERO)

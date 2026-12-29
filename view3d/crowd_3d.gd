@@ -102,6 +102,9 @@ func _update_guard(guard: Guard, face: Basis, center: Vector2) -> void:
 		figure.rest()
 		return
 	figure.wake()
+	if guard.visual.strange != null:
+		figure.show_strange(self, face)
+		return
 	_add_blob(guard.global_position, guard.visual.individual_scale)
 	_show_load(guard, figure, face)
 	var facing: Vector2 = Vector2.from_angle(guard.detector.facing_angle).rotated(-OrbitCamera.heading())
@@ -184,8 +187,9 @@ func _show_flat(guard: Guard, figure: Figure3D, view: int, mirrored: bool, face:
 	var bend: Transform2D = BodyPose.of(guard)
 	var hop: float = -bend.origin.y
 	var side: float = -1.0 if mirrored else 1.0
+	var swell: Vector2 = guard.visual.bend
 	var pose: Basis = face * Basis(
-		Vector3(bend.x.x * side, -bend.x.y * side, 0.0), Vector3(-bend.y.x, bend.y.y, 0.0), Vector3.BACK
+		Vector3(bend.x.x, -bend.x.y, 0.0) * side * swell.x, Vector3(-bend.y.x, bend.y.y, 0.0) * swell.y, Vector3.BACK
 	)
 	if guard.is_down():
 		pose = face * Basis(Vector3.BACK, PI * 0.5)

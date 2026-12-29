@@ -6,7 +6,7 @@ const PATH: String = "res://data/combat/deaths.json"
 const DEFAULT_ID: String = "caida"
 const FIELDS: Array[String] = [
 	"animation", "shake", "stop", "land_delay", "land_shake", "land_squash",
-	"corpse_time", "effect", "effect_color", "effect_duration",
+	"corpse_time", "effect", "effect_color", "effect_duration", "cry", "cry_at",
 ]
 
 static var _entries: Dictionary = {}

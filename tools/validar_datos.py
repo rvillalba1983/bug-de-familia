@@ -32,6 +32,9 @@ ESPECIE_RAIZ: str = "res://art/shared/"
 ## y fachadas de edificio (P-53, ADR 0034). Un corredor declara una u otra.
 DELIMITADORES: tuple[str, ...] = ("walls", "facades")
 
+## Lo que ocupa un personaje grande, como un jefe, alrededor de un sitio abierto.
+MARGEN_ABIERTO: int = 75
+
 
 class Informe:
     """Acumula errores y avisos de la validacion."""
@@ -959,6 +962,14 @@ def validar_zonas(informe: Informe) -> None:
                         rel, "geometry.%s[%d]: se esperaba [x, y]" % (seccion, posicion_indice)
                     )
 
+        for punto in geometria.get("open_spots", []):
+            for muro in geometria.get("shape_blocks", []) + geometria.get("walls", []):
+                if (
+                    muro[0] - MARGEN_ABIERTO < punto[0] < muro[0] + muro[2] + MARGEN_ABIERTO
+                    and muro[1] - MARGEN_ABIERTO < punto[1] < muro[1] + muro[3] + MARGEN_ABIERTO
+                ):
+                    informe.error(rel, "geometry.open_spots: %s cae dentro o pegado a %s" % (punto, muro))
+
         zona_especies = zona.get("species")
         if not isinstance(zona_especies, list):
             informe.error(rel, "species: falta o no es una lista")
@@ -1761,7 +1772,7 @@ def validar_arte(informe: Informe) -> dict[str, Any]:
 ## Vistas que GuardVisual espera para cada progenitor (ADR de la fase post-beta).
 VISTAS_PROGENITOR: tuple[str, ...] = ("", "_se", "_e", "_ne", "_n")
 ## Nodos que todo árbol debe tener para saludo + versión + respuesta al insulto.
-NODOS_PROGENITOR: tuple[str, ...] = ("root", "version", "insultado")
+NODOS_PROGENITOR: tuple[str, ...] = ("root", "version", "insultado", "regalo", "calma")
 ## Acciones que LiveDialogue entiende en los diálogos de progenitor.
 ACCIONES_PROGENITOR: tuple[str, ...] = (
     "gift_piece", "hit", "provoke_battle", "praise", "insult", "contestador_bobina",
@@ -1816,7 +1827,8 @@ def validar_dialogos_progenitores(informe: Informe) -> dict[str, Any]:
                 if not isinstance(texto, str) or not texto.strip():
                     informe.error(rel, "%s.text: falta texto" % ncampo)
                 opciones = nodo.get("options")
-                if not isinstance(opciones, list) or not opciones:
+                # Un nodo sin opciones es un final: el juego añade cómo seguir (ADR 0090).
+                if not isinstance(opciones, list) or (nid == "root" and not opciones):
                     informe.error(rel, "%s.options: falta o está vacío" % ncampo)
                     continue
                 for indice, opcion in enumerate(opciones):

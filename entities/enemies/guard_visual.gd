@@ -46,6 +46,8 @@ var rig: EnemyRig
 var frames: ActionFrame = ActionFrame.new()
 ## Padre de los esqueletos, en los pies: deforma y destella a todos a la vez.
 var rig_root: Node2D
+## Muerte extraña en marcha o sus restos: se ve en lugar del cuerpo.
+var strange: StrangeDeath
 
 var _guard: Guard
 var _rigs: Array[EnemyRig] = [null, null, null, null, null]
@@ -169,6 +171,7 @@ func set_seen(seen: bool) -> void:
 ## `visible` de cada vista ni el estado del `AnimationPlayer`. Seguro sin `rig_root`
 ## (especies sin esqueleto o guardia que aún no ha montado ninguno): no crea nada.
 func set_visible(value: bool) -> void:
+	value = value and strange == null
 	if rig_root == null or rig_root.visible == value:
 		return
 	rig_root.visible = value
@@ -227,6 +230,8 @@ func _draw_health() -> void:
 
 
 func _draw_down() -> void:
+	if strange != null:
+		return
 	if art_views.is_empty():
 		CircleDot.draw(_guard, Vector2.ZERO, Guard.BODY_HEIGHT * 0.42 * CharacterScale.value, COLOR_DOWN)
 		return

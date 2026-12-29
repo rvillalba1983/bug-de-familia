@@ -450,13 +450,12 @@ func _fall() -> void:
 
 
 func _spawn_death_effect() -> void:
-	var effect: String = str(death.get("effect", "none"))
-	if effect.is_empty() or effect == "none":
+	if not StrangeDeath.can_play(death, self):
 		return
-	var fx: DeathEffect = DeathEffect.new()
-	add_child(fx)
-	var col: Color = visual.body_color if visual.body_color.a > 0.0 else GuardVisual.COLOR_BODY
-	fx.play(death, col)
+	visual.strange = StrangeDeath.new()
+	add_child(visual.strange)
+	visual.strange.play(death, self)
+	visual.set_visible(false)
 
 
 func _on_patrol_point() -> void:

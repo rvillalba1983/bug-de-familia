@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "amparo_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "amparo_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "amparo_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "boleto_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "boleto_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "boleto_guerra"
+        }
       ]
     },
     {

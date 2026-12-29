@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "cipriano_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "cipriano_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "cipriano_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/manada.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "zarpa_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "zarpa_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "zarpa_guerra"
+        }
       ]
     },
     {

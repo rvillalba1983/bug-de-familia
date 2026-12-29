@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "anselmo_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "anselmo_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "anselmo_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "trufina_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "trufina_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "trufina_guerra"
+        }
       ]
     },
     {

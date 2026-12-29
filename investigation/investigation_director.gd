@@ -21,6 +21,8 @@ const TENSION_WARNING: float = 420.0
 const ZONE_START_X: float = 1100.0
 ## Para quien no pertenece a una raza con datos, como las máquinas.
 const COLOR_OTHER_RACE: Color = Color("#8fbf60")
+## Avisos por insistir con lo mismo antes de llegar a las manos (P-35).
+const WARNINGS_BEFORE_FIGHT: int = 2
 const COLOR_EVIDENCE_NEAR: float = 1.0
 
 var level: Sandbox
@@ -48,9 +50,10 @@ var npc_nodes: Dictionary = {}
 ## Personajes de paso, que no forman parte del caso.
 var visitors: Dictionary = {}
 
-## Repeticiones por opción de diálogo: al agotarlas desaparece y salta la pelea.
+## Repeticiones por pregunta: al agotarla desaparece, y a la tercera salta la pelea (ADR 0090).
 var _option_uses: Dictionary = {}
 var _option_limits: Dictionary = {}
+var _warnings: Dictionary = {}
 
 var _ambient_index: int = 0
 var _line_index: int = 0
@@ -220,7 +223,7 @@ func _option_exhausted(node_id: String, index: int) -> bool:
 	var key: String = _option_key(node_id, index)
 	if not _option_limits.has(key):
 		return false
-	return int(_option_uses.get(key, 0)) >= int(_option_limits[key])
+	return int(_option_uses.get(key, 0)) > int(_option_limits[key])
 
 
 func choose(index: int) -> void:
@@ -232,7 +235,7 @@ func choose(index: int) -> void:
 	var option: Dictionary = options[index]
 	var original: int = _original_option_index(current_node, option)
 	if original >= 0 and _register_option_use(current_node, original):
-		_provoke_dialogue_fight()
+		_exhaust_option()
 		return
 	if option.get("cost_piece", false):
 		_pay_one_spare()
@@ -257,23 +260,41 @@ func _original_option_index(node_id: String, option: Dictionary) -> int:
 
 
 func _register_option_use(node_id: String, index: int) -> bool:
-	if _is_patient(case_data["dialogue"][node_id]["speaker"]):
+	if not _tires(node_id, index):
 		return false
 	var key: String = _option_key(node_id, index)
 	if not _option_limits.has(key):
 		_option_limits[key] = level.rng.randi_range(2, 5)
 	var uses: int = int(_option_uses.get(key, 0)) + 1
 	_option_uses[key] = uses
-	return uses >= int(_option_limits[key])
+	return uses > int(_option_limits[key])
 
 
-## P-35: insistir por otra vía al agotar una pregunta no solo manda a pelear;
-## explota el enfado, y si se insiste siguiendo también acumula ofensa para
-## que la pelea se termine desde fuera.
-func _provoke_dialogue_fight() -> void:
+## Solo cansan las preguntas repetidas que no llevan a nada más: ni despedirse ni avanzar el caso.
+func _tires(node_id: String, index: int) -> bool:
+	var nodes: Dictionary = case_data["dialogue"]
+	var option: Dictionary = nodes[node_id]["options"][index]
+	if _is_patient(nodes[node_id]["speaker"]) or not str(option["text"]).contains("?"):
+		return false
+	if not (option["sets"] as Array).is_empty() or str(option["next"]).is_empty():
+		return false
+	for answer: Dictionary in nodes[option["next"]]["options"]:
+		if not (answer["sets"] as Array).is_empty() or not str(answer["next"]).is_empty():
+			return false
+	return true
+
+
+## P-35: la pregunta agotada desaparece con una queja; a la tercera, pelea.
+func _exhaust_option() -> void:
 	var speaker: String = case_data["dialogue"][current_node]["speaker"]
-	_close()
-	_attack_speaker(speaker)
+	var warnings: int = int(_warnings.get(speaker, 0)) + 1
+	_warnings[speaker] = warnings
+	if warnings > WARNINGS_BEFORE_FIGHT:
+		_close()
+		_attack_speaker(speaker)
+		return
+	var key: String = "CASE_THREAT" if warnings == WARNINGS_BEFORE_FIGHT else "CASE_ANNOYED"
+	_show_node(current_node, tr(key))
 
 
 func _attack_speaker(speaker: String) -> void:
@@ -379,13 +400,15 @@ func _roll_answer_limit(node: Dictionary) -> float:
 	return level.rng.randf_range(float(limits[0]), float(limits[1]))
 
 
-func _show_node(node_id: String) -> void:
+## `line` sustituye lo que dice el nodo cuando el otro se ha hartado.
+func _show_node(node_id: String, line: String = "") -> void:
 	current_node = node_id
 	var node: Dictionary = case_data["dialogue"][node_id]
 	answer_time_left = _roll_answer_limit(node)
 	if answer_time_left > 0.0:
 		level.show_notice(tr("UI_ANSWER_NOW"))
-	var text: String = level.ai.nicknames.resolve(node["text"], node["speaker"], level.rng)
+	var said: String = str(node["text"]) if line.is_empty() else line
+	var text: String = level.ai.nicknames.resolve(said, node["speaker"], level.rng)
 	_bubble_for(node["speaker"]).say(text, Color.BLACK, 3600.0)
 	spoke.emit(node["speaker"], _bubble_for(node["speaker"]).global_position)
 	var entries: Array = []

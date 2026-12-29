@@ -40,6 +40,26 @@
         "res://art/shared/manada.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "brujula_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "brujula_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "brujula_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "papeleta_moho_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "papeleta_moho_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "papeleta_moho_guerra"
+        }
       ]
     },
     {

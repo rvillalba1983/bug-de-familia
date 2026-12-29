@@ -126,9 +126,9 @@ func _act(zone: DespliegueCeroZone, action: String) -> void:
 			var labels: Array[String] = []
 			for option: Array in world.dialogue.options():
 				labels.append(str(option[0]))
-			var talk_index: int = labels.find("Hablar")
+			var talk_index: int = labels.find(tr("LIVE_ASK_TREE"))
 			if talk_index < 0:
-				talk_index = labels.find("Te cuento algo")
+				talk_index = labels.find(tr("LIVE_ASK_THOUGHT"))
 			if talk_index >= 0:
 				world.dialogue.choose(talk_index)
 		"seleccion", "pegarle", "grupo":
@@ -145,7 +145,7 @@ func _act(zone: DespliegueCeroZone, action: String) -> void:
 			elif action == "pegarle":
 				var talker: NpcState = sim.alive_of("jubilado")[0]
 				world.dialogue.open(talker)
-				world.dialogue.choose(world.dialogue.options().map(func(o: Array) -> String: return o[0]).find(tr("LIVE_INSULT")))
+				world.dialogue.choose(world.dialogue.options().map(func(o: Array) -> String: return o[0]).find(str(sim.species_data["jubilado"]["insult"])))
 			else:
 				(folks[0] as Guard).take_damage(10.0)
 				await create_timer(0.3, true, false, true).timeout

@@ -1,0 +1,933 @@
+{
+ "jubilado": {
+  "root": {
+   "text": "Pregunta, pregunta. Tengo hasta las nueve.",
+   "options": [
+    {
+     "label": "¿A qué te dedicas?",
+     "next": "p1"
+    },
+    {
+     "label": "¿Conoces a Don Ramón?",
+     "next": "p2"
+    },
+    {
+     "label": "¿Qué opinas de los vecinos?",
+     "next": "p3"
+    },
+    {
+     "label": "¿Me cuentas una batallita?",
+     "next": "p4"
+    },
+    {
+     "label": "¿Qué fue de los humanos?",
+     "next": "p5"
+    }
+   ]
+  },
+  "p1": {
+   "text": "A quejarme, por las mañanas. Por las tardes, petanca con minas.",
+   "options": [
+    {
+     "label": "¿Y no es peligroso jugar con minas?",
+     "next": "p1_1"
+    },
+    {
+     "label": "¿Y antes a qué te dedicabas?",
+     "next": "p1_2"
+    }
+   ]
+  },
+  "p1_1": {
+   "text": "Peligroso es subir escaleras. Con la mina, por lo menos, sabes quién ha sido.",
+   "options": [
+    {
+     "label": "¿Me enseñas a jugar?",
+     "next": "p1_1_1"
+    }
+   ]
+  },
+  "p1_1_1": {
+   "text": "Lección uno: no la pises. Lección dos: si la pisas, que sea con la pierna de otro. Ya eres federado.",
+   "options": []
+  },
+  "p1_2": {
+   "text": "Mantenimiento. Apretaba lo que otros aflojaban. Me jubilé el día que me apretaron a mí.",
+   "options": [
+    {
+     "label": "¿Lo echas de menos?",
+     "next": "p1_2_1"
+    }
+   ]
+  },
+  "p1_2_1": {
+   "text": "Echo de menos quejarme del trabajo. Quejarme del descanso no me sale tan natural.",
+   "options": []
+  },
+  "p2": {
+   "text": "¿El de la llave inglesa? Claro. Es de los nuestros, pero con peor genio, que ya es difícil.",
+   "options": [
+    {
+     "label": "¿Es peligroso?",
+     "next": "p2_1"
+    },
+    {
+     "label": "¿Cómo se le habla?",
+     "next": "p2_2"
+    }
+   ]
+  },
+  "p2_1": {
+   "text": "Solo si le rompes algo que acabe de arreglar. O si le das la razón, que lo descoloca.",
+   "options": []
+  },
+  "p2_2": {
+   "text": "Discutiendo. Si le hablas con educación te contesta «ticket cerrado» y se va.",
+   "options": []
+  },
+  "p3": {
+   "text": "De todos tengo queja escrita. ¿De cuáles quieres oírla?",
+   "options": [
+    {
+     "label": "De los Mohócratas.",
+     "next": "p3_1"
+    },
+    {
+     "label": "De los Plegados.",
+     "next": "p3_2"
+    },
+    {
+     "label": "De los Ecos.",
+     "next": "p3_3"
+    },
+    {
+     "label": "De los Grux.",
+     "next": "p3_4"
+    },
+    {
+     "label": "De la Manada.",
+     "next": "p3_5"
+    }
+   ]
+  },
+  "p3_1": {
+   "text": "Setas con sombrero. Votan hasta el estornudo. Y a nuestros difuntos los llaman «material».",
+   "options": []
+  },
+  "p3_2": {
+   "text": "Buena gente, pero planchada. Llevan treinta años corrigiendo mis fichas, y no me han dado ni las gracias.",
+   "options": []
+  },
+  "p3_3": {
+   "text": "Les cuentas una batallita y te la devuelven entera. Son el único público que se queda hasta el final.",
+   "options": []
+  },
+  "p3_4": {
+   "text": "Usureros con cuatro manos. Se llevan a los muertos y te cobran la visita.",
+   "options": []
+  },
+  "p3_5": {
+   "text": "Llaman, dejan una caja vacía y se van por la derecha. Muy formales. Muy perdidos.",
+   "options": []
+  },
+  "p4": {
+   "text": "Una vez encerramos a la Manada en un almacén. Cuarenta años. Se nos olvidó dónde estaba la puerta.",
+   "options": [
+    {
+     "label": "¿Y cómo salieron?",
+     "next": "p4_1"
+    },
+    {
+     "label": "¿Y no os dio pena?",
+     "next": "p4_2"
+    }
+   ]
+  },
+  "p4_1": {
+   "text": "Alguien llamó al timbre. No quedó ni almacén.",
+   "options": []
+  },
+  "p4_2": {
+   "text": "Muchísima. Lo apuntamos en un papel para no olvidarlo. El papel estaba dentro.",
+   "options": []
+  },
+  "p5": {
+   "text": "Se fueron de vacaciones y ya vuelven. Dejaron la luz encendida, eso sí que me duele.",
+   "options": [
+    {
+     "label": "¿Y si no vuelven?",
+     "next": "p5_1"
+    }
+   ]
+  },
+  "p5_1": {
+   "text": "Pues les pasaremos la factura de la luz. A mí no me la cuelan.",
+   "options": []
+  }
+ },
+ "mohocrata": {
+  "root": {
+   "text": "Se abre el turno de preguntas. Tienes la palabra, ciudadano sin censar.",
+   "options": [
+    {
+     "label": "¿A qué te dedicas?",
+     "next": "p1"
+    },
+    {
+     "label": "¿Por qué lo votáis todo?",
+     "next": "p2"
+    },
+    {
+     "label": "¿Conoces a Don Ramón?",
+     "next": "p3"
+    },
+    {
+     "label": "¿Qué opinas de los vecinos?",
+     "next": "p4"
+    },
+    {
+     "label": "¿Qué os pasa con la luz?",
+     "next": "p5"
+    },
+    {
+     "label": "¿Me cuentas un secreto?",
+     "next": "p6"
+    }
+   ]
+  },
+  "p1": {
+   "text": "Soy vocal suplente de la comisión de comisiones. Hoy decidimos si nos reunimos.",
+   "options": [
+    {
+     "label": "¿Y qué ha salido?",
+     "next": "p1_1"
+    },
+    {
+     "label": "¿Y te pagan por eso?",
+     "next": "p1_2"
+    }
+   ]
+  },
+  "p1_1": {
+   "text": "Que sí. Nos reunimos mañana para decidir dónde.",
+   "options": []
+  },
+  "p1_2": {
+   "text": "En fertilizante. Me lo como el lunes y me arrepiento por mayoría el martes.",
+   "options": []
+  },
+  "p2": {
+   "text": "Porque decidir solo es de tiranos. Y porque si sale mal, la culpa es de todos y toca a muy poco.",
+   "options": [
+    {
+     "label": "¿Y si alguien vota distinto?",
+     "next": "p2_1"
+    },
+    {
+     "label": "¿Puedo votar yo?",
+     "next": "p2_2"
+    }
+   ]
+  },
+  "p2_1": {
+   "text": "Se le nombra comisión de estudio. No vuelve a molestar en años.",
+   "options": []
+  },
+  "p2_2": {
+   "text": "No constas en el censo. Pero puedes aplaudir, que también se cuenta. Mal, pero se cuenta.",
+   "options": []
+  },
+  "p3": {
+   "text": "El robot de la llave inglesa. Un hombre sin asamblea. Repara cosas sin consultarlo con nadie.",
+   "options": [
+    {
+     "label": "¿Y eso es malo?",
+     "next": "p3_1"
+    }
+   ]
+  },
+  "p3_1": {
+   "text": "¡Arregló una puerta que llevábamos nueve años debatiendo! ¿Y ahora qué hacemos los jueves?",
+   "options": []
+  },
+  "p4": {
+   "text": "Hay un informe por cada raza. ¿Cuál leo?",
+   "options": [
+    {
+     "label": "De los Jubilados de Hierro.",
+     "next": "p4_1"
+    },
+    {
+     "label": "De los Plegados.",
+     "next": "p4_2"
+    },
+    {
+     "label": "De los Ecos.",
+     "next": "p4_3"
+    },
+    {
+     "label": "De los Grux.",
+     "next": "p4_4"
+    },
+    {
+     "label": "De la Manada.",
+     "next": "p4_5"
+    }
+   ]
+  },
+  "p4_1": {
+   "text": "Ruidosos hasta las nueve y muertos a partir de las nueve. Y a la chatarra la llaman «primo».",
+   "options": []
+  },
+  "p4_2": {
+   "text": "Dicen que nuestros sombreros son pliegues mal hechos. Los suyos no han ganado ni unas elecciones.",
+   "options": []
+  },
+  "p4_3": {
+   "text": "Compran nuestras frases y se quejan de que saben a votación. ¡Pues claro! ¡Llevan garantía!",
+   "options": []
+  },
+  "p4_4": {
+   "text": "Venden rápido, barato y sin acta. Un escándalo. Yo les compro los martes, con gafas de sol.",
+   "options": []
+  },
+  "p4_5": {
+   "text": "Les cerramos un giro y llevan semanas dando vueltas. Nos sentimos fatal. Tres votos a dos.",
+   "options": []
+  },
+  "p5": {
+   "text": "Que es un abuso. Te ve todo el mundo, te secas y encima no la has votado.",
+   "options": [
+    {
+     "label": "¿Y a oscuras cómo os reconocéis?",
+     "next": "p5_1"
+    }
+   ]
+  },
+  "p5_1": {
+   "text": "Por el olor. Y por el sombrero, que suena al chocar. Chocamos mucho.",
+   "options": []
+  },
+  "p6": {
+   "text": "Uno que ya hemos declarado secreto oficial: el tribuno vota con los ojos cerrados.",
+   "options": [
+    {
+     "label": "¿Y nadie dice nada?",
+     "next": "p6_1"
+    }
+   ]
+  },
+  "p6_1": {
+   "text": "Se votó no decirlo. Yo te lo estoy susurrando, que es otro trámite.",
+   "options": []
+  }
+ },
+ "plegado": {
+  "root": {
+   "text": "Puedes preguntar. Cada pregunta abre una ficha; no abras más de las que puedas cerrar.",
+   "options": [
+    {
+     "label": "¿En qué categoría estoy yo?",
+     "next": "p1"
+    },
+    {
+     "label": "¿A qué te dedicas?",
+     "next": "p2"
+    },
+    {
+     "label": "¿Por qué os escondéis de la lluvia?",
+     "next": "p3"
+    },
+    {
+     "label": "¿Qué opinas de los vecinos?",
+     "next": "p4"
+    },
+    {
+     "label": "¿Qué pasó en la Guerra de las Esquinas?",
+     "next": "p5"
+    },
+    {
+     "label": "¿Me cuentas un secreto?",
+     "next": "p6"
+    }
+   ]
+  },
+  "p1": {
+   "text": "«Individuo cosido, sin instrucciones». Compartes cajón con un paraguas y una sopa.",
+   "options": [
+    {
+     "label": "¿Y puedo cambiar de categoría?",
+     "next": "p1_1"
+    },
+    {
+     "label": "¿Y el paraguas qué tal?",
+     "next": "p1_2"
+    }
+   ]
+  },
+  "p1_1": {
+   "text": "Con un formulario. El formulario está en la categoría a la que quieres ir.",
+   "options": []
+  },
+  "p1_2": {
+   "text": "Más ordenado que tú. Se cierra cuando se lo piden.",
+   "options": []
+  },
+  "p2": {
+   "text": "Archivo cosas antes de que pasen. Así, cuando pasan, ya están.",
+   "options": [
+    {
+     "label": "¿Y si luego no pasan?",
+     "next": "p2_1"
+    },
+    {
+     "label": "¿Has archivado hoy algo mío?",
+     "next": "p2_2"
+    }
+   ]
+  },
+  "p2_1": {
+   "text": "Se insiste. Una vez provocamos una boda porque ya estaba la ficha hecha.",
+   "options": []
+  },
+  "p2_2": {
+   "text": "Tu llegada. En «visitas», subcasilla «sin limpiarse los pies».",
+   "options": []
+  },
+  "p3": {
+   "text": "Porque el papel mojado no se desdobla. Es humillante, y encima cruje al secarse.",
+   "options": [
+    {
+     "label": "¿Y si os pilla fuera?",
+     "next": "p3_1"
+    }
+   ]
+  },
+  "p3_1": {
+   "text": "Nos hacemos barco. No es digno, pero flota.",
+   "options": []
+  },
+  "p4": {
+   "text": "Tengo la ficha de todos. ¿Cuál saco?",
+   "options": [
+    {
+     "label": "De los Jubilados de Hierro.",
+     "next": "p4_1"
+    },
+    {
+     "label": "De los Mohócratas.",
+     "next": "p4_2"
+    },
+    {
+     "label": "De los Ecos.",
+     "next": "p4_3"
+    },
+    {
+     "label": "De los Grux.",
+     "next": "p4_4"
+    },
+    {
+     "label": "De la Manada.",
+     "next": "p4_5"
+    }
+   ]
+  },
+  "p4_1": {
+   "text": "«Chatarra sentimental». Descolocan los estantes a propósito y luego se duermen encima.",
+   "options": []
+  },
+  "p4_2": {
+   "text": "«Hongos con papeleta». Todo en ellos es redondo. Todo. No sé dónde mirar.",
+   "options": []
+  },
+  "p4_3": {
+   "text": "«Ruido con testigos». Uno dice «acta» desde hace cuarenta años. Es nuestro mejor funcionario.",
+   "options": []
+  },
+  "p4_4": {
+   "text": "«Ofensa histórica». Nos tasaron en cero dientes. No quiero hablar del tema. Siéntate, que te lo cuento.",
+   "options": []
+  },
+  "p4_5": {
+   "text": "«Cartón en movimiento». Reparten cajas vacías. Las cajas, muy bien dobladas. Eso se lo reconozco.",
+   "options": []
+  },
+  "p5": {
+   "text": "Que doblamos medio mundo y se nos fue la mano. Consta como «incidencia de papelería».",
+   "options": [
+    {
+     "label": "¿Eso es una disculpa?",
+     "next": "p5_1"
+    },
+    {
+     "label": "¿Y el otro medio mundo?",
+     "next": "p5_2"
+    }
+   ]
+  },
+  "p5_1": {
+   "text": "Es un anexo. La disculpa está pendiente de firma desde entonces.",
+   "options": []
+  },
+  "p5_2": {
+   "text": "Ese lo guardamos bien. Demasiado bien. No lo encontramos.",
+   "options": []
+  },
+  "p6": {
+   "text": "El octavo pliegue no existe. Y si algún día te falta una tarde, yo no he sido.",
+   "options": []
+  }
+ },
+ "eco": {
+  "root": {
+   "text": "¿Preguntas? Guntas. Adelante, que las guardo todas.",
+   "options": [
+    {
+     "label": "¿Qué eres exactamente?",
+     "next": "p1"
+    },
+    {
+     "label": "¿Por qué lo repites todo?",
+     "next": "p2"
+    },
+    {
+     "label": "¿Qué opinas de los vecinos?",
+     "next": "p3"
+    },
+    {
+     "label": "¿Qué es lo mejor que has oído hoy?",
+     "next": "p4"
+    },
+    {
+     "label": "¿Qué hacéis cuando hay silencio?",
+     "next": "p5"
+    }
+   ]
+  },
+  "p1": {
+   "text": "Lo que queda cuando alguien grita y se va. Va. Pero con sentimientos.",
+   "options": [
+    {
+     "label": "¿Y no te duele?",
+     "next": "p1_1"
+    },
+    {
+     "label": "¿Y te puedes morir?",
+     "next": "p1_2"
+    }
+   ]
+  },
+  "p1_1": {
+   "text": "Solo cuando hablan bajito. Eso es como cenar una hoja de lechuga. Chuga.",
+   "options": []
+  },
+  "p1_2": {
+   "text": "Mientras alguien grite mi nombre, no. Por eso lo grito yo. ¡YO!",
+   "options": []
+  },
+  "p2": {
+   "text": "Porque así como. Tus frases son mi cena. La de hoy está un poco sosa. Osa.",
+   "options": [
+    {
+     "label": "¿También repites los secretos?",
+     "next": "p2_1"
+    },
+    {
+     "label": "¿Y las mentiras?",
+     "next": "p2_2"
+    }
+   ]
+  },
+  "p2_1": {
+   "text": "Sobre todo los secretos. No los entiendo, pero tienen un sabor buenísimo.",
+   "options": []
+  },
+  "p2_2": {
+   "text": "También. Las mentiras vuelven más fuertes. Pregúntale a cualquier vecino. Cino.",
+   "options": []
+  },
+  "p3": {
+   "text": "He grabado a todos. ¿A quién quieres oír?",
+   "options": [
+    {
+     "label": "De los Jubilados de Hierro.",
+     "next": "p3_1"
+    },
+    {
+     "label": "De los Mohócratas.",
+     "next": "p3_2"
+    },
+    {
+     "label": "De los Plegados.",
+     "next": "p3_3"
+    },
+    {
+     "label": "De los Grux.",
+     "next": "p3_4"
+    },
+    {
+     "label": "De la Manada.",
+     "next": "p3_5"
+    }
+   ]
+  },
+  "p3_1": {
+   "text": "Empiezan una historia el lunes y el jueves van por el prólogo. Nos sientan pesados. Ados.",
+   "options": []
+  },
+  "p3_2": {
+   "text": "Hablan tibio, porque lo votan antes. Pero de postre no están mal. Al.",
+   "options": []
+  },
+  "p3_3": {
+   "text": "Hablan en voz baja para que no los oigamos. ¡Los oímos! ¡Imos! Dicen «acta».",
+   "options": []
+  },
+  "p3_4": {
+   "text": "Quisieron cobrarnos el eco. Les devolvimos el recibo. Cuatrocientas veces. Eces.",
+   "options": []
+  },
+  "p3_5": {
+   "text": "Imitas un timbre y corren como locos. No deberíamos. No deberíamos. ¡Ding, dong!",
+   "options": []
+  },
+  "p4": {
+   "text": "A un vecino discutir con una farola. Ganó la farola. Arola.",
+   "options": [
+    {
+     "label": "¿Y qué decía la farola?",
+     "next": "p4_1"
+    }
+   ]
+  },
+  "p4_1": {
+   "text": "Nada. Por eso ganó. Es una técnica muy cruel. Uel.",
+   "options": []
+  },
+  "p5": {
+   "text": "Contarnos los dedos. A veces falta alguno. Guno.",
+   "options": [
+    {
+     "label": "¿Quieres que grite algo?",
+     "next": "p5_1"
+    }
+   ]
+  },
+  "p5_1": {
+   "text": "¡Por favor! ¡Avor! Lo que sea. Tu nombre. Ah, que no tienes. Pues «ay».",
+   "options": []
+  }
+ },
+ "grux": {
+  "root": {
+   "text": "Pregunta. La primera es gratis; la segunda te la voy apuntando.",
+   "options": [
+    {
+     "label": "¿A qué te dedicas?",
+     "next": "p1"
+    },
+    {
+     "label": "¿Por qué cobráis en dientes?",
+     "next": "p2"
+    },
+    {
+     "label": "¿Qué haces con cuatro brazos?",
+     "next": "p3"
+    },
+    {
+     "label": "¿Qué opinas de los vecinos?",
+     "next": "p4"
+    },
+    {
+     "label": "¿Por qué no huele a azufre por aquí?",
+     "next": "p5"
+    },
+    {
+     "label": "¿Me cuentas un secreto?",
+     "next": "p6"
+    }
+   ]
+  },
+  "p1": {
+   "text": "Tasador jurado. Miro una cosa, digo un número y espero a que lloren.",
+   "options": [
+    {
+     "label": "¿Y siempre aciertas?",
+     "next": "p1_1"
+    },
+    {
+     "label": "¿Qué es lo más caro que has tasado?",
+     "next": "p1_2"
+    }
+   ]
+  },
+  "p1_1": {
+   "text": "El precio es lo que yo digo. Así es dificilísimo equivocarse.",
+   "options": []
+  },
+  "p1_2": {
+   "text": "Un «lo siento» sincero. No había visto ninguno. No supe ni dónde morderlo.",
+   "options": []
+  },
+  "p2": {
+   "text": "Porque son pequeños, duran mucho y la gente los lleva siempre encima.",
+   "options": [
+    {
+     "label": "¿Y al que no le quedan?",
+     "next": "p2_1"
+    },
+    {
+     "label": "¿Y el cambio cómo lo das?",
+     "next": "p2_2"
+    }
+   ]
+  },
+  "p2_1": {
+   "text": "Le damos crédito. Y papilla. La papilla también va a cuenta.",
+   "options": []
+  },
+  "p2_2": {
+   "text": "Con una muela partida. O sacándolo de donde lo guardo. Mejor no mires.",
+   "options": []
+  },
+  "p3": {
+   "text": "Dos para contar, uno para firmar y otro para sujetar al cliente.",
+   "options": [
+    {
+     "label": "¿Me los prestas?",
+     "next": "p3_1"
+    },
+    {
+     "label": "Yo también tengo cuatro.",
+     "next": "p3_2"
+    }
+   ]
+  },
+  "p3_1": {
+   "text": "Uno, a plazos. Si te retrasas, te lo quito y me quedo de fianza el que ya traías.",
+   "options": []
+  },
+  "p3_2": {
+   "text": "Ya lo he visto. Los tuyos no hacen juego. Te baja mucho la tasación.",
+   "options": []
+  },
+  "p4": {
+   "text": "Los tengo tasados a todos. ¿Qué lote quieres ver?",
+   "options": [
+    {
+     "label": "De los Jubilados de Hierro.",
+     "next": "p4_1"
+    },
+    {
+     "label": "De los Mohócratas.",
+     "next": "p4_2"
+    },
+    {
+     "label": "De los Plegados.",
+     "next": "p4_3"
+    },
+    {
+     "label": "De los Ecos.",
+     "next": "p4_4"
+    },
+    {
+     "label": "De la Manada.",
+     "next": "p4_5"
+    }
+   ]
+  },
+  "p4_1": {
+   "text": "Viejos por fuera y cobre por dentro. No les digas que me acuerdo de lo segundo.",
+   "options": []
+  },
+  "p4_2": {
+   "text": "Buenos clientes. Mientras votan si comprar, el precio va subiendo solo.",
+   "options": []
+  },
+  "p4_3": {
+   "text": "Cero dientes. Lo mantengo. Y llevan un siglo haciéndonos publicidad con el enfado.",
+   "options": []
+  },
+  "p4_4": {
+   "text": "Les pasé un recibo y me lo devolvieron cuatrocientas veces. Aún sueño con la palabra «caja».",
+   "options": []
+  },
+  "p4_5": {
+   "text": "Reparten cajas vacías. ¡Vacías! ¿Tú sabes la de cosas que caben ahí? Se me hace la boca agua.",
+   "options": []
+  },
+  "p5": {
+   "text": "¡Chsss! No digas esa palabra. Se me revuelve la caja fuerte.",
+   "options": [
+    {
+     "label": "¿Qué pasaría si oliera?",
+     "next": "p5_1"
+    }
+   ]
+  },
+  "p5_1": {
+   "text": "Que devolvería cosas. Por arriba. Cosas con dueño. Un desastre contable.",
+   "options": []
+  },
+  "p6": {
+   "text": "Una vez regalé algo. Fue sin querer. Todavía me despierto sudando.",
+   "options": []
+  }
+ },
+ "manada": {
+  "root": {
+   "text": "Pregunta rápido, que tengo reparto. Y no preguntes nada que quede a la izquierda.",
+   "options": [
+    {
+     "label": "¿A qué te dedicas?",
+     "next": "p1"
+    },
+    {
+     "label": "¿Por qué no giras a la izquierda?",
+     "next": "p2"
+    },
+    {
+     "label": "¿Quién manda en la Manada?",
+     "next": "p3"
+    },
+    {
+     "label": "¿Qué opinas de los vecinos?",
+     "next": "p4"
+    },
+    {
+     "label": "¿Puedo ir contigo de ruta?",
+     "next": "p5"
+    },
+    {
+     "label": "¿Quién es un buen repartidor?",
+     "next": "p6"
+    }
+   ]
+  },
+  "p1": {
+   "text": "Reparto paquetes. Olfateo, corro, llamo y espero. Sobre todo espero.",
+   "options": [
+    {
+     "label": "¿Y qué llevas en el paquete?",
+     "next": "p1_1"
+    },
+    {
+     "label": "¿Y si no hay nadie?",
+     "next": "p1_2"
+    }
+   ]
+  },
+  "p1_1": {
+   "text": "Nada. Pero lo llevo con muchísimo cuidado.",
+   "options": []
+  },
+  "p1_2": {
+   "text": "Dejo aviso. El aviso dice «guau». Nadie llama nunca.",
+   "options": []
+  },
+  "p2": {
+   "text": "¿A la qué? No sé qué palabra has dicho. No está en mi mapa y me ha dado escalofríos.",
+   "options": [
+    {
+     "label": "¿Y para volver a casa?",
+     "next": "p2_1"
+    },
+    {
+     "label": "¿Nunca te has perdido?",
+     "next": "p2_2"
+    }
+   ]
+  },
+  "p2_1": {
+   "text": "Tres veces a la derecha. Llego mareado, pero llego.",
+   "options": []
+  },
+  "p2_2": {
+   "text": "Un repartidor no se pierde. El destino, a veces, se mueve.",
+   "options": []
+  },
+  "p3": {
+   "text": "La central. No la ha visto nadie. Da órdenes muy claras y muy raras.",
+   "options": [
+    {
+     "label": "¿Y si se equivoca?",
+     "next": "p3_1"
+    },
+    {
+     "label": "¿Nunca habéis desobedecido?",
+     "next": "p3_2"
+    }
+   ]
+  },
+  "p3_1": {
+   "text": "Entonces se equivoca el mundo. Una vez nos mandó a un lago. Entregamos.",
+   "options": []
+  },
+  "p3_2": {
+   "text": "Un día me paré a oler una flor. Un minuto. Aún firmo el parte.",
+   "options": []
+  },
+  "p4": {
+   "text": "Tengo la opinión de todos los portales. ¿A cuál llamo?",
+   "options": [
+    {
+     "label": "De los Jubilados de Hierro.",
+     "next": "p4_1"
+    },
+    {
+     "label": "De los Mohócratas.",
+     "next": "p4_2"
+    },
+    {
+     "label": "De los Plegados.",
+     "next": "p4_3"
+    },
+    {
+     "label": "De los Ecos.",
+     "next": "p4_4"
+    },
+    {
+     "label": "De los Grux.",
+     "next": "p4_5"
+    }
+   ]
+  },
+  "p4_1": {
+   "text": "Nos encerraron cuarenta años en un almacén sin querer. Nos daban agua. Les cogimos cariño. Grrr.",
+   "options": []
+  },
+  "p4_2": {
+   "text": "Cerraron el giro bueno. Por votación. Tengo un primo que sigue dando vueltas y saluda al pasar.",
+   "options": []
+  },
+  "p4_3": {
+   "text": "Son como cajas, pero te hablan. Una vez entregué uno por error. Firmaron.",
+   "options": []
+  },
+  "p4_4": {
+   "text": "Hacen «ding dong» con la boca. ¡Con la BOCA! ¡Y yo corro! ¡Siempre corro!",
+   "options": []
+  },
+  "p4_5": {
+   "text": "Nos paran por el camino para «inspeccionar». Los paquetes salen más ligeros. Y eso que van vacíos.",
+   "options": []
+  },
+  "p5": {
+   "text": "Puedes. Normas: no se abre, no se pregunta y no se gira hacia ahí.",
+   "options": [
+    {
+     "label": "¿Hacia dónde vamos?",
+     "next": "p5_1"
+    }
+   ]
+  },
+  "p5_1": {
+   "text": "A la derecha. Luego ya, si eso, a la derecha.",
+   "options": []
+  },
+  "p6": {
+   "text": "¿Quién? ¿QUIÉN? ¡¿Soy yo?! ¡SOY YO!",
+   "options": []
+  }
+ }
+}

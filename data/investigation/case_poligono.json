@@ -40,6 +40,26 @@
         "res://art/shared/jubilado_hierro.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "eusebia_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "eusebia_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "eusebia_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/manada.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "trotona_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "trotona_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "trotona_guerra"
+        }
       ]
     },
     {

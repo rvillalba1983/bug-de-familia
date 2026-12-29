@@ -29,3 +29,13 @@ Las pruebas pasaban, pero jugando fallaban cosas decididas:
 ## Provisional
 
 `NEXT_TARGET_RANGE` (420) y `HOME_OUTSKIRTS` (200).
+
+## Segunda tanda: sitios imposibles
+
+- Diez objetos de la Colmena, las rutas de dos personajes del Cementerio y varias piezas del
+  Archivo, el Atajo, la Asamblea y la Lonja estaban dentro de edificios. Se han movido al sitio
+  libre más cercano. También los objetos que caían encima del punto de inicio.
+- Un vecino que pasea en línea recta y choca con una pared sigue por la rejilla a los 0,5 s
+  (`Guard.STUCK_TIME`, provisional).
+- Comprobado en las 24 zonas, con las puertas de los retos abiertas: a todo se llega a menos de
+  `Interactable.RANGE` y nadie se queda atascado en 25 s.

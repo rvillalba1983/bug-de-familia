@@ -40,6 +40,26 @@
         "res://art/shared/mohocrata.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "esporina_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "esporina_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "esporina_guerra"
+        }
       ]
     },
     {
@@ -56,6 +76,26 @@
         "res://art/shared/plegado.svg",
         77,
         77
+      ],
+      "later": [
+        {
+          "requires": [
+            "paz"
+          ],
+          "dialogue": "cartela_paz"
+        },
+        {
+          "requires": [
+            "tregua"
+          ],
+          "dialogue": "cartela_tregua"
+        },
+        {
+          "requires": [
+            "guerra"
+          ],
+          "dialogue": "cartela_guerra"
+        }
       ]
     },
     {

@@ -58,9 +58,10 @@ func test_insulting_turns_into_hitting() -> void:
 	var world: LiveWorld = zone.live_world
 	var npc: NpcState = world.sim.npcs[world.citizens.find_key(people[0])]
 	world.dialogue.open(npc)
+	var insult: String = str(world.sim.species_data[npc.species]["insult"])
 	assert_bool(_labels().has(tr("LIVE_HIT"))).is_false()
-	world.dialogue.choose(_labels().find(tr("LIVE_INSULT")))
-	assert_bool(_labels().has(tr("LIVE_INSULT"))).is_false()
+	world.dialogue.choose(_labels().find(insult))
+	assert_bool(_labels().has(insult)).is_false()
 	world.dialogue.choose(_labels().find(tr("LIVE_HIT")))
 	assert_bool(world.dialogue.is_open()).is_false()
 	assert_object(zone.combat.target).is_same(people[0])

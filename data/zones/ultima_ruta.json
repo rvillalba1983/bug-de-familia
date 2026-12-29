@@ -593,7 +593,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "grux",
-      "hostile": true
+      "hostile": true,
+      "weapon": "dentadura"
     }
   ],
   "climate": {

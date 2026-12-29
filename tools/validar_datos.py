@@ -785,6 +785,27 @@ def _comprobar_rarezas(informe: Informe) -> None:
             informe.error(rel, "names: hay nombres repetidos")
 
 
+def _comprobar_rasgos(informe: Informe) -> None:
+    """Sentidos, armas y frases de cada raza (ADR 0101)."""
+    rel = "data/world/species_traits.json"
+    informe.cuenta(rel)
+    rasgos = cargar_json(DATA / "world" / "species_traits.json", informe) or {}
+    especies = cargar_json(DATA / "world" / "species.json", informe) or {}
+    armas = (cargar_json(DATA / "combat" / "weapons.json", informe) or {}).get("enemy", {})
+    for especie in especies:
+        rasgo = rasgos.get(especie)
+        if not rasgo:
+            informe.error(rel, "falta la raza '%s'" % especie)
+            continue
+        for sentido in ("view", "angle", "hearing", "wall_hearing", "smell"):
+            if not isinstance(rasgo.get("senses", {}).get(sentido), (int, float)):
+                informe.error(rel, "%s.senses.%s: debe ser un numero" % (especie, sentido))
+        if rasgo.get("weapon") not in armas:
+            informe.error(rel, "%s.weapon: '%s' no existe" % (especie, rasgo.get("weapon")))
+    if len(rasgos.get("mohocrata", {}).get("votes", [])) != 3:
+        informe.error(rel, "mohocrata.votes: deben ser tres")
+
+
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
@@ -1211,6 +1232,7 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_prensa(informe)
     _comprobar_final(informe)
     _comprobar_rarezas(informe)
+    _comprobar_rasgos(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 

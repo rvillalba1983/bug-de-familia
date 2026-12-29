@@ -559,7 +559,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "manada",
-      "hostile": true
+      "hostile": true,
+      "weapon": "paquete"
     }
   ],
   "climate": {

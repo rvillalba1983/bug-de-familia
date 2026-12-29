@@ -518,7 +518,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "eco",
-      "hostile": true
+      "hostile": true,
+      "weapon": "grito"
     }
   ],
   "climate": {

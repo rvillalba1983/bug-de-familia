@@ -38,6 +38,8 @@ func _draw() -> void:
 			[_origin, _points[index], _points[index + 1]]
 		)
 		draw_primitive(triangle, colors, PackedVector2Array())
+	if detector.smell_range > 0.0 and not _points.is_empty():
+		draw_arc(_origin, detector.smell_range, 0.0, TAU, 32, Color(color, 0.55), 3.0)
 	if detector.meter > 0.0 and _points.size() > 1:
 		var edge: PackedVector2Array = _points.duplicate()
 		var suspicion: Color = COLOR_ALERT.lerp(Color("#ffd24a"), 1.0 - detector.meter)

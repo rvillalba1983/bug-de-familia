@@ -588,7 +588,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "plegado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "avion_papel"
     }
   ],
   "changes": [

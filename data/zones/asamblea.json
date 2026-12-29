@@ -625,7 +625,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "mohocrata",
-      "hostile": true
+      "hostile": true,
+      "weapon": "escupitajo_esporas"
     }
   ],
   "changes": [

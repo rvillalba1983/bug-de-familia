@@ -594,7 +594,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "jubilado",
-      "hostile": true
+      "hostile": true,
+      "weapon": "bola_petanca"
     }
   ],
   "changes": [

@@ -269,7 +269,8 @@ func _direct_one(id: String) -> void:
 func is_borrowed(id: String) -> bool:
 	return (level.zone_pranks != null and level.zone_pranks.victims.has(id)) \
 		or (level.zone_funeral != null and level.zone_funeral.guests.has(id)) \
-		or (level.zone_cult != null and level.zone_cult.followers.has(id))
+		or (level.zone_cult != null and level.zone_cult.followers.has(id)) \
+		or (level.zone_grux != null and level.zone_grux.is_busy_with(id))
 
 
 ## Vecinos libres a esa distancia, del más cercano al más lejano. Sin raza, los de todas.

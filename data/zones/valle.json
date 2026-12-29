@@ -1088,6 +1088,104 @@
         120,
         200
       ]
+    ],
+    "fondo_costillar": [
+      [
+        1770,
+        2150
+      ],
+      [
+        3610,
+        1830
+      ],
+      [
+        2870,
+        1370
+      ]
+    ],
+    "fondo_bocina": [
+      [
+        1838,
+        2156
+      ],
+      [
+        3678,
+        1836
+      ],
+      [
+        2938,
+        1376
+      ],
+      [
+        4850,
+        2410
+      ],
+      [
+        1150,
+        2590
+      ]
+    ],
+    "fondo_grulla_papel": [
+      [
+        2290,
+        2830
+      ],
+      [
+        1090,
+        1390
+      ],
+      [
+        4610,
+        1530
+      ]
+    ],
+    "fondo_cairn": [
+      [
+        2348,
+        2838
+      ],
+      [
+        1148,
+        1398
+      ],
+      [
+        4668,
+        1538
+      ],
+      [
+        4026,
+        2930
+      ],
+      [
+        4076,
+        2940
+      ],
+      [
+        3466,
+        930
+      ],
+      [
+        3516,
+        940
+      ],
+      [
+        606,
+        3230
+      ],
+      [
+        656,
+        3240
+      ]
+    ],
+    "fondo_barco_papel": [
+      [
+        4912,
+        2422
+      ],
+      [
+        1212,
+        2602
+      ]
     ]
   },
   "homes": {
@@ -1196,6 +1294,36 @@
         120,
         60
       ]
+    },
+    {
+      "at": "fondo_costillar",
+      "id_prefix": "fondo_costillar",
+      "material": "bioceramica",
+      "prop": "costillar"
+    },
+    {
+      "at": "fondo_bocina",
+      "id_prefix": "fondo_bocina",
+      "material": "fibra_fotonica",
+      "prop": "bocina"
+    },
+    {
+      "at": "fondo_grulla_papel",
+      "id_prefix": "fondo_grulla_papel",
+      "material": "gel_memoria",
+      "prop": "grulla_papel"
+    },
+    {
+      "at": "fondo_cairn",
+      "id_prefix": "fondo_cairn",
+      "material": "bioceramica",
+      "prop": "cairn"
+    },
+    {
+      "at": "fondo_barco_papel",
+      "id_prefix": "fondo_barco_papel",
+      "material": "gel_memoria",
+      "prop": "barco_papel"
     }
   ],
   "species": [

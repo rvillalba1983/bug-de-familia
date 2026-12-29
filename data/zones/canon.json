@@ -832,6 +832,120 @@
         40,
         120
       ]
+    ],
+    "fondo_bocina": [
+      [
+        710,
+        1590
+      ],
+      [
+        1810,
+        910
+      ],
+      [
+        90,
+        4210
+      ],
+      [
+        1030,
+        2890
+      ],
+      [
+        3624,
+        3370
+      ],
+      [
+        3680,
+        3378
+      ],
+      [
+        2064,
+        4730
+      ],
+      [
+        2120,
+        4738
+      ],
+      [
+        1646,
+        4014
+      ],
+      [
+        1006,
+        4934
+      ]
+    ],
+    "fondo_cairn": [
+      [
+        764,
+        1600
+      ],
+      [
+        1864,
+        920
+      ],
+      [
+        144,
+        4220
+      ],
+      [
+        1084,
+        2900
+      ],
+      [
+        2796,
+        3402
+      ],
+      [
+        2376,
+        2642
+      ],
+      [
+        876,
+        4062
+      ],
+      [
+        1870,
+        3310
+      ],
+      [
+        310,
+        2750
+      ]
+    ],
+    "fondo_costillar": [
+      [
+        2730,
+        3390
+      ],
+      [
+        2310,
+        2630
+      ],
+      [
+        810,
+        4050
+      ]
+    ],
+    "fondo_maletas": [
+      [
+        1920,
+        3316
+      ],
+      [
+        360,
+        2756
+      ]
+    ],
+    "fondo_gramofono": [
+      [
+        1590,
+        4010
+      ],
+      [
+        950,
+        4930
+      ]
     ]
   },
   "homes": {
@@ -921,6 +1035,36 @@
         70,
         70
       ]
+    },
+    {
+      "at": "fondo_bocina",
+      "id_prefix": "fondo_bocina",
+      "material": "fibra_fotonica",
+      "prop": "bocina"
+    },
+    {
+      "at": "fondo_cairn",
+      "id_prefix": "fondo_cairn",
+      "material": "bioceramica",
+      "prop": "cairn"
+    },
+    {
+      "at": "fondo_costillar",
+      "id_prefix": "fondo_costillar",
+      "material": "bioceramica",
+      "prop": "costillar"
+    },
+    {
+      "at": "fondo_maletas",
+      "id_prefix": "fondo_maletas",
+      "material": "fibra_fotonica",
+      "prop": "maletas"
+    },
+    {
+      "at": "fondo_gramofono",
+      "id_prefix": "fondo_gramofono",
+      "material": "fibra_fotonica",
+      "prop": "gramofono"
     }
   ],
   "species": [

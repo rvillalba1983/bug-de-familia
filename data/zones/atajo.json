@@ -958,6 +958,104 @@
         40,
         80
       ]
+    ],
+    "fondo_senal_confusa": [
+      [
+        2490,
+        3170
+      ],
+      [
+        1650,
+        4690
+      ],
+      [
+        70,
+        230
+      ],
+      [
+        990,
+        1730
+      ],
+      [
+        1740,
+        2570
+      ],
+      [
+        1804,
+        2578
+      ],
+      [
+        2040,
+        4050
+      ],
+      [
+        2104,
+        4058
+      ]
+    ],
+    "fondo_maletas": [
+      [
+        2538,
+        3182
+      ],
+      [
+        1698,
+        4702
+      ],
+      [
+        118,
+        242
+      ],
+      [
+        1038,
+        1742
+      ]
+    ],
+    "fondo_seta_farol": [
+      [
+        790,
+        850
+      ],
+      [
+        840,
+        862
+      ],
+      [
+        1510,
+        3430
+      ],
+      [
+        1560,
+        3442
+      ],
+      [
+        2110,
+        1350
+      ],
+      [
+        2160,
+        1362
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        1530,
+        370
+      ],
+      [
+        3010,
+        3910
+      ]
+    ],
+    "fondo_cairn": [
+      [
+        1592,
+        374
+      ],
+      [
+        3072,
+        3914
+      ]
     ]
   },
   "id": "atajo",
@@ -1015,7 +1113,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "senal_confusa",
       "size": [
         72,
         96
@@ -1025,11 +1123,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "seta_farol",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_senal_confusa",
+      "id_prefix": "fondo_senal_confusa",
+      "material": "madera_cuantica",
+      "prop": "senal_confusa"
+    },
+    {
+      "at": "fondo_maletas",
+      "id_prefix": "fondo_maletas",
+      "material": "fibra_fotonica",
+      "prop": "maletas"
+    },
+    {
+      "at": "fondo_seta_farol",
+      "id_prefix": "fondo_seta_farol",
+      "material": "bioceramica",
+      "prop": "seta_farol"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
+    },
+    {
+      "at": "fondo_cairn",
+      "id_prefix": "fondo_cairn",
+      "material": "bioceramica",
+      "prop": "cairn"
     }
   ],
   "species": [

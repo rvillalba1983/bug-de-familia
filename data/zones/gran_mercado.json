@@ -1150,6 +1150,144 @@
         320,
         40
       ]
+    ],
+    "fondo_cesta_fruta": [
+      [
+        1510,
+        3470
+      ],
+      [
+        1554,
+        3476
+      ],
+      [
+        3530,
+        190
+      ],
+      [
+        3574,
+        196
+      ],
+      [
+        4150,
+        1390
+      ],
+      [
+        4194,
+        1396
+      ],
+      [
+        910,
+        110
+      ],
+      [
+        954,
+        116
+      ],
+      [
+        2740,
+        3638
+      ],
+      [
+        1400,
+        1998
+      ],
+      [
+        3640,
+        3558
+      ]
+    ],
+    "fondo_balanza": [
+      [
+        1602,
+        3468
+      ],
+      [
+        3622,
+        188
+      ],
+      [
+        4242,
+        1388
+      ],
+      [
+        1002,
+        108
+      ],
+      [
+        2950,
+        1290
+      ],
+      [
+        2390,
+        2370
+      ],
+      [
+        3270,
+        2310
+      ],
+      [
+        380,
+        1876
+      ],
+      [
+        2120,
+        916
+      ]
+    ],
+    "fondo_carrito_compra": [
+      [
+        2690,
+        3630
+      ],
+      [
+        1350,
+        1990
+      ],
+      [
+        3590,
+        3550
+      ],
+      [
+        4146,
+        590
+      ],
+      [
+        4196,
+        602
+      ],
+      [
+        4446,
+        3290
+      ],
+      [
+        4496,
+        3302
+      ]
+    ],
+    "fondo_palet": [
+      [
+        3012,
+        1298
+      ],
+      [
+        2452,
+        2378
+      ],
+      [
+        3332,
+        2318
+      ]
+    ],
+    "fondo_vaso_dentadura": [
+      [
+        330,
+        1870
+      ],
+      [
+        2070,
+        910
+      ]
     ]
   },
   "id": "gran_mercado",
@@ -1202,7 +1340,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "gel_memoria",
-      "prop": "panel",
+      "prop": "cesta_fruta",
       "size": [
         72,
         96
@@ -1212,11 +1350,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "aleacion_magnetica",
-      "prop": "camara",
+      "prop": "balanza",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_cesta_fruta",
+      "id_prefix": "fondo_cesta_fruta",
+      "material": "madera_cuantica",
+      "prop": "cesta_fruta"
+    },
+    {
+      "at": "fondo_balanza",
+      "id_prefix": "fondo_balanza",
+      "material": "aleacion_magnetica",
+      "prop": "balanza"
+    },
+    {
+      "at": "fondo_carrito_compra",
+      "id_prefix": "fondo_carrito_compra",
+      "material": "nanoacero",
+      "prop": "carrito_compra"
+    },
+    {
+      "at": "fondo_palet",
+      "id_prefix": "fondo_palet",
+      "material": "madera_cuantica",
+      "prop": "palet"
+    },
+    {
+      "at": "fondo_vaso_dentadura",
+      "id_prefix": "fondo_vaso_dentadura",
+      "material": "bioceramica",
+      "prop": "vaso_dentadura"
     }
   ],
   "species": [

@@ -1388,6 +1388,132 @@
         40,
         40
       ]
+    ],
+    "fondo_colmena_pie": [
+      [
+        2970,
+        3770
+      ],
+      [
+        690,
+        1050
+      ],
+      [
+        3130,
+        1670
+      ],
+      [
+        3890,
+        1710
+      ],
+      [
+        764,
+        230
+      ],
+      [
+        820,
+        240
+      ],
+      [
+        2584,
+        3110
+      ],
+      [
+        2640,
+        3120
+      ],
+      [
+        964,
+        3494
+      ],
+      [
+        904,
+        2174
+      ]
+    ],
+    "fondo_tarro_miel": [
+      [
+        3020,
+        3782
+      ],
+      [
+        740,
+        1062
+      ],
+      [
+        3180,
+        1682
+      ],
+      [
+        3940,
+        1722
+      ],
+      [
+        130,
+        3870
+      ],
+      [
+        172,
+        3878
+      ],
+      [
+        1710,
+        310
+      ],
+      [
+        1752,
+        318
+      ],
+      [
+        1590,
+        1690
+      ],
+      [
+        1632,
+        1698
+      ],
+      [
+        4070,
+        3070
+      ],
+      [
+        2530,
+        770
+      ]
+    ],
+    "fondo_seta_farol": [
+      [
+        216,
+        3866
+      ],
+      [
+        1796,
+        306
+      ],
+      [
+        1676,
+        1686
+      ]
+    ],
+    "fondo_megafono_seta": [
+      [
+        910,
+        3490
+      ],
+      [
+        850,
+        2170
+      ]
+    ],
+    "fondo_carretilla": [
+      [
+        4116,
+        3076
+      ],
+      [
+        2576,
+        776
+      ]
     ]
   },
   "id": "colmena",
@@ -1450,7 +1576,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "tarro_miel",
       "size": [
         72,
         96
@@ -1460,11 +1586,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "colmena_pie",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_colmena_pie",
+      "id_prefix": "fondo_colmena_pie",
+      "material": "madera_cuantica",
+      "prop": "colmena_pie"
+    },
+    {
+      "at": "fondo_tarro_miel",
+      "id_prefix": "fondo_tarro_miel",
+      "material": "bioceramica",
+      "prop": "tarro_miel"
+    },
+    {
+      "at": "fondo_seta_farol",
+      "id_prefix": "fondo_seta_farol",
+      "material": "bioceramica",
+      "prop": "seta_farol"
+    },
+    {
+      "at": "fondo_megafono_seta",
+      "id_prefix": "fondo_megafono_seta",
+      "material": "bioceramica",
+      "prop": "megafono_seta"
+    },
+    {
+      "at": "fondo_carretilla",
+      "id_prefix": "fondo_carretilla",
+      "material": "nanoacero",
+      "prop": "carretilla"
     }
   ],
   "species": [

@@ -60,12 +60,14 @@ uso. El director debe aprobar cualquier imagen nueva antes de integrarla en el j
 | `tools/art/city_scene_gen.py` | Escena de ejemplo con perspectiva |
 | `tools/art/progenitores_gen.py` | Los 15 progenitores en cinco vistas, en `art/shared/progenitores/` (ADR 0087) |
 | `tools/art/figura_gen.py` | Motor de figuras que giran, con el trazo del protagonista |
-| `tools/art/rare_pieces_gen.py` | Las seis piezas raras del suelo, en `art/shared/props/rara_r0N.svg` (ADR 0085) |
-| `tools/art/props_gen.py` | Objetos de la zona beta, en `art/shared/props/` |
+| `tools/art/rare_pieces_gen.py` | Las seis piezas raras del suelo y las seis únicas de los jefes, en `art/shared/props/rara_*.svg` (ADR 0085 y 0117) |
+| `tools/art/objetos_gen.py` | Los 85 objetos del juego y su tamaño, en `art/shared/props/` (ADR 0117) |
 
 Elementos de la beta: mina de petanca, bobina, cartel de tierra de nadie, dron viejo, urna de esporas, Mohócrata votante, Jubilado de Hierro, Don Ramón, centralita del Contestador y depósito mohócrata. El cartel y la urna aún no están integrados. Vistas extra de los NPC en `tools/art/npc_views_gen.py` y fachadas en `tools/art/facades_gen.py`.
 
 ### Objetos del catálogo P-23
+
+> Sustituido el 29-dic por el ADR 0117: ahora los dibuja `tools/art/objetos_gen.py` y el tamaño sale del propio dibujo. Lo que sigue queda como historia.
 
 Los 50 objetos graciosos convertibles de `docs/borradores/P-23_objetos_graciosos.md` tienen SVG propio en `art/shared/props/` y se dibujan a 70×60 px desde `entities/art/prop_art.gd`. Tres se dibujaron primero como prototipo reconocible: `zapatilla_gps`, `paraguas_rebelde` y `tostadora_filosofica`. El 16-nov-2026 se redibujaron a mano los otros 48 archivos, uno por objeto, para que la silueta se reconozca a tamaño de juego.
 

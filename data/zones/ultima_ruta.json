@@ -1130,6 +1130,108 @@
         40,
         80
       ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        330,
+        3990
+      ],
+      [
+        2810,
+        3370
+      ],
+      [
+        1670,
+        1230
+      ],
+      [
+        290,
+        1410
+      ],
+      [
+        1948,
+        3738
+      ],
+      [
+        1008,
+        3398
+      ]
+    ],
+    "fondo_maletas": [
+      [
+        390,
+        3998
+      ],
+      [
+        2870,
+        3378
+      ],
+      [
+        1730,
+        1238
+      ],
+      [
+        350,
+        1418
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        2990,
+        2050
+      ],
+      [
+        1190,
+        4310
+      ],
+      [
+        3090,
+        1250
+      ]
+    ],
+    "fondo_bidones": [
+      [
+        3050,
+        2056
+      ],
+      [
+        1250,
+        4316
+      ],
+      [
+        3150,
+        1256
+      ]
+    ],
+    "fondo_semaforo": [
+      [
+        2570,
+        110
+      ],
+      [
+        2710,
+        5430
+      ]
+    ],
+    "fondo_coche_prensado": [
+      [
+        2628,
+        122
+      ],
+      [
+        2768,
+        5442
+      ]
+    ],
+    "fondo_buzon": [
+      [
+        1890,
+        3730
+      ],
+      [
+        950,
+        3390
+      ]
     ]
   },
   "homes": {
@@ -1219,6 +1321,48 @@
         48,
         48
       ]
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
+    },
+    {
+      "at": "fondo_maletas",
+      "id_prefix": "fondo_maletas",
+      "material": "fibra_fotonica",
+      "prop": "maletas"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
+    },
+    {
+      "at": "fondo_bidones",
+      "id_prefix": "fondo_bidones",
+      "material": "antimateria",
+      "prop": "bidones"
+    },
+    {
+      "at": "fondo_semaforo",
+      "id_prefix": "fondo_semaforo",
+      "material": "aleacion_magnetica",
+      "prop": "semaforo"
+    },
+    {
+      "at": "fondo_coche_prensado",
+      "id_prefix": "fondo_coche_prensado",
+      "material": "nanoacero",
+      "prop": "coche_prensado"
+    },
+    {
+      "at": "fondo_buzon",
+      "id_prefix": "fondo_buzon",
+      "material": "gel_memoria",
+      "prop": "buzon"
     }
   ],
   "species": [

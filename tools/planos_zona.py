@@ -740,6 +740,14 @@ def apply(zone_id):
     for path, data in ((zone_path, zone), (case_path, case)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{zone_id}: {wide}×{high}, {len(ground.cells) * CELL * CELL / 1e6:.1f} M de suelo útil")
+    lay_background(zone_id)
+
+
+def lay_background(zone_id):
+    """Los objetos de fondo, lo último: ocupan lo que haya quedado libre (ADR 0116)."""
+    import objetos_fondo
+
+    objetos_fondo.lay(zone_id)
 
 
 def lay_first_city():
@@ -753,6 +761,7 @@ def lay_first_city():
     for corridor in shape["corridors"]:
         lay_exit("despliegue_cero", corridor, shape["floor_rect"], solids, busy)
     path.write_text(json.dumps(zone, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    lay_background("despliegue_cero")
 
 
 if __name__ == "__main__":

@@ -1034,6 +1034,106 @@
         120,
         40
       ]
+    ],
+    "fondo_banco_trabajo": [
+      [
+        1030,
+        2010
+      ],
+      [
+        1590,
+        1010
+      ],
+      [
+        3410,
+        2030
+      ],
+      [
+        2710,
+        3470
+      ],
+      [
+        4214,
+        3996
+      ],
+      [
+        4534,
+        2856
+      ]
+    ],
+    "fondo_bobina_cable": [
+      [
+        1094,
+        2020
+      ],
+      [
+        1654,
+        1020
+      ],
+      [
+        3474,
+        2040
+      ],
+      [
+        2774,
+        3480
+      ]
+    ],
+    "fondo_maquina_coser": [
+      [
+        1010,
+        350
+      ],
+      [
+        230,
+        1830
+      ],
+      [
+        2630,
+        1870
+      ],
+      [
+        570,
+        1090
+      ],
+      [
+        4050,
+        1390
+      ]
+    ],
+    "fondo_reloj_pie": [
+      [
+        1060,
+        346
+      ],
+      [
+        280,
+        1826
+      ],
+      [
+        2680,
+        1866
+      ]
+    ],
+    "fondo_bidones": [
+      [
+        4150,
+        3990
+      ],
+      [
+        4470,
+        2850
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        630,
+        1100
+      ],
+      [
+        4110,
+        1400
+      ]
     ]
   },
   "id": "taller",
@@ -1086,7 +1186,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "nanoacero",
-      "prop": "panel",
+      "prop": "banco_trabajo",
       "size": [
         72,
         96
@@ -1096,11 +1196,47 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "fibra_fotonica",
-      "prop": "camara",
+      "prop": "maquina_coser",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_banco_trabajo",
+      "id_prefix": "fondo_banco_trabajo",
+      "material": "madera_cuantica",
+      "prop": "banco_trabajo"
+    },
+    {
+      "at": "fondo_bobina_cable",
+      "id_prefix": "fondo_bobina_cable",
+      "material": "aleacion_magnetica",
+      "prop": "bobina_cable"
+    },
+    {
+      "at": "fondo_maquina_coser",
+      "id_prefix": "fondo_maquina_coser",
+      "material": "nanoacero",
+      "prop": "maquina_coser"
+    },
+    {
+      "at": "fondo_reloj_pie",
+      "id_prefix": "fondo_reloj_pie",
+      "material": "madera_cuantica",
+      "prop": "reloj_pie"
+    },
+    {
+      "at": "fondo_bidones",
+      "id_prefix": "fondo_bidones",
+      "material": "antimateria",
+      "prop": "bidones"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
     }
   ],
   "species": [

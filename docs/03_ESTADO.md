@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, objetos de fondo):** 55 objetos nuevos repartidos en rincones con sentido por las 24 zonas
+>   (**ADR 0116**, `tools/objetos_fondo.py`). Falta que el director lo juegue.
 > - **Estado (29-dic, vida de los vecinos):** tres pandillas por raza y siete cosas que cada uno hace por su cuenta:
 >   visitar, pedir cuentas, hacer las paces, regalar, reclutar, investigar y seguirte (**ADR 0114**,
 >   `simulation/neighbour_pursuits.gd`). Un suceso gordo cambia el humor de una raza entre uno y tres días
@@ -8,6 +10,8 @@
 > - **Estado (29-dic, errantes y primera ciudad):** los grupos errantes recuerdan todo lo que les haces y tus IAs
 >   contestan por ti (**ADR 0112**); en la primera ciudad cambian de sitio testigos, pruebas, cosas sueltas y minas
 >   en cada partida (**ADR 0113**). Falta que el director lo juegue.
+> - **Estado (29-dic, objetos):** los 85 objetos y las seis piezas de los jefes están redibujados con volumen y en
+>   proporción a los personajes (**ADR 0117**). Falta que el director lo juegue.
 > - **Estado (29-dic, misiones cortas):** 46 misiones cortas, dos por zona, cada una con su recinto, y el recinto del
 >   caso con planta y muro propios en las 23 zonas (**ADR 0111**). Falta que el director lo juegue. Siguiente, aprobado:
 >   memoria de los errantes, reparto de la primera ciudad, motivaciones de los vecinos, humor de una raza tras un

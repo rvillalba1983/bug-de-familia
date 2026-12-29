@@ -830,6 +830,104 @@
         240,
         200
       ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        3150,
+        890
+      ],
+      [
+        1250,
+        750
+      ],
+      [
+        1210,
+        1850
+      ],
+      [
+        290,
+        2202
+      ],
+      [
+        2110,
+        2622
+      ]
+    ],
+    "fondo_dispensador_turnos": [
+      [
+        3212,
+        898
+      ],
+      [
+        1312,
+        758
+      ],
+      [
+        1272,
+        1858
+      ]
+    ],
+    "fondo_reloj_pie": [
+      [
+        5050,
+        830
+      ],
+      [
+        3870,
+        930
+      ],
+      [
+        3470,
+        2170
+      ],
+      [
+        1930,
+        770
+      ],
+      [
+        1970,
+        780
+      ],
+      [
+        2010,
+        770
+      ],
+      [
+        4230,
+        130
+      ],
+      [
+        4270,
+        140
+      ],
+      [
+        4310,
+        130
+      ]
+    ],
+    "fondo_maletas": [
+      [
+        5098,
+        844
+      ],
+      [
+        3918,
+        944
+      ],
+      [
+        3518,
+        2184
+      ]
+    ],
+    "fondo_pila_carpetas": [
+      [
+        230,
+        2190
+      ],
+      [
+        2050,
+        2610
+      ]
     ]
   },
   "homes": {
@@ -904,7 +1002,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "reloj_pie",
       "size": [
         72,
         96
@@ -914,7 +1012,7 @@
       "at": "tunel",
       "id_prefix": "eco_tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "dispensador_turnos",
       "size": [
         96,
         96
@@ -929,6 +1027,36 @@
         48,
         64
       ]
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
+    },
+    {
+      "at": "fondo_dispensador_turnos",
+      "id_prefix": "fondo_dispensador_turnos",
+      "material": "fibra_fotonica",
+      "prop": "dispensador_turnos"
+    },
+    {
+      "at": "fondo_reloj_pie",
+      "id_prefix": "fondo_reloj_pie",
+      "material": "madera_cuantica",
+      "prop": "reloj_pie"
+    },
+    {
+      "at": "fondo_maletas",
+      "id_prefix": "fondo_maletas",
+      "material": "fibra_fotonica",
+      "prop": "maletas"
+    },
+    {
+      "at": "fondo_pila_carpetas",
+      "id_prefix": "fondo_pila_carpetas",
+      "material": "gel_memoria",
+      "prop": "pila_carpetas"
     }
   ],
   "species": [

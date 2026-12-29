@@ -1508,6 +1508,126 @@
         40,
         160
       ]
+    ],
+    "fondo_atril": [
+      [
+        1290,
+        350
+      ],
+      [
+        3430,
+        310
+      ],
+      [
+        1210,
+        3170
+      ],
+      [
+        90,
+        2070
+      ],
+      [
+        2550,
+        2870
+      ]
+    ],
+    "fondo_megafono_seta": [
+      [
+        1342,
+        358
+      ],
+      [
+        3482,
+        318
+      ],
+      [
+        1262,
+        3178
+      ],
+      [
+        1284,
+        2340
+      ],
+      [
+        2684,
+        200
+      ],
+      [
+        2784,
+        4280
+      ]
+    ],
+    "fondo_urna": [
+      [
+        3090,
+        3490
+      ],
+      [
+        3136,
+        3496
+      ],
+      [
+        2950,
+        1790
+      ],
+      [
+        2996,
+        1796
+      ],
+      [
+        3570,
+        2930
+      ],
+      [
+        3616,
+        2936
+      ]
+    ],
+    "fondo_pila_carpetas": [
+      [
+        3180,
+        3486
+      ],
+      [
+        3040,
+        1786
+      ],
+      [
+        3660,
+        2926
+      ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        80,
+        2120
+      ],
+      [
+        150,
+        2120
+      ],
+      [
+        2540,
+        2920
+      ],
+      [
+        2610,
+        2920
+      ]
+    ],
+    "fondo_seta_farol": [
+      [
+        1230,
+        2330
+      ],
+      [
+        2630,
+        190
+      ],
+      [
+        2730,
+        4270
+      ]
     ]
   },
   "id": "asamblea",
@@ -1560,7 +1680,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "urna",
       "size": [
         72,
         96
@@ -1570,11 +1690,47 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "megafono_seta",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_atril",
+      "id_prefix": "fondo_atril",
+      "material": "madera_cuantica",
+      "prop": "atril"
+    },
+    {
+      "at": "fondo_megafono_seta",
+      "id_prefix": "fondo_megafono_seta",
+      "material": "bioceramica",
+      "prop": "megafono_seta"
+    },
+    {
+      "at": "fondo_urna",
+      "id_prefix": "fondo_urna",
+      "material": "gel_memoria",
+      "prop": "urna"
+    },
+    {
+      "at": "fondo_pila_carpetas",
+      "id_prefix": "fondo_pila_carpetas",
+      "material": "gel_memoria",
+      "prop": "pila_carpetas"
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
+    },
+    {
+      "at": "fondo_seta_farol",
+      "id_prefix": "fondo_seta_farol",
+      "material": "bioceramica",
+      "prop": "seta_farol"
     }
   ],
   "species": [

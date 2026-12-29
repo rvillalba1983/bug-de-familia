@@ -956,6 +956,104 @@
         160,
         200
       ]
+    ],
+    "fondo_tanque_probeta": [
+      [
+        1170,
+        3290
+      ],
+      [
+        1218,
+        3296
+      ],
+      [
+        2710,
+        1530
+      ],
+      [
+        2758,
+        1536
+      ],
+      [
+        3750,
+        1630
+      ],
+      [
+        3798,
+        1636
+      ],
+      [
+        3550,
+        3910
+      ],
+      [
+        3598,
+        3916
+      ],
+      [
+        1910,
+        1550
+      ],
+      [
+        690,
+        2050
+      ]
+    ],
+    "fondo_torre_servidores": [
+      [
+        2710,
+        3690
+      ],
+      [
+        4130,
+        590
+      ],
+      [
+        930,
+        1110
+      ],
+      [
+        3662,
+        2430
+      ],
+      [
+        1942,
+        3390
+      ]
+    ],
+    "fondo_pila_carpetas": [
+      [
+        2756,
+        3700
+      ],
+      [
+        4176,
+        600
+      ],
+      [
+        976,
+        1120
+      ]
+    ],
+    "fondo_silla_dentista": [
+      [
+        1968,
+        1560
+      ],
+      [
+        748,
+        2060
+      ]
+    ],
+    "fondo_bidones": [
+      [
+        3610,
+        2430
+      ],
+      [
+        1890,
+        3390
+      ]
     ]
   },
   "homes": {
@@ -1045,6 +1143,36 @@
         56,
         56
       ]
+    },
+    {
+      "at": "fondo_tanque_probeta",
+      "id_prefix": "fondo_tanque_probeta",
+      "material": "cristal_plasma",
+      "prop": "tanque_probeta"
+    },
+    {
+      "at": "fondo_torre_servidores",
+      "id_prefix": "fondo_torre_servidores",
+      "material": "gel_memoria",
+      "prop": "torre_servidores"
+    },
+    {
+      "at": "fondo_pila_carpetas",
+      "id_prefix": "fondo_pila_carpetas",
+      "material": "gel_memoria",
+      "prop": "pila_carpetas"
+    },
+    {
+      "at": "fondo_silla_dentista",
+      "id_prefix": "fondo_silla_dentista",
+      "material": "nanoacero",
+      "prop": "silla_dentista"
+    },
+    {
+      "at": "fondo_bidones",
+      "id_prefix": "fondo_bidones",
+      "material": "antimateria",
+      "prop": "bidones"
     }
   ],
   "species": [

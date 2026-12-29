@@ -3,7 +3,9 @@ extends Node2D
 ## Marca una entidad como convertible en pieza.
 
 const GROUP: StringName = &"convertible"
-const RADIUS: float = 44.0
+const RADIUS: float = 30.0
+## A media altura de un objeto corriente.
+const CENTER: Vector2 = Vector2(0.0, -15.0)
 const RANGE: float = 150.0
 const COLOR_HIGHLIGHT: Color = Color("#c060ff")
 
@@ -36,8 +38,8 @@ func _ready() -> void:
 
 func _draw() -> void:
 	if highlighted:
-		draw_arc(Vector2(0.0, -20.0), RADIUS, 0.0, TAU, 32, COLOR_HIGHLIGHT, 3.0)
-		KeyHint.draw_key(self, Vector2(RADIUS + 10.0, -20.0), "Q")
+		draw_arc(CENTER, RADIUS, 0.0, TAU, 32, COLOR_HIGHLIGHT, 3.0)
+		KeyHint.draw_key(self, CENTER + Vector2(RADIUS + 12.0, 0.0), "Q")
 
 
 func set_highlight(active: bool) -> void:

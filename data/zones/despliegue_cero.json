@@ -2031,6 +2031,102 @@
     "vaso_que_nunca_se_vacia": [
       1620,
       2600
+    ],
+    "fondo_barricada": [
+      [
+        1930,
+        2630
+      ],
+      [
+        310,
+        590
+      ],
+      [
+        2650,
+        2970
+      ],
+      [
+        350,
+        1670
+      ]
+    ],
+    "fondo_bidones": [
+      [
+        1996,
+        2640
+      ],
+      [
+        376,
+        600
+      ]
+    ],
+    "fondo_mesa_domino": [
+      [
+        3510,
+        190
+      ],
+      [
+        970,
+        2850
+      ],
+      [
+        182,
+        3444
+      ],
+      [
+        1522,
+        204
+      ]
+    ],
+    "fondo_bolas_petanca": [
+      [
+        3568,
+        204
+      ],
+      [
+        1028,
+        2864
+      ]
+    ],
+    "fondo_conos": [
+      [
+        2714,
+        2982
+      ],
+      [
+        414,
+        1682
+      ]
+    ],
+    "fondo_farol": [
+      [
+        130,
+        3430
+      ],
+      [
+        1470,
+        190
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        3250,
+        2470
+      ],
+      [
+        3450,
+        3650
+      ]
+    ],
+    "fondo_buzon": [
+      [
+        3304,
+        2474
+      ],
+      [
+        3504,
+        3654
+      ]
     ]
   },
   "places": [
@@ -2118,7 +2214,7 @@
       "label": "BETA_ITEM_NOTICE_BOARD",
       "reusable": true,
       "type": "named",
-      "art": "res://art/shared/props/panel.svg"
+      "art": "res://art/shared/props/tablon.svg"
     },
     {
       "at": "banco_descanso",
@@ -2126,7 +2222,7 @@
       "label": "BETA_ITEM_REST_BENCH",
       "reusable": true,
       "type": "named",
-      "art": "res://art/shared/props/silla_de_oficina_que_se_mueve_sola.svg"
+      "art": "res://art/shared/props/banco.svg"
     },
     {
       "at": "drone_que_solo_vuela_hacia_abajo",
@@ -2184,6 +2280,54 @@
         65,
         60
       ]
+    },
+    {
+      "at": "fondo_barricada",
+      "id_prefix": "fondo_barricada",
+      "material": "madera_cuantica",
+      "prop": "barricada"
+    },
+    {
+      "at": "fondo_bidones",
+      "id_prefix": "fondo_bidones",
+      "material": "antimateria",
+      "prop": "bidones"
+    },
+    {
+      "at": "fondo_mesa_domino",
+      "id_prefix": "fondo_mesa_domino",
+      "material": "madera_cuantica",
+      "prop": "mesa_domino"
+    },
+    {
+      "at": "fondo_bolas_petanca",
+      "id_prefix": "fondo_bolas_petanca",
+      "material": "nanoacero",
+      "prop": "bolas_petanca"
+    },
+    {
+      "at": "fondo_conos",
+      "id_prefix": "fondo_conos",
+      "material": "fibra_fotonica",
+      "prop": "conos"
+    },
+    {
+      "at": "fondo_farol",
+      "id_prefix": "fondo_farol",
+      "material": "cristal_plasma",
+      "prop": "farol"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
+    },
+    {
+      "at": "fondo_buzon",
+      "id_prefix": "fondo_buzon",
+      "material": "gel_memoria",
+      "prop": "buzon"
     }
   ],
   "species": [

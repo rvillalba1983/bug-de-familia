@@ -368,6 +368,10 @@ genéricas. Coste: 0 créditos; síntesis local, sin servicios externos.
 - **Vida de los vecinos (29-dic):** pandillas dentro de cada raza y vecinos que deciden por su cuenta, también
   investigar lo ocurrido y sacar conclusiones, a veces falsas (`adr/0114-vecinos-con-vida-propia.md`). El humor de
   una raza tras un suceso gordo (P-14) queda programado (`adr/0115-humor-de-raza.md`).
+- **29-dic:** los objetos guardan proporción con los personajes y tienen su mismo acabado; el tamaño lo manda el
+  dibujo. Ver `adr/0117-objetos-con-volumen-y-en-proporcion.md`.
+- **29-dic:** cada zona tiene sus propios objetos de fondo, en rincones que cuentan algo de su historia. Ver
+  `adr/0116-objetos-de-fondo-por-zona.md`.
 - Decisión del director: **cada zona tiene su propio plano** (`adr/0106-planos-propios-por-zona.md`).
 
 ## Corredores delimitados por edificios (post-beta, 17-nov) — SUSTITUIDA el 29-dic

@@ -904,6 +904,106 @@
         40,
         40
       ]
+    ],
+    "fondo_barrera": [
+      [
+        3370,
+        250
+      ],
+      [
+        3150,
+        1950
+      ],
+      [
+        1390,
+        350
+      ]
+    ],
+    "fondo_garita": [
+      [
+        3448,
+        246
+      ],
+      [
+        3228,
+        1946
+      ],
+      [
+        1468,
+        346
+      ]
+    ],
+    "fondo_muneco_nieve": [
+      [
+        2250,
+        1250
+      ],
+      [
+        2270,
+        4530
+      ],
+      [
+        3390,
+        3590
+      ],
+      [
+        1638,
+        2898
+      ],
+      [
+        1578,
+        1158
+      ]
+    ],
+    "fondo_trineo": [
+      [
+        2308,
+        1260
+      ],
+      [
+        2328,
+        4540
+      ],
+      [
+        3448,
+        3600
+      ],
+      [
+        1650,
+        2070
+      ],
+      [
+        4070,
+        470
+      ],
+      [
+        4030,
+        4890
+      ]
+    ],
+    "fondo_reloj_pie": [
+      [
+        1590,
+        2890
+      ],
+      [
+        1530,
+        1150
+      ]
+    ],
+    "fondo_maletas": [
+      [
+        1708,
+        2078
+      ],
+      [
+        4128,
+        478
+      ],
+      [
+        4088,
+        4898
+      ]
     ]
   },
   "id": "paso",
@@ -956,7 +1056,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "trineo",
       "size": [
         72,
         96
@@ -966,11 +1066,47 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "antimateria",
-      "prop": "camara",
+      "prop": "muneco_nieve",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_barrera",
+      "id_prefix": "fondo_barrera",
+      "material": "aleacion_magnetica",
+      "prop": "barrera"
+    },
+    {
+      "at": "fondo_garita",
+      "id_prefix": "fondo_garita",
+      "material": "antimateria",
+      "prop": "garita"
+    },
+    {
+      "at": "fondo_muneco_nieve",
+      "id_prefix": "fondo_muneco_nieve",
+      "material": "bioceramica",
+      "prop": "muneco_nieve"
+    },
+    {
+      "at": "fondo_trineo",
+      "id_prefix": "fondo_trineo",
+      "material": "madera_cuantica",
+      "prop": "trineo"
+    },
+    {
+      "at": "fondo_reloj_pie",
+      "id_prefix": "fondo_reloj_pie",
+      "material": "madera_cuantica",
+      "prop": "reloj_pie"
+    },
+    {
+      "at": "fondo_maletas",
+      "id_prefix": "fondo_maletas",
+      "material": "fibra_fotonica",
+      "prop": "maletas"
     }
   ],
   "species": [

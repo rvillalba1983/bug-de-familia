@@ -4,7 +4,7 @@ extends Node2D
 
 signal alarm_raised(position: Vector2)
 
-const ART: Array = ["camara", 60.0, 55.0]
+const ART: Array = ["camara"]
 
 ## Valores provisionales, a ajustar al probar.
 const VIEW_RANGE: float = 380.0

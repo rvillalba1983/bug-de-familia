@@ -616,6 +616,104 @@
         80,
         40
       ]
+    ],
+    "fondo_barco_papel": [
+      [
+        2990,
+        2910
+      ],
+      [
+        850,
+        2490
+      ],
+      [
+        1230,
+        1290
+      ],
+      [
+        5410,
+        510
+      ],
+      [
+        5350,
+        2210
+      ],
+      [
+        1990,
+        1890
+      ]
+    ],
+    "fondo_grulla_papel": [
+      [
+        3052,
+        2918
+      ],
+      [
+        912,
+        2498
+      ],
+      [
+        1292,
+        1298
+      ],
+      [
+        3910,
+        2470
+      ],
+      [
+        2190,
+        290
+      ],
+      [
+        4030,
+        910
+      ],
+      [
+        350,
+        420
+      ],
+      [
+        3290,
+        1920
+      ]
+    ],
+    "fondo_seta_farol": [
+      [
+        3966,
+        2474
+      ],
+      [
+        2246,
+        294
+      ],
+      [
+        4086,
+        914
+      ]
+    ],
+    "fondo_cairn": [
+      [
+        5468,
+        516
+      ],
+      [
+        5408,
+        2216
+      ],
+      [
+        2048,
+        1896
+      ]
+    ],
+    "fondo_senal_confusa": [
+      [
+        290,
+        410
+      ],
+      [
+        3230,
+        1910
+      ]
     ]
   },
   "homes": {
@@ -705,6 +803,36 @@
         70,
         70
       ]
+    },
+    {
+      "at": "fondo_barco_papel",
+      "id_prefix": "fondo_barco_papel",
+      "material": "gel_memoria",
+      "prop": "barco_papel"
+    },
+    {
+      "at": "fondo_grulla_papel",
+      "id_prefix": "fondo_grulla_papel",
+      "material": "gel_memoria",
+      "prop": "grulla_papel"
+    },
+    {
+      "at": "fondo_seta_farol",
+      "id_prefix": "fondo_seta_farol",
+      "material": "bioceramica",
+      "prop": "seta_farol"
+    },
+    {
+      "at": "fondo_cairn",
+      "id_prefix": "fondo_cairn",
+      "material": "bioceramica",
+      "prop": "cairn"
+    },
+    {
+      "at": "fondo_senal_confusa",
+      "id_prefix": "fondo_senal_confusa",
+      "material": "madera_cuantica",
+      "prop": "senal_confusa"
     }
   ],
   "species": [

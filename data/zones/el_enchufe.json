@@ -445,6 +445,10 @@
     "camara_at": [
       2740,
       2860
+    ],
+    "recinto_antiguo": [
+      2160,
+      2400
     ]
   },
   "homes": {
@@ -480,7 +484,7 @@
       "type": "arm"
     },
     {
-      "at": "crate_a",
+      "at": "recinto_antiguo",
       "id": "recinto_antiguo",
       "label": "ITEM_RECINTO",
       "reusable": true,

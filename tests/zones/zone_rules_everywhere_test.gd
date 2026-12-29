@@ -160,3 +160,40 @@ func test_places_are_named_after_each_zone() -> void:
 	assert_str(sim.place_name(here.floor_rect().get_center())).is_not_equal("el bosque")
 	var city: ZoneDefinition = ZoneDefinition.load_from("res://data/zones/despliegue_cero.json")
 	assert_str(city.places()[1]["name"]).is_equal("el barrio norte")
+
+
+## Diez objetos de la Colmena estaban dentro de un edificio y nadie podía cogerlos.
+func test_nothing_to_use_is_shut_in_or_on_top_of_the_start() -> void:
+	for id: String in ["colmena", "archivo", "cementerio", "atajo", "valle", "taller"]:
+		await _mount(id)
+		while not zone.closed_doors().is_empty():
+			zone.zone_challenges.open_nearest_door(zone.start_point())
+		for node: Node in zone.actors.get_children():
+			var item: Interactable = node as Interactable
+			if item == null:
+				continue
+			var path: PackedVector2Array = zone.nav.find_path(zone.start_point(), item.global_position)
+			assert_int(path.size()).override_failure_message("%s: %s" % [id, item.item_id]).is_greater(1)
+			var last: Vector2 = path[path.size() - 1]
+			assert_float(last.distance_to(item.global_position)).override_failure_message(
+				"%s: no se llega a %s" % [id, item.item_id]
+			).is_less(Interactable.RANGE)
+		zone.free()
+
+
+func test_a_neighbour_goes_round_the_wall_in_its_way() -> void:
+	await _mount("cementerio")
+	var walker: Guard = zone.live_world.citizens.values()[0]
+	# Un edificio de 1100 a 1500 en medio de su paseo.
+	walker.global_position = Vector2(1040.0, 1300.0)
+	walker.settle_at([Vector2(1560.0, 1300.0)] as Array[Vector2])
+	walker.state = Guard.State.PATROL
+	zone.player.global_position = Vector2(1040.0, 1000.0)
+	zone.live_world.set_physics_process(false)
+	zone.live_world.set_process(false)
+	Engine.time_scale = 4.0
+	for frame: int in range(700):
+		await get_tree().physics_frame
+		if walker.global_position.x > 1520.0:
+			break
+	assert_float(walker.global_position.x).is_greater(1520.0)

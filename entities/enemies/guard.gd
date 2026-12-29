@@ -33,6 +33,9 @@ const FIGHT_SPREAD: float = 34.0
 const FIGHT_ANGLE_STEP: float = 2.4
 const BODY_HEIGHT: float = 60.0
 const WAYPOINT_TOLERANCE: float = 6.0
+## Provisional: avanzando menos de esta parte del paso durante este tiempo, está atascado.
+const STUCK_SHARE: float = 0.25
+const STUCK_TIME: float = 0.5
 const FLEE_DISTANCE: float = 260.0
 const MAX_HEALTH: float = 100.0
 
@@ -44,6 +47,7 @@ var rng: RandomNumberGenerator
 
 var _patrol: Array[Vector2] = []
 var _patrol_index: int = 0
+var _stuck_time: float = 0.0
 var _timer: float = 0.0
 var _path: PackedVector2Array = PackedVector2Array()
 var _path_index: int = 0
@@ -508,7 +512,14 @@ func _move_toward_point(point: Vector2, speed: float, delta: float, on_arrive: C
 		velocity = Vector2.ZERO
 		on_arrive.call()
 		return
+	var from: Vector2 = global_position
 	_steer(point, speed, delta)
+	# Camina recto: si una pared lo para, sigue por la rejilla en vez de empujarla sin fin.
+	var advanced: bool = from.distance_to(global_position) > speed * ground_factor * delta * STUCK_SHARE
+	_stuck_time = 0.0 if advanced else _stuck_time + delta
+	if _stuck_time >= STUCK_TIME:
+		_stuck_time = 0.0
+		investigate(point)
 
 
 func _steer(point: Vector2, speed: float, delta: float) -> void:

@@ -33,7 +33,7 @@ func on_fall() -> void:
 	var death: Dictionary = _guard.death
 	ImpactFx.shake(_guard.get_viewport(), float(death["shake"]))
 	ImpactFx.hit_stop(_guard.get_tree(), float(death["stop"]))
-	if _guard.visual.rig_root == null:
+	if _guard.visual.rig_root == null or float(death["land_shake"]) <= 0.0:
 		return
 	var tween: Tween = _guard.create_tween()
 	tween.tween_interval(float(death["land_delay"]))

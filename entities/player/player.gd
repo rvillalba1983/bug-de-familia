@@ -315,11 +315,7 @@ func _spawn_effect(
 	var fx: DeathEffect = DeathEffect.new()
 	fx.position = at
 	add_child(fx)
-	fx.play({
-		"effect": effect,
-		"effect_color": color.to_html(false),
-		"effect_duration": duration,
-	})
+	fx.play(effect, color)
 	var tree: SceneTree = get_tree()
 	tree.create_timer(duration + 0.2).timeout.connect(func() -> void:
 		if is_instance_valid(fx):

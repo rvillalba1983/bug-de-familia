@@ -824,6 +824,132 @@
         160,
         280
       ]
+    ],
+    "fondo_palet": [
+      [
+        3770,
+        3690
+      ],
+      [
+        4330,
+        310
+      ],
+      [
+        3390,
+        1870
+      ],
+      [
+        1910,
+        250
+      ],
+      [
+        480,
+        270
+      ],
+      [
+        544,
+        282
+      ],
+      [
+        3420,
+        2630
+      ],
+      [
+        3484,
+        2642
+      ],
+      [
+        348,
+        3286
+      ],
+      [
+        1808,
+        3706
+      ]
+    ],
+    "fondo_carretilla": [
+      [
+        3828,
+        3700
+      ],
+      [
+        4388,
+        320
+      ],
+      [
+        3448,
+        1880
+      ],
+      [
+        1968,
+        260
+      ],
+      [
+        2874,
+        3718
+      ],
+      [
+        4674,
+        2438
+      ],
+      [
+        2034,
+        1758
+      ]
+    ],
+    "fondo_buzon": [
+      [
+        2790,
+        3710
+      ],
+      [
+        2830,
+        3716
+      ],
+      [
+        4590,
+        2430
+      ],
+      [
+        4630,
+        2436
+      ],
+      [
+        1950,
+        1750
+      ],
+      [
+        1990,
+        1756
+      ],
+      [
+        3262,
+        276
+      ],
+      [
+        1922,
+        956
+      ]
+    ],
+    "fondo_conos": [
+      [
+        290,
+        3290
+      ],
+      [
+        1750,
+        3710
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        3210,
+        270
+      ],
+      [
+        1870,
+        950
+      ]
     ]
   },
   "id": "poligono",
@@ -881,7 +1007,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "madera_cuantica",
-      "prop": "panel",
+      "prop": "palet",
       "size": [
         72,
         96
@@ -891,11 +1017,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "aleacion_magnetica",
-      "prop": "camara",
+      "prop": "buzon",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_palet",
+      "id_prefix": "fondo_palet",
+      "material": "madera_cuantica",
+      "prop": "palet"
+    },
+    {
+      "at": "fondo_carretilla",
+      "id_prefix": "fondo_carretilla",
+      "material": "nanoacero",
+      "prop": "carretilla"
+    },
+    {
+      "at": "fondo_buzon",
+      "id_prefix": "fondo_buzon",
+      "material": "gel_memoria",
+      "prop": "buzon"
+    },
+    {
+      "at": "fondo_conos",
+      "id_prefix": "fondo_conos",
+      "material": "fibra_fotonica",
+      "prop": "conos"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
     }
   ],
   "species": [

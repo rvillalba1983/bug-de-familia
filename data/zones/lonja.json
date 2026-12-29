@@ -1082,6 +1082,120 @@
         40,
         80
       ]
+    ],
+    "fondo_caja_fuerte": [
+      [
+        1950,
+        870
+      ],
+      [
+        4610,
+        1090
+      ],
+      [
+        4530,
+        2410
+      ],
+      [
+        310,
+        2870
+      ],
+      [
+        1488,
+        1430
+      ],
+      [
+        1534,
+        1438
+      ],
+      [
+        3448,
+        3230
+      ],
+      [
+        3494,
+        3238
+      ],
+      [
+        3836,
+        1420
+      ],
+      [
+        116,
+        500
+      ],
+      [
+        2926,
+        938
+      ],
+      [
+        1386,
+        3418
+      ]
+    ],
+    "fondo_balanza": [
+      [
+        2008,
+        878
+      ],
+      [
+        4668,
+        1098
+      ],
+      [
+        4588,
+        2418
+      ],
+      [
+        368,
+        2878
+      ],
+      [
+        1770,
+        2650
+      ],
+      [
+        270,
+        1250
+      ],
+      [
+        1250,
+        130
+      ]
+    ],
+    "fondo_vaso_dentadura": [
+      [
+        1818,
+        2662
+      ],
+      [
+        318,
+        1262
+      ],
+      [
+        1298,
+        142
+      ]
+    ],
+    "fondo_cepillo_gigante": [
+      [
+        3790,
+        1410
+      ],
+      [
+        70,
+        490
+      ]
+    ],
+    "fondo_silla_dentista": [
+      [
+        2870,
+        930
+      ],
+      [
+        1330,
+        3410
+      ]
     ]
   },
   "homes": {
@@ -1166,6 +1280,36 @@
         72,
         96
       ]
+    },
+    {
+      "at": "fondo_caja_fuerte",
+      "id_prefix": "fondo_caja_fuerte",
+      "material": "nanoacero",
+      "prop": "caja_fuerte"
+    },
+    {
+      "at": "fondo_balanza",
+      "id_prefix": "fondo_balanza",
+      "material": "aleacion_magnetica",
+      "prop": "balanza"
+    },
+    {
+      "at": "fondo_vaso_dentadura",
+      "id_prefix": "fondo_vaso_dentadura",
+      "material": "bioceramica",
+      "prop": "vaso_dentadura"
+    },
+    {
+      "at": "fondo_cepillo_gigante",
+      "id_prefix": "fondo_cepillo_gigante",
+      "material": "cristal_plasma",
+      "prop": "cepillo_gigante"
+    },
+    {
+      "at": "fondo_silla_dentista",
+      "id_prefix": "fondo_silla_dentista",
+      "material": "nanoacero",
+      "prop": "silla_dentista"
     }
   ],
   "species": [

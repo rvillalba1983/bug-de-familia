@@ -1096,6 +1096,120 @@
         40,
         80
       ]
+    ],
+    "fondo_coche_prensado": [
+      [
+        2510,
+        1710
+      ],
+      [
+        2070,
+        2630
+      ],
+      [
+        3950,
+        3250
+      ],
+      [
+        1490,
+        150
+      ],
+      [
+        656,
+        3224
+      ],
+      [
+        1716,
+        3264
+      ],
+      [
+        1116,
+        2544
+      ],
+      [
+        4642,
+        1210
+      ],
+      [
+        4704,
+        1220
+      ],
+      [
+        4462,
+        130
+      ],
+      [
+        4524,
+        140
+      ]
+    ],
+    "fondo_bidones": [
+      [
+        2570,
+        1722
+      ],
+      [
+        2130,
+        2642
+      ],
+      [
+        4010,
+        3262
+      ],
+      [
+        1550,
+        162
+      ],
+      [
+        1950,
+        1210
+      ],
+      [
+        2170,
+        3810
+      ],
+      [
+        3510,
+        2450
+      ]
+    ],
+    "fondo_grua_iman": [
+      [
+        590,
+        3210
+      ],
+      [
+        1650,
+        3250
+      ],
+      [
+        1050,
+        2530
+      ]
+    ],
+    "fondo_bobina_cable": [
+      [
+        2008,
+        1218
+      ],
+      [
+        2228,
+        3818
+      ],
+      [
+        3568,
+        2458
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        4676,
+        1258
+      ],
+      [
+        4496,
+        178
+      ]
     ]
   },
   "id": "desguace",
@@ -1148,7 +1262,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "nanoacero",
-      "prop": "panel",
+      "prop": "bidones",
       "size": [
         72,
         96
@@ -1158,11 +1272,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "aleacion_magnetica",
-      "prop": "camara",
+      "prop": "grua_iman",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_coche_prensado",
+      "id_prefix": "fondo_coche_prensado",
+      "material": "nanoacero",
+      "prop": "coche_prensado"
+    },
+    {
+      "at": "fondo_bidones",
+      "id_prefix": "fondo_bidones",
+      "material": "antimateria",
+      "prop": "bidones"
+    },
+    {
+      "at": "fondo_grua_iman",
+      "id_prefix": "fondo_grua_iman",
+      "material": "aleacion_magnetica",
+      "prop": "grua_iman"
+    },
+    {
+      "at": "fondo_bobina_cable",
+      "id_prefix": "fondo_bobina_cable",
+      "material": "aleacion_magnetica",
+      "prop": "bobina_cable"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
     }
   ],
   "species": [

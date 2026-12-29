@@ -15,7 +15,7 @@ Se mueven al azar por el mapa. A veces los ves venir y puedes esconderte; otras 
 - Se negocia con de todo: piezas, información y pistas de progenitores.
 - Cada grupo recuerda todo lo que le hiciste.
 
-Programado el 28-dic con seis grupos: `adr/0062-grupos-errantes.md`. Por ahora cada grupo recuerda solo lo último que le hiciste, y las IAs comentan al verlos pero no intervienen en la conversación.
+Programado el 28-dic con seis grupos: `adr/0062-grupos-errantes.md`. Desde el 29-dic cada grupo recuerda todo lo que le has hecho y tus IAs se ofrecen a contestar por ti: `adr/0112-memoria-de-los-errantes.md`.
 
 ## Misiones en dos capas
 **Retos diseñados.** Situados en puntos fijos durante una partida y distribuidos de forma distinta en cada partida nueva. Cada uno admite al menos tres soluciones.

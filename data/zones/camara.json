@@ -864,6 +864,104 @@
         40,
         80
       ]
+    ],
+    "fondo_gong": [
+      [
+        1950,
+        410
+      ],
+      [
+        2730,
+        230
+      ],
+      [
+        3630,
+        1970
+      ]
+    ],
+    "fondo_gramofono": [
+      [
+        2012,
+        422
+      ],
+      [
+        2792,
+        242
+      ],
+      [
+        3692,
+        1982
+      ],
+      [
+        4470,
+        2250
+      ],
+      [
+        4150,
+        2930
+      ],
+      [
+        3710,
+        4430
+      ]
+    ],
+    "fondo_diapason": [
+      [
+        530,
+        3890
+      ],
+      [
+        578,
+        3900
+      ],
+      [
+        3770,
+        3530
+      ],
+      [
+        3818,
+        3540
+      ],
+      [
+        810,
+        670
+      ],
+      [
+        858,
+        680
+      ],
+      [
+        964,
+        2576
+      ],
+      [
+        3884,
+        896
+      ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        4530,
+        2260
+      ],
+      [
+        4210,
+        2940
+      ],
+      [
+        3770,
+        4440
+      ]
+    ],
+    "fondo_bocina": [
+      [
+        910,
+        2570
+      ],
+      [
+        3830,
+        890
+      ]
     ]
   },
   "homes": {
@@ -953,6 +1051,36 @@
         65,
         60
       ]
+    },
+    {
+      "at": "fondo_gong",
+      "id_prefix": "fondo_gong",
+      "material": "aleacion_magnetica",
+      "prop": "gong"
+    },
+    {
+      "at": "fondo_gramofono",
+      "id_prefix": "fondo_gramofono",
+      "material": "fibra_fotonica",
+      "prop": "gramofono"
+    },
+    {
+      "at": "fondo_diapason",
+      "id_prefix": "fondo_diapason",
+      "material": "aleacion_magnetica",
+      "prop": "diapason"
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
+    },
+    {
+      "at": "fondo_bocina",
+      "id_prefix": "fondo_bocina",
+      "material": "fibra_fotonica",
+      "prop": "bocina"
     }
   ],
   "species": [

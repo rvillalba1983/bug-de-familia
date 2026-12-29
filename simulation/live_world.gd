@@ -31,6 +31,8 @@ var sim: WorldSim = WorldSim.new()
 var dialogue: LiveDialogue
 ## Paseos, saludos y reuniones de quien no tiene nada mejor que hacer.
 var life: DailyLife
+## Lo que algunos deciden hacer por su cuenta (ADR 0114).
+var pursuits: NeighbourPursuits
 var citizens: Dictionary = {}
 var started: bool = false
 ## El golpe que cae ahora viene de una batalla, no del jugador.
@@ -89,11 +91,16 @@ func start(data: Dictionary) -> void:
 	sim.relations.shifted.connect(_on_relation_shifted)
 	if data.is_empty() and sim.active_species.size() > 1:
 		level.ai.say_custom(sim.relations.arrival_text(sim.active_species))
+	for species: String in sim.active_species:
+		if not sim.moods.mood_of(species).is_empty():
+			level.ai.say_custom(sim.moods.announcement(species))
+	sim.moods.changed.connect(_on_mood_changed)
 	level.noise_bus.noise_emitted.connect(_on_noise)
 	_build_festival_view(added_traces)
 	for mission: Dictionary in sim.missions.open_missions():
 		_show_mission_item(mission)
 	life = DailyLife.new(self)
+	pursuits = NeighbourPursuits.new(self)
 	life.start(data.is_empty())
 	var actors: Dictionary = level.strolling_actors()
 	for id: String in actors:
@@ -182,6 +189,9 @@ func extra_options(npc: NpcState) -> Array:
 		entries.append_array(level.zone_pranks.options_for(npc))
 	if level.zone_memories != null:
 		entries.append_array(level.zone_memories.options_for(npc))
+	entries.append([tr("LIVE_ASK_LIFE"), pursuits.answer.bind(npc)])
+	if not sim.moods.mood_of(npc.species).is_empty():
+		entries.append([tr("LIVE_ASK_MOOD"), func() -> void: dialogue.reply(sim.moods.reason(npc.species))])
 	return entries
 
 
@@ -247,6 +257,7 @@ func _forget_citizen(id: String) -> void:
 	citizens.erase(id)
 	if life != null:
 		life.forget(id)
+		pursuits.forget(id)
 	_talk_items.erase(id)
 	_bubbles.erase(id)
 
@@ -258,6 +269,7 @@ func _start_round() -> void:
 	_direct_queue = citizens.keys()
 	_direct_debt = 0.0
 	life.round()
+	pursuits.round()
 
 
 func _direct_some(delta: float) -> void:
@@ -277,6 +289,7 @@ func _direct_one(id: String) -> void:
 		return
 	if is_borrowed(id):
 		life.release(id)
+		pursuits.forget(id)
 		return
 	if guard.state in [Guard.State.PATROL, Guard.State.WAIT, Guard.State.LOOK_AROUND]:
 		_direct(npc, guard, Motivation.choose(sim, npc, _direct_festival))
@@ -344,6 +357,11 @@ func _direct(npc: NpcState, guard: Guard, activity: String) -> void:
 			_speak(npc, _random_line(npc, "sad"))
 		return
 	npc.activity = activity
+	if activity in ["trabajar", "cotillear"]:
+		if pursuits.direct(npc, guard):
+			return
+	else:
+		pursuits.forget(npc.id)
 	match activity:
 		"cotillear":
 			life.gossip(npc, guard, _nearest_unaware(npc))
@@ -504,6 +522,11 @@ func _on_relation_shifted(one: String, two: String, state: Dictionary, better: b
 		level.ai.say_custom(sim.relations.shift_text(one, two, state, better))
 
 
+func _on_mood_changed(species: String, text: String) -> void:
+	if sim.active_species.has(species):
+		level.ai.say_custom(text)
+
+
 func _on_event_staged(entry: Dictionary) -> void:
 	var place: Vector2 = Vector2(float(entry["x"]), float(entry["y"]))
 	for id: String in entry["actors"]:
@@ -609,6 +632,9 @@ func _launch_mission_battle(mission_id: int, side: String) -> bool:
 
 ## Las batallas que no vienen de una misión no cierran ninguna.
 func _on_battle_finished(winner: String) -> void:
+	for species: String in level.battles.species:
+		if not winner.is_empty():
+			sim.moods.begin("batalla_ganada" if species == winner else "batalla_perdida", species)
 	if _battle_mission < 0:
 		return
 	var mission: Dictionary = sim.missions._by_id(_battle_mission)

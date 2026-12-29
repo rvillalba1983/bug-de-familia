@@ -1060,6 +1060,118 @@
         80,
         40
       ]
+    ],
+    "fondo_escalera_biblioteca": [
+      [
+        3390,
+        3690
+      ],
+      [
+        1670,
+        970
+      ],
+      [
+        2890,
+        530
+      ],
+      [
+        2590,
+        2810
+      ]
+    ],
+    "fondo_pila_carpetas": [
+      [
+        3442,
+        3700
+      ],
+      [
+        1722,
+        980
+      ],
+      [
+        2942,
+        540
+      ],
+      [
+        2642,
+        2820
+      ],
+      [
+        904,
+        3084
+      ],
+      [
+        924,
+        3108
+      ],
+      [
+        124,
+        844
+      ],
+      [
+        144,
+        868
+      ],
+      [
+        824,
+        4104
+      ],
+      [
+        844,
+        4128
+      ]
+    ],
+    "fondo_carrito_libros": [
+      [
+        850,
+        3090
+      ],
+      [
+        70,
+        850
+      ],
+      [
+        770,
+        4110
+      ],
+      [
+        1352,
+        1876
+      ],
+      [
+        1472,
+        3816
+      ]
+    ],
+    "fondo_dispensador_turnos": [
+      [
+        4210,
+        2710
+      ],
+      [
+        2530,
+        1330
+      ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        4270,
+        2706
+      ],
+      [
+        2590,
+        1326
+      ]
+    ],
+    "fondo_grulla_papel": [
+      [
+        1290,
+        1870
+      ],
+      [
+        1410,
+        3810
+      ]
     ]
   },
   "id": "archivo",
@@ -1112,7 +1224,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "carrito_libros",
       "size": [
         72,
         96
@@ -1122,11 +1234,47 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "escalera_biblioteca",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_escalera_biblioteca",
+      "id_prefix": "fondo_escalera_biblioteca",
+      "material": "madera_cuantica",
+      "prop": "escalera_biblioteca"
+    },
+    {
+      "at": "fondo_pila_carpetas",
+      "id_prefix": "fondo_pila_carpetas",
+      "material": "gel_memoria",
+      "prop": "pila_carpetas"
+    },
+    {
+      "at": "fondo_carrito_libros",
+      "id_prefix": "fondo_carrito_libros",
+      "material": "nanoacero",
+      "prop": "carrito_libros"
+    },
+    {
+      "at": "fondo_dispensador_turnos",
+      "id_prefix": "fondo_dispensador_turnos",
+      "material": "fibra_fotonica",
+      "prop": "dispensador_turnos"
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
+    },
+    {
+      "at": "fondo_grulla_papel",
+      "id_prefix": "fondo_grulla_papel",
+      "material": "gel_memoria",
+      "prop": "grulla_papel"
     }
   ],
   "species": [

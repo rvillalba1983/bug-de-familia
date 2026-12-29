@@ -10,7 +10,6 @@ const MIN_INTERVAL: float = 35.0
 const MAX_INTERVAL: float = 70.0
 const WITNESS_RANGE: float = 420.0
 const PAIR_RANGE: float = 1400.0
-const SECONDS_PER_DAY: int = 86400
 const FIRST_INTERVAL: float = 20.0
 const NOBODY: String = "alguien"
 const PLAYER_NAME: String = "el Sujeto Sobrante"
@@ -20,7 +19,6 @@ var staged: Array = []
 var pending: Array = []
 var last_fired: Dictionary = {}
 var timer: float = FIRST_INTERVAL
-var moods: Dictionary = {}
 
 
 func _init() -> void:
@@ -84,17 +82,10 @@ func twist_for(sim: WorldSim, belief: Dictionary) -> String:
 	return things[sim.rng.randi_range(0, things.size() - 1)]
 
 
-func mood_of(species: String) -> String:
-	var entry: Variant = moods.get(species)
-	if entry is Dictionary and int((entry as Dictionary)["until"]) > WorldCalendar.now_local():
-		return (entry as Dictionary)["event"]
-	return ""
-
-
 func to_dict() -> Dictionary:
 	return {
 		"staged": staged, "pending": pending, "last_fired": last_fired,
-		"timer": timer, "moods": moods,
+		"timer": timer,
 	}
 
 
@@ -103,7 +94,6 @@ func restore(data: Dictionary) -> void:
 	pending = data["pending"]
 	last_fired = data["last_fired"]
 	timer = float(data["timer"])
-	moods = data["moods"]
 
 
 func _on_cooldown(sim: WorldSim, type: String) -> bool:
@@ -273,6 +263,7 @@ func _apply(
 	_apply_social(sim, spec, actors)
 	_schedule_next(sim, spec, record, depth)
 	sim.missions.on_event(sim, record)
+	sim.moods.on_event(sim, record)
 	sim.event_happened.emit(record)
 	return sim.truth.get_record(int(record["id"]))
 
@@ -320,11 +311,6 @@ func _apply_social(sim: WorldSim, spec: Dictionary, actors: Array) -> void:
 		var victim: NpcState = sim.npcs.get(actors[1])
 		if victim != null:
 			sim.change_standing(victim.species, float(spec["standing"]))
-	if spec.has("mood_days"):
-		var until: int = WorldCalendar.now_local() + int(spec["mood_days"]) * SECONDS_PER_DAY
-		for id: String in actors:
-			if sim.npcs.has(id):
-				moods[(sim.npcs[id] as NpcState).species] = {"event": spec["id"], "until": until}
 
 
 func _feel(sim: WorldSim, id: String, feelings: Dictionary) -> void:

@@ -1412,6 +1412,132 @@
         320,
         80
       ]
+    ],
+    "fondo_enchufe_gigante": [
+      [
+        3510,
+        3390
+      ],
+      [
+        3270,
+        1250
+      ],
+      [
+        2710,
+        2690
+      ],
+      [
+        1710,
+        630
+      ],
+      [
+        590,
+        570
+      ],
+      [
+        4210,
+        3910
+      ],
+      [
+        2976,
+        3918
+      ],
+      [
+        2896,
+        278
+      ],
+      [
+        2220,
+        3158
+      ],
+      [
+        4520,
+        1238
+      ]
+    ],
+    "fondo_bobina_cable": [
+      [
+        3566,
+        3400
+      ],
+      [
+        3326,
+        1260
+      ],
+      [
+        2766,
+        2700
+      ],
+      [
+        1766,
+        640
+      ],
+      [
+        1404,
+        1464
+      ],
+      [
+        1104,
+        4024
+      ],
+      [
+        1604,
+        2464
+      ]
+    ],
+    "fondo_torre_servidores": [
+      [
+        1310,
+        1450
+      ],
+      [
+        1352,
+        1456
+      ],
+      [
+        1010,
+        4010
+      ],
+      [
+        1052,
+        4016
+      ],
+      [
+        1510,
+        2450
+      ],
+      [
+        1552,
+        2456
+      ],
+      [
+        638,
+        570
+      ],
+      [
+        4258,
+        3910
+      ]
+    ],
+    "fondo_dispensador_turnos": [
+      [
+        2930,
+        3910
+      ],
+      [
+        2850,
+        270
+      ]
+    ],
+    "fondo_farol": [
+      [
+        2170,
+        3150
+      ],
+      [
+        4470,
+        1230
+      ]
     ]
   },
   "homes": {
@@ -1509,6 +1635,36 @@
         56,
         84
       ]
+    },
+    {
+      "at": "fondo_enchufe_gigante",
+      "id_prefix": "fondo_enchufe_gigante",
+      "material": "cristal_plasma",
+      "prop": "enchufe_gigante"
+    },
+    {
+      "at": "fondo_bobina_cable",
+      "id_prefix": "fondo_bobina_cable",
+      "material": "aleacion_magnetica",
+      "prop": "bobina_cable"
+    },
+    {
+      "at": "fondo_torre_servidores",
+      "id_prefix": "fondo_torre_servidores",
+      "material": "gel_memoria",
+      "prop": "torre_servidores"
+    },
+    {
+      "at": "fondo_dispensador_turnos",
+      "id_prefix": "fondo_dispensador_turnos",
+      "material": "fibra_fotonica",
+      "prop": "dispensador_turnos"
+    },
+    {
+      "at": "fondo_farol",
+      "id_prefix": "fondo_farol",
+      "material": "cristal_plasma",
+      "prop": "farol"
     }
   ],
   "species": [

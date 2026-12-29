@@ -140,6 +140,9 @@ static func from_dict(data: Dictionary) -> NpcState:
 	npc.name = data["name"]
 	npc.role = data["role"]
 	npc.group = data["group"]
+	# Las partidas de antes de las pandillas guardan la raza (ADR 0114).
+	if npc.group == npc.species:
+		Gangs.assign(npc)
 	npc.origin = data["origin"]
 	npc.born = float(data["born"])
 	npc.alive = bool(data["alive"])

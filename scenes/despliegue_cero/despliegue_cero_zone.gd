@@ -39,9 +39,10 @@ func zone_definition() -> ZoneDefinition:
 	return _definition()
 
 
-## La geometría es la de siempre; del gestor solo se toma quién vive aquí (ADR 0064).
+## Los edificios son los de siempre; del gestor se toma quién vive aquí (ADR 0064) y
+## dónde están esta vez las cosas sueltas y las minas (ADR 0113).
 func set_definition(zone: ZoneDefinition) -> void:
-	definition = DespliegueCeroLayout.zone.with_population(zone.population())
+	definition = zone
 
 
 ## La zona de despliegue cero trae su propia definición: no espera a que el
@@ -370,14 +371,15 @@ func _add_guard(id: String, route: Array[Vector2], look: Dictionary, weapon_id: 
 func _build_items() -> void:
 	for entry: Dictionary in DespliegueCeroLayout.zone.list("items"):
 		_build_item(entry)
-	for index: int in range(DespliegueCeroLayout.mines.size()):
-		_add_mine(index)
+	var mined: Array[Vector2] = _definition().points("mines")
+	for index: int in range(mined.size()):
+		_add_mine(index, mined[index])
 	DespliegueCeroFacades.build(self)
 
 
 func _build_item(entry: Dictionary) -> void:
 	var id: String = entry["id"]
-	var at: Vector2 = DespliegueCeroLayout.zone.point(str(entry["at"]))
+	var at: Vector2 = _definition().point(str(entry["at"]))
 	match str(entry["type"]):
 		"named":
 			_add_named(
@@ -412,9 +414,9 @@ func _add_named(
 		item.art = load(art) as Texture2D
 
 
-func _add_mine(index: int) -> void:
+func _add_mine(index: int, at: Vector2) -> void:
 	var mine: PetanqueMine = PetanqueMine.new()
-	mine.setup("mine_%d" % index, DespliegueCeroLayout.mines[index], self)
+	mine.setup("mine_%d" % index, at, self)
 	mine.exploded.connect(_on_mine_exploded)
 	actors.add_child(mine)
 	mines[mine.mine_id] = mine

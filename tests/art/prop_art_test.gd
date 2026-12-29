@@ -3,7 +3,9 @@ extends GdUnitTestSuite
 
 const PERSON: float = 38.5
 ## Lo que en la vida real es más alto que una persona.
-const TALL: Array[String] = ["antena", "mirador", "quiosco", "altar", "cartel_busca", "toldo", "nevera_que_te_juzga_por_lo_que_comes"]
+const TALL: Array[String] = ["antena", "mirador", "quiosco", "altar", "cartel_busca", "toldo", "nevera_que_te_juzga_por_lo_que_comes",
+	"reloj_pie", "escalera_biblioteca", "senal_confusa", "semaforo", "garita", "bocina", "banderin_cumbre", "silla_dentista", "cepillo_gigante",
+	"diapason", "gong", "farol", "grua_iman", "tanque_probeta", "torre_servidores"]
 const SMALLEST: float = 17.0
 
 

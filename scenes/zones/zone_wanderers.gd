@@ -8,6 +8,8 @@ extends Node
 const FIGHT: String = "pelea"
 const HUNT: String = "caza"
 const TIP: String = "pista"
+const GIFT: String = "regalo"
+const EXCUSE: String = "recuerda_regalo"
 
 ## Valores provisionales, a ajustar al probar.
 const STOP_RANGE: float = 170.0
@@ -20,6 +22,12 @@ const ART_SIZE: float = 77.0
 ## Segundos sin que nadie del grupo te persiga para dar la pelea por terminada.
 const CALM_TIME: float = 6.0
 const FIGHTER_SPREAD: float = 46.0
+## Cuántas veces cuela el mismo cuento antes de que escarmienten.
+const FOOLED: int = 2
+const RECALLED: int = 2
+const AI_CHANCE: float = 0.7
+## Segundos de más para contestar por cada recuerdo que hay que leer.
+const READ_TIME: float = 4.0
 
 var level: ZoneBase
 var wanderers: Wanderers
@@ -99,7 +107,7 @@ func _enter(id: String, at: Vector2) -> void:
 		"art": _art(id),
 	}
 	_sync_memory(id)
-	for mark: String in [FIGHT, HUNT, TIP]:
+	for mark: String in [FIGHT, HUNT, TIP, GIFT, EXCUSE]:
 		case.clear_flag(_flag(id, mark))
 	var node: Interactable = case.add_visitor(entry, _dialogue(id))
 	node.drawn_when_used = true
@@ -121,7 +129,84 @@ func _dialogue(id: String) -> Dictionary:
 				option["next"] = _flag(id, option["next"])
 			option["sets"] = (option["sets"] as Array).map(func(mark: String) -> String: return _flag(id, mark))
 		result[_flag(id, key)] = node
+	_add_history(id, result)
 	return result
+
+
+## Lo que les has hecho cambia lo que dicen y lo que se creen (ADR 0112).
+func _add_history(id: String, nodes: Dictionary) -> void:
+	var recall: String = recall_text(id)
+	for key: String in ["alto", "enfado", "amigo", "vencido"]:
+		var node: Dictionary = nodes[_flag(id, key)]
+		if recall.is_empty():
+			continue
+		node["text"] += " " + recall
+		if node.has("limit"):
+			var extra: float = READ_TIME * mini(wanderers.history_of(id).size(), RECALLED)
+			node["limit"] = (node["limit"] as Array).map(func(time: float) -> float: return time + extra)
+	if wanderers.times(id, Wanderers.SENT) >= FOOLED:
+		for node: Dictionary in nodes.values():
+			for option: Dictionary in node["options"]:
+				if (option["sets"] as Array).has(_flag(id, HUNT)):
+					option["sets"] = []
+					option["next"] = _flag(id, "escarmentados")
+	if wanderers.times(id, Wanderers.THRASHING) >= FOOLED:
+		for option: Dictionary in nodes[_flag(id, "vencido")]["options"]:
+			if option["next"] == _flag(id, "perdon"):
+				option["sets"] = []
+				option["next"] = _flag(id, "no_cuela")
+	if wanderers.times(id, Wanderers.GIFT) > wanderers.times(id, EXCUSE):
+		(nodes[_flag(id, "enfado")]["options"] as Array).push_front({
+			"text": tr("WANDER_REMEMBER_GIFT"), "next": _flag(id, "por_el_regalo"), "requires": [],
+			"sets": [_flag(id, Wanderers.FRIEND), _flag(id, EXCUSE)],
+		})
+
+
+## Lo que sacan a relucir al verte: lo más reciente, sin repetir lo que ya dice el saludo.
+func recall_text(id: String) -> String:
+	var lines: Dictionary = _data(id)["recall"]
+	var said: Array[String] = []
+	for what: String in wanderers.history_of(id):
+		if lines.has(what) and said.size() < RECALLED:
+			var count: int = wanderers.times(id, what)
+			var times_text: String = tr("WANDER_ONCE") if count == 1 else tr("WANDER_TIMES") % count
+			said.append(str(lines[what]).replace("{veces}", times_text))
+	return " ".join(said)
+
+
+func _note(id: String, what: String) -> void:
+	wanderers.note(id, what)
+	_refresh_dialogue(id)
+
+
+func _refresh_dialogue(id: String) -> void:
+	if _present.has(id):
+		(level.investigation.case_data["dialogue"] as Dictionary).merge(_dialogue(id), true)
+
+
+## Una de tus IAs se ofrece a contestar por ti. Según cómo sea, ayuda, sabotea o cualquiera sabe.
+func _offer_ai(id: String) -> void:
+	_refresh_dialogue(id)
+	var speakers: Array = level.ai.team.speakers()
+	if speakers.is_empty() or level.rng.randf() > AI_CHANCE:
+		return
+	add_ai_option(id, speakers[level.rng.randi_range(0, speakers.size() - 1)])
+
+
+func add_ai_option(id: String, ai_id: String) -> void:
+	var data: Dictionary = wanderers.ais[ai_id]
+	var helps: bool = data["style"] == "ayuda" or (data["style"] == "mezcla" and level.rng.randf() < 0.5)
+	var nodes: Dictionary = level.investigation.case_data["dialogue"]
+	var ai_name: String = level.ai.team.ais[ai_id]["name"]
+	var answer: String = _flag(id, "ia_bien" if helps else "ia_mal")
+	nodes[answer]["text"] = tr("WANDER_AI_SAYS") % [ai_name, data["line"], _data(id)["dialogue"]["ia_bien" if helps else "ia_mal"]["text"]]
+	var start: String = _flag(id, "enfado" if wanderers.remembers(id, Wanderers.ANGRY) else "alto")
+	var options: Array = nodes[start]["options"]
+	# La última es callarse, que es lo que pasa si se acaba el tiempo.
+	options.insert(options.size() - 1, {
+		"text": tr("WANDER_LET_AI") % ai_name, "next": answer, "requires": [],
+		"sets": [_flag(id, Wanderers.FRIEND if helps else Wanderers.ANGRY)],
+	})
 
 
 ## Manda lo que recuerda el grupo, no lo que quedó guardado en la zona.
@@ -224,6 +309,7 @@ func _check_meetings() -> void:
 		if busy or state["stopped"] or gap > STOP_RANGE or not _stops_you(id):
 			continue
 		state["stopped"] = true
+		_offer_ai(id)
 		level.investigation.open_dialogue(id)
 		return
 
@@ -239,10 +325,17 @@ func _apply_answers(id: String) -> void:
 	for memory: String in Wanderers.MEMORIES:
 		if case.has_flag(_flag(id, memory)) and not wanderers.remembers(id, memory):
 			_remember(id, memory)
+			if memory == Wanderers.ANGRY:
+				_note(id, Wanderers.INSULT)
+	if _take(id, GIFT):
+		_note(id, Wanderers.GIFT)
+	if _take(id, EXCUSE):
+		_note(id, EXCUSE)
 	if _take(id, TIP):
 		level.zone_manager.hear_about_zone(_data(id)["tip_zone"])
 	if _take(id, HUNT):
 		wanderers.hunt(id)
+		_note(id, Wanderers.SENT)
 	if _take(id, FIGHT):
 		_start_fight(id)
 
@@ -288,6 +381,7 @@ func _follow_fight(id: String, delta: float) -> void:
 	if standing.is_empty():
 		_end_fight(id)
 		_remember(id, Wanderers.BEATEN)
+		wanderers.note(id, Wanderers.THRASHING)
 		wanderers.scatter(id)
 		_reward(id)
 		return
@@ -301,6 +395,7 @@ func _follow_fight(id: String, delta: float) -> void:
 	for fighter: Guard in standing:
 		level.remove_entity(level.id_of_guard(fighter))
 	_end_fight(id)
+	wanderers.note(id, Wanderers.RAN_AWAY)
 	_enter(id, fight["at"])
 	_present[id]["stopped"] = true
 

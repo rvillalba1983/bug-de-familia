@@ -560,22 +560,70 @@ def _comprobar_reparto(zona: dict[str, Any], geometria: dict[str, Any], rel: str
     reparto = zona.get("variation")
     if reparto is None:
         return
-    movidos = 0
-    for grupo, validos in (
-        ("npcs", [n.get("id") for n in caso.get("npcs", [])]),
-        ("evidence", [e.get("id") for e in caso.get("evidence", [])]),
-        ("points", list(geometria)),
-        ("routes", list(geometria)),
-    ):
-        movidos += len(reparto.get(grupo, []))
-        for clave in reparto.get(grupo, []):
-            if validos and clave not in validos:
-                informe.error(rel, "variation.%s: '%s' no existe" % (grupo, clave))
-    if len(reparto.get("spots", [])) <= movidos:
-        informe.error(rel, "variation.spots: hacen falta mas puntos que cosas que mover (%d)" % movidos)
-    minas = zona.get("hazards", {}).get("mines", {}).get("at")
+    validos = {
+        "npcs": [n.get("id") for n in caso.get("npcs", [])],
+        "evidence": [e.get("id") for e in caso.get("evidence", [])],
+        "points": list(geometria),
+        "routes": list(geometria),
+    }
+    for parte in [reparto] + reparto.get("sets", []):
+        movidos = 0
+        for grupo, conocidos in validos.items():
+            movidos += len(parte.get(grupo, []))
+            for clave in parte.get(grupo, []):
+                if conocidos and clave not in conocidos:
+                    informe.error(rel, "variation.%s: '%s' no existe" % (grupo, clave))
+        if len(parte.get("spots", [])) <= movidos:
+            informe.error(rel, "variation.spots: hacen falta mas puntos que cosas que mover (%d)" % movidos)
+    for opciones in reparto.get("bundles", []):
+        juntas = [sorted((g, i) for g, cosas in opcion.items() for i in cosas) for opcion in opciones]
+        if len(opciones) < 2 or any(j != juntas[0] for j in juntas):
+            informe.error(rel, "variation.bundles: hacen falta dos opciones o mas con las mismas cosas")
+        for grupo, clave in juntas[0] if juntas else []:
+            if grupo not in validos or (validos[grupo] and clave not in validos[grupo]):
+                informe.error(rel, "variation.bundles: '%s' no existe en %s" % (clave, grupo))
+    minas = zona.get("hazards", {}).get("mines", {}).get("at", "mines")
     if "mine_spots" in reparto and len(reparto["mine_spots"]) <= len(geometria.get(minas, [])):
         informe.error(rel, "variation.mine_spots: hacen falta mas puntos que minas")
+
+
+def _comprobar_vida(informe: Informe) -> None:
+    """Pandillas y antojos (ADR 0114) y humores de raza (ADR 0115)."""
+    razas = set(cargar_json(DATA / "world" / "species.json", informe) or {})
+    sucesos = {e["id"] for e in (cargar_json(DATA / "world" / "events.json", informe) or {}).get("events", [])}
+    gestos = set(cargar_json(DATA / "art" / "enemy_animations.json", informe) or {})
+    rel = "data/world/pursuits.json"
+    informe.cuenta(rel)
+    antojos = cargar_json(DATA / "world" / "pursuits.json", informe) or {}
+    for raza in razas:
+        if len(antojos.get("gangs", {}).get(raza, [])) < 2:
+            informe.error(rel, "gangs.%s: hacen falta dos pandillas o mas" % raza)
+    for suceso in antojos.get("cases", []):
+        if suceso not in sucesos:
+            informe.error(rel, "cases: no existe el suceso '%s'" % suceso)
+    for tipo, datos in antojos.get("kinds", {}).items():
+        for clave in ("talk", "yes", "no", "ask"):
+            for charla in datos.get(clave, []):
+                if not charla.get("a") or not charla.get("b"):
+                    informe.error(rel, "kinds.%s.%s: cada charla lleva 'a' y 'b'" % (tipo, clave))
+    rel = "data/world/moods.json"
+    informe.cuenta(rel)
+    humores = cargar_json(DATA / "world" / "moods.json", informe) or {}
+    propios = set(humores.get("facts", {}))
+    for suceso, datos in humores.get("events", {}).items():
+        if suceso not in sucesos | propios:
+            informe.error(rel, "events: no existe el suceso '%s'" % suceso)
+        if datos.get("mood") not in humores.get("moods", {}):
+            informe.error(rel, "events.%s: humor desconocido" % suceso)
+        if datos.get("who") not in razas | {"actors", "all", "host"}:
+            informe.error(rel, "events.%s: 'who' desconocido" % suceso)
+    for humor, datos in humores.get("moods", {}).items():
+        for gesto in datos.get("gestures", []):
+            if gesto not in gestos:
+                informe.error(rel, "moods.%s: no existe el gesto '%s'" % (humor, gesto))
+        for raza in razas:
+            if not humores.get("greet", {}).get(raza, {}).get(humor):
+                informe.error(rel, "greet.%s.%s: falta el saludo" % (raza, humor))
 
 
 def _comprobar_doble(informe: Informe) -> None:
@@ -866,7 +914,14 @@ def _comprobar_rasgos(informe: Informe) -> None:
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
-    grupos = (cargar_json(DATA / "world" / "wanderers.json", informe) or {}).get("groups", {})
+    datos_errantes = cargar_json(DATA / "world" / "wanderers.json", informe) or {}
+    grupos = datos_errantes.get("groups", {})
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    if set(datos_errantes.get("ais", {})) != set(ias):
+        informe.error(rel, "ais: tiene que hablar cada una de las IAs")
+    for nombre, ia in datos_errantes.get("ais", {}).items():
+        if ia.get("style") not in ("ayuda", "sabotea", "mezcla") or not ia.get("line"):
+            informe.error(rel, "ais.%s: necesita line y un style valido" % nombre)
     especies = cargar_json(DATA / "world" / "species.json", informe) or {}
     inicios: set[str] = set()
     for nombre, grupo in grupos.items():
@@ -885,7 +940,9 @@ def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> N
             informe.error(rel, "%s.start: ya sale otro grupo de '%s'" % (nombre, grupo["start"]))
         inicios.add(str(grupo.get("start")))
         dialogo = grupo.get("dialogue", {})
-        for nodo in ("alto", "enfado", "amigo", "vencido"):
+        if set(grupo.get("recall", {})) != {"regalo", "insulto", "paliza", "huida", "caza", "chivatazo"}:
+            informe.error(rel, "%s.recall: hace falta un recuerdo de cada tipo" % nombre)
+        for nodo in ("alto", "enfado", "amigo", "vencido", "escarmentados", "no_cuela", "por_el_regalo", "ia_bien", "ia_mal"):
             if nodo not in dialogo:
                 informe.error(rel, "%s.dialogue: falta '%s'" % (nombre, nodo))
         for nodo, datos in dialogo.items():
@@ -899,7 +956,7 @@ def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> N
                 if opcion.get("next") and opcion["next"] not in dialogo:
                     informe.error(rel, "%s: destino '%s' no existe" % (campo, opcion["next"]))
                 for marca in opcion.get("sets", []):
-                    if marca not in ("amigo", "enfadado", "pelea", "caza", "pista"):
+                    if marca not in ("amigo", "enfadado", "pelea", "caza", "pista", "regalo"):
                         informe.error(rel, "%s: marca '%s' desconocida" % (campo, marca))
 
 
@@ -1279,6 +1336,7 @@ def validar_zonas(informe: Informe) -> None:
 
     _comprobar_pasos_cortados(zonas_validas, informe)
     _comprobar_doble(informe)
+    _comprobar_vida(informe)
     _comprobar_jefes(zonas_validas, informe)
     _comprobar_combos(informe)
     _comprobar_bromas(informe)

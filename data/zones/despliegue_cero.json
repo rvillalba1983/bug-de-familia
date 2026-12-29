@@ -2031,6 +2031,102 @@
     "vaso_que_nunca_se_vacia": [
       1620,
       2600
+    ],
+    "fondo_barricada": [
+      [
+        1930,
+        2630
+      ],
+      [
+        310,
+        590
+      ],
+      [
+        2650,
+        2970
+      ],
+      [
+        350,
+        1670
+      ]
+    ],
+    "fondo_bidones": [
+      [
+        1996,
+        2640
+      ],
+      [
+        376,
+        600
+      ]
+    ],
+    "fondo_mesa_domino": [
+      [
+        3510,
+        190
+      ],
+      [
+        970,
+        2850
+      ],
+      [
+        182,
+        3444
+      ],
+      [
+        1522,
+        204
+      ]
+    ],
+    "fondo_bolas_petanca": [
+      [
+        3568,
+        204
+      ],
+      [
+        1028,
+        2864
+      ]
+    ],
+    "fondo_conos": [
+      [
+        2714,
+        2982
+      ],
+      [
+        414,
+        1682
+      ]
+    ],
+    "fondo_farol": [
+      [
+        130,
+        3430
+      ],
+      [
+        1470,
+        190
+      ]
+    ],
+    "fondo_bici_rota": [
+      [
+        3250,
+        2470
+      ],
+      [
+        3450,
+        3650
+      ]
+    ],
+    "fondo_buzon": [
+      [
+        3304,
+        2474
+      ],
+      [
+        3504,
+        3654
+      ]
     ]
   },
   "places": [
@@ -2184,6 +2280,54 @@
         65,
         60
       ]
+    },
+    {
+      "at": "fondo_barricada",
+      "id_prefix": "fondo_barricada",
+      "material": "madera_cuantica",
+      "prop": "barricada"
+    },
+    {
+      "at": "fondo_bidones",
+      "id_prefix": "fondo_bidones",
+      "material": "antimateria",
+      "prop": "bidones"
+    },
+    {
+      "at": "fondo_mesa_domino",
+      "id_prefix": "fondo_mesa_domino",
+      "material": "madera_cuantica",
+      "prop": "mesa_domino"
+    },
+    {
+      "at": "fondo_bolas_petanca",
+      "id_prefix": "fondo_bolas_petanca",
+      "material": "nanoacero",
+      "prop": "bolas_petanca"
+    },
+    {
+      "at": "fondo_conos",
+      "id_prefix": "fondo_conos",
+      "material": "fibra_fotonica",
+      "prop": "conos"
+    },
+    {
+      "at": "fondo_farol",
+      "id_prefix": "fondo_farol",
+      "material": "cristal_plasma",
+      "prop": "farol"
+    },
+    {
+      "at": "fondo_bici_rota",
+      "id_prefix": "fondo_bici_rota",
+      "material": "nanoacero",
+      "prop": "bici_rota"
+    },
+    {
+      "at": "fondo_buzon",
+      "id_prefix": "fondo_buzon",
+      "material": "gel_memoria",
+      "prop": "buzon"
     }
   ],
   "species": [
@@ -2213,8 +2357,8 @@
         1650
       ],
       [
-        2300,
-        1300
+        1900,
+        1760
       ],
       [
         1250,
@@ -2229,6 +2373,422 @@
       "e_sombrero",
       "e_acta",
       "e_placa"
+    ],
+    "mine_spots": [
+      [
+        1250,
+        1320
+      ],
+      [
+        1450,
+        1300
+      ],
+      [
+        1450,
+        1385
+      ],
+      [
+        1560,
+        1320
+      ],
+      [
+        1640,
+        1260
+      ],
+      [
+        1640,
+        1370
+      ],
+      [
+        1880,
+        1310
+      ],
+      [
+        2130,
+        1260
+      ],
+      [
+        2130,
+        1390
+      ],
+      [
+        2400,
+        1320
+      ],
+      [
+        2510,
+        1255
+      ],
+      [
+        2520,
+        1380
+      ],
+      [
+        2640,
+        1250
+      ],
+      [
+        2640,
+        1370
+      ],
+      [
+        2780,
+        1310
+      ],
+      [
+        2900,
+        1320
+      ],
+      [
+        3020,
+        1260
+      ],
+      [
+        3020,
+        1370
+      ],
+      [
+        3150,
+        1260
+      ],
+      [
+        3150,
+        1380
+      ]
+    ],
+    "sets": [
+      {
+        "spots": [
+          [
+            2130,
+            930
+          ],
+          [
+            1250,
+            700
+          ],
+          [
+            1860,
+            880
+          ],
+          [
+            2050,
+            720
+          ]
+        ],
+        "points": [
+          "crate_north"
+        ]
+      },
+      {
+        "spots": [
+          [
+            1950,
+            1900
+          ],
+          [
+            1250,
+            2010
+          ],
+          [
+            1620,
+            1760
+          ],
+          [
+            1230,
+            1640
+          ]
+        ],
+        "points": [
+          "crate_south"
+        ]
+      },
+      {
+        "spots": [
+          [
+            1380,
+            960
+          ],
+          [
+            1800,
+            700
+          ],
+          [
+            1200,
+            2300
+          ],
+          [
+            650,
+            700
+          ],
+          [
+            750,
+            2100
+          ],
+          [
+            2250,
+            2280
+          ],
+          [
+            600,
+            1750
+          ],
+          [
+            900,
+            1350
+          ]
+        ],
+        "points": [
+          "mine_pickup",
+          "pickup_arm",
+          "pickup_leg"
+        ]
+      },
+      {
+        "spots": [
+          [
+            3500,
+            3500
+          ],
+          [
+            1620,
+            2600
+          ],
+          [
+            2500,
+            2900
+          ],
+          [
+            900,
+            2700
+          ],
+          [
+            3400,
+            2700
+          ],
+          [
+            2000,
+            2800
+          ]
+        ],
+        "points": [
+          "drone_que_solo_vuela_hacia_abajo",
+          "vaso_que_nunca_se_vacia"
+        ]
+      },
+      {
+        "spots": [
+          [
+            1500,
+            1500
+          ],
+          [
+            1300,
+            1480
+          ],
+          [
+            700,
+            1900
+          ],
+          [
+            620,
+            850
+          ]
+        ],
+        "points": [
+          "banco_descanso"
+        ]
+      }
+    ],
+    "bundles": [
+      [
+        {
+          "npcs": {
+            "paca": [
+              1450,
+              720
+            ],
+            "eusebio": [
+              1560,
+              770
+            ]
+          }
+        },
+        {
+          "npcs": {
+            "paca": [
+              1950,
+              780
+            ],
+            "eusebio": [
+              2050,
+              840
+            ]
+          }
+        },
+        {
+          "npcs": {
+            "paca": [
+              1260,
+              860
+            ],
+            "eusebio": [
+              1300,
+              960
+            ]
+          }
+        },
+        {
+          "npcs": {
+            "paca": [
+              1500,
+              880
+            ],
+            "eusebio": [
+              1500,
+              990
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "npcs": {
+            "seta": [
+              1500,
+              1680
+            ],
+            "anselmo": [
+              1400,
+              1730
+            ]
+          }
+        },
+        {
+          "npcs": {
+            "seta": [
+              1880,
+              1640
+            ],
+            "anselmo": [
+              1790,
+              1710
+            ]
+          }
+        },
+        {
+          "npcs": {
+            "seta": [
+              1500,
+              1850
+            ],
+            "anselmo": [
+              1580,
+              1920
+            ]
+          }
+        },
+        {
+          "npcs": {
+            "seta": [
+              1300,
+              1760
+            ],
+            "anselmo": [
+              1400,
+              1800
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "evidence": {
+            "e_aceite": [
+              1750,
+              620
+            ],
+            "e_manolo": [
+              1800,
+              240
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "e_aceite": [
+              1400,
+              620
+            ],
+            "e_manolo": [
+              1250,
+              230
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "e_aceite": [
+              2130,
+              640
+            ],
+            "e_manolo": [
+              2560,
+              330
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "e_aceite": [
+              1600,
+              640
+            ],
+            "e_manolo": [
+              1500,
+              380
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "evidence": {
+            "e_soldadura_1": [
+              1000,
+              350
+            ],
+            "e_soldadura_2": [
+              560,
+              1500
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "e_soldadura_1": [
+              620,
+              560
+            ],
+            "e_soldadura_2": [
+              560,
+              2150
+            ]
+          }
+        },
+        {
+          "evidence": {
+            "e_soldadura_1": [
+              1330,
+              350
+            ],
+            "e_soldadura_2": [
+              560,
+              1100
+            ]
+          }
+        }
+      ]
     ]
   }
 }

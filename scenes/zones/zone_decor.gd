@@ -358,17 +358,17 @@ func _pebbles(at: Vector2) -> void:
 func _scrap(at: Vector2) -> void:
 	var metal: Color = Palette.HIERRO_OSCURO if _rng.randf() < 0.5 else Palette.OXIDO
 	var turn: Transform2D = Transform2D(_rng.randf() * TAU, at)
-	var half: Vector2 = Vector2(_rng.randf_range(12.0, 24.0), _rng.randf_range(7.0, 13.0))
+	var half: Vector2 = Vector2(_rng.randf_range(8.0, 15.0), _rng.randf_range(5.0, 8.0))
 	var plate: PackedVector2Array = turn * PackedVector2Array([
 		-half, Vector2(half.x * 0.6, -half.y), Vector2(half.x, 0.0), half, Vector2(-half.x, half.y * 0.7),
 	])
 	_batch.add_fan(at + Vector2(5.0, 4.0), Transform2D(0.0, Vector2(5.0, 4.0)) * plate, SHADOW_COLOR)
 	_outlined(at, plate, metal)
 	_batch.add_line(turn * Vector2(-half.x * 0.6, 0.0), turn * Vector2(half.x * 0.5, 0.0), metal.lightened(0.3), 2.0)
-	var pipe: Vector2 = at + Vector2(_rng.randf_range(-26.0, 26.0), _rng.randf_range(10.0, 20.0))
-	var end: Vector2 = pipe + Vector2.from_angle(_rng.randf_range(-0.6, 0.6)) * _rng.randf_range(18.0, 34.0)
-	_batch.add_line(pipe, end, Palette.INK, 8.0)
-	_batch.add_line(pipe, end, Palette.HIERRO.darkened(0.2), 4.0)
+	var pipe: Vector2 = at + Vector2(_rng.randf_range(-20.0, 20.0), _rng.randf_range(8.0, 15.0))
+	var end: Vector2 = pipe + Vector2.from_angle(_rng.randf_range(-0.6, 0.6)) * _rng.randf_range(12.0, 22.0)
+	_batch.add_line(pipe, end, Palette.INK, 5.0)
+	_batch.add_line(pipe, end, Palette.HIERRO.darkened(0.2), 2.6)
 
 
 func _cable(at: Vector2) -> void:
@@ -402,18 +402,18 @@ func _litter(at: Vector2) -> void:
 	for _index: int in range(_rng.randi_range(2, 4)):
 		var spot: Vector2 = at + Vector2(_rng.randf_range(-30.0, 30.0), _rng.randf_range(-20.0, 20.0))
 		var turn: Transform2D = Transform2D(_rng.randf() * TAU, spot)
-		var half: Vector2 = Vector2(9.0, 6.5) * _rng.randf_range(0.7, 1.15)
+		var half: Vector2 = Vector2(4.6, 3.4) * _rng.randf_range(0.7, 1.15)
 		var paper: Color = Palette.HUESO.darkened(_rng.randf_range(0.12, 0.38))
-		_outlined(spot, turn * PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]), paper, 1.5)
-		_batch.add_line(turn * Vector2(-half.x * 0.6, -1.0), turn * Vector2(half.x * 0.6, -1.0), Color(Palette.INK, 0.5), 1.4)
+		_outlined(spot, turn * PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]), paper, 1.0)
+		_batch.add_line(turn * Vector2(-half.x * 0.6, -1.0), turn * Vector2(half.x * 0.6, -1.0), Color(Palette.INK, 0.5), 0.8)
 
 
 func _planks(at: Vector2) -> void:
 	for index: int in range(_rng.randi_range(2, 4)):
-		var turn: Transform2D = Transform2D(_rng.randf_range(-0.7, 0.7), at + Vector2(_rng.randf_range(-12.0, 12.0), float(index) * 9.0))
-		var half: Vector2 = Vector2(_rng.randf_range(18.0, 32.0), 3.8)
+		var turn: Transform2D = Transform2D(_rng.randf_range(-0.7, 0.7), at + Vector2(_rng.randf_range(-12.0, 12.0), float(index) * 6.0))
+		var half: Vector2 = Vector2(_rng.randf_range(10.0, 17.0), 2.3)
 		var wood: Color = Palette.OXIDO.lerp(Palette.HUESO, _rng.randf_range(0.05, 0.35)).darkened(0.15)
-		_outlined(turn.origin, turn * PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]), wood, 1.8)
+		_outlined(turn.origin, turn * PackedVector2Array([-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]), wood, 1.2)
 
 
 func _cells(at: Vector2) -> void:

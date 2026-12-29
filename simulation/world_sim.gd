@@ -32,6 +32,8 @@ var events: EventSystem = EventSystem.new()
 var population: PopulationSystem = PopulationSystem.new()
 var missions: MissionSystem = MissionSystem.new()
 var festivals: FestivalSystem = FestivalSystem.new()
+## El humor de cada raza tras un suceso gordo (P-14, ADR 0115).
+var moods: SpeciesMoods = SpeciesMoods.new()
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var species_data: Dictionary = {}
 var npcs: Dictionary = {}
@@ -91,6 +93,7 @@ func start(seed_value: int, data: Dictionary) -> void:
 	truth.restore(data["truth"])
 	events.restore(data["events"])
 	missions.restore(data["missions"])
+	moods.restore(data.get("moods", {}))
 	festivals.restore(self, data["festivals"])
 	for entry: Dictionary in data["npcs"]:
 		var npc: NpcState = NpcState.from_dict(entry)
@@ -173,7 +176,7 @@ func spawn(species: String, at: Vector2, origin: String) -> NpcState:
 	npc.species = species
 	npc.name = _free_name(species, info)
 	npc.role = _needed_role(species)
-	npc.group = species
+	Gangs.assign(npc)
 	npc.origin = origin
 	npc.born = elapsed
 	npc.pos = at
@@ -261,7 +264,7 @@ func to_dict() -> Dictionary:
 		"last_seen_day": last_seen_day, "next_npc": next_npc, "group_beliefs": group_beliefs,
 		"player_standing": player_standing, "species_relation": species_relation, "relations": relations.values,
 		"truth": truth.to_list(), "events": events.to_dict(), "missions": missions.to_dict(),
-		"festivals": festivals.to_dict(), "npcs": list,
+		"festivals": festivals.to_dict(), "moods": moods.current, "npcs": list,
 	}
 
 
@@ -286,6 +289,8 @@ func _step() -> void:
 	# (ADR 0059).
 	for id: String in npc_ids:
 		(npcs[id] as NpcState).calm_down(CALM_PER_STEP)
+	if _steps % SpeciesMoods.INTERVAL == 0:
+		moods.step(self)
 	if stabilized:
 		return
 	rumors.step(self)

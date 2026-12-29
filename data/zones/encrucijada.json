@@ -1244,6 +1244,106 @@
         40,
         160
       ]
+    ],
+    "fondo_senal_confusa": [
+      [
+        3210,
+        1910
+      ],
+      [
+        4050,
+        610
+      ],
+      [
+        810,
+        4210
+      ],
+      [
+        2870,
+        2730
+      ],
+      [
+        958,
+        334
+      ],
+      [
+        218,
+        3314
+      ]
+    ],
+    "fondo_maletas": [
+      [
+        3258,
+        1922
+      ],
+      [
+        4098,
+        622
+      ],
+      [
+        858,
+        4222
+      ],
+      [
+        2918,
+        2742
+      ]
+    ],
+    "fondo_semaforo": [
+      [
+        250,
+        1090
+      ],
+      [
+        470,
+        2610
+      ],
+      [
+        3990,
+        3030
+      ],
+      [
+        1020,
+        330
+      ],
+      [
+        280,
+        3310
+      ]
+    ],
+    "fondo_conos": [
+      [
+        298,
+        1104
+      ],
+      [
+        518,
+        2624
+      ],
+      [
+        4038,
+        3044
+      ]
+    ],
+    "fondo_farol": [
+      [
+        1850,
+        2650
+      ],
+      [
+        2450,
+        3370
+      ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        1906,
+        2660
+      ],
+      [
+        2506,
+        3380
+      ]
     ]
   },
   "id": "encrucijada",
@@ -1296,7 +1396,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "gel_memoria",
-      "prop": "panel",
+      "prop": "maletas",
       "size": [
         72,
         96
@@ -1306,11 +1406,47 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "senal_confusa",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_senal_confusa",
+      "id_prefix": "fondo_senal_confusa",
+      "material": "madera_cuantica",
+      "prop": "senal_confusa"
+    },
+    {
+      "at": "fondo_maletas",
+      "id_prefix": "fondo_maletas",
+      "material": "fibra_fotonica",
+      "prop": "maletas"
+    },
+    {
+      "at": "fondo_semaforo",
+      "id_prefix": "fondo_semaforo",
+      "material": "aleacion_magnetica",
+      "prop": "semaforo"
+    },
+    {
+      "at": "fondo_conos",
+      "id_prefix": "fondo_conos",
+      "material": "fibra_fotonica",
+      "prop": "conos"
+    },
+    {
+      "at": "fondo_farol",
+      "id_prefix": "fondo_farol",
+      "material": "cristal_plasma",
+      "prop": "farol"
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
     }
   ],
   "species": [

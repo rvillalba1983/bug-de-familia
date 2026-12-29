@@ -138,6 +138,9 @@ func open(target: NpcState) -> void:
 ## Saludo según el oficio del habitante. Sin línea de rol, el saludo normal.
 func _greeting(who: NpcState) -> String:
 	var info: Dictionary = world.sim.species_data.get(who.species, {})
+	var moody: Array = world.sim.moods.greetings(who.species)
+	if not moody.is_empty():
+		return moody[absi((who.id + str(who.memories.size())).hash()) % moody.size()]
 	var por_rol: Dictionary = info.get("role_lines", {})
 	var lines: Array = por_rol.get(who.role, [])
 	if lines.is_empty():
@@ -197,11 +200,12 @@ func _wrap_option(entry: Array) -> Array:
 func _exhaust_option() -> void:
 	var warnings: int = int(_warnings.get(npc.id, 0)) + 1
 	_warnings[npc.id] = warnings
-	if warnings > WARNINGS_BEFORE_FIGHT:
+	var patience: int = WARNINGS_BEFORE_FIGHT - int(world.sim.moods.mood_of(npc.species) == SpeciesMoods.ANGRY)
+	if warnings > patience:
 		_hit()
 		return
 	npc.feel("ira", BADMOUTH_ANGER)
-	_say(_random_line(npc, "threat" if warnings == WARNINGS_BEFORE_FIGHT else "annoyed"))
+	_say(_random_line(npc, "threat" if warnings == patience else "annoyed"))
 	_show_options()
 
 

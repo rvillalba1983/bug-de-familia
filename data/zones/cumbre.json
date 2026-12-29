@@ -1222,6 +1222,104 @@
         160,
         280
       ]
+    ],
+    "fondo_banderin_cumbre": [
+      [
+        3750,
+        2750
+      ],
+      [
+        2730,
+        2670
+      ],
+      [
+        1390,
+        3390
+      ],
+      [
+        3700,
+        1334
+      ],
+      [
+        2780,
+        3914
+      ]
+    ],
+    "fondo_trineo": [
+      [
+        3810,
+        2762
+      ],
+      [
+        2790,
+        2682
+      ],
+      [
+        1450,
+        3402
+      ]
+    ],
+    "fondo_muneco_nieve": [
+      [
+        270,
+        1990
+      ],
+      [
+        1650,
+        2090
+      ],
+      [
+        410,
+        4450
+      ]
+    ],
+    "fondo_grulla_papel": [
+      [
+        328,
+        1998
+      ],
+      [
+        1708,
+        2098
+      ],
+      [
+        468,
+        4458
+      ],
+      [
+        3210,
+        3350
+      ],
+      [
+        3270,
+        3364
+      ],
+      [
+        4290,
+        790
+      ],
+      [
+        4350,
+        804
+      ],
+      [
+        850,
+        330
+      ],
+      [
+        910,
+        344
+      ]
+    ],
+    "fondo_cairn": [
+      [
+        3650,
+        1330
+      ],
+      [
+        2730,
+        3910
+      ]
     ]
   },
   "id": "cumbre",
@@ -1274,7 +1372,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "grulla_papel",
       "size": [
         72,
         96
@@ -1284,11 +1382,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "banderin_cumbre",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_banderin_cumbre",
+      "id_prefix": "fondo_banderin_cumbre",
+      "material": "fibra_fotonica",
+      "prop": "banderin_cumbre"
+    },
+    {
+      "at": "fondo_trineo",
+      "id_prefix": "fondo_trineo",
+      "material": "madera_cuantica",
+      "prop": "trineo"
+    },
+    {
+      "at": "fondo_muneco_nieve",
+      "id_prefix": "fondo_muneco_nieve",
+      "material": "bioceramica",
+      "prop": "muneco_nieve"
+    },
+    {
+      "at": "fondo_grulla_papel",
+      "id_prefix": "fondo_grulla_papel",
+      "material": "gel_memoria",
+      "prop": "grulla_papel"
+    },
+    {
+      "at": "fondo_cairn",
+      "id_prefix": "fondo_cairn",
+      "material": "bioceramica",
+      "prop": "cairn"
     }
   ],
   "species": [

@@ -876,6 +876,98 @@
         40,
         200
       ]
+    ],
+    "fondo_silla_dentista": [
+      [
+        4130,
+        2330
+      ],
+      [
+        4770,
+        1050
+      ],
+      [
+        950,
+        950
+      ]
+    ],
+    "fondo_vaso_dentadura": [
+      [
+        4176,
+        2342
+      ],
+      [
+        4816,
+        1062
+      ],
+      [
+        996,
+        962
+      ],
+      [
+        1812,
+        1198
+      ],
+      [
+        312,
+        638
+      ],
+      [
+        3272,
+        1178
+      ]
+    ],
+    "fondo_cepillo_gigante": [
+      [
+        1770,
+        1190
+      ],
+      [
+        270,
+        630
+      ],
+      [
+        3230,
+        1170
+      ],
+      [
+        3790,
+        230
+      ],
+      [
+        2910,
+        190
+      ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        5450,
+        790
+      ],
+      [
+        2550,
+        2430
+      ]
+    ],
+    "fondo_dispensador_turnos": [
+      [
+        5510,
+        796
+      ],
+      [
+        2610,
+        2436
+      ]
+    ],
+    "fondo_caja_fuerte": [
+      [
+        3840,
+        240
+      ],
+      [
+        2960,
+        200
+      ]
     ]
   },
   "homes": {
@@ -965,6 +1057,42 @@
         70,
         70
       ]
+    },
+    {
+      "at": "fondo_silla_dentista",
+      "id_prefix": "fondo_silla_dentista",
+      "material": "nanoacero",
+      "prop": "silla_dentista"
+    },
+    {
+      "at": "fondo_vaso_dentadura",
+      "id_prefix": "fondo_vaso_dentadura",
+      "material": "bioceramica",
+      "prop": "vaso_dentadura"
+    },
+    {
+      "at": "fondo_cepillo_gigante",
+      "id_prefix": "fondo_cepillo_gigante",
+      "material": "cristal_plasma",
+      "prop": "cepillo_gigante"
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
+    },
+    {
+      "at": "fondo_dispensador_turnos",
+      "id_prefix": "fondo_dispensador_turnos",
+      "material": "fibra_fotonica",
+      "prop": "dispensador_turnos"
+    },
+    {
+      "at": "fondo_caja_fuerte",
+      "id_prefix": "fondo_caja_fuerte",
+      "material": "nanoacero",
+      "prop": "caja_fuerte"
     }
   ],
   "species": [

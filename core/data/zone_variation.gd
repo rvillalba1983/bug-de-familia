@@ -8,10 +8,15 @@ extends RefCounted
 ## - `points`: claves de `geometry` con un punto (cajas y piezas sueltas).
 ## - `routes`: claves de `geometry` con una ruta, que se muda entera (progenitores).
 ## - `mine_spots`: puntos entre los que se eligen las minas.
+## - `sets`: más repartos como el de arriba, cada uno con sus `spots` (ADR 0113).
+## - `bundles`: cosas que solo tienen sentido juntas. Cada una es una lista de opciones
+##   {grupo: {id: punto}} y en cada partida toca una.
 ## El caso puede traer `secret`: {from, to, texts}. En la mitad de las partidas lo que
 ## destraba un reto no lo cuenta `from`, sino `to`, y sus frases cambian por las de `texts`.
 ##
 ## El reparto se sortea una vez por zona y partida, y se guarda en `ZoneRecord`.
+
+const GROUPS: Array[String] = ["npcs", "evidence", "points", "routes"]
 
 
 static func generate(zone: ZoneDefinition, case_data: Dictionary, seed_value: int) -> Dictionary:
@@ -23,16 +28,26 @@ static func generate(zone: ZoneDefinition, case_data: Dictionary, seed_value: in
 		layout["plan"] = int(zone.data["plan"])
 	if spec.is_empty():
 		return layout
-	var spots: Array = _shuffled(spec["spots"], rng)
-	for group: String in ["npcs", "evidence", "points", "routes"]:
-		var placed: Dictionary = {}
-		for id: String in spec.get(group, []):
-			placed[id] = spots.pop_back()
-		layout[group] = placed
+	for group: String in GROUPS:
+		layout[group] = {}
+	_deal(spec, layout, rng)
+	for part: Dictionary in spec.get("sets", []):
+		_deal(part, layout, rng)
+	for options: Array in spec.get("bundles", []):
+		var chosen: Dictionary = options[rng.randi_range(0, options.size() - 1)]
+		for group: String in chosen:
+			(layout[group] as Dictionary).merge(chosen[group])
 	if spec.has("mine_spots"):
 		var count: int = zone.points(_mines_key(zone)).size()
 		layout["mines"] = _shuffled(spec["mine_spots"], rng).slice(0, count)
 	return layout
+
+
+static func _deal(part: Dictionary, layout: Dictionary, rng: RandomNumberGenerator) -> void:
+	var spots: Array = _shuffled(part["spots"], rng)
+	for group: String in GROUPS:
+		for id: String in part.get(group, []):
+			layout[group][id] = spots.pop_back()
 
 
 ## Copia de la zona con los objetos, las rutas y las minas de este reparto.
@@ -76,7 +91,8 @@ static func _swap_secret(case_data: Dictionary) -> void:
 
 
 static func _mines_key(zone: ZoneDefinition) -> String:
-	return zone.data["hazards"]["mines"]["at"]
+	# La primera ciudad monta sus minas sin pasar por `hazards`.
+	return zone.data["hazards"]["mines"]["at"] if zone.data.has("hazards") else "mines"
 
 
 ## La ruta conserva su forma y pasa a empezar en `at`.

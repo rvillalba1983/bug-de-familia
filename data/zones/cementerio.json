@@ -1002,6 +1002,136 @@
         80,
         40
       ]
+    ],
+    "fondo_ataud_robot": [
+      [
+        3590,
+        2890
+      ],
+      [
+        2250,
+        2750
+      ],
+      [
+        2370,
+        1090
+      ],
+      [
+        110,
+        1810
+      ],
+      [
+        2390,
+        230
+      ],
+      [
+        2404,
+        278
+      ],
+      [
+        1090,
+        2170
+      ],
+      [
+        1104,
+        2218
+      ]
+    ],
+    "fondo_corona_flores": [
+      [
+        3650,
+        2898
+      ],
+      [
+        2310,
+        2758
+      ],
+      [
+        2430,
+        1098
+      ],
+      [
+        170,
+        1818
+      ],
+      [
+        594,
+        3940
+      ],
+      [
+        3554,
+        1600
+      ],
+      [
+        3474,
+        3600
+      ],
+      [
+        1814,
+        4020
+      ],
+      [
+        2710,
+        1810
+      ],
+      [
+        3830,
+        650
+      ]
+    ],
+    "fondo_farol": [
+      [
+        550,
+        3930
+      ],
+      [
+        3510,
+        1590
+      ],
+      [
+        3430,
+        3590
+      ],
+      [
+        1770,
+        4010
+      ],
+      [
+        2462,
+        260
+      ],
+      [
+        1162,
+        2200
+      ],
+      [
+        2584,
+        3944
+      ],
+      [
+        1004,
+        1144
+      ]
+    ],
+    "fondo_coche_prensado": [
+      [
+        2768,
+        1816
+      ],
+      [
+        3888,
+        656
+      ]
+    ],
+    "fondo_fila_sillas": [
+      [
+        2530,
+        3950
+      ],
+      [
+        950,
+        1150
+      ]
     ]
   },
   "id": "cementerio",
@@ -1054,7 +1184,7 @@
       "at": "archivos",
       "id_prefix": "archivo",
       "material": "fibra_fotonica",
-      "prop": "panel",
+      "prop": "corona_flores",
       "size": [
         72,
         96
@@ -1064,11 +1194,41 @@
       "at": "tunel",
       "id_prefix": "tunel",
       "material": "cristal_plasma",
-      "prop": "camara",
+      "prop": "farol",
       "size": [
         96,
         96
       ]
+    },
+    {
+      "at": "fondo_ataud_robot",
+      "id_prefix": "fondo_ataud_robot",
+      "material": "madera_cuantica",
+      "prop": "ataud_robot"
+    },
+    {
+      "at": "fondo_corona_flores",
+      "id_prefix": "fondo_corona_flores",
+      "material": "bioceramica",
+      "prop": "corona_flores"
+    },
+    {
+      "at": "fondo_farol",
+      "id_prefix": "fondo_farol",
+      "material": "cristal_plasma",
+      "prop": "farol"
+    },
+    {
+      "at": "fondo_coche_prensado",
+      "id_prefix": "fondo_coche_prensado",
+      "material": "nanoacero",
+      "prop": "coche_prensado"
+    },
+    {
+      "at": "fondo_fila_sillas",
+      "id_prefix": "fondo_fila_sillas",
+      "material": "nanoacero",
+      "prop": "fila_sillas"
     }
   ],
   "species": [

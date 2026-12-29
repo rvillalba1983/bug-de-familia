@@ -416,10 +416,12 @@ func _build_look() -> void:
 	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), decor_clear_points())
 	var casters: Array[Dictionary] = []
 	var lights: Array[Dictionary] = []
-	for index: int in range(shape_blocks().size()):
-		decor.add_block(shape_blocks()[index], Palette.NEONES[index % Palette.NEONES.size()])
 	for node: Node in actors.get_children():
-		if node is Wall:
+		if node is ZoneStructure:
+			var structure: ZoneStructure = node
+			casters.append({"footprint": structure.footprint, "height": ZoneStructure.SHADOW_HEIGHT})
+			lights.append_array(structure.night_lights())
+		elif node is Wall:
 			var wall: Wall = node
 			if wall.kind != Wall.Kind.DOOR and not wall.is_tree():
 				casters.append({"footprint": wall.footprint, "height": wall.front_height})
@@ -459,7 +461,7 @@ func decor_clear_points() -> Array[Vector2]:
 			for step: int in range(3):
 				result.append(trail[index].lerp(trail[index + 1], float(step) / 3.0))
 	for node: Node in actors.get_children():
-		if node is Node2D and not (node is Wall or node is Thicket or node is Guard):
+		if node is Node2D and not (node is Wall or node is Thicket or node is ZoneStructure or node is Guard):
 			result.append((node as Node2D).position)
 	return result
 
@@ -473,8 +475,12 @@ func _build_walls() -> void:
 		_add_wall(rect, SandboxLayout.WALL_FRONT_HEIGHT, Wall.Kind.SOLID)
 	for rect: Rect2 in low_cover_rects():
 		_add_wall(rect, SandboxLayout.LOW_FRONT_HEIGHT, Wall.Kind.LOW)
-	for rect: Rect2 in shape_blocks():
-		_add_blocker(rect)
+	var blocks: Array[Rect2] = shape_blocks()
+	for index: int in range(blocks.size()):
+		_add_blocker(blocks[index])
+		var structure: ZoneStructure = ZoneStructure.new()
+		structure.setup(blocks[index], definition.id, index)
+		actors.add_child(structure)
 	var doors: Array[Rect2] = door_rects()
 	# Las puertas de un caso las monta `ZoneChallenges`, que sabe abrirlas.
 	if not doors.is_empty() and case_data().is_empty():
@@ -482,7 +488,7 @@ func _build_walls() -> void:
 		door.label_key = "ITEM_DOOR"
 
 
-## Los bloques de forma no se dibujan como muro: cierran el paso y oscurecen.
+## Los bloques de forma solo cierran el paso: lo que se ve lo pone `ZoneStructure`.
 func _add_blocker(rect: Rect2) -> void:
 	var body: StaticBody2D = StaticBody2D.new()
 	body.collision_layer = PhysicsLayers.WALLS
@@ -1446,8 +1452,6 @@ func _draw() -> void:
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	MapEdge.paint(self, texture, floor_rect(), art[1])
 	draw_texture_rect(texture, floor_rect(), true, art[1])
-	for block: Rect2 in shape_blocks():
-		draw_rect(block, COLOR_BACKGROUND)
 	if zone_hazards != null:
 		for awning: Rect2 in zone_hazards.awnings:
 			draw_texture_rect(PropArt.texture("toldo"), awning, false)

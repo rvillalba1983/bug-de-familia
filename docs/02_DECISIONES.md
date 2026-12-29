@@ -356,6 +356,9 @@ genéricas. Coste: 0 créditos; síntesis local, sin servicios externos.
 
 - Decisión del director: las salidas a otras zonas son **caminos sinuosos o semiescondidos, con carteles antiguos
   y gastados**, no filas de edificios. Ver `adr/0107-caminos-entre-zonas.md`.
+- **29-dic:** los espacios cerrados de cada zona dan carácter: son estructuras según su historia (montañas, basura,
+  tumbas...), nunca bloques negros ni edificios iguales. Ver `adr/0108-estructuras-con-historia.md`.
+- **29-dic:** las salidas no tienen por qué ser siempre senderos: varían con la zona.
 - Decisión del director: **cada zona tiene su propio plano** (`adr/0106-planos-propios-por-zona.md`).
 
 ## Corredores delimitados por edificios (post-beta, 17-nov) — SUSTITUIDA el 29-dic

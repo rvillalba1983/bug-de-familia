@@ -3,14 +3,13 @@ extends Node3D
 ## Volumen de los edificios a partir de las paredes, fachadas y bloques que ya tiene la zona.
 ## Todo va en una sola malla; las puertas van aparte porque se abren. Alturas provisionales.
 
+const STRUCTURE_SHADER: Shader = preload("res://view3d/structure.gdshader")
 const SHADER: Shader = preload("res://view3d/building.gdshader")
 const TALL: Dictionary = {Wall.Kind.SOLID: 3.4, Wall.Kind.LOW: 1.3, Wall.Kind.DOOR: 3.0}
 const HOUSE_MIN: float = 110.0
 const HOUSE_MAX: float = 240.0
 const HOUSE_EXTRA: float = 70.0
 const BUILDING_ART_SCALE: float = 0.62
-const BLOCK_HEIGHT: float = 260.0
-const BLOCK_EXTRA: float = 170.0
 ## Casas de relleno fuera del mapa, en dos filas, para que no se vea el borde.
 ## Provisional: hasta dónde se ve la maleza y cuánto se separan las capas de su dibujo.
 const THICKET_SEEN: float = 2600.0
@@ -26,6 +25,7 @@ var _tool: SurfaceTool
 var _walls: MeshInstance3D
 var _doors: Dictionary = {}
 var _look: ShaderMaterial
+var _structure_look: ShaderMaterial
 var _pending: bool = false
 
 
@@ -38,6 +38,7 @@ func setup(zone: ZoneBase) -> void:
 	_walls.scale = Vector3.ONE * WorldView.SCALE
 	add_child(_walls)
 	_build_walls()
+	_build_structures()
 	_build_facades()
 	_build_plants()
 	_build_thickets()
@@ -46,8 +47,9 @@ func setup(zone: ZoneBase) -> void:
 
 
 func set_look(tint: Color, night: bool) -> void:
-	_look.set_shader_parameter(&"tint", tint)
-	_look.set_shader_parameter(&"night", 1.0 if night else 0.0)
+	for look: ShaderMaterial in [_look, _structure_look]:
+		look.set_shader_parameter(&"tint", tint)
+		look.set_shader_parameter(&"night", 1.0 if night else 0.0)
 
 
 func update_doors() -> void:
@@ -82,8 +84,6 @@ func _build_walls() -> void:
 				doors.append(node)
 			else:
 				_add_wall(node as Wall, rng)
-	for block: Rect2 in _zone.shape_blocks():
-		_add_houses(block, BLOCK_HEIGHT, BLOCK_EXTRA, rng)
 	_add_skyline(rng)
 	_walls.mesh = _tool.commit()
 	for door: Wall in doors:
@@ -169,6 +169,25 @@ func _add_face(corner: Vector3, right: Vector3, up: Vector3, color: Color) -> vo
 	for part: Vector2 in [Vector2.ZERO, Vector2.ONE, Vector2(1, 0), Vector2.ZERO, Vector2(0, 1), Vector2.ONE]:
 		_tool.set_uv(part * size)
 		_tool.add_vertex(corner + right * part.x + up * part.y)
+
+
+## Las estructuras de cada zona, con el mismo modelo que las dibuja en 2D. Una malla por
+## estructura: así la cámara descarta las que no ve.
+func _build_structures() -> void:
+	_structure_look = ShaderMaterial.new()
+	_structure_look.shader = STRUCTURE_SHADER
+	for node: Node in _zone.actors.get_children():
+		if not node is ZoneStructure:
+			continue
+		var structure: ZoneStructure = node
+		var tool: SurfaceTool = SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		structure.model.build_3d(tool, structure.footprint.position, structure.rise())
+		var shape: MeshInstance3D = MeshInstance3D.new()
+		shape.mesh = tool.commit()
+		shape.material_override = _structure_look
+		shape.scale = _walls.scale
+		add_child(shape)
 
 
 ## Los dibujos de las fachadas van pegados al volumen.

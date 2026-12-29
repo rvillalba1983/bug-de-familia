@@ -1,6 +1,9 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, errantes y primera ciudad):** los grupos errantes recuerdan todo lo que les haces y tus IAs
+>   contestan por ti (**ADR 0112**); en la primera ciudad cambian de sitio testigos, pruebas, cosas sueltas y minas
+>   en cada partida (**ADR 0113**). Falta que el director lo juegue.
 > - **Estado (29-dic, misiones cortas):** 46 misiones cortas, dos por zona, cada una con su recinto, y el recinto del
 >   caso con planta y muro propios en las 23 zonas (**ADR 0111**). Falta que el director lo juegue. Siguiente, aprobado:
 >   memoria de los errantes, reparto de la primera ciudad, motivaciones de los vecinos, humor de una raza tras un

@@ -560,20 +560,29 @@ def _comprobar_reparto(zona: dict[str, Any], geometria: dict[str, Any], rel: str
     reparto = zona.get("variation")
     if reparto is None:
         return
-    movidos = 0
-    for grupo, validos in (
-        ("npcs", [n.get("id") for n in caso.get("npcs", [])]),
-        ("evidence", [e.get("id") for e in caso.get("evidence", [])]),
-        ("points", list(geometria)),
-        ("routes", list(geometria)),
-    ):
-        movidos += len(reparto.get(grupo, []))
-        for clave in reparto.get(grupo, []):
-            if validos and clave not in validos:
-                informe.error(rel, "variation.%s: '%s' no existe" % (grupo, clave))
-    if len(reparto.get("spots", [])) <= movidos:
-        informe.error(rel, "variation.spots: hacen falta mas puntos que cosas que mover (%d)" % movidos)
-    minas = zona.get("hazards", {}).get("mines", {}).get("at")
+    validos = {
+        "npcs": [n.get("id") for n in caso.get("npcs", [])],
+        "evidence": [e.get("id") for e in caso.get("evidence", [])],
+        "points": list(geometria),
+        "routes": list(geometria),
+    }
+    for parte in [reparto] + reparto.get("sets", []):
+        movidos = 0
+        for grupo, conocidos in validos.items():
+            movidos += len(parte.get(grupo, []))
+            for clave in parte.get(grupo, []):
+                if conocidos and clave not in conocidos:
+                    informe.error(rel, "variation.%s: '%s' no existe" % (grupo, clave))
+        if len(parte.get("spots", [])) <= movidos:
+            informe.error(rel, "variation.spots: hacen falta mas puntos que cosas que mover (%d)" % movidos)
+    for opciones in reparto.get("bundles", []):
+        juntas = [sorted((g, i) for g, cosas in opcion.items() for i in cosas) for opcion in opciones]
+        if len(opciones) < 2 or any(j != juntas[0] for j in juntas):
+            informe.error(rel, "variation.bundles: hacen falta dos opciones o mas con las mismas cosas")
+        for grupo, clave in juntas[0] if juntas else []:
+            if grupo not in validos or (validos[grupo] and clave not in validos[grupo]):
+                informe.error(rel, "variation.bundles: '%s' no existe en %s" % (clave, grupo))
+    minas = zona.get("hazards", {}).get("mines", {}).get("at", "mines")
     if "mine_spots" in reparto and len(reparto["mine_spots"]) <= len(geometria.get(minas, [])):
         informe.error(rel, "variation.mine_spots: hacen falta mas puntos que minas")
 

@@ -34,6 +34,18 @@ func _case_of(zone: ZoneDefinition) -> Dictionary:
 	return DataFile.load_dictionary(str(zone.data["case"]))
 
 
+## Los de `spots`, los de cada reparto aparte y los de las cosas que van juntas.
+func _all_spots(spec: Dictionary) -> Array:
+	var spots: Array = spec["spots"].duplicate()
+	for part: Dictionary in spec.get("sets", []):
+		spots.append_array(part["spots"])
+	for options: Array in spec.get("bundles", []):
+		for option: Dictionary in options:
+			for group: String in option:
+				spots.append_array((option[group] as Dictionary).values())
+	return spots
+
+
 func test_same_seed_same_layout_and_other_seed_another_one() -> void:
 	for id: String in ZoneRegistry.load_default().ids():
 		var zone: ZoneDefinition = ZoneRegistry.load_default().zone(id)
@@ -75,7 +87,7 @@ func test_every_spot_is_reachable_and_far_from_danger() -> void:
 		zone.world_mode = true
 		add_child(zone)
 		var spec: Dictionary = ZoneRegistry.load_default().zone(id).data["variation"]
-		var spots: Array = spec["spots"]
+		var spots: Array = _all_spots(spec)
 		var mines: Array = spec.get("mine_spots", [])
 		for at: Array in spots + mines:
 			var point: Vector2 = Vector2(at[0], at[1])
@@ -84,17 +96,15 @@ func test_every_spot_is_reachable_and_far_from_danger() -> void:
 		for mine: Array in mines:
 			assert_float(Vector2(mine[0], mine[1]).distance_to(zone.start_point())).is_greater(200.0)
 			for at: Array in spots:
-				assert_float(Vector2(mine[0], mine[1]).distance_to(Vector2(at[0], at[1]))).is_greater(150.0)
+				var room: float = 100.0 if id == "despliegue_cero" else 150.0
+				assert_float(Vector2(mine[0], mine[1]).distance_to(Vector2(at[0], at[1]))).override_failure_message(
+					"%s: %s junto a la mina %s" % [id, at, mine]).is_greater(room)
 		# Los progenitores también caben enteros en cualquier punto.
 		for key: String in spec.get("routes", []):
-			for at: Array in spots:
+			for at: Array in spec["spots"]:
 				for point: Array in ZoneVariation._moved_route(zone.definition.points(key), at):
 					assert_bool(zone.nav.is_walkable(Vector2(point[0], point[1]))).override_failure_message(
 						"%s: %s no cabe en %s" % [id, key, at]).is_true()
-		if id == "despliegue_cero":
-			for mine: Vector2 in DespliegueCeroLayout.mines:
-				for at: Array in spots:
-					assert_float(mine.distance_to(Vector2(at[0], at[1]))).is_greater(100.0)
 		zone.free()
 	get_tree().paused = false
 
@@ -122,6 +132,44 @@ func test_the_mounted_zone_follows_its_layout_and_keeps_it() -> void:
 	await _start("desguace")
 	var saved: Dictionary = manager.records["desguace"].layout
 	assert_str(JSON.stringify(saved, "", true)).is_equal(JSON.stringify(JSON.parse_string(JSON.stringify(layout)), "", true))
+
+
+## ADR 0113: en la primera ciudad se mueven los testigos, las pruebas, las cosas sueltas y las minas.
+func test_the_first_city_changes_a_lot_between_games() -> void:
+	var zone: ZoneDefinition = ZoneRegistry.load_default().zone("despliegue_cero")
+	var seen: Dictionary = {}
+	for seed_value: int in range(60):
+		var layout: Dictionary = ZoneVariation.generate(zone, {}, seed_value)
+		var used: Array[Vector2] = []
+		for group: String in ZoneVariation.GROUPS:
+			for id: String in layout[group]:
+				var at: Vector2 = Vector2(layout[group][id][0], layout[group][id][1])
+				seen.get_or_add(id, {})[at] = true
+				for other: Vector2 in used:
+					assert_float(at.distance_to(other)).override_failure_message(
+						"partida %d: %s encima de otra cosa en %s" % [seed_value, id, at]).is_greater(60.0)
+				used.append(at)
+		assert_int((layout["mines"] as Array).size()).is_equal(DespliegueCeroLayout.mines.size())
+	assert_int(seen.size()).is_greater_equal(16)
+	for id: String in seen:
+		assert_int((seen[id] as Dictionary).size()).override_failure_message(id).is_greater(2)
+
+
+func test_the_first_city_is_built_with_its_layout() -> void:
+	Sandbox.forced_seed = 21
+	await _start("despliegue_cero")
+	var layout: Dictionary = manager.records["despliegue_cero"].layout
+	var city: DespliegueCeroZone = manager.current_zone as DespliegueCeroZone
+	var placed: Dictionary = {"crate_north": "crate_1", "mine_pickup": "mina_suelta", "pickup_arm": "pickup_arm_1"}
+	for key: String in placed:
+		var at: Array = layout["points"][key]
+		assert_vector((city.items[placed[key]] as Node2D).position).is_equal(Vector2(at[0], at[1]))
+	for index: int in range(city.mines.size()):
+		var at: Array = layout["mines"][index]
+		assert_vector((city.mines["mine_%d" % index] as Node2D).position).is_equal(Vector2(at[0], at[1]))
+	for id: String in ["paca", "seta"]:
+		var at: Array = layout["npcs"][id]
+		assert_vector((city.investigation.npc_nodes[id] as Node2D).position).is_equal(Vector2(at[0], at[1]))
 
 
 func test_games_from_before_are_not_reshuffled() -> void:

@@ -17,7 +17,7 @@ en el mismo sitio.
   su zona) y de las minas.
 - **Quién sabe el secreto:** en 12 casos, lo que destraba un reto lo cuenta uno u otro de los
   dos testigos. El que no lo sabe lo dice con otras frases (`secret` en el caso).
-- **Primera ciudad:** solo se mueven tres pruebas (`e_sombrero`, `e_acta` y `e_placa`). Su
+- **Primera ciudad** (ampliado en el ADR 0113): solo se mueven tres pruebas (`e_sombrero`, `e_acta` y `e_placa`). Su
   geometría la comparten sistemas propios y casi todo está atado a un edificio.
 - **Qué no cambia:** mapa, salas, puertas, guardias, historias, finales y rondas.
 - **Puntos autorizados, no al azar libre.** Cada zona declara en `variation` los puntos válidos.

@@ -167,6 +167,11 @@ COMBO_BACK,Volver a las piezas
 DOUBLE_BEATEN,Tu doble se desmonta. No te cabe nada de lo que llevaba.
 DOUBLE_BEATEN_PIECES,Tu doble se desmonta. Piezas que recuperas: %d.
 WANDER_BEATEN,«%s» huye en desbandada. Se acordarán de ti.
+WANDER_ONCE,una vez
+WANDER_TIMES,%d veces
+WANDER_REMEMBER_GIFT,Acordaos de la pieza que os di
+WANDER_LET_AI,Que conteste %s por mí
+WANDER_AI_SAYS,"(%s, por tu boca: «%s») %s"
 WANDER_BEATEN_PIECE,«%s» huye en desbandada y se deja una pieza de repuesto. Se acordarán de ti.
 CHAT_NO_SIGNAL,Sin señal: las IAs no pueden hablar aquí
 CHAT_SIGNAL_BACK,Señal recuperada

@@ -866,7 +866,14 @@ def _comprobar_rasgos(informe: Informe) -> None:
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
     """Grupos errantes de simulation/wanderers.gd (ADR 0062)."""
     rel = "data/world/wanderers.json"
-    grupos = (cargar_json(DATA / "world" / "wanderers.json", informe) or {}).get("groups", {})
+    datos_errantes = cargar_json(DATA / "world" / "wanderers.json", informe) or {}
+    grupos = datos_errantes.get("groups", {})
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    if set(datos_errantes.get("ais", {})) != set(ias):
+        informe.error(rel, "ais: tiene que hablar cada una de las IAs")
+    for nombre, ia in datos_errantes.get("ais", {}).items():
+        if ia.get("style") not in ("ayuda", "sabotea", "mezcla") or not ia.get("line"):
+            informe.error(rel, "ais.%s: necesita line y un style valido" % nombre)
     especies = cargar_json(DATA / "world" / "species.json", informe) or {}
     inicios: set[str] = set()
     for nombre, grupo in grupos.items():
@@ -885,7 +892,9 @@ def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> N
             informe.error(rel, "%s.start: ya sale otro grupo de '%s'" % (nombre, grupo["start"]))
         inicios.add(str(grupo.get("start")))
         dialogo = grupo.get("dialogue", {})
-        for nodo in ("alto", "enfado", "amigo", "vencido"):
+        if set(grupo.get("recall", {})) != {"regalo", "insulto", "paliza", "huida", "caza", "chivatazo"}:
+            informe.error(rel, "%s.recall: hace falta un recuerdo de cada tipo" % nombre)
+        for nodo in ("alto", "enfado", "amigo", "vencido", "escarmentados", "no_cuela", "por_el_regalo", "ia_bien", "ia_mal"):
             if nodo not in dialogo:
                 informe.error(rel, "%s.dialogue: falta '%s'" % (nombre, nodo))
         for nodo, datos in dialogo.items():
@@ -899,7 +908,7 @@ def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> N
                 if opcion.get("next") and opcion["next"] not in dialogo:
                     informe.error(rel, "%s: destino '%s' no existe" % (campo, opcion["next"]))
                 for marca in opcion.get("sets", []):
-                    if marca not in ("amigo", "enfadado", "pelea", "caza", "pista"):
+                    if marca not in ("amigo", "enfadado", "pelea", "caza", "pista", "regalo"):
                         informe.error(rel, "%s: marca '%s' desconocida" % (campo, marca))
 
 

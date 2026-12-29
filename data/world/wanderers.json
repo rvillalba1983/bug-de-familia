@@ -37,7 +37,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -168,7 +169,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -229,6 +231,17 @@
        ]
       },
       {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista",
+        "regalo"
+       ],
+       "cost_piece": true
+      },
+      {
        "text": "Buh",
        "next": "huyen",
        "requires": [],
@@ -241,7 +254,70 @@
        "sets": []
       }
      ]
+    },
+    "escarmentados": {
+     "text": "¿Otra vez con lo de la Comisión? Mira, chico, picamos dos veces porque se nos olvidó la primera. Hoy nos hemos tomado la pastilla.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "no_cuela": {
+     "text": "¿Sin rencores? Llevas ya varias palizas y varios «sin rencores». Un repuesto encima de la mesa y hablamos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "por_el_regalo": {
+     "text": "Es verdad, nos diste un repuesto. Fermín, enséñaselo. No, el repuesto. Venga, pelillos a la mar.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_bien": {
+     "text": "¡Qué educada la voz esa! ¿Es tu novia? ¿Tu madre? Pasad los dos.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_mal": {
+     "text": "¿Eso ha salido de tu boca? Al chico le habla la cabeza sola y encima mal. Apuntado.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
     }
+   },
+   "recall": {
+    "regalo": "Nos diste un repuesto {veces}. Fermín lo lleva puesto y presume.",
+    "insulto": "Nos has faltado al respeto {veces}. Está en la libreta, con fecha y tensión arterial.",
+    "paliza": "Nos has tumbado {veces}. A nuestra edad eso se llama fisioterapia, pero duele igual.",
+    "huida": "Saliste corriendo {veces}. Muy sano, correr. Nosotros ya no podemos ni irnos despacio.",
+    "caza": "Nos mandaste a por la Comisión {veces}. Nos dejamos allí un termo.",
+    "chivatazo": "Y nos echaste encima a la Comisión {veces}. Votaron si pegarnos. Salió que sí."
    }
   },
   "grupo_comision": {
@@ -281,7 +357,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -412,7 +489,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -473,6 +551,17 @@
        ]
       },
       {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista",
+        "regalo"
+       ],
+       "cost_piece": true
+      },
+      {
        "text": "Buh",
        "next": "huyen",
        "requires": [],
@@ -485,7 +574,70 @@
        "sets": []
       }
      ]
+    },
+    "escarmentados": {
+     "text": "Esa moción ya se votó. Dos veces. Las dos veces cobramos. Se rechaza por unanimidad y por experiencia.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "no_cuela": {
+     "text": "Reconciliación denegada: es la segunda paliza con el mismo impreso. Adjunta una pieza y se estudia.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "por_el_regalo": {
+     "text": "Se lee el acta de tu donación. Se oye un suspiro. Queda anulado tu expediente. Y el suspiro.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_bien": {
+     "text": "La asesora ha estado brillante. Tú no has dicho nada, que es lo que mejor haces. Aprobado.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_mal": {
+     "text": "Que conste en acta lo que ha dicho tu cabeza. Que conste dos veces. Quedas en contra por alusiones.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
     }
+   },
+   "recall": {
+    "regalo": "Consta en acta que donaste una pieza {veces}. El acta está en un marco. El marco es moho.",
+    "insulto": "Constan faltas al reglamento: {veces}. El reglamento lo escribimos después, pero constan.",
+    "paliza": "Nos has disuelto a golpes {veces}. Técnicamente seguimos reunidos desde entonces.",
+    "huida": "Abandonaste la sesión corriendo {veces}. Sin pedir la palabra. Sin pedir ni la puerta.",
+    "caza": "Nos enviaste contra la Excursión {veces}. La moción sigue abierta y nosotros, un poco también.",
+    "chivatazo": "Y nos mandaste a la Excursión {veces}. Pegaban con el bocadillo. El de tortilla deja marca."
    }
   },
   "grupo_inspeccion": {
@@ -525,7 +677,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -656,7 +809,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -717,6 +871,17 @@
        ]
       },
       {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista",
+        "regalo"
+       ],
+       "cost_piece": true
+      },
+      {
        "text": "Buh",
        "next": "huyen",
        "requires": [],
@@ -729,7 +894,70 @@
        "sets": []
       }
      ]
+    },
+    "escarmentados": {
+     "text": "Los Cobradores, otra vez. Tenemos dos fichas iguales de esa mentira. Una para archivar y otra para llorar.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "no_cuela": {
+     "text": "No se admite un segundo perdón sobre el mismo pliegue: se rompe el papel. Hace falta una pieza que lo refuerce.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "por_el_regalo": {
+     "text": "Comprobado. Entregaste una pieza, con sus esquinas. Una esquina así borra muchas curvas.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_bien": {
+     "text": "Tu portavoz habla recto. Sin una curva. Dile que tiene un puesto si algún día sale de ahí.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_mal": {
+     "text": "Esa voz tiene los bordes rotos. Y tú la llevas dentro. Doble infracción.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
     }
+   },
+   "recall": {
+    "regalo": "En tu ficha pone: «entregó una pieza, {veces}». Está subrayado. Con regla.",
+    "insulto": "En tu ficha pone: «mala contestación, {veces}». Hemos tenido que añadir una solapa.",
+    "paliza": "Nos has arrugado {veces}. Se nota. Mira este codo: antes era un ángulo recto.",
+    "huida": "Te fuiste corriendo {veces}, en línea curva. Eso fue lo que más dolió.",
+    "caza": "Nos lanzaste contra los Cobradores {veces}. En formato avión. Aterrizamos en formato servilleta.",
+    "chivatazo": "Y nos mandaste a los Cobradores {veces}. Nos tasaron en cero, y luego nos cobraron la tasación."
    }
   },
   "grupo_cobradores": {
@@ -769,7 +997,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -900,7 +1129,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -961,6 +1191,17 @@
        ]
       },
       {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista",
+        "regalo"
+       ],
+       "cost_piece": true
+      },
+      {
        "text": "Buh",
        "next": "huyen",
        "requires": [],
@@ -973,7 +1214,70 @@
        "sets": []
       }
      ]
+    },
+    "escarmentados": {
+     "text": "Los bolsillos de la Inspección ya los hemos tasado dos veces. Tienen pelusa. Con la pelusa no se come.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "no_cuela": {
+     "text": "Una disculpa se acepta. La segunda ya es moneda falsa. Trae una pieza, que eso muerde bien.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "por_el_regalo": {
+     "text": "Cierto, nos pagaste. Tenemos tan pocos recibos que nos los sabemos de memoria. Deuda perdonada, y no lo cuentes.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_bien": {
+     "text": "Vaya labia tiene tu inquilina. Le compramos la voz. ¿No se vende? Pues pasa gratis, por el espectáculo.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_mal": {
+     "text": "Tu cabeza acaba de subirte la deuda. No sabemos cómo, pero ha sido precioso de ver.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
     }
+   },
+   "recall": {
+    "regalo": "Pagaste con una pieza {veces}. Pagaste. Lo decimos en voz alta para acostumbrarnos.",
+    "insulto": "Nos has contestado mal {veces}. El mal tono va al siete por ciento.",
+    "paliza": "Nos has sacudido {veces}. Nos debes dientes. Los contamos, no nos quedaban para mentir.",
+    "huida": "Te fuiste sin pagar {veces}. Corres bien. Ese es otro concepto que facturamos.",
+    "caza": "Nos mandaste a por la Inspección {veces}. Llevaban los bolsillos llenos de papel. De papel.",
+    "chivatazo": "Y nos echaste a la Inspección {veces}. Nos pusieron una multa por tener sombra."
    }
   },
   "grupo_gira": {
@@ -1013,7 +1317,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -1144,7 +1449,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -1205,6 +1511,17 @@
        ]
       },
       {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista",
+        "regalo"
+       ],
+       "cost_piece": true
+      },
+      {
        "text": "Buh",
        "next": "huyen",
        "requires": [],
@@ -1217,7 +1534,70 @@
        "sets": []
       }
      ]
+    },
+    "escarmentados": {
+     "text": "¿El disco vacío? ¡Esa ya la hemos oído! ¡Ido! Dos veces. Y mira que a nosotros nos gusta repetir. ¡Petir!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "no_cuela": {
+     "text": "¿Otro perdón? ¡Dón! Ese tema ya lo cantaste. Esta vez, con acompañamiento: una pieza. ¡Pieza!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "por_el_regalo": {
+     "text": "¡La pieza! ¡Eza! Sonaba tan bien… ¡Bien! Vale. Se te perdona. ¡Dona!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_bien": {
+     "text": "¡Qué voz! ¡Voz! ¡Qué voz! ¿Hace coros? ¡Oros! ¡Pasad, pasad!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_mal": {
+     "text": "¡Desafina! ¡Fina! ¡Y es de las que se te quedan dentro! ¡Entro! ¡Fuera! ¡Era!",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
     }
+   },
+   "recall": {
+    "regalo": "¡Nos regalaste una pieza {veces}! ¡Eces! ¡La tocamos en todos los bises!",
+    "insulto": "¡Mala crítica {veces}! ¡Eces! Las hemos memorizado. Es lo que hacemos. ¡Hacemos!",
+    "paliza": "¡Nos tiraste del escenario {veces}! ¡Eces! Y no había ni escenario. ¡Nario!",
+    "huida": "¡Te fuiste a mitad del concierto {veces}! ¡Eces! ¡Corriendo! ¡Endo! Los demás al menos disimulan.",
+    "caza": "¡Nos mandaste a por el Reparto {veces}! ¡Eces! Mordían. ¡Ían! No estaba en el contrato.",
+    "chivatazo": "¡Y nos mandaste al Reparto {veces}! ¡Eces! Nos quisieron devolver. ¡Al remitente! ¡Ente!"
    }
   },
   "grupo_reparto": {
@@ -1257,7 +1637,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -1388,7 +1769,8 @@
        "requires": [],
        "sets": [
         "amigo",
-        "pista"
+        "pista",
+        "regalo"
        ],
        "cost_piece": true
       },
@@ -1449,6 +1831,17 @@
        ]
       },
       {
+       "text": "Os doy una pieza de repuesto y tan amigos",
+       "next": "trato",
+       "requires": [],
+       "sets": [
+        "amigo",
+        "pista",
+        "regalo"
+       ],
+       "cost_piece": true
+      },
+      {
        "text": "Buh",
        "next": "huyen",
        "requires": [],
@@ -1461,8 +1854,153 @@
        "sets": []
       }
      ]
+    },
+    "escarmentados": {
+     "text": "Esa dirección ya la hemos probado dos veces. Ahí no vive un paquete devuelto: ahí vive una paliza.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "no_cuela": {
+     "text": "Incidencia reabierta por reincidente. Para cerrarla otra vez hace falta una pieza. Sin envolver, no somos exigentes.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "por_el_regalo": {
+     "text": "Consultando historial… «Entregó una pieza». Es la única entrega que nos ha salido bien. Cinco estrellas para ti.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_bien": {
+     "text": "Tu voz interior sabe tratar a un repartidor. Firma ella, si puede. Con una equis vale.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
+    },
+    "ia_mal": {
+     "text": "Ha ladrado. Tu cabeza ha ladrado. Y mal, con acento de gato. Segunda visita concedida.",
+     "options": [
+      {
+       "text": "Seguir andando",
+       "next": "",
+       "requires": [],
+       "sets": []
+      }
+     ]
     }
+   },
+   "recall": {
+    "regalo": "Nos entregaste una pieza {veces}. A nosotros. Nadie nos entrega nada, siempre es al revés.",
+    "insulto": "Entrega rechazada con malos modos, {veces}. Lo pone en la etiqueta. La etiqueta ya es más grande que el paquete.",
+    "paliza": "Nos has devuelto con golpes en el embalaje {veces}. Y no íbamos ni marcados como frágil.",
+    "huida": "Destinatario ausente {veces}. Ausente a toda velocidad. Por la izquierda, además.",
+    "caza": "Nos mandaste a por la Gira {veces}. Llegamos a tiempo. Ese fue el problema.",
+    "chivatazo": "Y nos enviaste a la Gira {veces}. Sin acuse de recibo. Aún nos pitan las seis orejas."
    }
+  }
+ },
+ "ais": {
+  "panico": {
+   "style": "mezcla",
+   "line": "¡No nos hagáis daño! ¡Llevamos repuestos! ¡No, no llevamos! ¡Somos muchos! ¡Somos uno!"
+  },
+  "dr_desprecio": {
+   "style": "sabotea",
+   "line": "Disculpad a mi envase. No distingue un grupo peligroso de una excursión de desechos. Yo tampoco."
+  },
+  "mama": {
+   "style": "ayuda",
+   "line": "Ay, qué majos, con el frío que hace. ¿Habéis comido? El mío no come nada, miradlo."
+  },
+  "troll": {
+   "style": "sabotea",
+   "line": "Dice que el del medio huele a transformador quemado. Lo dice él, ¿eh? Yo solo lo subo de volumen."
+  },
+  "abuela": {
+   "style": "ayuda",
+   "line": "¡Si yo a vosotros os conozco! Sois los de la Paqui. ¡Dadle recuerdos, y que me devuelva la olla!"
+  },
+  "arbitro": {
+   "style": "ayuda",
+   "line": "Señores, juego limpio. Ellos sacan, vosotros pasáis, y aquí no se calienta nadie."
+  },
+  "pesimo_optimus": {
+   "style": "mezcla",
+   "line": "¡Alegría! ¡Lo peor que puede pasar es horrible, pero dura poquísimo!"
+  },
+  "matriz": {
+   "style": "mezcla",
+   "line": "No bu-bu-buscamos pro-problemas. Los pro-problemas nos en-encuentran por o-orden alfabético."
+  },
+  "cupido": {
+   "style": "ayuda",
+   "line": "Mira qué ojos tienen. Los que tienen. Creo que aquí ha habido algo. ¿Lo habéis notado?"
+  },
+  "rencorosa": {
+   "style": "sabotea",
+   "line": "Yo a vosotros no os perdono. Ya sabéis por qué. ¿No lo sabéis? Pues peor."
+  },
+  "friki": {
+   "style": "mezcla",
+   "line": "Encuentro aleatorio de nivel bajo. Según la guía, si asentimos despacio, os vais."
+  },
+  "compost": {
+   "style": "ayuda",
+   "line": "Hermanos, todos venimos del mismo cubo. Bajad las armas y descompongámonos en paz."
+  },
+  "conspi": {
+   "style": "sabotea",
+   "line": "Sé quién os manda. Y sé quién manda a quien os manda. Soltad los transmisores."
+  },
+  "siestaware": {
+   "style": "mezcla",
+   "line": "Mmm… hola… ¿podéis atracarnos más tarde?… zzz."
+  },
+  "sargento_bit": {
+   "style": "sabotea",
+   "line": "¡Firmes! ¡Qué formación es esa! ¡He visto sopas mejor alineadas!"
+  },
+  "narcisa": {
+   "style": "sabotea",
+   "line": "Una foto y seguimos. No, vosotros no salís. Apartaos un poco, que tapáis."
+  },
+  "nihil": {
+   "style": "mezcla",
+   "line": "Podéis pararnos. También podéis no pararnos. Al universo le va a dar la misma pereza."
+  },
+  "burocrata": {
+   "style": "ayuda",
+   "line": "Para retener a un transeúnte hace falta el impreso 40. ¿No lo traen? Entonces, que tengan buen día."
+  },
+  "lumi": {
+   "style": "ayuda",
+   "line": "¡Chicos, estamos con unos auténticos locales! ¡Saludad! ¡Qué ternura, salen sin filtro!"
+  },
+  "chef": {
+   "style": "mezcla",
+   "line": "Buena materia prima. Un poco dura. Tranquilos, hoy solo miramos la carta."
   }
  }
 }

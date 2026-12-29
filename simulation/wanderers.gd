@@ -16,6 +16,14 @@ const ANGRY: String = "enfadado"
 const BEATEN: String = "vencido"
 ## Lo que un grupo recuerda para siempre, esté en la zona que esté.
 const MEMORIES: Array[String] = [FRIEND, ANGRY, BEATEN]
+## Lo que apuntan de ti, con cuántas veces (ADR 0112). No se borra nunca.
+const GIFT: String = "regalo"
+const INSULT: String = "insulto"
+const THRASHING: String = "paliza"
+const RAN_AWAY: String = "huida"
+## Los mandaste a por su rival, o mandaste a su rival a por ellos.
+const SENT: String = "caza"
+const BETRAYED: String = "chivatazo"
 
 ## Valores provisionales, a ajustar al probar. En segundos de mundo.
 const STAY_MIN: float = 80.0
@@ -26,6 +34,8 @@ const REST_TIME: float = 480.0
 const FULL_SIZE: int = 3
 
 var groups: Dictionary = {}
+## Cómo habla por ti cada IA cuando te dan el alto: {style, line}.
+var ais: Dictionary = {}
 var graph: WorldGraph
 ## Devuelve si un paso entre dos zonas está hundido.
 var is_cut: Callable
@@ -40,11 +50,13 @@ func setup(world_graph: WorldGraph, cut_check: Callable, seed_value: int) -> voi
 	graph = world_graph
 	is_cut = cut_check
 	rng.seed = seed_value
-	groups = DataFile.load_dictionary(DATA_PATH)["groups"]
+	var data: Dictionary = DataFile.load_dictionary(DATA_PATH)
+	groups = data["groups"]
+	ais = data["ais"]
 	for id: String in groups:
 		_state[id] = {
 			"zone": groups[id]["start"], "from": "", "left": rng.randf_range(STAY_MIN, STAY_MAX),
-			"size": FULL_SIZE, "hunting": false, "memory": [],
+			"size": FULL_SIZE, "hunting": false, "memory": [], "history": [],
 		}
 
 
@@ -71,6 +83,28 @@ func remembers(id: String, memory: String) -> bool:
 ## Lo último que les has hecho es lo que cuenta: un recuerdo sustituye al anterior.
 func remember(id: String, memory: String) -> void:
 	_state[id]["memory"] = [memory]
+
+
+## Apunta algo que les has hecho. Lo último queda al final de la lista.
+func note(id: String, what: String) -> void:
+	var history: Array = _state[id]["history"]
+	var entry: Array = [what, times(id, what) + 1]
+	_state[id]["history"] = history.filter(func(one: Array) -> bool: return one[0] != what) + [entry]
+
+
+func times(id: String, what: String) -> int:
+	for entry: Array in _state[id]["history"]:
+		if entry[0] == what:
+			return int(entry[1])
+	return 0
+
+
+## Todo lo apuntado, de lo más reciente a lo más antiguo.
+func history_of(id: String) -> Array[String]:
+	var result: Array[String] = []
+	for entry: Array in _state[id]["history"]:
+		result.push_front(str(entry[0]))
+	return result
 
 
 func in_zone(zone_id: String) -> Array[String]:
@@ -124,6 +158,9 @@ func restore(data: Dictionary) -> void:
 			continue
 		_state[id] = saved.duplicate(true)
 		_state[id]["size"] = int(saved["size"])
+		# Las partidas de antes de la ADR 0112 solo guardaban lo último.
+		if not saved.has("history"):
+			_state[id]["history"] = []
 
 
 func _step(id: String) -> void:
@@ -189,5 +226,6 @@ func _clash(hunter: String, prey: String) -> void:
 	var loser: String = prey if hunter_wins else hunter
 	remember(hunter, FRIEND if hunter_wins else ANGRY)
 	remember(prey, ANGRY)
+	note(prey, BETRAYED)
 	scatter(loser)
 	clashed.emit(winner, loser, zone_id)

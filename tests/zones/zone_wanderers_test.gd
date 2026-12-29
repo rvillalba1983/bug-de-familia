@@ -178,6 +178,87 @@ func test_they_can_be_sent_after_their_rivals() -> void:
 	assert_bool(manager.wanderers.is_hunting(CREW)).is_true()
 
 
+func _text() -> String:
+	var case: InvestigationDirector = zone.investigation
+	return case.case_data["dialogue"][case.current_node]["text"]
+
+
+## ADR 0112: cuentan todo lo que les hiciste, no solo lo último.
+func test_they_bring_up_everything_you_did() -> void:
+	await _start("taller")
+	zone.reward_battle_piece("jubilado")
+	_talk(CREW)
+	assert_str(_text()).not_contains("repuesto {veces}")
+	_choose("Os doy una pieza de repuesto y tan amigos")
+	_close()
+	_view()._physics_process(0.01)
+	zone.investigation.open_dialogue(CREW)
+	assert_str(_text()).contains("Nos diste un repuesto una vez")
+	_choose("Los de la Comisión Errante dicen que sois viejos")
+	_close()
+	_view()._physics_process(0.01)
+	zone.investigation.open_dialogue(CREW)
+	assert_str(_text()).contains("a por la Comisión una vez").contains("Nos diste un repuesto una vez")
+	_choose("Los de la Comisión Errante dicen que sois viejos")
+	_close()
+	_view()._physics_process(0.01)
+	# A la tercera no pican.
+	manager.wanderers._state[CREW]["hunting"] = false
+	zone.investigation.open_dialogue(CREW)
+	assert_str(_text()).contains("a por la Comisión 2 veces")
+	_choose("Los de la Comisión Errante dicen que sois viejos")
+	assert_str(zone.investigation.current_node).is_equal(CREW + "_escarmentados")
+	_close()
+	_view()._physics_process(0.01)
+	assert_bool(manager.wanderers.is_hunting(CREW)).is_false()
+
+
+func test_an_old_gift_buys_one_pardon() -> void:
+	await _start("taller")
+	manager.wanderers.note(CREW, Wanderers.GIFT)
+	_view()._remember(CREW, Wanderers.ANGRY)
+	_view()._refresh_dialogue(CREW)
+	zone.investigation.open_dialogue(CREW)
+	_choose("Acordaos de la pieza que os di")
+	_close()
+	_view()._physics_process(0.01)
+	assert_bool(manager.wanderers.remembers(CREW, Wanderers.FRIEND)).is_true()
+	_view()._remember(CREW, Wanderers.ANGRY)
+	zone.investigation.open_dialogue(CREW)
+	var texts: Array = zone.investigation.available_options(zone.investigation.current_node).map(func(one: Dictionary) -> String: return one["text"])
+	assert_array(texts).not_contains(["Acordaos de la pieza que os di"])
+
+
+func test_two_thrashings_are_not_forgiven_with_words() -> void:
+	await _start("taller")
+	for _time: int in range(2):
+		manager.wanderers.note(CREW, Wanderers.THRASHING)
+	_view()._remember(CREW, Wanderers.BEATEN)
+	_view()._refresh_dialogue(CREW)
+	zone.investigation.open_dialogue(CREW)
+	_choose("Lo de la otra vez, sin rencores")
+	assert_str(zone.investigation.current_node).is_equal(CREW + "_no_cuela")
+	_close()
+	_view()._physics_process(0.01)
+	assert_bool(manager.wanderers.remembers(CREW, Wanderers.FRIEND)).is_false()
+
+
+## Las IAs ayudan o sabotean según su carácter.
+func test_an_ai_can_answer_for_you() -> void:
+	for pair: Array in [["mama", Wanderers.FRIEND], ["troll", Wanderers.ANGRY]]:
+		await _start("taller")
+		_view().add_ai_option(CREW, pair[0])
+		zone.investigation.open_dialogue(CREW)
+		var options: Array = zone.investigation.available_options(zone.investigation.current_node)
+		assert_str(options[-1]["text"]).is_equal("(No decir nada)")
+		_choose("Que conteste %s por mí" % zone.ai.team.ais[pair[0]]["name"])
+		_close()
+		_view()._physics_process(0.01)
+		assert_bool(manager.wanderers.remembers(CREW, pair[1])).override_failure_message(pair[0]).is_true()
+		manager.current_zone.free()
+		manager.current_zone = null
+
+
 func test_they_leave_walking_and_arrive_by_the_corridor() -> void:
 	await _start("taller")
 	manager.wanderers.moved.emit(CREW, "taller", "paso")
@@ -212,6 +293,7 @@ func test_every_zone_can_host_every_group() -> void:
 func test_groups_are_saved_with_the_game() -> void:
 	await _start("taller")
 	manager.wanderers.remember(CREW, Wanderers.BEATEN)
+	manager.wanderers.note(CREW, Wanderers.THRASHING)
 	manager.wanderers.advance(900.0)
 	manager.autosave()
 	var where: String = manager.wanderers.zone_of(CREW)
@@ -220,6 +302,7 @@ func test_groups_are_saved_with_the_game() -> void:
 	await _start("taller")
 	assert_str(manager.wanderers.zone_of(CREW)).is_equal(where)
 	assert_bool(manager.wanderers.remembers(CREW, Wanderers.BEATEN)).is_true()
+	assert_int(manager.wanderers.times(CREW, Wanderers.THRASHING)).is_equal(1)
 
 
 func _spares() -> int:

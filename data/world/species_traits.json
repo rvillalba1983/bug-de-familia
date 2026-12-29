@@ -1,0 +1,113 @@
+{
+  "jubilado": {
+    "senses": {
+      "view": 0.85,
+      "angle": 0.9,
+      "hearing": 0.8,
+      "wall_hearing": 0.55,
+      "smell": 0
+    },
+    "weapon": "bola_petanca"
+  },
+  "mohocrata": {
+    "senses": {
+      "view": 0.7,
+      "angle": 1.7,
+      "hearing": 0.85,
+      "wall_hearing": 0.5,
+      "smell": 95
+    },
+    "weapon": "escupitajo_esporas",
+    "votes": [
+      "Voto uno: a favor.",
+      "Voto dos: a favor, pero con pena.",
+      "Voto tres: ¡aprobado, a por él!"
+    ],
+    "rejected": [
+      "Rechazado por mayoría. Circule.",
+      "Empate. Se aplaza la paliza.",
+      "Falta quórum. Otro día te pego."
+    ]
+  },
+  "plegado": {
+    "senses": {
+      "view": 1.35,
+      "angle": 0.6,
+      "hearing": 1.0,
+      "wall_hearing": 0.5,
+      "smell": 0
+    },
+    "weapon": "avion_papel",
+    "soaked": [
+      "¡Estoy empapado! Así no me despliego.",
+      "Soy papel mojado. Literalmente.",
+      "Un secador, por piedad."
+    ]
+  },
+  "eco": {
+    "senses": {
+      "view": 0.55,
+      "angle": 1.0,
+      "hearing": 1.7,
+      "wall_hearing": 1.0,
+      "smell": 0
+    },
+    "weapon": "grito",
+    "faded": [
+      "…ito…",
+      "¿Hay alguien… uien…?",
+      "Más alto… alto…"
+    ]
+  },
+  "grux": {
+    "senses": {
+      "view": 1.0,
+      "angle": 1.0,
+      "hearing": 1.0,
+      "wall_hearing": 0.5,
+      "smell": 70
+    },
+    "weapon": "dentadura",
+    "steal": [
+      "Ñam. Esto ya es mío.",
+      "Tasado, tragado y archivado.",
+      "Intereses de demora. Glup."
+    ],
+    "vomit": [
+      "¡Bluargh! Toma tu porquería.",
+      "¡Puaj! Devuelto, con babas.",
+      "Vale, vale… ¡buaaargh!"
+    ],
+    "disgust": [
+      "¡Puaj, qué asco de pieza! Quédatela."
+    ],
+    "collect": [
+      "Vengo por lo de la hipoteca.",
+      "Esa pieza la pagas tú o la pago yo a mordiscos."
+    ],
+    "paid": [
+      "Cobrado. Un placer hacer negocios."
+    ],
+    "seize": [
+      "Pues me llevo un bocado a cuenta. Ñam."
+    ],
+    "notices": {
+      "stolen": "Un Grux se ha tragado tu repuesto: %s. Alcánzalo y pégale antes de que se escape.",
+      "back": "Has recuperado %s, con babas.",
+      "lost": "El Grux se ha escapado con %s.",
+      "paid": "Los Grux se cobran tu %s. La hipoteca queda pagada.",
+      "seized": "Sin repuestos con que pagar, los Grux muerden tu %s. Volverán.",
+      "coming": "Un cobrador Grux viene a por ti: llevas una pieza hipotecada."
+    }
+  },
+  "manada": {
+    "senses": {
+      "view": 0.9,
+      "angle": 1.3,
+      "hearing": 1.25,
+      "wall_hearing": 0.6,
+      "smell": 120
+    },
+    "weapon": "paquete"
+  }
+}

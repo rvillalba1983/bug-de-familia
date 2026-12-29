@@ -324,6 +324,12 @@ def validar_mundo(informe: Informe) -> dict[str, Any]:
     )
     ids_festival = ids_unicos(lista_festivales, "id", rel_fe, informe, "festivals")
     conteos["festivals"] = len(ids_festival)
+    locales = festivales.get("local", {}) if isinstance(festivales, dict) else {}
+    for raza, fiestas in locales.items():
+        ids_unicos(fiestas, "id", rel_fe, informe, "local.%s" % raza)
+        for fiesta in fiestas:
+            if fiesta.get("id") in ids_festival or not all(fiesta.get(c) for c in ("name", "lines", "trace")):
+                informe.error(rel_fe, "local.%s: fiesta repetida o sin textos (%s)" % (raza, fiesta.get("id")))
     if isinstance(lista_festivales, list):
         for indice, festival in enumerate(lista_festivales):
             if not isinstance(festival, dict):
@@ -716,6 +722,54 @@ def _comprobar_recuerdos(informe: Informe) -> None:
         informe.error(rel, "directions: deben ser ocho rumbos")
 
 
+def _comprobar_relaciones(informe: Informe) -> None:
+    """Cómo se llevan las razas, simulation/species_relations.gd (ADR 0104)."""
+    rel = "data/world/species_relations.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "species_relations.json", informe) or {}
+    razas = sorted(cargar_json(DATA / "world" / "species.json", informe) or {})
+    parejas = {"%s|%s" % (a, b) for i, a in enumerate(razas) for b in razas[i + 1:]}
+    if set(datos.get("pairs", {})) != parejas:
+        informe.error(rel, "faltan o sobran parejas: %s" % sorted(set(datos.get("pairs", {})) ^ parejas))
+    for pareja, dato in datos.get("pairs", {}).items():
+        if not -100 <= dato.get("start", 999) <= 100 or not dato.get("why"):
+            informe.error(rel, "%s: necesita valor entre -100 y 100 y su porqué" % pareja)
+    umbrales = [estado.get("from") for estado in datos.get("states", [])]
+    if not umbrales or umbrales[0] != -100 or umbrales != sorted(umbrales):
+        informe.error(rel, "states: umbrales en orden desde -100")
+
+
+def _comprobar_fenomenos(informe: Informe) -> None:
+    """Fenómenos extraordinarios, scenes/zones/zone_phenomena.gd (ADR 0105)."""
+    rel = "data/world/phenomena.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "world" / "phenomena.json", informe) or {}
+    razas = set(cargar_json(DATA / "world" / "species.json", informe) or {})
+    ids_unicos(datos.get("phenomena", []), "id", rel, informe, "phenomena")
+    for dato in datos.get("phenomena", []):
+        if not all(dato.get(c) for c in ("kind", "name", "color", "start", "report", "cause", "blame", "effect")):
+            informe.error(rel, "%s: le falta un campo" % dato.get("id"))
+        if set(dato.get("lines", {})) != razas:
+            informe.error(rel, "%s: cada raza necesita su frase" % dato.get("id"))
+        if "{a}" not in dato.get("blame", "") or "{b}" not in dato.get("blame", ""):
+            informe.error(rel, "%s: la culpa nombra a {a} y a {b}" % dato.get("id"))
+
+
+def _comprobar_peleas(informe: Informe) -> None:
+    """IAs que pegan, scenes/zones/zone_brawl.gd (ADR 0103)."""
+    rel = "data/ai/brawls.json"
+    informe.cuenta(rel)
+    datos = cargar_json(DATA / "ai" / "brawls.json", informe) or {}
+    ias = (cargar_json(DATA / "ai" / "personalities.json", informe) or {}).get("ais", {})
+    if not set(datos.get("fighters", {})) <= set(ias):
+        informe.error(rel, "fighters: IAs desconocidas")
+    if not all(datos.get(c) for c in ("fighters", "fight", "calm", "beaten")):
+        informe.error(rel, "faltan frases")
+    avisos = datos.get("notices", {})
+    if any(str(avisos.get(c, "")).count("%s") != 1 for c in ("start", "calm", "beaten")):
+        informe.error(rel, "notices: cada aviso nombra una vez a la IA con %s")
+
+
 def _comprobar_votos(informe: Informe) -> None:
     """Votaciones de las IAs, scenes/zones/zone_votes.gd (ADR 0077)."""
     rel = "data/ai/votes.json"
@@ -783,6 +837,27 @@ def _comprobar_rarezas(informe: Informe) -> None:
         nombres = datos.get("names", [])
         if nombre == "critter" and len(set(nombres)) != len(nombres):
             informe.error(rel, "names: hay nombres repetidos")
+
+
+def _comprobar_rasgos(informe: Informe) -> None:
+    """Sentidos, armas y frases de cada raza (ADR 0101)."""
+    rel = "data/world/species_traits.json"
+    informe.cuenta(rel)
+    rasgos = cargar_json(DATA / "world" / "species_traits.json", informe) or {}
+    especies = cargar_json(DATA / "world" / "species.json", informe) or {}
+    armas = (cargar_json(DATA / "combat" / "weapons.json", informe) or {}).get("enemy", {})
+    for especie in especies:
+        rasgo = rasgos.get(especie)
+        if not rasgo:
+            informe.error(rel, "falta la raza '%s'" % especie)
+            continue
+        for sentido in ("view", "angle", "hearing", "wall_hearing", "smell"):
+            if not isinstance(rasgo.get("senses", {}).get(sentido), (int, float)):
+                informe.error(rel, "%s.senses.%s: debe ser un numero" % (especie, sentido))
+        if rasgo.get("weapon") not in armas:
+            informe.error(rel, "%s.weapon: '%s' no existe" % (especie, rasgo.get("weapon")))
+    if len(rasgos.get("mohocrata", {}).get("votes", [])) != 3:
+        informe.error(rel, "mohocrata.votes: deben ser tres")
 
 
 def _comprobar_errantes(zonas: dict[str, dict[str, Any]], informe: Informe) -> None:
@@ -1208,9 +1283,13 @@ def validar_zonas(informe: Informe) -> None:
     _comprobar_familia(informe)
     _comprobar_recuerdos(informe)
     _comprobar_votos(informe)
+    _comprobar_peleas(informe)
+    _comprobar_fenomenos(informe)
+    _comprobar_relaciones(informe)
     _comprobar_prensa(informe)
     _comprobar_final(informe)
     _comprobar_rarezas(informe)
+    _comprobar_rasgos(informe)
     _comprobar_errantes(zonas_validas, informe)
     _comprobar_guerras(informe)
 

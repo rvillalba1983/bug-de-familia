@@ -245,4 +245,4 @@ func _relate(sim: WorldSim, mission: Dictionary, amount: float) -> void:
 	target.relate(teller.id, "afecto", amount)
 	teller.relate(target.id, "afecto", amount)
 	if teller.species != target.species:
-		sim.change_species_relation(amount * 0.5)
+		sim.relations.change(teller.species, target.species, amount * 0.5)

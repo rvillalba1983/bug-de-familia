@@ -1,0 +1,138 @@
+{
+ "ending": "Se ha pasado solo. Nadie sabe qué ha sido, así que ya tienen culpable.",
+ "thanks": "{a} y {b} lo celebran juntos. Mañana lo negarán.",
+ "origin": "Algo raro",
+ "phenomena": [
+  {
+   "id": "gravedad_floja",
+   "kind": "gravedad",
+   "name": "Gravedad floja",
+   "color": "#9fd0ff",
+   "start": "La gravedad se ha tomado el día libre. Todo flota y tú corres más. Busca lo que la ha soltado.",
+   "report": "flotar a medio barrio",
+   "cause": "Era un tornillo de la gravedad. Alguien lo aflojó para colgar un cuadro. Lo aprietas y el mundo vuelve a caer, con ganas.",
+   "blame": "{a} culpan a {b} de haber soltado la gravedad por no pagarla.",
+   "effect": {
+    "npc_speed": 0.55,
+    "player_speed": 1.35,
+    "lift": 38
+   },
+   "lines": {
+    "jubilado": "¡En mis tiempos la gravedad pesaba!",
+    "mohocrata": "Voto por bajar. ¿Quién vota por bajar?",
+    "plegado": "Voy a acabar archivado en el techo.",
+    "eco": "Arriba… arriba… arriba…",
+    "grux": "El suelo es mío. Se lo alquilo.",
+    "manada": "¡No encuentro la derecha! ¡Está arriba!"
+   }
+  },
+  {
+   "id": "gravedad_pesada",
+   "kind": "gravedad",
+   "name": "Gravedad doble",
+   "color": "#6a5a8c",
+   "start": "Hoy hay gravedad doble. Todos vais a rastras, y ellos más que tú. Algo está tirando de más.",
+   "report": "a todo el mundo pegado al suelo",
+   "cause": "Un imán de nevera del tamaño de un perro. Pone «Recuerdo del Núcleo». Le das la vuelta y todos se incorporan a la vez.",
+   "blame": "{a} dicen que {b} pesan demasiado y que esto se veía venir.",
+   "effect": {
+    "npc_speed": 0.35,
+    "player_speed": 0.75,
+    "squash": 0.72
+   },
+   "lines": {
+    "jubilado": "Me pesan hasta los recuerdos.",
+    "mohocrata": "Se levanta la sesión. La sesión no se levanta.",
+    "plegado": "Me habéis dejado en formato A5.",
+    "eco": "Bajo… bajo… bajo…",
+    "grux": "Ahora valgo el doble. Al peso.",
+    "manada": "El paquete pesa más y sigue vacío."
+   }
+  },
+  {
+   "id": "tiempo_a_tirones",
+   "kind": "tiempo",
+   "name": "El tiempo va a tirones",
+   "color": "#ffd76a",
+   "start": "El tiempo está repitiendo. Cada poco, los demás vuelven a donde estaban. Tú no. Busca el reloj roto.",
+   "report": "el mismo minuto varias veces",
+   "cause": "Un reloj con hipo. Le das un susto y se le pasa. Nadie te devolverá los minutos repetidos.",
+   "blame": "{a} acusan a {b} de haber gastado el mismo minuto cuatro veces.",
+   "effect": {
+    "rewind": true
+   },
+   "lines": {
+    "jubilado": "Esto ya lo he vivido. Y ya me quejé.",
+    "mohocrata": "Ya hemos votado esto. Tres veces cada vez.",
+    "plegado": "¡Este minuto ya estaba archivado!",
+    "eco": "¿Otra vez? ¿Otra vez? ¿Otra vez?",
+    "grux": "El minuto repetido se cobra aparte.",
+    "manada": "Llegué. No llegué. Llegué. No llegué."
+   }
+  },
+  {
+   "id": "calle_doblada",
+   "kind": "espacio",
+   "name": "La calle se ha doblado",
+   "color": "#ff9fd8",
+   "start": "La calle se ha doblado: los vecinos cambian de sitio sin andar. Alguna esquina está mal puesta.",
+   "report": "cambiar de sitio a dos vecinos sin moverse",
+   "cause": "Una esquina doblada como la página de un libro. Alguien iba por aquí y no quería perderse. La planchas con el pie.",
+   "blame": "{a} exigen que {b} les devuelvan su sitio de siempre.",
+   "effect": {
+    "swap": true
+   },
+   "lines": {
+    "jubilado": "¡Yo estaba en mi banco! ¡En mi banco!",
+    "mohocrata": "¿En qué barrio voto ahora?",
+    "plegado": "Eso es un pliegue. Un pliegue indecente.",
+    "eco": "Estoy aquí… no, allí… no, aquí.",
+    "grux": "Este sitio cuesta más que el mío. Me lo quedo.",
+    "manada": "¡He repartido sin querer!"
+   }
+  },
+  {
+   "id": "lluvia_de_tuercas",
+   "kind": "atmosfera",
+   "name": "Lluvia de tuercas",
+   "color": "#c8ccd4",
+   "start": "Llueven tuercas. Hace tanto ruido que nadie oye nada: corre, grita o rompe algo. Viene de algún sitio.",
+   "report": "una lluvia de tuercas",
+   "cause": "Un canalón que da a otra parte. Al otro lado, alguien está vaciando un cajón. Lo tapas y suena una queja lejana.",
+   "blame": "{a} han recogido más tuercas que {b}, y ya hay denuncias.",
+   "effect": {
+    "deaf": true,
+    "rain": true
+   },
+   "lines": {
+    "jubilado": "¡Esa era mía! ¡Se me cayó en el 82!",
+    "mohocrata": "¿QUÉ? ¿QUE SI VOTO? ¿QUÉ?",
+    "plegado": "¡Me están perforando sin permiso!",
+    "eco": "¡NO ME OIGO! ¡NO EXISTO!",
+    "grux": "¡Llueve dinero! ¡Que nadie toque nada!",
+    "manada": "¡El cielo reparte mejor que nosotros!"
+   }
+  },
+  {
+   "id": "luz_espesa",
+   "kind": "leyes",
+   "name": "La luz se ha puesto espesa",
+   "color": "#8a6a3a",
+   "start": "La luz se ha puesto espesa y llega tarde a los ojos. Nadie ve más allá de su nariz. Algo la está cuajando.",
+   "report": "una luz que se podía untar",
+   "cause": "Una bombilla en almíbar. Sigue encendida, pero sin ganas. La escurres y el mundo recupera los bordes.",
+   "blame": "{a} juran que {b} se aprovecharon de la penumbra para mirarlos mal.",
+   "effect": {
+    "sight": 0.45
+   },
+   "lines": {
+    "jubilado": "No veo nada. Como siempre, pero ahora es oficial.",
+    "mohocrata": "Por fin una luz razonable.",
+    "plegado": "¿Quién ha difuminado mis bordes?",
+    "eco": "Yo nunca he visto. Bienvenidos.",
+    "grux": "A oscuras todo vale lo mismo. Qué horror.",
+    "manada": "Sigo el olor. El olor va a la derecha."
+   }
+  }
+ ]
+}

@@ -14,6 +14,7 @@ static func reset_session() -> void:
 	ZoneCult.auto_found = false
 	ZoneKnower.auto_show = false
 	ZoneCritter.auto_birth = false
+	ZonePhenomena.auto_start = false
 	ViewGags.auto_play = false
 	OrbitCamera.shot = null
 	GameSettings.reset()

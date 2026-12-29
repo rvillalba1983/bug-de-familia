@@ -3,6 +3,18 @@
 > **TRASPASO (actualizar en cada sesión):**
 > - **Estado (29-dic, paseos y reuniones):** los vecinos pasean con destino y se reúnen a jugar a la petanca,
 >   votar, cantar, subastar... (**ADR 0091**, `simulation/daily_life.gd`). Falta que el director lo juegue.
+> - **Estado (29-dic, sucesos extraordinarios):** seis fenómenos de gravedad, tiempo, espacio y luz, con
+>   una causa que se puede encontrar (**ADR 0105**). Falta que el director lo juegue.
+> - **Estado (29-dic, relaciones):** cada pareja de razas tiene su propia relación y se nota en sucesos y
+>   fama (**ADR 0104**). Falta que el director lo juegue.
+> - **Estado (29-dic, pelea con una IA):** las de mal genio se salen de tu cabeza a pegarte; tumbarlas es
+>   perderlas para siempre (**ADR 0103**). Falta que el director lo juegue.
+> - **Estado (29-dic, fiestas):** las seis razas tienen fiestas propias en las mismas 36 fechas
+>   (**ADR 0102**). Falta que el director lo juegue.
+> - **Estado (29-dic, rasgos de las razas):** cada raza tiene su manía, sus sentidos y su arma a distancia, y los
+>   Grux roban y cobran (**ADR 0101**). Falta que el director lo juegue.
+> - **Estado (29-dic, objetos graciosos):** los 51 están repartidos por las 24 zonas, al aire libre
+>   (**ADR 0100**). Falta que el director los encuentre jugando.
 > - **Estado (29-dic, muertes extrañas):** las doce muertes de P-27 se rehacen: ahora se rompe, se congela o
 >   sale volando el propio cuerpo, con grito y restos, en las dos vistas (**ADR 0096**). El director no
 >   las había visto porque eran diminutas. Falta que las vea jugando.

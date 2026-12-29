@@ -99,6 +99,17 @@ func recharge_sleeping(rng_for_wake: RandomNumberGenerator = null) -> String:
 	return best
 
 
+## Si el próximo enfado es el último que aguanta.
+func is_last_straw(id: String) -> bool:
+	return int(offenses.get(id, 0)) + 1 >= int(ais[id]["tolerance"])
+
+
+## Se le pasa el enfado tras pegarse contigo: le queda el último aviso.
+func forgive(id: String) -> void:
+	offenses[id] = maxi(int(ais[id]["tolerance"]) - 1, 0)
+	muted.erase(id)
+
+
 ## Suma un enfado grave. Devuelve true si la IA se pierde para siempre.
 func offend(id: String, rng: RandomNumberGenerator) -> bool:
 	offenses[id] = int(offenses.get(id, 0)) + 1

@@ -320,7 +320,7 @@ func _finish(alive_a: int, alive_b: int) -> void:
 			var guard: Variant = world.citizens.get(id)
 			if is_instance_valid(guard) and not (guard as Guard).is_down():
 				(guard as Guard).set_passive(true)
-	world.sim.change_species_relation(RELATION_AFTER)
+	world.sim.relations.change(species[0], species[1], RELATION_AFTER)
 	var text: String = str(data["draw"]) if winner.is_empty() else str(data["won"]) % str(data["names"][winner])
 	level.ai.say_custom(text)
 	world.sim.events.report(world.sim, "batalla_faccion", _any_id(winner), "", level.battle_front())

@@ -7,6 +7,14 @@
     {
       "id": "caja_2",
       "material": "madera_cuantica"
+    },
+    {
+      "id": "par_de_calcetines_con_gps_integrado",
+      "material": "par_de_calcetines_con_gps_integrado"
+    },
+    {
+      "id": "corbata_que_se_anuda_sola",
+      "material": "corbata_que_se_anuda_sola"
     }
   ],
   "geometry": {
@@ -387,6 +395,14 @@
     "ronda_fuera": [
       3100,
       800
+    ],
+    "par_de_calcetines_con_gps_integrado": [
+      3060,
+      1360
+    ],
+    "corbata_que_se_anuda_sola": [
+      1540,
+      760
     ]
   },
   "homes": {
@@ -420,6 +436,16 @@
       "at": "brazo_1",
       "id": "brazo_1",
       "type": "arm"
+    },
+    {
+      "at": "par_de_calcetines_con_gps_integrado",
+      "id": "par_de_calcetines_con_gps_integrado",
+      "type": "crate"
+    },
+    {
+      "at": "corbata_que_se_anuda_sola",
+      "id": "corbata_que_se_anuda_sola",
+      "type": "crate"
     }
   ],
   "name": "Cañón del Eco",
@@ -498,7 +524,8 @@
       "id": "celadora_2",
       "route": "celadora_2_route",
       "species": "grux",
-      "hostile": true
+      "hostile": true,
+      "weapon": "dentadura"
     }
   ],
   "climate": {

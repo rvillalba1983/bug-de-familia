@@ -1,101 +1,161 @@
 {
- "player": {
-  "lanzar": {
-   "damage": 8,
-   "stun": 0,
-   "range": 320,
-   "pellets": 1,
-   "spread": 0,
-   "noise": 160,
-   "noise_at_impact": true,
-   "stops_at_aim": true,
-   "color": "#c0c0c0",
-   "gesture_type": "proyectil"
+  "player": {
+    "lanzar": {
+      "damage": 8,
+      "stun": 0,
+      "range": 320,
+      "pellets": 1,
+      "spread": 0,
+      "noise": 160,
+      "noise_at_impact": true,
+      "stops_at_aim": true,
+      "color": "#c0c0c0",
+      "gesture_type": "proyectil"
+    },
+    "a101": {
+      "damage": 10,
+      "stun": 0,
+      "range": 380,
+      "pellets": 1,
+      "spread": 0,
+      "noise": 120,
+      "noise_at_impact": true,
+      "cooldown": 1,
+      "wear": 1,
+      "color": "#d8d0a0",
+      "gesture_type": "proyectil"
+    },
+    "a102": {
+      "damage": 9,
+      "stun": 0,
+      "range": 200,
+      "pellets": 5,
+      "spread": 18,
+      "noise": 420,
+      "noise_at_impact": false,
+      "cooldown": 3,
+      "wear": 6,
+      "color": "#ffa040",
+      "gesture_type": "scatter"
+    },
+    "a103": {
+      "damage": 40,
+      "stun": 0,
+      "range": 560,
+      "pellets": 1,
+      "spread": 0,
+      "noise": 240,
+      "noise_at_impact": false,
+      "cooldown": 4,
+      "wear": 4,
+      "color": "#70d0ff",
+      "gesture_type": "proyectil"
+    },
+    "a104": {
+      "damage": 0,
+      "stun": 4,
+      "range": 300,
+      "pellets": 1,
+      "spread": 0,
+      "noise": 100,
+      "noise_at_impact": true,
+      "cooldown": 7,
+      "wear": 3,
+      "color": "#90e040",
+      "gesture_type": "aturdir"
+    },
+    "r02": {
+      "damage": 45,
+      "stun": 2,
+      "range": 620,
+      "pellets": 1,
+      "spread": 0,
+      "noise": 260,
+      "noise_at_impact": true,
+      "cooldown": 6,
+      "wear": 6,
+      "color": "#ffe14a",
+      "gesture_type": "proyectil"
+    }
   },
-  "a101": {
-   "damage": 10,
-   "stun": 0,
-   "range": 380,
-   "pellets": 1,
-   "spread": 0,
-   "noise": 120,
-   "noise_at_impact": true,
-   "cooldown": 1,
-   "wear": 1,
-   "color": "#d8d0a0",
-   "gesture_type": "proyectil"
-  },
-  "a102": {
-   "damage": 9,
-   "stun": 0,
-   "range": 200,
-   "pellets": 5,
-   "spread": 18,
-   "noise": 420,
-   "noise_at_impact": false,
-   "cooldown": 3,
-   "wear": 6,
-   "color": "#ffa040",
-   "gesture_type": "scatter"
-  },
-  "a103": {
-   "damage": 40,
-   "stun": 0,
-   "range": 560,
-   "pellets": 1,
-   "spread": 0,
-   "noise": 240,
-   "noise_at_impact": false,
-   "cooldown": 4,
-   "wear": 4,
-   "color": "#70d0ff",
-   "gesture_type": "proyectil"
-  },
-  "a104": {
-   "damage": 0,
-   "stun": 4,
-   "range": 300,
-   "pellets": 1,
-   "spread": 0,
-   "noise": 100,
-   "noise_at_impact": true,
-   "cooldown": 7,
-   "wear": 3,
-   "color": "#90e040",
-   "gesture_type": "aturdir"
-  },
-  "r02": {
-   "damage": 45,
-   "stun": 2,
-   "range": 620,
-   "pellets": 1,
-   "spread": 0,
-   "noise": 260,
-   "noise_at_impact": true,
-   "cooldown": 6,
-   "wear": 6,
-   "color": "#ffe14a",
-   "gesture_type": "proyectil"
+  "enemy": {
+    "golpe": {
+      "kind": "melee",
+      "damage": 34,
+      "range": 46,
+      "windup": 0.4,
+      "cooldown": 1.2,
+      "grace": 14
+    },
+    "pistola": {
+      "kind": "ranged",
+      "damage": 20,
+      "range": 340,
+      "windup": 0.7,
+      "cooldown": 1.8,
+      "aim_tolerance": 44,
+      "view_range": 220,
+      "view_half_angle": 30
+    },
+    "bola_petanca": {
+      "kind": "ranged",
+      "damage": 24,
+      "range": 280,
+      "windup": 1.0,
+      "cooldown": 2.4,
+      "aim_tolerance": 44,
+      "view_range": 300,
+      "view_half_angle": 32
+    },
+    "escupitajo_esporas": {
+      "kind": "ranged",
+      "damage": 14,
+      "range": 240,
+      "windup": 0.8,
+      "cooldown": 1.6,
+      "aim_tolerance": 44,
+      "view_range": 300,
+      "view_half_angle": 32
+    },
+    "avion_papel": {
+      "kind": "ranged",
+      "damage": 16,
+      "range": 360,
+      "windup": 0.8,
+      "cooldown": 2.0,
+      "aim_tolerance": 44,
+      "view_range": 280,
+      "view_half_angle": 32
+    },
+    "grito": {
+      "kind": "ranged",
+      "damage": 18,
+      "range": 260,
+      "windup": 0.9,
+      "cooldown": 2.2,
+      "aim_tolerance": 44,
+      "view_range": 300,
+      "view_half_angle": 35
+    },
+    "dentadura": {
+      "kind": "ranged",
+      "damage": 20,
+      "range": 280,
+      "windup": 0.8,
+      "cooldown": 2.0,
+      "aim_tolerance": 44,
+      "view_range": 280,
+      "view_half_angle": 32
+    },
+    "paquete": {
+      "kind": "ranged",
+      "damage": 20,
+      "range": 300,
+      "windup": 0.9,
+      "cooldown": 2.2,
+      "aim_tolerance": 44,
+      "view_range": 300,
+      "view_half_angle": 35
+    }
   }
- },
- "enemy": {
-  "golpe": {
-   "kind": "melee",
-   "damage": 34,
-   "range": 46,
-   "windup": 0.4,
-   "cooldown": 1.2,
-   "grace": 14
-  },
-  "pistola": {
-   "kind": "ranged",
-   "damage": 20,
-   "range": 340,
-   "windup": 0.7,
-   "cooldown": 1.8,
-   "aim_tolerance": 44,
-   "view_range": 220,
-   "view_half_angle": 30
-  }
- }
 }

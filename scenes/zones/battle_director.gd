@@ -4,6 +4,8 @@ extends Node
 
 signal started
 signal finished(winner: String)
+## Alguien ha recibido un golpe; `fell` si lo ha tumbado.
+signal struck(foe: Guard, fell: bool)
 
 enum Phase { NONE, OFFER, RUNNING }
 
@@ -16,6 +18,8 @@ const FIGHTING_SHARE: float = 0.5
 const HOME_EXTRA: int = 2
 const ORDER_INTERVAL: float = 0.5
 const STRIKE_RANGE: float = 95.0
+## Se arriman hasta aquí para pegarse; el golpe ya llega desde `STRIKE_RANGE`.
+const CLOSE_RANGE: float = 52.0
 const STRIKE_COOLDOWN: float = 1.6
 const STRIKE_MIN: float = 10.0
 const STRIKE_MAX: float = 20.0
@@ -54,7 +58,7 @@ var _natural_time: float = NATURAL_CHECK
 var _since_last: float = NATURAL_COOLDOWN
 var _strike_ready: Dictionary = {}
 var _offer: BattleOffer
-var _view: StrategyView
+var _seat: BattleSeat
 
 
 ## La primera pareja de razas rivales de la lista; vacía si no hay ninguna.
@@ -71,9 +75,9 @@ func _ready() -> void:
 	_offer = BattleOffer.new()
 	_offer.chosen.connect(_on_offer_chosen)
 	add_child(_offer)
-	_view = StrategyView.new()
-	_view.director = self
-	add_child(_view)
+	_seat = BattleSeat.new()
+	_seat.director = self
+	add_child(_seat)
 
 
 ## Quién vive aquí puede cambiar tras una guerra entre zonas.
@@ -96,8 +100,8 @@ func is_fighter(id: String) -> bool:
 	return false
 
 
-func strategy_view() -> StrategyView:
-	return _view
+func seat() -> BattleSeat:
+	return _seat
 
 
 ## Devuelve si la batalla ha podido empezar.
@@ -168,7 +172,7 @@ func set_speed(value: float) -> void:
 
 
 func close_view() -> void:
-	_view.close()
+	_seat.close()
 	set_speed(1.0)
 
 
@@ -221,7 +225,7 @@ func _on_offer_chosen(option: int) -> void:
 		for id: String in sides[other]:
 			(world.citizens[id] as Guard).set_passive(false)
 	elif option == species.size():
-		_view.open()
+		_seat.open()
 	started.emit()
 
 
@@ -267,9 +271,12 @@ func _order(id: String, guard: Guard, foes: Array[Guard]) -> void:
 	for foe: Guard in foes:
 		if guard.global_position.distance_squared_to(foe.global_position) < guard.global_position.distance_squared_to(nearest.global_position):
 			nearest = foe
-	if guard.global_position.distance_to(nearest.global_position) > STRIKE_RANGE:
+	var gap: float = guard.global_position.distance_to(nearest.global_position)
+	if gap > CLOSE_RANGE:
 		guard.investigate(nearest.global_position)
-	elif float(_strike_ready.get(id, 0.0)) <= 0.0:
+	else:
+		guard.brawl(nearest.global_position)
+	if gap <= STRIKE_RANGE and float(_strike_ready.get(id, 0.0)) <= 0.0:
 		_strike_ready[id] = STRIKE_COOLDOWN
 		_strike(nearest)
 
@@ -279,11 +286,10 @@ func _strike(foe: Guard) -> void:
 	level.live_world.battle_casualty = true
 	foe.take_battle_hit(level.rng.randf_range(STRIKE_MIN, STRIKE_MAX))
 	level.live_world.battle_casualty = false
-	if was_alive and foe.is_down():
-		var id: String = level.id_of_guard(foe)
-		fallen.append(id)
-		## Alejazo puntual de la vista de estrategia (opción C, 10-nov).
-		_view.pulse()
+	var fell: bool = was_alive and foe.is_down()
+	if fell:
+		fallen.append(level.id_of_guard(foe))
+	struck.emit(foe, fell)
 
 
 func _shout(delta: float) -> void:
@@ -325,7 +331,8 @@ func _finish(alive_a: int, alive_b: int) -> void:
 	level.ai.say_custom(text)
 	world.sim.events.report(world.sim, "batalla_faccion", _any_id(winner), "", level.battle_front())
 	phase = Phase.NONE
-	close_view()
+	set_speed(1.0)
+	_seat.finish(winner)
 	finished.emit(winner)
 	if level.fight.phase == FightDirector.Phase.CALM:
 		level.autosave()

@@ -1,5 +1,7 @@
 # ADR 0025: alejazo puntual en la vista de estrategia (P-31, opción C)
 
+**Sustituido por el ADR 0118 (29-dic-2026): la vista de estrategia se ha quitado.**
+
 Estado: decidido por el director el 10-nov-2026 e implementado de forma provisional.
 Ajustado el 11-nov-2026 a la crítica del director («el alejazo va muy rápido»): `PULSE_DECAY`
 pasa a 1,2. Pendiente de validación visual en partida y de medición en gráfica real.

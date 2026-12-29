@@ -11,7 +11,7 @@ tercera persona»). Falta que la juegue.
 - **Quien necesite el ratón o un punto de la pantalla pregunta a `WorldView`**, nunca a la cámara 2D.
 - **Los personajes siguen siendo los mismos dibujos**, planos y girados hacia la cámara.
 - **Controles:** clic derecho hace lo de siempre y arrastrar con él gira la cámara. W va hacia el fondo.
-  La rueda acerca y aleja. La vista de estrategia (M) sigue en 2D.
+  La rueda acerca y aleja. Las batallas entre razas se ven siempre en 3D (ADR 0118).
 
 ## Cómo se dibuja
 

@@ -27,7 +27,6 @@ var _moving: ActorCells
 var _rain: Rain3D
 var _tone: Color = Color.TRANSPARENT
 var _tone_left: float = 0.0
-var _covered: bool = false
 
 
 func setup(new_zone: ZoneBase) -> void:
@@ -126,7 +125,6 @@ func set_on(on: bool) -> void:
 		return
 	is_on = on
 	visible = on
-	_covered = false
 	WorldView.third = self if on else null
 	for cells: ActorCells in [_still, _moving]:
 		cells.set_on(on)
@@ -151,7 +149,7 @@ func _show_in_viewport(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_on and not _covered and camera.handle(event):
+	if is_on and _hero.chair == null and camera.handle(event):
 		get_viewport().set_input_as_handled()
 
 
@@ -162,9 +160,6 @@ func _on_ordered(screen: Vector2) -> void:
 
 func _process(delta: float) -> void:
 	if not is_on:
-		return
-	_check_covered()
-	if _covered:
 		return
 	_check_tone(delta)
 	camera.follow(delta)
@@ -181,17 +176,23 @@ func _process(delta: float) -> void:
 	_rain.follow(center, get_tree())
 
 
-## La vista de estrategia tapa la pantalla entera: debajo no se dibuja nada.
-func _check_covered() -> void:
-	if _covered == not zone.visible:
+## Sienta al protagonista en un sillón: se dibuja allí, no donde está en la zona (ADR 0118).
+func sit(chair: Armchair3D) -> void:
+	stand_up()
+	add_child(chair)
+	_hero.chair = chair
+	crowd.show_player_blob = false
+	camera.release()
+	camera.center_view(false)
+
+
+func stand_up() -> void:
+	if _hero.chair == null:
 		return
-	_covered = not zone.visible
-	visible = not _covered
-	overlay.visible = not _covered
-	_hero.set_on(not _covered)
-	get_viewport().disable_3d = _covered
-	if _covered:
-		_ground.stop()
+	_hero.chair.queue_free()
+	_hero.chair = null
+	crowd.show_player_blob = true
+	camera.center_view(true)
 
 
 ## La sombra que va por libre y los adornos de las fiestas van tumbados en el suelo.

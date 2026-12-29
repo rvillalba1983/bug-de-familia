@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Batallas entre facciones y vista de estrategia, en la zona beta real.
+## Batallas entre facciones y sillón desde el que se ven (ADR 0118), en la primera ciudad.
 
 const PATH: String = "res://scenes/despliegue_cero/despliegue_cero_zone.tscn"
 
@@ -94,42 +94,81 @@ func test_las_bajas_no_se_culpan_al_jugador_y_acaba_con_ganador() -> void:
 	assert_array(ConsistencyChecker.check(sim)).is_empty()
 
 
-func test_vista_de_estrategia_cambia_velocidad_y_la_restaura() -> void:
+func test_mirar_sienta_al_protagonista_en_el_sillon_y_en_3d() -> void:
+	var own: bool = GameSettings.third_person
 	var battles: BattleDirector = _start()
 	battles.choose(2)
-	assert_bool(battles.strategy_view().is_open).is_true()
+	assert_bool(battles.seat().is_open).is_true()
+	assert_object(WorldView.third).is_not_null()
+	assert_object(battles.seat().chair).is_not_null()
 	assert_bool(zone.player.controls_locked).is_true()
+	assert_bool(zone.hud.visible).is_false()
 	battles.set_speed(4.0)
 	assert_float(Engine.time_scale).is_equal(4.0)
 	battles.close_view()
 	assert_float(Engine.time_scale).is_equal(1.0)
 	assert_bool(zone.player.controls_locked).is_false()
+	assert_bool(zone.hud.visible).is_true()
+	assert_object(OrbitCamera.shot).is_null()
+	assert_bool(WorldView.third != null).is_equal(own)
+	assert_bool(GameSettings.third_person).is_equal(own)
 
 
-func test_m_abre_la_vista_y_esc_la_cierra() -> void:
+func test_m_sienta_y_esc_levanta() -> void:
 	InputBindings.install()
 	var battles: BattleDirector = _start()
 	battles.choose(0)
-	var vista: StrategyView = battles.strategy_view()
-	assert_bool(vista.is_open).is_false()
-	var tecla_m: InputEventKey = _tecla(KEY_M)
-	vista._unhandled_input(tecla_m)
-	assert_bool(vista.is_open).is_true()
-	# M solo abre: con la vista ya abierta no hace nada (decisión del 9-nov).
-	vista._unhandled_input(_tecla(KEY_M))
-	assert_bool(vista.is_open).is_true()
-	vista._unhandled_input(_tecla(KEY_ESCAPE))
-	assert_bool(vista.is_open).is_false()
+	var seat: BattleSeat = battles.seat()
+	assert_bool(seat.is_open).is_false()
+	seat._unhandled_input(_tecla(KEY_M))
+	assert_bool(seat.is_open).is_true()
+	# M solo abre: sentado no hace nada (decisión del 9-nov).
+	seat._unhandled_input(_tecla(KEY_M))
+	assert_bool(seat.is_open).is_true()
+	seat._unhandled_input(_tecla(KEY_ESCAPE))
+	assert_bool(seat.is_open).is_false()
 
 
-func test_al_elegir_solo_mirar_la_vista_ya_esta_abierta_y_m_no_hace_nada() -> void:
-	InputBindings.install()
+func test_v_tambien_lo_levanta() -> void:
 	var battles: BattleDirector = _start()
 	battles.choose(2)
-	var vista: StrategyView = battles.strategy_view()
-	assert_bool(vista.is_open).is_true()
-	vista._unhandled_input(_tecla(KEY_M))
-	assert_bool(vista.is_open).is_true()
+	zone.views.toggle()
+	assert_bool(battles.seat().is_open).is_false()
+	assert_bool(zone.player.controls_locked).is_false()
+
+
+func test_la_camara_graciosa_no_le_quita_el_sillon() -> void:
+	var before: bool = ViewGags.auto_play
+	ViewGags.auto_play = true
+	zone.gags._state["rest"] = 0.0
+	var battles: BattleDirector = _start()
+	battles.choose(2)
+	assert_bool(zone.gags.play(&"cotilla", zone.player)).is_false()
+	ViewGags.auto_play = before
+
+
+func test_come_palomitas_y_salta_cuando_cae_alguien() -> void:
+	var battles: BattleDirector = _start()
+	battles.choose(2)
+	var seat: BattleSeat = battles.seat()
+	seat._live(BattleSeat.CHEER_TIME + 0.1)
+	assert_int(seat.chair.mood).is_equal(Armchair3D.Mood.EAT)
+	var guard: Guard = battles.alive_in("mohocrata")[0]
+	guard.health = 1.0
+	battles._strike(guard)
+	assert_int(seat.chair.mood).is_equal(Armchair3D.Mood.JUMP)
+
+
+func test_al_acabar_se_queda_un_momento_y_se_levanta_solo() -> void:
+	var battles: BattleDirector = _start()
+	battles.choose(2)
+	battles.set_speed(4.0)
+	battles._finish(1, 0)
+	assert_bool(battles.seat().is_open).is_true()
+	assert_float(Engine.time_scale).is_equal(1.0)
+	battles.seat()._process(BattleSeat.ENDING_TIME + 0.1)
+	assert_bool(battles.seat().is_open).is_false()
+	assert_bool(zone.player.controls_locked).is_false()
 
 
 func _tecla(codigo: Key) -> InputEventKey:
@@ -137,18 +176,6 @@ func _tecla(codigo: Key) -> InputEventKey:
 	evento.physical_keycode = codigo
 	evento.pressed = true
 	return evento
-
-
-func test_al_caer_un_guardia_la_vista_recibe_un_alejazo() -> void:
-	var battles: BattleDirector = _start()
-	battles.choose(2)
-	var vista: StrategyView = battles.strategy_view()
-	vista.tick_pulse(1.0)
-	assert_float(vista.pulse_level()).is_equal(0.0)
-	var guard: Guard = battles.alive_in("mohocrata")[0]
-	guard.health = 1.0
-	battles._strike(guard)
-	assert_bool(vista.pulse_level() > 0.0).is_true()
 
 
 func test_convertir_un_caido_ante_testigos_se_recuerda() -> void:
@@ -162,14 +189,3 @@ func test_convertir_un_caido_ante_testigos_se_recuerda() -> void:
 	var before: float = float(sim.player_standing.get("mohocrata", 0.0))
 	battles.on_converted(victim)
 	assert_float(float(sim.player_standing["mohocrata"])).is_less(before)
-
-
-func test_la_vista_oculta_lo_que_tapa_y_lo_devuelve_al_salir() -> void:
-	zone.battles.begin()
-	zone.battles.choose(2)
-	await await_idle_frame()
-	assert_bool(zone.visible).is_false()
-	assert_bool(zone.hud.visible).is_false()
-	zone.battles.close_view()
-	assert_bool(zone.visible).is_true()
-	assert_bool(zone.hud.visible).is_true()

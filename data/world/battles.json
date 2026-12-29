@@ -56,10 +56,37 @@
  },
  "offer_title": "¡Ha estallado una batalla!",
  "offer_join": "Unirte a los %s",
- "offer_watch": "Mirarla desde lejos (vista de estrategia)",
+ "offer_watch": "Verla desde el sillón, con palomitas",
  "offer_leave": "Pasar del tema",
  "won": "Han ganado los %s. Mañana dirán que fue idea suya.",
  "draw": "Tablas: se han ido todos a casa fingiendo que ganaron.",
+ "cheer": [
+  "¡Dale, {bando}! ¡Que para eso he sacado el sillón!",
+  "¡Más brazos, menos asamblea!",
+  "¡Esa guardia! ¡La subes o te la suben!",
+  "¡Venga, {bando}, que se me acaban las palomitas!",
+  "¡Árbitro! ¿No hay árbitro? ¡Mejor!",
+  "¡Por la izquierda! ¡Tu otra izquierda!",
+  "¡Mi madre pega más fuerte, y es una lavadora!",
+  "¡{bando}, {bando}! No me sé más letra."
+ ],
+ "cheer_fall": [
+  "¡TOMA! ¡Al suelo con garantía y todo!",
+  "¡Ese ya no se levanta! ¿Las piezas son de alguien?",
+  "¡Repetición! ¡Quiero la repetición!",
+  "¡Uy! Eso ha sonado a pieza cara.",
+  "¡Aún le quedaba un brazo! ¡Quejica!"
+ ],
+ "cheer_end": [
+  "¡Otra, otra! Todavía me queda media caja.",
+  "¡Qué final! No he entendido nada y lo volvería a ver.",
+  "Cinco estrellas. El sillón, digo. La pelea, tres."
+ ],
+ "cheer_lost": [
+  "Esto estaba amañado. Que me devuelvan las palomitas.",
+  "Yo no iba con nadie. Que conste.",
+  "Con un sillón mejor habríamos ganado."
+ ],
  "bonks": [
   "¡POM!",
   "¡AY!",

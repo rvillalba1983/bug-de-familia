@@ -18,7 +18,7 @@ No es el centro de la experiencia, pero debe ser peligroso y espectacular.
 - Evitar muertes arbitrarias por información insuficiente, errores de simulación o controles.
 
 ## Batallas entre facciones
-Puedes provocarlas. Cuando estallan, el juego te ofrece unirte a un bando o mirarlas desde lejos en una vista de estrategia, con los ejércitos moviéndose por el mapa y velocidad hasta x4. Tras una batalla, los caídos quedan un rato en el suelo y se pueden convertir; si un miembro de su facción te ve, lo recordará.
+Puedes provocarlas. Cuando estallan, el juego te ofrece unirte a un bando o mirarlas en 3D desde un sillón con palomitas, jaleando la pelea, y velocidad hasta x4. Tras una batalla, los caídos quedan un rato en el suelo y se pueden convertir; si un miembro de su facción te ve, lo recordará.
 
 ## Enemigos
 Guardias, drones, animales, cámaras y miembros de las razas.

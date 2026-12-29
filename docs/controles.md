@@ -28,10 +28,10 @@ Basados en los de World of Warcraft, adaptados a una cámara de ángulo fijo. Ap
 | Ver los créditos | Botón «Créditos» del menú de inicio, de F1 o del final |
 | Aceptar el reto de una IA | Y |
 | Rechazarlo, o rendirse a mitad | N |
-| Vista de estrategia durante una batalla | M |
+| Ver una batalla en 3D desde el sillón | M |
 | **Salir de cualquier panel y de la pausa táctica** (también empieza la pelea tras la pausa previa) | Esc |
 
-Al estallar una batalla, la opción «solo mirar» abre la vista de estrategia directamente; M solo sirve para abrirla si te has unido a un bando. Para salir de la vista, Esc.
+Al estallar una batalla, la opción «Verla desde el sillón» sienta al protagonista directamente; M solo hace falta si te has unido a un bando. Para levantarse, Esc o V. Con 1, 2 y 3 la batalla va a x1, x2 y x4.
 
 Regla del director (9-nov): cada tecla hace una sola acción y cada acción se hace con una sola tecla. Excepciones aprobadas: 1-6 para acciones y respuestas, y E convive con el clic derecho.
 

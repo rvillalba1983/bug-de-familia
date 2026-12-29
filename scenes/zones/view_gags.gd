@@ -84,6 +84,12 @@ func play(id: StringName, target: Node2D) -> bool:
 	return true
 
 
+## Otra cosa necesita la cámara: se corta sin despedirse.
+func stop() -> void:
+	_wanted = &""
+	_finish(false)
+
+
 ## Como `play`, pero espera un poco si ahora no se puede (una conversación abierta, por ejemplo).
 func want(id: StringName, target: Node2D) -> void:
 	_wanted = id
@@ -97,6 +103,8 @@ func _can_play(id: StringName, target: Node2D) -> bool:
 	if float(_state["rest"]) > 0.0 or float((_state["again"] as Dictionary).get(String(id), 0.0)) > 0.0:
 		return false
 	if not level.visible or level.player.body.is_dead:
+		return false
+	if level.battles != null and level.battles.seat().is_open:
 		return false
 	var spec: Dictionary = _data["gags"][String(id)]
 	if get_tree().paused and not spec.get("paused", false):

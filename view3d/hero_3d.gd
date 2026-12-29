@@ -5,6 +5,10 @@ extends Node3D
 const PIXELS: int = 512
 const ZOOM: float = 9.0
 const FEET_AT: float = 440.0
+const SEAT_FACING: Vector2 = Vector2(1.0, 1.0)
+
+## Sillón en el que está sentado, o null si está de pie en la zona (ADR 0118).
+var chair: Armchair3D
 
 var _zone: ZoneBase
 var _view: SubViewport
@@ -35,10 +39,15 @@ func set_on(on: bool) -> void:
 
 func update(face: Basis) -> void:
 	_card.transform = Transform3D(face, WorldView.to_3d(_zone.player.global_position))
+	if chair != null:
+		_card.transform = chair.hero_transform(face)
 	_card.visible = _zone.player.visible
 	_canvas.modulate = _zone.player.modulate
 	_canvas.queue_redraw()
 
 
 func _paint() -> void:
+	if chair != null:
+		_zone.player.draw_seated(_canvas, SEAT_FACING, chair.pose())
+		return
 	_zone.player.draw_on(_canvas, _zone.player.facing.rotated(-OrbitCamera.heading()))

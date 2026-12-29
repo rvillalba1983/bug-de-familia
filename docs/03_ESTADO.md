@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, conversaciones):** rehechas todas las charlas de vecinos y progenitores; cada opción tiene su
+>   respuesta y despedirse ya no acaba en pelea (**ADR 0090**). Falta que el director las lea jugando.
 > - **Estado (29-dic, jefes):** cada jefe tiene dibujo propio y ninguno queda dentro de un edificio
 >   (**ADR 0089**). Falta que el director los vea jugando.
 > - **Carteles, lápida y altar pequeños fusionados en `main`** (PR #86, merge `3bb4444`; CI verde).

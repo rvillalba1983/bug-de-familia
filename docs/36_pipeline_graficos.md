@@ -75,6 +75,11 @@ Los 50 objetos graciosos convertibles de `docs/borradores/P-23_objetos_graciosos
 - Estilo: `viewBox` «0 0 100 90», contornos `#1B0E2A` de 4 a 5 px, sombra elíptica al pie y colores de la paleta «Cuñado Radiactivo».
 - Validación: `godot --headless --import` sin errores (16-nov-2026). Pendiente de verlos en partida.
 
+### Estructuras de las zonas (ADR 0108)
+
+Se montan por código en `entities/structures/` con cuerpos sencillos que valen para las dos vistas. No hay
+imágenes que generar.
+
 ### Caminos entre zonas (ADR 0107)
 
 Maleza (`entities/world/thicket.gd`), carteles viejos (`entities/world/old_sign.gd`) y tierra pisada

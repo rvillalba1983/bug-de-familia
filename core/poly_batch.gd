@@ -45,6 +45,11 @@ func add_triangle(a: Vector2, b: Vector2, c: Vector2, base: Color, tip: Color) -
 	_colors.append_array(PackedColorArray([base, tip, base]))
 
 
+func add_vertex(at: Vector2, color: Color) -> void:
+	_vertices.append(at)
+	_colors.append(color)
+
+
 func add_polyline(points: PackedVector2Array, color: Color, width: float) -> void:
 	if points.size() < 2:
 		return

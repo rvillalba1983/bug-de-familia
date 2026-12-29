@@ -16,7 +16,6 @@ const FULL_AREA: float = 16000000.0
 ## Hueco libre alrededor de lo que se usa o se recoge, para no confundirlo con decorado.
 const CLEAR_RADIUS: float = 70.0
 const GLOW_RADIUS: float = 95.0
-const RIM_STEP: float = 46.0
 const PUDDLE_GAP: float = 260.0
 const POOL_SIDES: int = 16
 
@@ -138,30 +137,6 @@ func standing_plants() -> Array[Dictionary]:
 	return result
 
 
-## Los bloques cerrados dejan de ser un cuadrado negro: borde roto, cascotes y tejado.
-func add_block(block: Rect2, accent: Color) -> void:
-	_batch = _chunk_at(block.get_center())
-	var roof: Color = Color("#2b2440")
-	_batch.add_rect(block, Palette.INK)
-	_batch.add_rect(block.grow(-10.0), roof)
-	_batch.add_rect(block.grow(-26.0), roof.darkened(0.3))
-	var inner: Rect2 = block.grow(-60.0)
-	for _index: int in range(int(block.get_area() / 26000.0)):
-		var size: Vector2 = Vector2(_rng.randf_range(34.0, 90.0), _rng.randf_range(26.0, 56.0))
-		var box: Rect2 = Rect2(_random_in(Rect2(inner.position, inner.size - size)), size)
-		_batch.add_rect(Rect2(box.position + LongShadow.REACH * 30.0, box.size), Color(Palette.INK, 0.6))
-		_batch.add_rect(box, roof.lightened(_rng.randf_range(0.06, 0.2)))
-		_batch.add_rect_outline(box, Palette.INK, 2.5)
-		if _rng.randf() < 0.35:
-			var tube: Rect2 = Rect2(box.position + Vector2(6.0, box.size.y - 11.0), Vector2(box.size.x - 12.0, 5.0))
-			_batch.add_rect(tube, accent)
-			lights.append({"at": tube.get_center(), "radius": GLOW_RADIUS * 0.8, "color": accent})
-	var around: float = 2.0 * (block.size.x + block.size.y)
-	for step: int in range(int(around / RIM_STEP)):
-		var at: Vector2 = _on_border(block, (float(step) + _rng.randf()) * RIM_STEP)
-		_rock(at, _rng.randf_range(9.0, 21.0), roof.lightened(_rng.randf_range(0.12, 0.32)))
-
-
 ## Sombras de lo que está en pie: diccionarios con `footprint` y `height`.
 ## Se recortan entre sí para que dos sombras juntas no se oscurezcan el doble.
 func cast_shadows(casters: Array[Dictionary]) -> void:
@@ -236,19 +211,6 @@ static func _is_free(at: Vector2, keep_out: Array[Rect2], points: Array[Vector2]
 		if at.distance_squared_to(point) < CLEAR_RADIUS * CLEAR_RADIUS:
 			return false
 	return true
-
-
-static func _on_border(block: Rect2, distance: float) -> Vector2:
-	var left: float = fposmod(distance, 2.0 * (block.size.x + block.size.y))
-	if left < block.size.x:
-		return block.position + Vector2(left, 0.0)
-	left -= block.size.x
-	if left < block.size.y:
-		return Vector2(block.end.x, block.position.y + left)
-	left -= block.size.y
-	if left < block.size.x:
-		return block.end - Vector2(left, 0.0)
-	return Vector2(block.position.x, block.end.y - (left - block.size.x))
 
 
 func _blob(center: Vector2, radius: float, sides: int = 9, flat: float = 0.62) -> PackedVector2Array:

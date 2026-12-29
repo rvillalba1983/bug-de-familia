@@ -13,8 +13,8 @@
       "name": "Cobrador Avelino Cepo",
       "race": "jubilado",
       "pos": [
-        2940,
-        3290
+        1640,
+        1900
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Anselmo Peldaño (Jubilado)",
       "race": "jubilado",
       "pos": [
-        1750,
-        2150
+        1490,
+        2210
       ],
       "dialogue": "anselmo_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Trufina Abstención (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        2450,
-        2100
+        3870,
+        1470
       ],
       "dialogue": "trufina_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El cartel y su vigilante",
       "race": "maquina",
       "pos": [
-        3040,
-        3010
+        1740,
+        1620
       ],
       "dialogue": "cartel_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Patrulla de la Frontera (Jubilados)",
       "race": "jubilado",
       "pos": [
-        1780,
-        1120
+        80,
+        3890
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_marca_pared",
       "name": "Marca en la pared",
       "pos": [
-        1550,
-        2100
+        1490,
+        4390
       ],
       "art": [
         "placa",
@@ -179,8 +179,8 @@
       "id": "e_escalones",
       "name": "Escalones del paso",
       "pos": [
-        3370,
-        3140
+        2070,
+        1750
       ],
       "art": [
         "etiqueta",
@@ -194,8 +194,8 @@
       "id": "e_acta_seis",
       "name": "Acta de los tres votos",
       "pos": [
-        2600,
-        2050
+        1230,
+        1810
       ],
       "art": [
         "acta",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2980,
-        3200,
+        1680,
+        1810,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3240,
-        2990,
+        1940,
+        1600,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "golpe_cartel",
       "at": [
-        3040,
-        3010
+        1740,
+        1620
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la caseta",
       "pos": [
-        3100,
-        3260
+        1800,
+        1870
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Verja del peaje",
       "pos": [
-        3300,
-        3030
+        2000,
+        1640
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "tornillo",
       "name": "Tornillo en el suelo",
       "pos": [
-        3460,
-        3050
+        2160,
+        1660
       ],
       "art": [
         "objeto_perdido",
@@ -1031,8 +1031,8 @@
       "id": "soporte",
       "name": "Soporte del cartel",
       "pos": [
-        2900,
-        3120
+        1600,
+        1730
       ],
       "art": [
         "etiqueta",
@@ -1056,8 +1056,8 @@
       "id": "atajo_final",
       "name": "Parte de la caseta",
       "pos": [
-        3700,
-        2980
+        2400,
+        1590
       ],
       "art": [
         "acta",
@@ -1081,8 +1081,8 @@
       "id": "fuerza_final",
       "name": "Caja del peaje",
       "pos": [
-        3700,
-        3110
+        2400,
+        1720
       ],
       "art": [
         "caja",
@@ -1112,8 +1112,8 @@
       "name": "Entrar en la caseta del peaje",
       "goal": {
         "area": [
-          2840,
-          2880,
+          1540,
+          1490,
           400,
           320
         ]

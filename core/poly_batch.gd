@@ -61,6 +61,14 @@ func add_polyline(points: PackedVector2Array, color: Color, width: float) -> voi
 		previous_right = right
 
 
+## Cinta con ancho (a cada lado) y color propios en cada punto.
+func add_ribbon(points: PackedVector2Array, widths: PackedFloat32Array, colors: PackedColorArray) -> void:
+	for index: int in range(points.size() - 1):
+		var near: Vector2 = _side_at(points, index) * widths[index]
+		var far: Vector2 = _side_at(points, index + 1) * widths[index + 1]
+		_add_quad(points[index] - near, points[index] + near, points[index + 1] + far, points[index + 1] - far, colors[index], colors[index + 1])
+
+
 func add_line(from: Vector2, to: Vector2, color: Color, width: float) -> void:
 	add_polyline(PackedVector2Array([from, to]), color, width)
 

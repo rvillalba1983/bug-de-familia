@@ -13,8 +13,8 @@
       "name": "Ujier Laminilla",
       "race": "mohocrata",
       "pos": [
-        2940,
-        3290
+        1840,
+        2250
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Esporina Trámite (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        1500,
-        2150
+        2890,
+        110
       ],
       "dialogue": "esporina_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Cartela Dobladillo (Plegada)",
       "race": "plegado",
       "pos": [
-        2600,
-        2150
+        1850,
+        950
       ],
       "dialogue": "cartela_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El banco",
       "race": "plegado",
       "pos": [
-        3040,
-        3010
+        1940,
+        1970
       ],
       "dialogue": "banco_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Piquete Informativo (Mohócratas)",
       "race": "mohocrata",
       "pos": [
-        940,
-        1720
+        4080,
+        4290
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_acta_banco",
       "name": "Acta del día",
       "pos": [
-        2400,
-        1750
+        1970,
+        2490
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_medidas",
       "name": "Medidas del banco",
       "pos": [
-        1650,
-        2000
+        1070,
+        3550
       ],
       "art": [
         "etiqueta",
@@ -194,8 +194,8 @@
       "id": "e_pisadas",
       "name": "Pisadas con esquinas",
       "pos": [
-        3370,
-        3140
+        2270,
+        2100
       ],
       "art": [
         "placa",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2980,
-        3200,
+        1880,
+        2160,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3240,
-        2990,
+        2140,
+        1950,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "vuelco",
       "at": [
-        3040,
-        3010
+        1940,
+        1970
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        3100,
-        3260
+        2000,
+        2220
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Hueco bajo las gradas",
       "pos": [
-        3300,
-        3030
+        2200,
+        1990
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "palanca_aplauso",
       "name": "Palanca del aplauso",
       "pos": [
-        3460,
-        3050
+        2360,
+        2010
       ],
       "art": [
         "terminal",
@@ -1031,8 +1031,8 @@
       "id": "cojin",
       "name": "Cojín del banco",
       "pos": [
-        2900,
-        3120
+        1800,
+        2080
       ],
       "art": [
         "etiqueta",
@@ -1056,8 +1056,8 @@
       "id": "atajo_final",
       "name": "Papeleta de la sesión",
       "pos": [
-        3700,
-        2980
+        2600,
+        1940
       ],
       "art": [
         "acta",
@@ -1081,8 +1081,8 @@
       "id": "fuerza_final",
       "name": "Urna de la votación eterna",
       "pos": [
-        3700,
-        3110
+        2600,
+        2070
       ],
       "art": [
         "caja",
@@ -1112,8 +1112,8 @@
       "name": "Entrar en la sala del banco",
       "goal": {
         "area": [
-          2840,
-          2880,
+          1740,
+          1840,
           400,
           320
         ]

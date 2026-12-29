@@ -168,7 +168,7 @@ func test_a_passage_does_not_sink_under_anyone() -> void:
 	zone.zone_changes._physics_process(0.1)
 	assert_array(zone.zone_changes.cut_to).contains_exactly([to_zone])
 	assert_bool(zone.nav.is_walkable(area.get_center())).is_false()
-	assert_str((zone._zone_signs[to_zone] as Label).text).contains(tr("ZONE_PASSAGE_CUT"))
+	assert_str((zone._zone_signs[to_zone] as OldSign).note).is_equal(tr("ZONE_PASSAGE_CUT"))
 
 
 func test_the_neighbour_sees_the_passage_cut_and_nobody_lands_in_the_hole() -> void:

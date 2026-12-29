@@ -13,8 +13,8 @@
       "name": "Guardia Solapa Cuarta",
       "race": "plegado",
       "pos": [
-        3740,
-        2890
+        3840,
+        3200
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Casimiro Engranaje (Jubilado)",
       "race": "jubilado",
       "pos": [
-        1250,
-        1450
+        1410,
+        3870
       ],
       "dialogue": "casimiro_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Índice Arruga (Plegada)",
       "race": "plegado",
       "pos": [
-        2750,
-        1650
+        2490,
+        1030
       ],
       "dialogue": "indice_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El cajón X y su vigilante",
       "race": "maquina",
       "pos": [
-        3640,
-        2610
+        3740,
+        2920
       ],
       "dialogue": "cajonera_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Ronda del Índice (Plegados)",
       "race": "plegado",
       "pos": [
-        1780,
-        1120
+        220,
+        2210
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_etiqueta_cajon",
       "name": "Copia de la etiqueta",
       "pos": [
-        2200,
-        1450
+        3790,
+        450
       ],
       "art": [
         "etiqueta",
@@ -179,8 +179,8 @@
       "id": "e_polvo",
       "name": "Molde de polvo",
       "pos": [
-        3310,
-        2740
+        3410,
+        3050
       ],
       "art": [
         "placa",
@@ -194,8 +194,8 @@
       "id": "e_ficha_perdida",
       "name": "Ficha de objeto perdido",
       "pos": [
-        1300,
-        2100
+        4010,
+        870
       ],
       "art": [
         "acta",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3600,
-        2800,
+        3700,
+        3110,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3400,
-        2590,
+        3500,
+        2900,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "cajones",
       "at": [
-        3640,
-        2610
+        3740,
+        2920
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        3580,
-        2860
+        3680,
+        3170
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Hueco entre estanterías",
       "pos": [
-        3380,
-        2630
+        3480,
+        2940
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "piedra",
       "name": "Piedra sin ficha",
       "pos": [
-        1950,
-        2450
+        2650,
+        2910
       ],
       "art": [
         "objeto_perdido",
@@ -1031,8 +1031,8 @@
       "id": "aceite_guias",
       "name": "Lata de aceite",
       "pos": [
-        3220,
-        2650
+        3320,
+        2960
       ],
       "art": [
         "aceite",
@@ -1050,8 +1050,8 @@
       "id": "cajon_bajo",
       "name": "Cajón de abajo",
       "pos": [
-        3780,
-        2720
+        3880,
+        3030
       ],
       "art": [
         "caja",
@@ -1075,8 +1075,8 @@
       "id": "atajo_final",
       "name": "Fichero general",
       "pos": [
-        2980,
-        2580
+        3080,
+        2890
       ],
       "art": [
         "panel",
@@ -1100,8 +1100,8 @@
       "id": "fuerza_final",
       "name": "Las dos fichas enfrentadas",
       "pos": [
-        2980,
-        2710
+        3080,
+        3020
       ],
       "art": [
         "acta",
@@ -1131,8 +1131,8 @@
       "name": "Entrar en la sala del cajón X",
       "goal": {
         "area": [
-          3440,
-          2480,
+          3540,
+          2790,
           400,
           320
         ]

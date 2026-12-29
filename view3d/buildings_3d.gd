@@ -8,11 +8,13 @@ const TALL: Dictionary = {Wall.Kind.SOLID: 3.4, Wall.Kind.LOW: 1.3, Wall.Kind.DO
 const HOUSE_MIN: float = 110.0
 const HOUSE_MAX: float = 240.0
 const HOUSE_EXTRA: float = 70.0
-const FACADE_HEIGHT: float = 230.0
 const BUILDING_ART_SCALE: float = 0.62
 const BLOCK_HEIGHT: float = 260.0
 const BLOCK_EXTRA: float = 170.0
 ## Casas de relleno fuera del mapa, en dos filas, para que no se vea el borde.
+## Provisional: hasta dónde se ve la maleza y cuánto se separan las capas de su dibujo.
+const THICKET_SEEN: float = 2600.0
+const THICKET_LAYER: float = 0.02
 const SKYLINE_ROWS: int = 2
 const SKYLINE_GAP: float = 60.0
 const SKYLINE_STEP: float = 330.0
@@ -38,6 +40,7 @@ func setup(zone: ZoneBase) -> void:
 	_build_walls()
 	_build_facades()
 	_build_plants()
+	_build_thickets()
 	_zone.actors.child_entered_tree.connect(_on_actor_changed)
 	_zone.actors.child_exiting_tree.connect(_on_actor_changed)
 
@@ -79,8 +82,6 @@ func _build_walls() -> void:
 				doors.append(node)
 			else:
 				_add_wall(node as Wall, rng)
-		elif node is CorridorFacade:
-			_add_box((node as CorridorFacade).footprint, FACADE_HEIGHT, Wall.COLOR_FRONT_LIGHT, Wall.COLOR_ROOF)
 	for block: Rect2 in _zone.shape_blocks():
 		_add_houses(block, BLOCK_HEIGHT, BLOCK_EXTRA, rng)
 	_add_skyline(rng)
@@ -173,30 +174,13 @@ func _add_face(corner: Vector3, right: Vector3, up: Vector3, color: Color) -> vo
 ## Los dibujos de las fachadas van pegados al volumen.
 func _build_facades() -> void:
 	for node: Node in _zone.actors.get_children():
-		if node is CorridorFacade:
-			_add_corridor_front(node as CorridorFacade)
-		elif node is BuildingFacade:
+		if node is BuildingFacade:
 			var facade: BuildingFacade = node
 			var size: Vector2 = Vector2(facade.art_rect.size.x, facade.art_rect.size.y * BUILDING_ART_SCALE)
 			var front: MeshInstance3D = Card3D.node(facade.texture, size)
 			var base: Vector2 = facade.position + Vector2(facade.art_rect.get_center().x, facade.art_rect.end.y + 2.0)
 			front.position = WorldView.to_3d(base)
 			add_child(front)
-
-
-func _add_corridor_front(facade: CorridorFacade) -> void:
-	if facade.texture == null:
-		return
-	var size: Vector2 = facade.footprint.size
-	var wide: bool = size.x > size.y
-	for side: float in [-1.0, 1.0]:
-		var front: MeshInstance3D = Card3D.node(facade.texture, Vector2(maxf(size.x, size.y), FACADE_HEIGHT))
-		var out: Vector2 = Vector2(0.0, size.y * 0.5 + 1.0) if wide else Vector2(size.x * 0.5 + 1.0, 0.0)
-		front.position = WorldView.to_3d(facade.footprint.get_center() + out * side)
-		front.rotation.y = side * PI * 0.5
-		if wide:
-			front.rotation.y = 0.0 if side > 0.0 else PI
-		add_child(front)
 
 
 ## Hierbas, helechos y setas de pie, en dos planos cruzados.
@@ -227,3 +211,39 @@ func _build_plants() -> void:
 	plants.name = "Plantas"
 	plants.scale = _walls.scale
 	add_child(plants)
+
+
+## La maleza de los caminos gira sola hacia la cámara, con el mismo dibujo que en 2D.
+func _build_thickets() -> void:
+	var look: StandardMaterial3D = StandardMaterial3D.new()
+	look.vertex_color_use_as_albedo = true
+	look.vertex_color_is_srgb = true
+	look.cull_mode = BaseMaterial3D.CULL_DISABLED
+	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	look.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	look.billboard_keep_scale = true
+	## Pegada a la cámara se deshace, para no tapar al protagonista.
+	look.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
+	look.distance_fade_min_distance = 110.0 * WorldView.SCALE
+	look.distance_fade_max_distance = 240.0 * WorldView.SCALE
+	look.albedo_color = _zone.atmosphere.tone()
+	for node: Node in _zone.actors.get_children():
+		if not node is Thicket:
+			continue
+		var thicket: Thicket = node
+		var tool: SurfaceTool = SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var points: PackedVector2Array = thicket.shape.all_points()
+		var colors: PackedColorArray = thicket.shape.point_colors()
+		for index: int in range(points.size()):
+			if colors[index].a < 0.9:
+				continue
+			tool.set_color(colors[index])
+			## Lo dibujado después queda un pelo más cerca: si no, las capas parpadean.
+			tool.add_vertex(Vector3(points[index].x, -points[index].y, float(index) * THICKET_LAYER))
+		var card: MeshInstance3D = Card3D.with_mesh(tool.commit(), look)
+		card.scale = _walls.scale
+		card.position = WorldView.to_3d(thicket.footprint.get_center())
+		card.visibility_range_end = THICKET_SEEN * WorldView.SCALE
+		thicket.tree_exiting.connect(card.queue_free)
+		add_child(card)

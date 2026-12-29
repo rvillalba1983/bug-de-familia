@@ -28,10 +28,6 @@ REFERENCIA: Path = RAIZ / "tools" / "referencia_datos.json"
 
 ESPECIE_RAIZ: str = "res://art/shared/"
 
-## Claves de un corredor que delimitan el pasillo con rectangulos: muros (legacy)
-## y fachadas de edificio (P-53, ADR 0034). Un corredor declara una u otra.
-DELIMITADORES: tuple[str, ...] = ("walls", "facades")
-
 ## Lo que ocupa un personaje grande, como un jefe, alrededor de un sitio abierto.
 MARGEN_ABIERTO: int = 75
 
@@ -409,47 +405,46 @@ def _se_solapan(a: list[float], b: list[float]) -> bool:
     )
 
 
-def _comprobar_delimitadores(
+def _comprobar_camino(
     rel: str,
     campo: str,
     corredor: dict,
-    rect: list[float] | None,
+    rect: list[float],
     mundo_box: list[float] | None,
     informe: Informe,
 ) -> None:
-    """Muros (legacy) y fachadas que delimitan un corredor (ADR 0034, P-53).
-
-    Ambas claves son listas de rectangulos con la misma interpretacion: no pueden
-    invadir el rect caminable del corredor. Un corredor declara una u otra, nunca
-    las dos: las fachadas son la forma normal desde P-53.
-    """
-    rectangulos: dict[str, list[list[float]]] = {}
-    for clave in DELIMITADORES:
-        valor = corredor.get(clave)
-        if valor is None:
-            rectangulos[clave] = []
+    """Camino entre zonas (ADR 0107): `trail`, `thickets` y `sign_at`."""
+    es_punto = lambda valor: (
+        isinstance(valor, list) and len(valor) == 2 and all(isinstance(n, (int, float)) for n in valor)
+    )
+    camino = corredor.get("trail")
+    if not isinstance(camino, list) or len(camino) < 4 or not all(es_punto(punto) for punto in camino):
+        informe.error(rel, "%s.trail: se esperaban al menos cuatro puntos [x, y]" % campo)
+        camino = []
+    cartel = corredor.get("sign_at")
+    if not es_punto(cartel):
+        informe.error(rel, "%s.sign_at: se esperaba un punto [x, y]" % campo)
+        cartel = None
+    for punto in camino + ([cartel] if cartel else []):
+        if mundo_box is not None and not _dentro_de([*punto, 0.0, 0.0], mundo_box):
+            informe.error(rel, "%s: el punto %s se sale de world_size" % (campo, punto))
+    if camino and not _se_solapan([camino[0][0] - 1, camino[0][1] - 1, 2, 2], rect):
+        informe.error(rel, "%s.trail: no empieza en la salida" % campo)
+    maleza = corredor.get("thickets")
+    if not isinstance(maleza, list):
+        informe.error(rel, "%s.thickets: se esperaba una lista de rectangulos" % campo)
+        return
+    for indice, entrada in enumerate(maleza):
+        etiqueta = "%s.thickets[%d]" % (campo, indice)
+        mata = _comprobar_rect(entrada, rel, etiqueta, informe)
+        if mata is None:
             continue
-        if not isinstance(valor, list):
-            informe.error(rel, "%s.%s: se esperaba una lista de rectangulos" % (campo, clave))
-            rectangulos[clave] = []
-            continue
-        comprobados: list[list[float]] = []
-        for indice, entrada in enumerate(valor):
-            etiqueta = "%s.%s[%d]" % (campo, clave, indice)
-            rectangulo = _comprobar_rect(entrada, rel, etiqueta, informe)
-            if rectangulo is None:
-                continue
-            comprobados.append(rectangulo)
-            if mundo_box is not None and not _dentro_de(rectangulo, mundo_box):
-                informe.error(rel, "%s: se sale de world_size" % etiqueta)
-            if rect is not None and _se_solapan(rectangulo, rect):
-                informe.error(rel, "%s: invade el rect caminable del corredor" % etiqueta)
-        rectangulos[clave] = comprobados
-    if rectangulos["walls"] and rectangulos["facades"]:
-        informe.error(
-            rel,
-            "%s: declara walls y facades a la vez; usa solo facades (P-53)" % campo,
-        )
+        if mundo_box is not None and not _dentro_de(mata, mundo_box):
+            informe.error(rel, "%s: se sale de world_size" % etiqueta)
+        if _se_solapan(mata, rect):
+            informe.error(rel, "%s: tapa la salida" % etiqueta)
+        if any(_se_solapan(mata, [x - 40, y - 40, 80, 80]) for x, y in camino):
+            informe.error(rel, "%s: tapa el camino" % etiqueta)
 
 
 def _comprobar_peligros(
@@ -1182,7 +1177,7 @@ def validar_zonas(informe: Informe) -> None:
                         "%s.edge: dice '%s' pero el rectangulo toca el borde %s"
                         % (campo, str(lado), lado_real),
                     )
-                _comprobar_delimitadores(rel, campo, corredor, rect, mundo_box, informe)
+                _comprobar_camino(rel, campo, corredor, rect, mundo_box, informe)
 
         conversiones = cargar_json(DATA / "conversion" / "catalog.json", informe)
         materiales = set(conversiones.get("materials", {}).keys()) if isinstance(conversiones, dict) else set()

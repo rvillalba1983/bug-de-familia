@@ -13,8 +13,8 @@
       "name": "Ujier Sombrerete",
       "race": "mohocrata",
       "pos": [
-        3740,
-        2990
+        2390,
+        2500
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Brújula Tercera (Manada)",
       "race": "manada",
       "pos": [
-        1450,
-        1350
+        1750,
+        690
       ],
       "dialogue": "brujula_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Quórum Laminado (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        2700,
-        1700
+        630,
+        330
       ],
       "dialogue": "papeleta_moho_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "La urna original",
       "race": "maquina",
       "pos": [
-        3640,
-        2710
+        2290,
+        2220
       ],
       "dialogue": "urna_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Jauría Exprés (Manada)",
       "race": "manada",
       "pos": [
-        2020,
-        1120
+        760,
+        2670
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_acta_giro",
       "name": "Acta de los tres recuentos",
       "pos": [
-        2400,
-        1450
+        450,
+        1670
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_papeleta",
       "name": "Copia manchada de caldo",
       "pos": [
-        1300,
-        1850
+        1550,
+        4470
       ],
       "art": [
         "etiqueta",
@@ -194,8 +194,8 @@
       "id": "e_surco",
       "name": "Surco redondo",
       "pos": [
-        3310,
-        2840
+        1960,
+        2350
       ],
       "art": [
         "zapatilla_gps",
@@ -960,8 +960,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3600,
-        2900,
+        2250,
+        2410,
         100,
         40
       ],
@@ -971,8 +971,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3400,
-        2690,
+        2050,
+        2200,
         40,
         80
       ],
@@ -984,8 +984,8 @@
     {
       "flag": "urna_volcada",
       "at": [
-        3640,
-        2710
+        2290,
+        2220
       ],
       "radius": 1800
     }
@@ -1010,8 +1010,8 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        3580,
-        2960
+        2230,
+        2470
       ],
       "art": [
         "placa",
@@ -1032,8 +1032,8 @@
       "id": "hueco",
       "name": "Surco de la Manada",
       "pos": [
-        3380,
-        2730
+        2030,
+        2240
       ],
       "art": [
         "grieta",
@@ -1052,8 +1052,8 @@
       "id": "campanilla",
       "name": "Campanilla de votación",
       "pos": [
-        3220,
-        2750
+        1870,
+        2260
       ],
       "art": [
         "terminal",
@@ -1071,8 +1071,8 @@
       "id": "ranura",
       "name": "Ranura de la urna",
       "pos": [
-        3780,
-        2820
+        2430,
+        2330
       ],
       "art": [
         "placa",
@@ -1096,8 +1096,8 @@
       "id": "atajo_final",
       "name": "Señal de giro",
       "pos": [
-        2980,
-        2680
+        1630,
+        2190
       ],
       "art": [
         "placa",
@@ -1121,8 +1121,8 @@
       "id": "fuerza_final",
       "name": "Barrera del giro",
       "pos": [
-        2980,
-        2810
+        1630,
+        2320
       ],
       "art": [
         "panel",
@@ -1152,8 +1152,8 @@
       "name": "Entrar en la sala de votos",
       "goal": {
         "area": [
-          3440,
-          2580,
+          2090,
+          2090,
           400,
           320
         ]

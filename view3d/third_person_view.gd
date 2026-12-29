@@ -105,7 +105,7 @@ func _sort_actor(node: Variant) -> void:
 	if not is_instance_valid(node) or not node is Node2D:
 		return
 	var item: Node2D = node
-	if item is Player or item is CorridorFacade or item is BuildingFacade or Overlay3D.is_notice(item):
+	if item is Player or item is Thicket or item is BuildingFacade or Overlay3D.is_notice(item):
 		return
 	if item is GPUParticles2D or item is DespliegueCeroAmbient or item is FestivalDecor:
 		return
@@ -115,7 +115,7 @@ func _sort_actor(node: Variant) -> void:
 	elif item is Wall:
 		if (item as Wall).is_tree():
 			_still.add(item)
-	elif item is Interactable or item is Sprite2D or item is WorldProp:
+	elif item is Interactable or item is Sprite2D or item is WorldProp or item is OldSign:
 		_still.add(item)
 	else:
 		_moving.add(item)

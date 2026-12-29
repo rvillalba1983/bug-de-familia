@@ -32,8 +32,8 @@
       "name": "Bemol Encía (Grux)",
       "race": "grux",
       "pos": [
-        1910,
-        2810
+        1370,
+        2030
       ],
       "dialogue": "taquillero_eco_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Resonio Doble (Eco)",
       "race": "eco",
       "pos": [
-        1730,
-        2270
+        1850,
+        3050
       ],
       "dialogue": "resonio_start",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_devoluciones",
       "name": "Taco de devoluciones",
       "pos": [
-        2110,
-        2190
+        930,
+        3050
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_entrada",
       "name": "Prueba de la entrada",
       "pos": [
-        1450,
-        590
+        630,
+        3710
       ],
       "art": [
         "placa",
@@ -1012,8 +1012,8 @@
       "id": "eco_usado",
       "name": "Caja abandonada",
       "pos": [
-        630,
-        3710
+        1510,
+        2410
       ],
       "art": [
         "caja",

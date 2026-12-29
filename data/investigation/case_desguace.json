@@ -13,8 +13,8 @@
       "name": "Benigno Ocho, que no es portero",
       "race": "jubilado",
       "pos": [
-        2940,
-        3290
+        3140,
+        3150
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Cipriano Bulón (Jubilado)",
       "race": "jubilado",
       "pos": [
-        2500,
-        1350
+        2290,
+        2990
       ],
       "dialogue": "cipriano_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Zarpa Kilómetro (Manada)",
       "race": "manada",
       "pos": [
-        1500,
-        2600
+        4210,
+        1610
       ],
       "dialogue": "zarpa_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "Rauda, repartidora con un paquete",
       "race": "manada",
       "pos": [
-        2600,
-        3400
+        1370,
+        2150
       ],
       "dialogue": "repartidora_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "El Nueve, socio fundador",
       "race": "jubilado",
       "pos": [
-        3040,
-        3010
+        3240,
+        2870
       ],
       "dialogue": "nueve_start",
       "art": [
@@ -144,8 +144,8 @@
       "id": "e_marcas",
       "name": "Ocho marcas en la pista",
       "pos": [
-        3370,
-        3140
+        3570,
+        3000
       ],
       "art": [
         "mina_suelta",
@@ -159,8 +159,8 @@
       "id": "e_etiquetas",
       "name": "Rollo de etiquetas",
       "pos": [
-        1500,
-        2300
+        2010,
+        1270
       ],
       "art": [
         "etiqueta",
@@ -174,8 +174,8 @@
       "id": "e_acta",
       "name": "Acta del club que no existe",
       "pos": [
-        2500,
-        1900
+        510,
+        290
       ],
       "art": [
         "acta",
@@ -880,8 +880,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2980,
-        3200,
+        3180,
+        3060,
         100,
         40
       ],
@@ -891,8 +891,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3240,
-        2990,
+        3440,
+        2850,
         40,
         80
       ],
@@ -904,8 +904,8 @@
     {
       "flag": "robo",
       "at": [
-        2600,
-        3400
+        2800,
+        3260
       ],
       "radius": 2600
     }
@@ -922,8 +922,8 @@
       "id": "cerradura",
       "name": "Cerradura del club",
       "pos": [
-        3100,
-        3260
+        3300,
+        3120
       ],
       "art": [
         "placa",
@@ -944,8 +944,8 @@
       "id": "hueco",
       "name": "Paso entre la chatarra",
       "pos": [
-        3300,
-        3030
+        3500,
+        2890
       ],
       "art": [
         "grieta",
@@ -964,8 +964,8 @@
       "id": "paquete_igual",
       "name": "Caja vacía con lazo",
       "pos": [
-        1750,
-        2250
+        870,
+        2470
       ],
       "art": [
         "caja",
@@ -983,8 +983,8 @@
       "id": "cambiazo",
       "name": "Pila de paquetes de Rauda",
       "pos": [
-        2480,
-        3480
+        4410,
+        2930
       ],
       "art": [
         "caja",
@@ -1008,8 +1008,8 @@
       "id": "cubo_arena",
       "name": "Cubo de arena",
       "pos": [
-        3700,
-        2980
+        3900,
+        2840
       ],
       "art": [
         "papelera_que_te_devuelve_lo_que_tiras",
@@ -1033,8 +1033,8 @@
       "id": "pista_vacia",
       "name": "Pista vacía",
       "pos": [
-        3460,
-        3050
+        3660,
+        2910
       ],
       "art": [
         "etiqueta",
@@ -1059,8 +1059,8 @@
       "name": "Entrar en el club que no existe",
       "goal": {
         "area": [
-          2840,
-          2880,
+          3040,
+          2740,
           400,
           320
         ]

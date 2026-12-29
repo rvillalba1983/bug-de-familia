@@ -13,8 +13,8 @@
       "name": "Cobrador Muelón",
       "race": "grux",
       "pos": [
-        2220,
-        3460
+        2890,
+        2150
       ],
       "dialogue": "portero_start",
       "later": [
@@ -32,8 +32,8 @@
       "name": "Molar Barrera (Grux)",
       "race": "grux",
       "pos": [
-        1500,
-        2200
+        1650,
+        2250
       ],
       "dialogue": "peajero_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Bisagra Tarifa (Plegada)",
       "race": "plegado",
       "pos": [
-        2500,
-        2200
+        1150,
+        1130
       ],
       "dialogue": "escuadrita_start",
       "art": [
@@ -104,8 +104,8 @@
       "name": "El contable y los dos libros",
       "race": "maquina",
       "pos": [
-        2320,
-        3180
+        2990,
+        1870
       ],
       "dialogue": "contable_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Peaje Móvil (Grux)",
       "race": "grux",
       "pos": [
-        1120,
-        1780
+        2860,
+        2350
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_tasacion_puesto",
       "name": "Ofensa histórica",
       "pos": [
-        2100,
-        2050
+        5470,
+        510
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_libros",
       "name": "Copia de los libros",
       "pos": [
-        1600,
-        1750
+        4590,
+        770
       ],
       "art": [
         "etiqueta",
@@ -194,8 +194,8 @@
       "id": "e_transito",
       "name": "Contador de viajeros",
       "pos": [
-        2650,
-        3310
+        3320,
+        2000
       ],
       "art": [
         "placa",
@@ -920,8 +920,8 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2260,
-        3370,
+        2930,
+        2060,
         100,
         40
       ],
@@ -931,8 +931,8 @@
     {
       "id": "hueco_sala",
       "rect": [
-        2520,
-        3160,
+        3190,
+        1850,
         40,
         80
       ],
@@ -944,8 +944,8 @@
     {
       "flag": "temblor",
       "at": [
-        2320,
-        3180
+        2990,
+        1870
       ],
       "radius": 1800
     }
@@ -970,8 +970,8 @@
       "id": "cerradura",
       "name": "Cerradura de la caja",
       "pos": [
-        2380,
-        3430
+        3050,
+        2120
       ],
       "art": [
         "placa",
@@ -992,8 +992,8 @@
       "id": "hueco",
       "name": "Barrera caída",
       "pos": [
-        2580,
-        3200
+        3250,
+        1890
       ],
       "art": [
         "grieta",
@@ -1012,8 +1012,8 @@
       "id": "iman",
       "name": "Imán con cuerda",
       "pos": [
-        2740,
-        3220
+        3410,
+        1910
       ],
       "art": [
         "objeto_perdido",
@@ -1031,8 +1031,8 @@
       "id": "grieta_suelo",
       "name": "Grieta del suelo",
       "pos": [
-        2180,
-        3290
+        2850,
+        1980
       ],
       "art": [
         "grieta",
@@ -1056,8 +1056,8 @@
       "id": "atajo_final",
       "name": "Contrapeso de la barrera",
       "pos": [
-        2980,
-        3150
+        3650,
+        1840
       ],
       "art": [
         "panel",
@@ -1081,8 +1081,8 @@
       "id": "fuerza_final",
       "name": "Barrera del peaje",
       "pos": [
-        2980,
-        3280
+        3650,
+        1970
       ],
       "art": [
         "caja",
@@ -1112,8 +1112,8 @@
       "name": "Entrar en la caja común",
       "goal": {
         "area": [
-          2120,
-          3050,
+          2790,
+          1740,
           400,
           320
         ]

@@ -144,8 +144,8 @@
       "id": "e_reloj",
       "name": "Reloj parado",
       "pos": [
-        1780,
-        2080
+        4350,
+        610
       ],
       "art": [
         "reloj_que_marca_la_hora_en_base_7",
@@ -159,8 +159,8 @@
       "id": "e_papel",
       "name": "Papel con sello",
       "pos": [
-        2220,
-        1920
+        4530,
+        3890
       ],
       "art": [
         "acta",

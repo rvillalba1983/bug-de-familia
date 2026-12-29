@@ -332,6 +332,5 @@ func _is_free(at: Vector2) -> bool:
 	for step: Vector2 in [Vector2.ZERO, Vector2(-80.0, 0.0), Vector2(80.0, 0.0), Vector2(0.0, 60.0), Vector2(0.0, -60.0)]:
 		if not level.live_world.is_open(at + step):
 			return false
-	return not level.items.values().any(func(item: Interactable) -> bool:
-		return is_instance_valid(item) and item.global_position.distance_to(at) < RING * 2.0
-	)
+	## Ni pegado a lo que se usa ni en medio de un camino a otra zona.
+	return not level.decor_clear_points().any(func(used: Vector2) -> bool: return used.distance_to(at) < RING * 2.0)

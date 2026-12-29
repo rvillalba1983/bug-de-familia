@@ -24,8 +24,8 @@ const WATER_CHECK: float = 0.1
 const SPLASH_INTERVAL: float = 0.6
 const SPLASH_RADIUS: float = 160.0
 const RUMBLE_RADIUS: float = 600.0
-## Lo que el hundimiento asoma en la zona más allá de los edificios del pasillo.
-const CUT_DEPTH: float = 110.0
+## Lo que el hundimiento entra en la zona desde la salida.
+const CUT_DEPTH: float = 200.0
 const CUT_MARGIN: float = 60.0
 
 var level: ZoneBase
@@ -79,37 +79,10 @@ func in_water(at: Vector2) -> bool:
 	return false
 
 
-## Hundimiento de un pasillo: el pasillo entero y un tramo dentro de la zona. En las salidas
-## este y oeste las fachadas tapan el interior; sin ese tramo no se vería el hueco.
+## Hundimiento de un camino: su salida y el primer tramo, antes de la primera curva.
 static func cut_rect(corridor: Dictionary) -> Rect2:
-	var mouth: Rect2 = corridor["rect"]
-	var whole: Rect2 = mouth
-	for facade: Rect2 in corridor.get("facades", []):
-		whole = whole.merge(facade)
-	match str(corridor["edge"]):
-		"north":
-			return mouth.grow_side(SIDE_BOTTOM, whole.end.y - mouth.end.y + CUT_DEPTH)
-		"south":
-			return mouth.grow_side(SIDE_TOP, mouth.position.y - whole.position.y + CUT_DEPTH)
-		"west":
-			return mouth.grow_side(SIDE_RIGHT, whole.end.x - mouth.end.x + CUT_DEPTH)
-		_:
-			return mouth.grow_side(SIDE_LEFT, mouth.position.x - whole.position.x + CUT_DEPTH)
-
-
-## Borde interior del hundimiento, donde se lee que el paso está cortado.
-static func cut_edge(corridor: Dictionary) -> Vector2:
-	var area: Rect2 = cut_rect(corridor)
-	var center: Vector2 = area.get_center()
-	match str(corridor["edge"]):
-		"north":
-			return Vector2(center.x, area.end.y)
-		"south":
-			return Vector2(center.x, area.position.y)
-		"west":
-			return Vector2(area.end.x, center.y)
-		_:
-			return Vector2(area.position.x, center.y)
+	var side: Dictionary = {"north": SIDE_BOTTOM, "south": SIDE_TOP, "west": SIDE_RIGHT, "east": SIDE_LEFT}
+	return (corridor["rect"] as Rect2).grow_side(side[corridor["edge"]], CUT_DEPTH)
 
 
 func _wait(entry: Dictionary, delta: float) -> void:
@@ -161,7 +134,10 @@ func _cut(to_zone: String) -> void:
 		return
 	cut_to.append(to_zone)
 	var area: Rect2 = _corridor_rect(to_zone)
-	level.close_passage(to_zone, area, cut_edge(level.zone_definition().corridor_to(to_zone)))
+	level.close_passage(to_zone, area)
+	for node: Node in level.actors.get_children():
+		if node is Thicket and area.has_point((node as Thicket).footprint.get_center()):
+			node.queue_free()
 	level.ground.add_child(ZoneChangeArt.chasm(area))
 
 

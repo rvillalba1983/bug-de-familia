@@ -13,7 +13,7 @@
       "name": "Ujier Micelia",
       "race": "mohocrata",
       "pos": [
-        3200,
+        3170,
         3630
       ],
       "dialogue": "portero_start",
@@ -32,8 +32,8 @@
       "name": "Quorum Lamela (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        950,
-        1970
+        1590,
+        150
       ],
       "dialogue": "quorum_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Sordina Tercera (Eco)",
       "race": "eco",
       "pos": [
-        2890,
-        650
+        2510,
+        2290
       ],
       "dialogue": "sordina_start",
       "art": [
@@ -104,7 +104,7 @@
       "name": "El Eco del recuento",
       "race": "eco",
       "pos": [
-        3300,
+        3270,
         3350
       ],
       "dialogue": "recuento_start",
@@ -164,8 +164,8 @@
       "id": "e_censo",
       "name": "Censo y recuento",
       "pos": [
-        3110,
-        1810
+        1050,
+        3050
       ],
       "art": [
         "acta",
@@ -179,8 +179,8 @@
       "id": "e_calendario",
       "name": "Calendario de leyes",
       "pos": [
-        2890,
-        2630
+        3190,
+        1230
       ],
       "art": [
         "placa",
@@ -194,7 +194,7 @@
       "id": "e_grabacion",
       "name": "Grabación del pleno",
       "pos": [
-        3630,
+        3600,
         3480
       ],
       "art": [
@@ -920,7 +920,7 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3240,
+        3210,
         3540,
         100,
         40
@@ -931,7 +931,7 @@
     {
       "id": "hueco_sala",
       "rect": [
-        3500,
+        3470,
         3330,
         40,
         80
@@ -944,7 +944,7 @@
     {
       "flag": "pitido",
       "at": [
-        3300,
+        3270,
         3350
       ],
       "radius": 1800
@@ -970,7 +970,7 @@
       "id": "cerradura",
       "name": "Cerradura de la sala",
       "pos": [
-        3360,
+        3330,
         3600
       ],
       "art": [
@@ -992,7 +992,7 @@
       "id": "hueco",
       "name": "Hueco entre setas",
       "pos": [
-        3560,
+        3530,
         3370
       ],
       "art": [
@@ -1012,8 +1012,8 @@
       "id": "impreso",
       "name": "Impresos de permiso",
       "pos": [
-        3430,
-        3790
+        1030,
+        210
       ],
       "art": [
         "acta",
@@ -1031,7 +1031,7 @@
       "id": "musgo",
       "name": "Montón de musgo",
       "pos": [
-        3720,
+        3690,
         3390
       ],
       "art": [
@@ -1050,7 +1050,7 @@
       "id": "boca_seta",
       "name": "Boca de la seta hueca",
       "pos": [
-        3160,
+        3130,
         3460
       ],
       "art": [
@@ -1075,7 +1075,7 @@
       "id": "atajo_final",
       "name": "Acta del recuento",
       "pos": [
-        3960,
+        3930,
         3320
       ],
       "art": [
@@ -1100,7 +1100,7 @@
       "id": "fuerza_final",
       "name": "Megáfono de las leyes",
       "pos": [
-        3960,
+        3930,
         3450
       ],
       "art": [
@@ -1131,7 +1131,7 @@
       "name": "Entrar en la sala de recuento",
       "goal": {
         "area": [
-          3100,
+          3070,
           3220,
           400,
           320

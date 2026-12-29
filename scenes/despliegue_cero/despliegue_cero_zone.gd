@@ -550,9 +550,9 @@ func _on_enemy_fell(enemy: Guard) -> void:
 		challenges.on_ramon_fell()
 
 
-## Don Ramón y El Contestador, como progenitores, se quedan visibles e inertes (ADR 0043).
+## Don Ramón, como progenitor, se queda visible e inerte (ADR 0043).
 func _should_keep_corpse(enemy: Guard) -> bool:
-	return enemy == ramon or id_of_guard(enemy) == ID_CONTESTADOR
+	return enemy == ramon
 
 
 func should_keep_fallen_entity(id: String) -> bool:

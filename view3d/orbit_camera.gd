@@ -43,12 +43,12 @@ func setup(new_zone: ZoneBase) -> void:
 	for child: Node in zone.player.get_children():
 		if child is CameraZoom:
 			_flat_camera = child
-	_center_on_free_side()
+	center_view(true)
 
 
-## El protagonista queda en el centro del hueco que dejan los paneles de la izquierda.
-func _center_on_free_side() -> void:
-	var shift: float = _flat_camera.screen_shift if _flat_camera != null else 0.0
+## El protagonista queda en el centro del hueco que dejan los paneles de la izquierda, si están.
+func center_view(with_panels: bool) -> void:
+	var shift: float = _flat_camera.screen_shift if _flat_camera != null and with_panels else 0.0
 	var height: float = zone.get_viewport_rect().size.y
 	set_frustum(FRUSTUM, Vector2(-shift / height * FRUSTUM, 0.0), NEAR_PLANE, FAR_PLANE)
 
@@ -117,7 +117,7 @@ func release() -> void:
 func follow(delta: float) -> void:
 	if shot != null and shot.is_valid():
 		shot.advance(delta)
-		shot.aim(self, _free_reach)
+		shot.aim(self, free_reach)
 		_reach = -1.0
 		_shake()
 		return
@@ -128,7 +128,7 @@ func follow(delta: float) -> void:
 	var at: Vector2 = player.global_position
 	var back: Vector2 = Vector2.DOWN.rotated(yaw)
 	var length: float = distance * _far_look()
-	var wanted: float = _free_reach(at, back, length * cos(pitch) / WorldView.SCALE)
+	var wanted: float = free_reach(at, back, length * cos(pitch) / WorldView.SCALE)
 	## Hacia una pared se acerca de golpe; al soltarse, se aleja con suavidad.
 	_reach = wanted if _reach < 0.0 or wanted < _reach else lerpf(_reach, wanted, minf(delta * 6.0, 1.0))
 	var full: float = length * cos(pitch) / WorldView.SCALE
@@ -146,7 +146,7 @@ func _far_look() -> float:
 	return maxf(CameraZoom.MIN_ZOOM / _flat_camera.zoom.x, 1.0)
 
 
-func _free_reach(at: Vector2, back: Vector2, reach: float) -> float:
+func free_reach(at: Vector2, back: Vector2, reach: float) -> float:
 	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(at, at + back * reach, PhysicsLayers.WALLS)
 	var space: PhysicsDirectSpaceState2D = zone.get_world_2d().direct_space_state
 	for _tree: int in range(4):

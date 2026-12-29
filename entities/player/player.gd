@@ -55,7 +55,7 @@ const DEATH_COLOR: Color = Color("#8894b5")
 
 ## Lo fija Siestaware cuando está activa.
 var still_stealth_factor: float = 1.0
-## En la vista de estrategia el personaje se queda quieto.
+## Mientras ve una batalla desde el sillón, el personaje se queda quieto.
 var controls_locked: bool = false
 var facing: Vector2 = Vector2.DOWN
 var is_crouching: bool = false
@@ -168,6 +168,11 @@ func draw_on(canvas: CanvasItem, toward: Vector2) -> void:
 		canvas, toward, current_height() / BODY_HEIGHT, body, tail_color, tail_speaking,
 		_walk_phase, _squash, action_frames.current_key(), pose
 	)
+
+
+## Sentado, con la postura que le den: el sillón de las batallas (ADR 0118).
+func draw_seated(canvas: CanvasItem, toward: Vector2, pose: Dictionary) -> void:
+	ProtagonistArt.draw(canvas, toward, 1.0, body, tail_color, tail_speaking, 0.0, Vector2.ONE, "", pose)
 
 
 ## Estado que decide la pose del rig (P-51). Solo lectura.

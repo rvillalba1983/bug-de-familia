@@ -1452,19 +1452,6 @@ func battle_front() -> Vector2:
 	return center
 
 
-## Edificios que dibuja la vista de estrategia, sin contar los caminos.
-func strategy_blocks() -> Array[Rect2]:
-	var result: Array[Rect2] = shape_blocks()
-	for side: String in battles.species:
-		result.append(_definition().home_area(side))
-	return result
-
-
-## Contorno de la ciudad en la vista de estrategia.
-func strategy_outline() -> Rect2:
-	return floor_rect()
-
-
 func chat_topic() -> String:
 	if zone_challenges == null:
 		return tr("ZONE_OBJECTIVE")

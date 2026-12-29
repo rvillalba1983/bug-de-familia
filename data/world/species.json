@@ -1,6 +1,6 @@
 {
   "jubilado": {
-    "actor": {"color": "#a0a8b8", "map_color": "#a0c8ff", "art": "jubilado_hierro", "material": "nanoacero", "plural": "Jubilados", "doll": "jubilado", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "apagon"]},
+    "actor": {"color": "#a0a8b8", "map_color": "#a0c8ff", "art": "jubilado_hierro", "material": "nanoacero", "plural": "Jubilados", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "apagon"]},
     "angry": ["¡Viejo lo será tu padre! Que son varios, por cierto.", "Vete antes de que me acuerde de cómo se pega.", "He aguantado tres mandatos y una guerra. No me obligues a sacar la vara.", "¡Que te ha oído mi rodilla y se ha ofendido ella, y ella no perdona!"],
     "greet": ["¿Qué miras, chatarra con patas?", "Si vienes a vender algo, ya tengo de todo. Roto, pero de todo.", "Buenos días. Que sea por la tarde me da igual: a mi edad el reloj es decoración.", "A ver si vas a ser de los que tocan el timbre y se van. Los tengo apuntados."],
     "lore": [
@@ -40,7 +40,7 @@
     "insult": "Estás para el desguace, viejo."
   },
   "mohocrata": {
-    "actor": {"color": "#8fbf60", "map_color": "#a0f060", "art": "mohocrata", "material": "bioceramica", "plural": "Mohócratas", "doll": "mohocrata", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "oxidacion"]},
+    "actor": {"color": "#8fbf60", "map_color": "#a0f060", "art": "mohocrata", "material": "bioceramica", "plural": "Mohócratas", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "oxidacion"]},
     "angry": ["Moción de insulto aprobada: vete.", "Votamos guerra contigo. Tres veces, como manda.", "Te declaro en abstención permanente. Que es lo peor que hay.", "Propuesta: que te marches. Se aprueba. Se ratifica. Se confirma que valía."],
     "greet": ["¿Vienes a votar o a oxidarte?", "Tu presencia queda pendiente de aprobación.", "Hola. Lo de «hola» lo hemos votado, así que no me lo discutas.", "¿Vienes por el trámite o eres el trámite?"],
     "lore": [
@@ -80,7 +80,7 @@
     "insult": "Eres una seta con ínfulas."
   },
   "plegado": {
-    "actor": {"color": "#c8b8e8", "map_color": "#d8c8ff", "art": "plegado", "material": "fibra_fotonica", "plural": "Plegados", "doll": "plegado", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "origami"]},
+    "actor": {"color": "#c8b8e8", "map_color": "#d8c8ff", "art": "plegado", "material": "fibra_fotonica", "plural": "Plegados", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "origami"]},
     "angry": ["Te archivo como amenaza, categoría inmediata.", "Te pliego en siete partes, que es el protocolo.", "Te doblo en formato carta y te envío por contrareembolso.", "Pliegue uno, con permiso. Pliegue dos, sin él."],
     "greet": ["¿Vienes a que te clasifique o a que te doble?", "Tú no sales en ningún catálogo, criatura.", "Declara tus esquinas antes de pasar.", "Cuatro brazos y ninguno en ángulo recto. Indecente."],
     "lore": [
@@ -120,7 +120,7 @@
     "insult": "Pareces una servilleta usada."
   },
   "eco": {
-    "actor": {"color": "#8fdbd8", "map_color": "#8fffe8", "art": "eco", "material": "cristal_plasma", "plural": "Ecos", "doll": "eco", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "burbujas"]},
+    "actor": {"color": "#8fdbd8", "map_color": "#8fffe8", "art": "eco", "material": "cristal_plasma", "plural": "Ecos", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "burbujas"]},
     "angry": ["¡GRITO! Y el grito vuelve.", "Me repito hasta que te vayas. Empiezo ya.", "¡TE REPITO EL INSULTO HASTA QUE SE TE OLVIDE!", "Grito, el grito vuelve, y la vuelta ya es un ritual."],
     "greet": ["¿Hablas o solo haces ruido?", "Te oigo. Y te lo repito: te oigo.", "¿Eso era un saludo? Trae, que lo repito mejor.", "Aquí me oyes por tres, pero soy uno. Uno. Uno."],
     "lore": [
@@ -160,7 +160,7 @@
     "insult": "Hablas mucho y no dices nada."
   },
   "grux": {
-    "actor": {"color": "#d8985a", "map_color": "#ffb060", "art": "grux", "material": "restos", "plural": "Grux", "doll": "grux", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "prensa"]},
+    "actor": {"color": "#d8985a", "map_color": "#ffb060", "art": "grux", "material": "restos", "plural": "Grux", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "prensa"]},
     "angry": ["Te cobro hasta el aire que respiras.", "Vas a pagar con lo que te sobre.", "Cuatro brazos: dos para cobrarte y dos para sujetarte mientras.", "Te embargo el recuerdo de esta conversación. Ya lo tengo dentro."],
     "greet": ["¿Vienes a pagar o a que te empeñe?", "Enséñame tus piezas y te digo lo que no valen.", "Pasa. La entrada te la cobro a la salida.", "Hueles a cliente. Es mi olor favorito."],
     "lore": [
@@ -200,7 +200,7 @@
     "insult": "No vales ni medio diente."
   },
   "manada": {
-    "actor": {"color": "#a8c860", "map_color": "#c0ff60", "art": "manada", "material": "gel_memoria", "plural": "Manada", "article": "la", "doll": "manada", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "dispersion"]},
+    "actor": {"color": "#a8c860", "map_color": "#c0ff60", "art": "manada", "material": "gel_memoria", "plural": "Manada", "article": "la", "deaths": ["trozos", "cohete", "confeti", "congelado", "estatua", "muelle", "dispersion"]},
     "angry": ["Te marco como no entregado.", "Voy a darte la vuelta, siempre a la derecha.", "Te reexpedio a una dirección que no existe. Es lo peor que sé hacer.", "Ladrido binario de rechazo. Los once minutos los cobramos aparte."],
     "greet": ["¿Eres el destinatario o el paquete?", "No puedo girar a la izquierda para mirarte. Ponte aquí.", "¿Me firmas esto? Lo pregunto por costumbre: nadie firma.", "Hueles a «en camino». Buena señal."],
     "lore": [

@@ -24,6 +24,7 @@ const VIEW_HALF_ANGLE: float = 35.0
 const REPATH_TIME: float = 0.4
 const RADIUS: float = 18.0
 const SCREEN_MARGIN: float = 120.0
+const SHOT_SEEN: float = 500.0
 ## Quien se queda en un sitio lo hace hasta que le digan otra cosa.
 const FOREVER: float = INF
 ## Quien no vigila no enseña cono: basta con lo que ocupan el personaje y su sombra.
@@ -41,6 +42,8 @@ const WAYPOINT_TOLERANCE: float = 6.0
 const STUCK_SHARE: float = 0.25
 const STUCK_TIME: float = 0.5
 const FLEE_DISTANCE: float = 260.0
+const BRAWL_GESTURE: StringName = &"golpear"
+const BRAWL_TIME: float = 1.0
 const MAX_HEALTH: float = 100.0
 ## Quien solo gira a la derecha da la vuelta entera si lo suyo queda más a la izquierda que esto.
 const LEFT_ALLOWED: float = 0.9
@@ -207,6 +210,9 @@ func _near_screen() -> bool:
 	if Engine.get_physics_frames() != _visible_frame:
 		_visible_frame = Engine.get_physics_frames()
 		_visible_rect = get_canvas_transform().affine_inverse() * get_viewport_rect()
+		## Un plano prestado puede estar mirando lejos del jugador.
+		if WorldView.third != null and OrbitCamera.shot != null and OrbitCamera.shot.is_valid():
+			_visible_rect = _visible_rect.merge(Rect2(OrbitCamera.shot.center(), Vector2.ZERO).grow(SHOT_SEEN))
 	var margin: float = PASSIVE_MARGIN if passive else detector.view_range + SCREEN_MARGIN
 	return _visible_rect.grow(margin).has_point(global_position)
 
@@ -260,6 +266,8 @@ func take_battle_hit(amount: float) -> void:
 	if health <= 0.0:
 		impacts.quiet = true
 		_fall()
+	else:
+		impacts.on_battle_hit()
 
 
 ## Muere por un suceso del mundo, sin efectos de pantalla.
@@ -335,6 +343,19 @@ func stand(toward: Vector2, gesture: StringName = &"") -> void:
 	_strolling = false
 	_gesture = gesture
 	_timer = FOREVER
+	state = State.WAIT
+
+
+## Se pega un momento con quien tiene delante, en una batalla. Luego sigue con su ronda.
+func brawl(toward: Vector2) -> void:
+	if state >= State.ALERT:
+		return
+	velocity = Vector2.ZERO
+	if not toward.is_equal_approx(global_position):
+		detector.facing_angle = global_position.angle_to_point(toward)
+	_strolling = false
+	_gesture = BRAWL_GESTURE
+	_timer = BRAWL_TIME
 	state = State.WAIT
 
 

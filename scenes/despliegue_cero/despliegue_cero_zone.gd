@@ -187,19 +187,6 @@ func battle_front() -> Vector2:
 	return DespliegueCeroLayout.battle_front
 
 
-func strategy_blocks() -> Array[Rect2]:
-	return [
-		DespliegueCeroLayout.central_facade,
-		DespliegueCeroLayout.depot_facade,
-		DespliegueCeroLayout.jub_home,
-		DespliegueCeroLayout.moho_home,
-	]
-
-
-func strategy_outline() -> Rect2:
-	return DespliegueCeroLayout.city
-
-
 func objective_key() -> String:
 	return "BETA_OBJECTIVE"
 

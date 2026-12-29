@@ -3,7 +3,7 @@ extends RefCounted
 ## Aspecto y bando de cada raza, según data/world/species.json.
 
 const PATH: String = "res://data/world/species.json"
-const ACTOR_FIELDS: Array[String] = ["color", "map_color", "art", "material", "plural", "doll", "deaths"]
+const ACTOR_FIELDS: Array[String] = ["color", "map_color", "art", "material", "plural", "deaths"]
 
 static var _entries: Dictionary = {}
 
@@ -44,11 +44,6 @@ static func plural(species: String) -> String:
 ## «los Jubilados», «la Manada»: para nombrarlos dentro de una frase.
 static func with_article(species: String) -> String:
 	return "%s %s" % [_actor(species).get("article", "los"), plural(species)]
-
-
-## Qué muñequito dibuja la vista de estrategia.
-static func doll(species: String) -> String:
-	return str(_actor(species)["doll"])
 
 
 static func deaths(species: String) -> Array:

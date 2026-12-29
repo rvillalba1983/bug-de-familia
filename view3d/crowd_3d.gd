@@ -13,6 +13,9 @@ const FLASH_GAIN: float = 2.0
 ## Caja que cubre cualquier zona, para que no se descarte el dibujo.
 const BOUNDS: AABB = AABB(Vector3(-10.0, -5.0, -10.0), Vector3(400.0, 40.0, 400.0))
 
+## Sentado en el sillón, el protagonista no pisa el suelo.
+var show_player_blob: bool = true
+
 var _zone: ZoneBase
 var _cells: ActorCells
 var _pieces: MultiMesh
@@ -67,7 +70,7 @@ func _batch(shape: Mesh, count: int, colored: bool, look: Material) -> MultiMesh
 
 ## Cuántos vecinos se están dibujando; lo usan las pruebas.
 func drawn() -> int:
-	return _blob_count - 1
+	return _blob_count - int(show_player_blob)
 
 
 func set_on(on: bool) -> void:
@@ -81,7 +84,8 @@ func set_on(on: bool) -> void:
 func update(face: Basis, center: Vector2) -> void:
 	_piece_count = 0
 	_blob_count = 0
-	_add_blob(center, 1.0)
+	if show_player_blob:
+		_add_blob(_zone.player.global_position, 1.0)
 	for child: Node in _zone.actors.get_children():
 		var guard: Guard = child as Guard
 		if guard != null and not Figure3D.draws_itself(guard):

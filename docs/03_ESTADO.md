@@ -1,6 +1,8 @@
 # Estado del desarrollo
 
 > **TRASPASO (actualizar en cada sesión):**
+> - **Estado (29-dic, batallas):** la vista de estrategia ya no existe. Las batallas se ven en 3D desde un sillón
+>   con palomitas (**ADR 0118**, `ui/battle_seat.gd` y `view3d/armchair_3d.gd`). Falta que el director lo juegue.
 > - **Estado (29-dic, objetos):** los 85 objetos y las seis piezas de los jefes están redibujados con volumen y en
 >   proporción a los personajes (**ADR 0117**). Falta que el director lo juegue.
 > - **Estado (29-dic, misiones cortas):** 46 misiones cortas, dos por zona, cada una con su recinto, y el recinto del

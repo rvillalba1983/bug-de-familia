@@ -27,6 +27,15 @@ func on_hit() -> void:
 	ImpactFx.squash(root, "scale", HIT_SQUASH)
 
 
+## Golpe entre vecinos: se nota en quien lo recibe, no en la pantalla del jugador.
+func on_battle_hit() -> void:
+	var root: Node2D = _guard.visual.rig_root
+	if not _guard.is_inside_tree() or root == null:
+		return
+	ImpactFx.flash(root)
+	ImpactFx.squash(root, "scale", HIT_SQUASH)
+
+
 func on_fall() -> void:
 	if not _guard.is_inside_tree() or quiet:
 		return

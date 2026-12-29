@@ -4,6 +4,13 @@ Fuente única de lo que está decidido. Si otro documento dice otra cosa, manda 
 
 **Orden de prioridad:** decisión más reciente del director > este registro > documentos especializados de este paquete > fuentes antiguas (PDF del 4-nov, maestro v0.3, consolidada v0.5).
 
+## Batallas desde el sillón (29-dic, ADR 0118)
+
+- **Decidido por el director:** se quita la vista de batalla desde lejos (vista de estrategia, 10-nov). Al
+  ver una batalla, el protagonista aparece en un sillón con palomitas, jaleando la pelea, que se ve en 3D
+  aunque se juegue con la vista de siempre. Sustituye también el alejazo (ADR 0025).
+- Planos, tiempos y frases son provisionales.
+
 ## Paseos y reuniones (29-dic, ADR 0091)
 
 - **Decidido por el director:** los vecinos pasean por el mapa o van de un sitio a otro, sin repetir el
@@ -411,7 +418,7 @@ Progenitores y su origen, personalidades de las IA, reglas de tokens, mapa, barr
 - Solo se puede convertir a un personaje inmovilizado o derrotado. Las cosas, drones, cámaras y minas, como siempre.
 - Llevar un recado insultante entre razas distintas hace estallar la batalla entre los dos bandos. También, malmeter de la otra raza tres veces en conversación (provisional).
 - En pelea, si la zona rota solo tiene un repuesto se pone solo, y sin repuestos no se abre nada. Solo hay que elegir con dos o más.
-- Al recibir daño, protagonista y enemigos retroceden 4,5 metros (80 unidades, provisional), sin atravesar paredes. No se aplica en las batallas de la vista de estrategia.
+- Al recibir daño, protagonista y enemigos retroceden 4,5 metros (80 unidades, provisional), sin atravesar paredes. No se aplica en las batallas entre vecinos.
 
 ## Rejugabilidad, información y pruebas (9-nov)
 - **Segunda partida:** la historia base es fija y una parte de los detalles varía entre partidas (por ejemplo, quién miente o dónde están los progenitores). Primera versión programada el 28-dic (provisional hasta que el director la juegue): `adr/0063-reparto-distinto-en-cada-partida.md`.
@@ -422,10 +429,6 @@ Progenitores y su origen, personalidades de las IA, reglas de tokens, mapa, barr
 ## Fusiones (10-nov)
 - **Siempre por rama y Pull Request**: nunca una fusión directa en local. `merge --ff-only` queda solo para el caso excepcional autorizado. La fusión la aprueba el director tras el CI verde; `git push` y la apertura del PR se confirman con él en el momento (no se sube código a servicios externos sin autorización). Ver `adr/0023-exe-en-cada-fusion.md`.
 - Cada vez que se vaya a fusionar una fase en `main` se genera también el `.exe` de Windows en `build/` (preset «Windows»), se actualiza `03_ESTADO.md` y se avisa del cambio de conversación. Es local: `build/` no va a git. Con PR, el `.exe` y el estado se preparan **antes de pedir la fusión**.
-
-## Vista de estrategia (10-nov)
-- **Decidido por el director (opción C):** el zoom da un **alejazo puntual y muy rápido** al abrir la vista y al caer un luchador. Solo en la vista de estrategia, no en la cámara del mundo. `ZOOM_MIN` baja de 0,7 a **0,6** (aprobado por el director) para que entre la ciudad y se vean los edificios de P-31. Respeta `GameSettings.reduce_motion`: con la opción activa no hay alejazo. Ver `adr/0025-alejazo-vista-estrategia.md`.
-- Corregida la ayuda de la vista: decía «M: salir» y contradecía la regla «Esc sale de cualquier panel; C, F1 y M solo abren». Ahora dice «Esc: salir»; se aclara en `controles.md`.
 
 ## Autonomía de Claude
 - Una fase por conversación: termina al fusionar en `main`, se anota el avance en `03_ESTADO.md` y se avisa al usuario de que hay que cambiar de conversación (8-nov).

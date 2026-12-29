@@ -24,4 +24,4 @@ Un jefe por raza, siempre en la misma zona y lejos de la entrada. Recibe habland
   está en `ZoneBoss`. Lo que dura se guarda como marcas del caso de la zona.
 - `Guard` gana vida máxima propia y factores de daño y aturdimiento, que también usa el doble.
 
-Vida, daño, tiempos y distancias son provisionales.
+Vida, daño, tiempos y distancias son provisionales. Su aspecto y su sitio: ADR 0089.

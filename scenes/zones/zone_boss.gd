@@ -17,8 +17,10 @@ const PIECE_TAKEN: String = "jefe_pieza"
 ## Valores provisionales, a ajustar al probar.
 const HEALTH: float = 340.0
 const DAMAGE_FACTOR: float = 1.25
-const SIZE: float = 1.55
-const ART_SIZE: float = 119.0
+## Lado del dibujo en pantalla: unas tres veces un vecino, contando sus objetos.
+const ART_SIZE: float = 124.0
+## Dibujo propio de cada jefe (ADR 0089), con las mismas cinco vistas que su raza.
+const ART: String = "jefe_%s"
 const STUN_FACTOR: float = 0.4
 const REMARK_RANGE: float = 620.0
 ## Segundos sin perseguirte para que vuelva a su sitio con la vida entera.
@@ -73,7 +75,7 @@ func _throne() -> Vector2:
 
 func _sit() -> void:
 	level.investigation.clear_flag(FIGHT)
-	var art: String = "res://art/shared/%s.svg" % SpeciesCatalog.art(data["race"])
+	var art: String = ZoneBase.ART_FOLDER + ART % data["race"] + ".svg"
 	var node: Interactable = level.investigation.add_visitor({
 		"id": ID, "name": data["name"], "race": data["race"], "patient": true,
 		"pos": [_home.x, _home.y], "dialogue": "jefe_hola",
@@ -81,6 +83,7 @@ func _sit() -> void:
 		"art": [art, ART_SIZE, ART_SIZE, 1],
 	}, _dialogue())
 	node.drawn_when_used = true
+	(level.investigation.bubbles[ID] as Node2D).position.y = -ART_SIZE
 
 
 ## Tres preguntas absurdas. Un fallo y se acaba la conversación por las malas.
@@ -141,8 +144,8 @@ func _watch_talk() -> void:
 func start_fight() -> void:
 	level.investigation.clear_flag(FIGHT)
 	level.investigation.remove_visitor(ID)
-	fighter = level.add_boss(ID, data["race"], _home)
-	fighter.visual.individual_scale = SIZE
+	fighter = level.add_boss(ID, data["race"], _home, ART % data["race"])
+	fighter.visual.individual_scale = ART_SIZE / (GuardVisual.ART_HEIGHT * CharacterScale.value)
 	fighter.full_health = HEALTH
 	fighter.health = HEALTH
 	fighter.stun_factor = STUN_FACTOR
@@ -150,7 +153,7 @@ func start_fight() -> void:
 	fighter.attack.weapon["damage"] = float(fighter.attack.weapon["damage"]) * DAMAGE_FACTOR
 	fighter.fell.connect(_on_fell)
 	_bubble = SpeechBubble.new()
-	_bubble.position = Vector2(0.0, -120.0 * SIZE)
+	_bubble.position = Vector2(0.0, -ART_SIZE)
 	_bubble.visible = false
 	fighter.add_child(_bubble)
 	_calm = 0.0
@@ -290,8 +293,8 @@ func _vote(delta: float) -> void:
 
 
 func _scale_art(value: Vector2) -> void:
-	if fighter.visual.rig_root != null:
-		fighter.visual.rig_root.scale = value
+	fighter.visual.bend = value
+	fighter.queue_redraw()
 
 
 func _on_fell(_who: Guard) -> void:

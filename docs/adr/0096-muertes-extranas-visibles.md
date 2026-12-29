@@ -1,4 +1,4 @@
-# ADR 0089: Las muertes extrañas las sufre el propio cuerpo
+# ADR 0096: Las muertes extrañas las sufre el propio cuerpo
 
 - Fecha: 2026-12-29
 - Estado: Aceptada

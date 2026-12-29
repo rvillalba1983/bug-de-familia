@@ -6,6 +6,9 @@ const POP: float = 0.16
 const STAY: float = 1.1
 const FADE: float = 0.35
 const TILT: float = -0.12
+## Tamaño de letra: que se lea en los pequeños y no tape la pantalla en los jefes.
+const SMALLEST: int = 12
+const BIGGEST: int = 34
 
 var _text: String = ""
 var _wait: float = 0.0
@@ -16,7 +19,7 @@ var _size: int = 16
 func setup(text: String, wait: float, height: float) -> void:
 	_text = text
 	_wait = wait
-	_size = maxi(roundi(height * 0.62), 12)
+	_size = clampi(roundi(height * 0.62), SMALLEST, BIGGEST)
 	add_to_group(Overlay3D.FLOATING)
 	z_index = 1
 

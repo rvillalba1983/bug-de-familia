@@ -170,7 +170,7 @@ func _show_flat(guard: Guard, figure: Figure3D, view: int, mirrored: bool, face:
 	var hop: float = 0.0
 	if guard.velocity.length() > 1.0:
 		hop = absf(sin((guard.global_position.x + guard.global_position.y) * HOP_RATE)) * HOP
-	var pose: Basis = face * Basis.from_scale(Vector3(-1.0 if mirrored else 1.0, 1.0, 1.0))
+	var pose: Basis = face * Basis.from_scale(Vector3(guard.visual.bend.x * (-1.0 if mirrored else 1.0), guard.visual.bend.y, 1.0))
 	if guard.is_down():
 		pose = face * Basis(Vector3.BACK, PI * 0.5)
 		hop = height * 0.2

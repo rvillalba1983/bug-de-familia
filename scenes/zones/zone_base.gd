@@ -930,6 +930,7 @@ func _spawn_actor(actor: Dictionary) -> void:
 	_add_convertible(id, guard_node, str(_zone_materials.get(guard_node, "")))
 	var progenitor: String = str(actor.get("progenitor", ""))
 	if not progenitor.is_empty():
+		guard_node.visual.individual_scale = ProgenitorCatalog.VISUAL_SCALE
 		_attach_progenitor(guard_node, progenitor)
 	elif not species.is_empty() and not _talks_in_case(id):
 		_attach_actor_talk(guard_node, id, species)

@@ -5,6 +5,8 @@
 >   voz normal (**ADR 0088**). Falta que el director lo oiga jugando.
 > - **Los carteles, la lápida y el altar se ven más pequeños**, en proporción a los vecinos
 >   (ADR 0073). Falta que el director lo vea.
+> - **Estado (28-dic, progenitores):** los 15 redibujados con el estilo del protagonista,
+>   un 15 % más altos que él (**ADR 0087**). Falta que el director los vea jugando.
 > - **Estado (28-dic, cámara bromista):** doce situaciones se quedan con la cámara unos segundos
 >   (**ADR 0086**, `scenes/zones/view_gags.gd`). Falta que el director las juegue.
 > - **Tercera persona y dibujos de las piezas fusionados en `main`** (PR #82, merge `e7ebf6c`, y PR #83, merge `556823c`).

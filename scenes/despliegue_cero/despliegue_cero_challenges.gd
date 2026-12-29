@@ -273,6 +273,7 @@ func _follow_ramon() -> void:
 		_retire_ramon_item()
 		return
 	item.global_position = level.ramon.global_position
+	item.body_height = level.ramon.visual.art_height()
 	if level.ramon.health < RAMON_YIELD_HEALTH and not flag("ramon_peleado"):
 		level.investigation.set_flag("ramon_peleado")
 		level.ramon.stun(RAMON_YIELD_STUN)

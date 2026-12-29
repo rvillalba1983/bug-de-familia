@@ -60,6 +60,8 @@ uso. El director debe aprobar cualquier imagen nueva antes de integrarla en el j
 | `tools/gen_fachadas_zona.py` | 96 fachadas de corredor, 4 por zona |
 | `tools/gen_fachadas_zonas_json.py` | `facades` y `sign` en los corredores |
 | `tools/art/city_scene_gen.py` | Escena de ejemplo con perspectiva |
+| `tools/art/progenitores_gen.py` | Los 15 progenitores en cinco vistas, en `art/shared/progenitores/` (ADR 0087) |
+| `tools/art/figura_gen.py` | Motor de figuras que giran, con el trazo del protagonista |
 | `tools/art/rare_pieces_gen.py` | Las seis piezas raras del suelo, en `art/shared/props/rara_r0N.svg` (ADR 0085) |
 | `tools/art/props_gen.py` | Objetos de la zona beta, en `art/shared/props/` |
 

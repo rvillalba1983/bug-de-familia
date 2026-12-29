@@ -44,10 +44,13 @@ var custom_color: Color = Color.TRANSPARENT
 var reusable: bool = false
 ## Si existe, se dibuja en lugar del cuadro de color.
 var art: Texture2D
+var art_size: Vector2 = Vector2(ART_ICON_HEIGHT, ART_ICON_HEIGHT)
 ## Dibujo declarado en los datos: [archivo, ancho, alto]. Vacío: el de `PropArt`.
 var art_entry: Array = []
 ## Para personajes que ya se dibujan solos.
 var body_hidden: bool = false
+## Alto de ese personaje, si no es hijo suyo (Don Ramón).
+var body_height: float = 0.0
 ## Ya no se puede usar, pero se sigue viendo: por ejemplo, un grupo que se marcha andando.
 var drawn_when_used: bool = false
 
@@ -74,7 +77,7 @@ func _draw() -> void:
 	if is_loose_piece():
 		LoosePiece.draw_fallen(self, piece_kind(), piece_variant)
 	elif art != null:
-		draw_texture_rect(art, Rect2(-28.0, -56.0, 56.0, 56.0), false)
+		draw_texture_rect(art, Rect2(Vector2(-art_size.x * 0.5, -art_size.y), art_size), false)
 	else:
 		PropArt.draw_entry(self, _art_entry())
 
@@ -87,11 +90,14 @@ func is_rubble() -> bool:
 ## Altura del dibujo, para colocar encima el aviso de la tecla.
 func art_height() -> float:
 	if body_hidden:
-		return GuardVisual.ART_HEIGHT * CharacterScale.value
+		## Quien es más alto que la media sube el aviso: no le tapa la cara.
+		var owner_guard: Guard = get_parent() as Guard
+		var tall: float = owner_guard.visual.art_height() if owner_guard != null else body_height
+		return maxf(GuardVisual.ART_HEIGHT * CharacterScale.value, tall)
 	if is_loose_piece():
 		return LoosePiece.GROUND_HEIGHT
 	if art != null:
-		return ART_ICON_HEIGHT
+		return art_size.y
 	var entry: Array = _art_entry()
 	return float(entry[2]) * PropArt.scale_of(entry)
 

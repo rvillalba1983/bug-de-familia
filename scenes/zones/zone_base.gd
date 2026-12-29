@@ -79,6 +79,7 @@ var battles: BattleDirector = null
 var music: MusicDirector = null
 ## Solo en las zonas cuyo JSON declara `case` (ruta del caso con sus retos).
 var zone_challenges: ZoneChallenges = null
+var short_missions: ZoneShortMissions
 ## Solo en las zonas cuyo JSON declara `hazards`. La primera ciudad monta los suyos.
 var zone_hazards: ZoneHazards = null
 ## Solo en las zonas cuyo JSON declara `climate`: desgastan piezas o callan a las IAs (ADR 0061).
@@ -170,9 +171,25 @@ func start_point() -> Vector2:
 
 
 func wall_rects() -> Array[Rect2]:
-	if not _definition().has("walls"):
-		return []
-	return _definition().rects("walls")
+	var result: Array[Rect2] = []
+	if _definition().has("walls"):
+		result = _definition().rects("walls")
+	for room: Dictionary in case_data().get("enclosures", []):
+		for wall: Array in room["walls"]:
+			result.append(Rect2(float(wall[0]), float(wall[1]), float(wall[2]), float(wall[3])))
+	return result
+
+
+## Aspecto de cada muro, en el mismo orden que `wall_rects` (ADR 0110). Vacío: edificio corriente.
+func wall_skins() -> Array[String]:
+	var result: Array[String] = []
+	if _definition().has("walls"):
+		result.resize(_definition().rects("walls").size())
+		result.fill(_definition().wall_skin())
+	for room: Dictionary in case_data().get("enclosures", []):
+		for _wall: Array in room["walls"]:
+			result.append(str(room["skin"]))
+	return result
 
 
 func low_cover_rects() -> Array[Rect2]:
@@ -413,6 +430,8 @@ func _build_look() -> void:
 	decor = ZoneDecor.new()
 	for corridor: Dictionary in _definition().corridors():
 		decor.add_trail(corridor["trail"], biome, corridor["style"])
+	for area: Dictionary in room_floors():
+		decor.add_room_floor(area["rects"], str(area["skin"]))
 	decor.scatter(definition.id if definition != null else "", biome, floor_rect(), _decor_keep_out(), decor_clear_points())
 	var casters: Array[Dictionary] = []
 	var lights: Array[Dictionary] = []
@@ -475,8 +494,12 @@ func _build_boundaries() -> void:
 
 
 func _build_walls() -> void:
-	for rect: Rect2 in wall_rects():
-		_add_wall(rect, SandboxLayout.WALL_FRONT_HEIGHT, Wall.Kind.SOLID)
+	var walls: Array[Rect2] = wall_rects()
+	var skins: Array[String] = wall_skins()
+	for index: int in range(walls.size()):
+		var wall: Wall = _add_wall(walls[index], SandboxLayout.WALL_FRONT_HEIGHT, Wall.Kind.SOLID)
+		if index < skins.size() and not skins[index].is_empty():
+			wall.dress(skins[index])
 	for rect: Rect2 in low_cover_rects():
 		_add_wall(rect, SandboxLayout.LOW_FRONT_HEIGHT, Wall.Kind.LOW)
 	var blocks: Array[Rect2] = shape_blocks()
@@ -817,6 +840,7 @@ func _build_investigation() -> void:
 	investigation.enabled = not case_data().is_empty()
 	if investigation.enabled:
 		investigation.case_path = case_path()
+		investigation.missions_path = missions_path()
 		investigation.actor_lookup = guard_by_id
 	add_child(investigation)
 	if investigation.enabled:
@@ -824,7 +848,12 @@ func _build_investigation() -> void:
 		zone_challenges.level = self
 		zone_challenges.case_data = case_data()
 		add_child(zone_challenges)
+		short_missions = ZoneShortMissions.new()
+		short_missions.level = self
+		add_child(short_missions)
 		zone_challenges.build()
+		short_missions.build()
+		investigation.unmet = short_missions.first_unmet
 		investigation.flags_changed.connect(zone_challenges.apply_flags)
 	live_world = LiveWorld.new()
 	live_world.level = self
@@ -987,9 +1016,25 @@ func case_path() -> String:
 
 func case_data() -> Dictionary:
 	if _case_data.is_empty() and not case_path().is_empty():
-		_case_data = DataFile.load_dictionary(case_path())
-		ZoneVariation.apply_to_case(_case_data, layout)
+		_case_data = CaseFile.read(case_path(), missions_path(), layout)
 	return _case_data
+
+
+## Suelo de cada recinto: {rects, skin} (ADR 0110).
+func room_floors() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if _definition().has("room_inside"):
+		result.append({"rects": _definition().rects("room_inside"), "skin": _definition().wall_skin()})
+	for room: Dictionary in case_data().get("enclosures", []):
+		var rects: Array[Rect2] = []
+		for part: Array in room["inside"]:
+			rects.append(Rect2(float(part[0]), float(part[1]), float(part[2]), float(part[3])))
+		result.append({"rects": rects, "skin": str(room["skin"])})
+	return result
+
+
+func missions_path() -> String:
+	return str(_definition().data.get("short_missions", ""))
 
 
 func add_case_door(rect: Rect2, height: float) -> Wall:

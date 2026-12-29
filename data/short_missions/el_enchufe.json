@@ -1,0 +1,1072 @@
+{
+  "enclosures": [
+    {
+      "id": "m_generador",
+      "skin": "tubo",
+      "walls": [
+        [
+          220,
+          100,
+          320,
+          40
+        ],
+        [
+          140,
+          140,
+          120,
+          40
+        ],
+        [
+          500,
+          140,
+          120,
+          40
+        ],
+        [
+          100,
+          180,
+          80,
+          40
+        ],
+        [
+          580,
+          180,
+          80,
+          40
+        ],
+        [
+          100,
+          220,
+          40,
+          160
+        ],
+        [
+          260,
+          220,
+          80,
+          40
+        ],
+        [
+          420,
+          220,
+          80,
+          40
+        ],
+        [
+          620,
+          220,
+          40,
+          160
+        ],
+        [
+          260,
+          340,
+          80,
+          40
+        ],
+        [
+          420,
+          340,
+          80,
+          40
+        ],
+        [
+          100,
+          380,
+          80,
+          40
+        ],
+        [
+          580,
+          380,
+          80,
+          40
+        ],
+        [
+          140,
+          420,
+          160,
+          40
+        ],
+        [
+          380,
+          420,
+          40,
+          40
+        ],
+        [
+          500,
+          420,
+          120,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          260,
+          140,
+          240,
+          80
+        ],
+        [
+          180,
+          180,
+          80,
+          240
+        ],
+        [
+          500,
+          180,
+          80,
+          240
+        ],
+        [
+          140,
+          220,
+          40,
+          160
+        ],
+        [
+          340,
+          220,
+          80,
+          200
+        ],
+        [
+          580,
+          220,
+          40,
+          160
+        ],
+        [
+          260,
+          260,
+          80,
+          80
+        ],
+        [
+          420,
+          260,
+          80,
+          80
+        ],
+        [
+          260,
+          380,
+          80,
+          40
+        ],
+        [
+          420,
+          380,
+          80,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_oscuro",
+      "skin": "seta",
+      "walls": [
+        [
+          260,
+          3620,
+          200,
+          40
+        ],
+        [
+          180,
+          3660,
+          120,
+          40
+        ],
+        [
+          420,
+          3660,
+          160,
+          40
+        ],
+        [
+          140,
+          3700,
+          80,
+          40
+        ],
+        [
+          540,
+          3700,
+          80,
+          40
+        ],
+        [
+          100,
+          3740,
+          80,
+          40
+        ],
+        [
+          260,
+          3740,
+          80,
+          40
+        ],
+        [
+          620,
+          3740,
+          40,
+          160
+        ],
+        [
+          100,
+          3780,
+          40,
+          80
+        ],
+        [
+          260,
+          3780,
+          80,
+          40
+        ],
+        [
+          100,
+          3860,
+          80,
+          40
+        ],
+        [
+          460,
+          3860,
+          80,
+          40
+        ],
+        [
+          140,
+          3900,
+          80,
+          40
+        ],
+        [
+          460,
+          3900,
+          80,
+          40
+        ],
+        [
+          580,
+          3900,
+          80,
+          40
+        ],
+        [
+          180,
+          3940,
+          80,
+          40
+        ],
+        [
+          500,
+          3940,
+          80,
+          40
+        ],
+        [
+          220,
+          3980,
+          120,
+          40
+        ],
+        [
+          460,
+          3980,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          300,
+          3660,
+          120,
+          80
+        ],
+        [
+          220,
+          3700,
+          80,
+          40
+        ],
+        [
+          420,
+          3700,
+          120,
+          160
+        ],
+        [
+          180,
+          3740,
+          80,
+          160
+        ],
+        [
+          340,
+          3740,
+          80,
+          240
+        ],
+        [
+          540,
+          3740,
+          80,
+          160
+        ],
+        [
+          140,
+          3780,
+          40,
+          80
+        ],
+        [
+          260,
+          3820,
+          80,
+          160
+        ],
+        [
+          420,
+          3860,
+          40,
+          120
+        ],
+        [
+          220,
+          3900,
+          40,
+          40
+        ],
+        [
+          540,
+          3900,
+          40,
+          40
+        ],
+        [
+          460,
+          3940,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_generador_da",
+      "patient": true,
+      "name": "Chispa Longeva (Jubilada)",
+      "race": "jubilado",
+      "pos": [
+        120,
+        480
+      ],
+      "dialogue": "m_generador_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_generador_fin0"
+          ],
+          "dialogue": "m_generador_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_generador_fin1"
+          ],
+          "dialogue": "m_generador_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_generador_dentro",
+      "patient": true,
+      "name": "El generador",
+      "race": "maquina",
+      "pos": [
+        360,
+        280
+      ],
+      "dialogue": "m_generador_dentro",
+      "art": [
+        "generador",
+        84,
+        84
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_generador_fin0"
+          ],
+          "dialogue": "m_generador_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_generador_fin1"
+          ],
+          "dialogue": "m_generador_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_oscuro_da",
+      "patient": true,
+      "name": "Portavoz Umbela (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        600,
+        4040
+      ],
+      "dialogue": "m_oscuro_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_oscuro_fin0"
+          ],
+          "dialogue": "m_oscuro_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_oscuro_fin1"
+          ],
+          "dialogue": "m_oscuro_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_oscuro_dentro",
+      "patient": true,
+      "name": "Micelio Tenue, presidente",
+      "race": "mohocrata",
+      "pos": [
+        440,
+        3800
+      ],
+      "dialogue": "m_oscuro_dentro",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_oscuro_fin0"
+          ],
+          "dialogue": "m_oscuro_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_oscuro_fin1"
+          ],
+          "dialogue": "m_oscuro_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_oscuro_portero",
+      "patient": true,
+      "name": "Sombra de Turno",
+      "race": "mohocrata",
+      "pos": [
+        320,
+        4040
+      ],
+      "dialogue": "m_oscuro_portero",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_oscuro_D"
+          ],
+          "dialogue": "m_oscuro_portero_abierto"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "objects": [
+    {
+      "id": "m_generador_b",
+      "name": "Célula de penumbra",
+      "pos": [
+        280,
+        480
+      ],
+      "art": [
+        "panel",
+        48,
+        54
+      ],
+      "sets": [
+        "m_generador_b",
+        "m_generador_D"
+      ],
+      "requires": [],
+      "missing": "«Demasiada luz para intimidades», dice el panel. Vuelve de noche, o prueba por el respiradero.",
+      "done": "A oscuras, el panel se relaja. «Pase, pase, que no se ve nada».",
+      "when": [
+        "night"
+      ]
+    },
+    {
+      "id": "m_generador_a",
+      "name": "Respiradero trasero",
+      "pos": [
+        480,
+        480
+      ],
+      "art": [
+        "grieta",
+        50,
+        36
+      ],
+      "sets": [
+        "m_generador_a",
+        "m_generador_d"
+      ],
+      "requires": [],
+      "missing": "Está a la altura de las rodillas. Las tuyas, hoy.",
+      "done": "Entras a gatas y mirando al suelo. Es lo más educado que has hecho nunca.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_oscuro_b",
+      "name": "Interruptor general",
+      "pos": [
+        200,
+        4080
+      ],
+      "art": [
+        "panel",
+        48,
+        56
+      ],
+      "sets": [
+        "m_oscuro_b",
+        "m_oscuro_D"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Clac. Se apaga medio barrio. En el club abren la puerta para aplaudirte.",
+      "noise": 1000
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_generador_puerta_D",
+      "rect": [
+        300,
+        420,
+        80,
+        40
+      ],
+      "flag": "m_generador_D",
+      "name": "El generador vergonzoso"
+    },
+    {
+      "id": "m_generador_puerta_d",
+      "rect": [
+        420,
+        420,
+        80,
+        40
+      ],
+      "flag": "m_generador_d",
+      "name": "El generador vergonzoso"
+    },
+    {
+      "id": "m_oscuro_puerta_D",
+      "rect": [
+        340,
+        3980,
+        120,
+        40
+      ],
+      "flag": "m_oscuro_D",
+      "name": "El club de la oscuridad"
+    }
+  ],
+  "dialogue": {
+    "m_generador_fin0_otro": {
+      "speaker": "m_generador_da",
+      "text": "¡Qué luz! ¡Y qué «ñic»! Mi difunto hacía el mismo. Me he puesto a bailar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_fin1_otro": {
+      "speaker": "m_generador_da",
+      "text": "Va como la seda. Ya no hace «ñic». No sé por qué me ha dado pena.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_da": {
+      "speaker": "m_generador_da",
+      "text": "Acérquese. ¿Nota el cosquilleo? Pues antes daba calambre. Qué tiempos.",
+      "options": [
+        {
+          "text": "¿Falla el generador?",
+          "next": "m_generador_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_da_cuenta": {
+      "speaker": "m_generador_da",
+      "text": "Le da vergüenza. Trabaja estupendamente hasta que alguien lo mira. Pusimos paredes. Y luego una puerta que solo se abre si hay poca luz, para que no se sienta observado. Baje la farola antes. O entre por detrás, a gatas, que es más respetuoso.",
+      "options": [
+        {
+          "text": "Si se pone rojo, no diga nada: es la resistencia.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_generador_oido"
+          ]
+        }
+      ]
+    },
+    "m_generador_dentro": {
+      "speaker": "m_generador_dentro",
+      "text": "Brrr… (Te ve. Se para. Se le encienden dos pilotos colorados.)",
+      "options": [
+        {
+          "text": "(Mirando a otro lado) ¿Qué tal todo?",
+          "next": "m_generador_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_fin0_dicho": {
+      "speaker": "m_generador_dentro",
+      "text": "¿Ñic? ¿Tú también? …¡Brrrrrr-ÑIC! ¡BRRRR-ÑIC! ¡ÑIC!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_fin0_luego": {
+      "speaker": "m_generador_dentro",
+      "text": "¡Brrrr-ñic! ¡Mira! ¡Sin manos! ¡Brrrr-ñic!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_fin1_dicho": {
+      "speaker": "m_generador_dentro",
+      "text": "Brrrr. …Brrrr. Ya no está. Gracias. Creo. Brrrr. Te ha sobrado esto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_fin1_luego": {
+      "speaker": "m_generador_dentro",
+      "text": "Brrrr. Todo normal. Como los demás. Brrrr.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_generador_dentro_cuenta": {
+      "speaker": "m_generador_dentro",
+      "text": "Brr. Bien. Es que… hago un ruidito. ¿Lo has oído? Todos lo oyen. Un «ñic» al final. Los generadores de verdad no hacen «ñic».",
+      "options": [
+        {
+          "text": "Hacer «ñic» tú también, con las cuatro muñecas.",
+          "next": "m_generador_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_generador_hecha"
+          ],
+          "sets": [
+            "m_generador_hecha",
+            "m_generador_fin0"
+          ],
+          "ending": {
+            "mission": "m_generador",
+            "standing": {
+              "jubilado": 4,
+              "mohocrata": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Apretarle el tornillo que suena.",
+          "next": "m_generador_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_generador_hecha"
+          ],
+          "sets": [
+            "m_generador_hecha",
+            "m_generador_fin1"
+          ],
+          "ending": {
+            "mission": "m_generador",
+            "standing": {
+              "jubilado": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Yo no he oído nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_fin0_otro": {
+      "speaker": "m_oscuro_da",
+      "text": "Una hora de oscuridad oficial. Hemos crecido dos centímetros. De la emoción.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_fin1_otro": {
+      "speaker": "m_oscuro_da",
+      "text": "Ahora el club es «de penumbra con tarifa». Me he dado de baja. Con luz.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_da": {
+      "speaker": "m_oscuro_da",
+      "text": "Baja esa mirada, que deslumbra.",
+      "options": [
+        {
+          "text": "¿Tenéis un club a oscuras?",
+          "next": "m_oscuro_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_da_cuenta": {
+      "speaker": "m_oscuro_da",
+      "text": "Un club de setas que echan de menos la oscuridad. Con tanta bombilla ya no hay donde crecer. No dejan pasar a nadie que brille. En la puerta te preguntan qué ves. Hay que contestar la verdad: «nada».",
+      "options": [
+        {
+          "text": "Hasta luego. No enciendas nada.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_oscuro_oido"
+          ]
+        }
+      ]
+    },
+    "m_oscuro_dentro": {
+      "speaker": "m_oscuro_dentro",
+      "text": "Bienvenido. No te vemos. Es lo mejor que podemos decirte.",
+      "options": [
+        {
+          "text": "¿Qué hacéis aquí?",
+          "next": "m_oscuro_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_fin0_dicho": {
+      "speaker": "m_oscuro_dentro",
+      "text": "¿Una hora de noche de verdad? ¿Con los de las bombillas también? …¡Se aprueba! No sé quién ha votado, no se ve.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_fin0_luego": {
+      "speaker": "m_oscuro_dentro",
+      "text": "Anoche vino una Jubilada. Dijo que se veían estrellas. No sabíamos que había.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_fin1_dicho": {
+      "speaker": "m_oscuro_dentro",
+      "text": "¿Linternas? ¿Aquí? …¿A cuánto? Es horrible. Es buenísimo. Toma, un adelanto.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_fin1_luego": {
+      "speaker": "m_oscuro_dentro",
+      "text": "Ya nos vemos las caras. Resulta que nos caíamos mejor antes.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_dentro_cuenta": {
+      "speaker": "m_oscuro_dentro",
+      "text": "Nada, y sin que se note. Fuera todo está encendido y todos tienen que tener buena cara. Aquí un señor lloró una hora el otro día. No sabemos quién. Le dimos la mano entre todos. Creo que era un Jubilado.",
+      "options": [
+        {
+          "text": "Que apaguen la calle una hora cada noche. Para todos.",
+          "next": "m_oscuro_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_oscuro_hecha"
+          ],
+          "sets": [
+            "m_oscuro_hecha",
+            "m_oscuro_fin0"
+          ],
+          "ending": {
+            "mission": "m_oscuro",
+            "standing": {
+              "mohocrata": 4,
+              "jubilado": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Vender linternas en la puerta.",
+          "next": "m_oscuro_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_oscuro_hecha"
+          ],
+          "sets": [
+            "m_oscuro_hecha",
+            "m_oscuro_fin1"
+          ],
+          "ending": {
+            "mission": "m_oscuro",
+            "standing": {
+              "mohocrata": -3,
+              "jubilado": 1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "No os molesto más.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_portero_pasa": {
+      "speaker": "m_oscuro_portero",
+      "text": "Nada. (Suspira.) Qué gusto. Pasa, y no choques con nadie. Bueno, choca un poco. Es la gracia.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_portero": {
+      "speaker": "m_oscuro_portero",
+      "text": "¿Qué ves?",
+      "options": [
+        {
+          "text": "Nada.",
+          "next": "m_oscuro_portero_pasa",
+          "requires": [
+            "m_oscuro_oido"
+          ],
+          "forbids": [
+            "m_oscuro_D"
+          ],
+          "sets": [
+            "m_oscuro_D"
+          ]
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_oscuro_portero_abierto": {
+      "speaker": "m_oscuro_portero",
+      "text": "¿Sigues sin ver nada? Precioso.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_generador",
+      "name": "El generador vergonzoso",
+      "done": "El generador trabaja sin vergüenza.",
+      "ai": "Hace un ruidito y se esconde. Tú haces cuarenta y vas a los sitios.",
+      "goal": {
+        "flags": [
+          "m_generador_hecha"
+        ]
+      },
+      "at": [
+        120,
+        480
+      ],
+      "heard": "m_generador_oido"
+    },
+    {
+      "id": "m_oscuro",
+      "name": "El club de la oscuridad",
+      "done": "El club de la oscuridad tiene futuro.",
+      "ai": "Un sitio donde nadie te ve la cara. Deberían ponerlo en todos los espejos.",
+      "goal": {
+        "flags": [
+          "m_oscuro_hecha"
+        ]
+      },
+      "at": [
+        600,
+        4040
+      ],
+      "heard": "m_oscuro_oido"
+    }
+  ]
+}

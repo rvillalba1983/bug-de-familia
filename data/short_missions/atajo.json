@@ -1,0 +1,806 @@
+{
+  "enclosures": [
+    {
+      "id": "m_siesta",
+      "skin": "seta",
+      "walls": [
+        [
+          1260,
+          3800,
+          240,
+          40
+        ],
+        [
+          1180,
+          3840,
+          120,
+          40
+        ],
+        [
+          1460,
+          3840,
+          120,
+          40
+        ],
+        [
+          1180,
+          3880,
+          40,
+          40
+        ],
+        [
+          1540,
+          3880,
+          40,
+          40
+        ],
+        [
+          1140,
+          3920,
+          80,
+          40
+        ],
+        [
+          1540,
+          3920,
+          80,
+          40
+        ],
+        [
+          1140,
+          3960,
+          40,
+          80
+        ],
+        [
+          1580,
+          3960,
+          40,
+          80
+        ],
+        [
+          1140,
+          4040,
+          80,
+          40
+        ],
+        [
+          1540,
+          4040,
+          80,
+          40
+        ],
+        [
+          1180,
+          4080,
+          120,
+          40
+        ],
+        [
+          1500,
+          4080,
+          80,
+          40
+        ],
+        [
+          1260,
+          4120,
+          80,
+          40
+        ],
+        [
+          1460,
+          4120,
+          80,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          1300,
+          3840,
+          160,
+          280
+        ],
+        [
+          1220,
+          3880,
+          80,
+          200
+        ],
+        [
+          1460,
+          3880,
+          80,
+          200
+        ],
+        [
+          1180,
+          3960,
+          40,
+          80
+        ],
+        [
+          1540,
+          3960,
+          40,
+          80
+        ],
+        [
+          1460,
+          4080,
+          40,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "m_laberinto",
+      "skin": "seto",
+      "walls": [
+        [
+          440,
+          1160,
+          640,
+          40
+        ],
+        [
+          440,
+          1200,
+          40,
+          360
+        ],
+        [
+          1040,
+          1200,
+          40,
+          400
+        ],
+        [
+          560,
+          1280,
+          400,
+          40
+        ],
+        [
+          560,
+          1320,
+          40,
+          120
+        ],
+        [
+          880,
+          1320,
+          80,
+          40
+        ],
+        [
+          880,
+          1360,
+          80,
+          40
+        ],
+        [
+          880,
+          1400,
+          80,
+          40
+        ],
+        [
+          560,
+          1440,
+          240,
+          40
+        ],
+        [
+          880,
+          1440,
+          80,
+          40
+        ],
+        [
+          880,
+          1480,
+          80,
+          40
+        ],
+        [
+          880,
+          1520,
+          80,
+          40
+        ],
+        [
+          440,
+          1560,
+          520,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          480,
+          1200,
+          560,
+          80
+        ],
+        [
+          480,
+          1280,
+          80,
+          280
+        ],
+        [
+          960,
+          1280,
+          80,
+          280
+        ],
+        [
+          600,
+          1320,
+          280,
+          120
+        ],
+        [
+          800,
+          1440,
+          80,
+          120
+        ],
+        [
+          560,
+          1480,
+          240,
+          80
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_siesta_da",
+      "patient": true,
+      "name": "Secretaria Lamelia (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        1760,
+        3980
+      ],
+      "dialogue": "m_siesta_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_siesta_fin0"
+          ],
+          "dialogue": "m_siesta_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_siesta_fin1"
+          ],
+          "dialogue": "m_siesta_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_siesta_dentro",
+      "patient": true,
+      "name": "La Decana Esporangia",
+      "race": "mohocrata",
+      "pos": [
+        1360,
+        3980
+      ],
+      "dialogue": "m_siesta_dentro",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_siesta_fin0"
+          ],
+          "dialogue": "m_siesta_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_siesta_fin1"
+          ],
+          "dialogue": "m_siesta_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_laberinto_da",
+      "patient": true,
+      "name": "Vuelta Tercera (Manada)",
+      "race": "manada",
+      "pos": [
+        1180,
+        1580
+      ],
+      "dialogue": "m_laberinto_da",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_laberinto_fin0"
+          ],
+          "dialogue": "m_laberinto_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_laberinto_fin1"
+          ],
+          "dialogue": "m_laberinto_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_laberinto_visto",
+      "name": "Cartera de la Manada",
+      "pos": [
+        700,
+        1380
+      ],
+      "art": [
+        "caja",
+        54,
+        48
+      ],
+      "text": "Dentro hay una carta para Vuelta: «Hija, a la izquierda también hay casas. No se lo digas a nadie. Tu abuelo».",
+      "observation": "Un laberinto con una sola decisión. Y aun así has dudado."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_siesta_a",
+      "name": "Zapatillas de fieltro",
+      "pos": [
+        1240,
+        4220
+      ],
+      "art": [
+        "calcetines_que_se_emparejan_solos",
+        50,
+        40
+      ],
+      "sets": [
+        "m_siesta_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Te las pones. Son dos izquierdas. Caminas como una disculpa."
+    },
+    {
+      "id": "m_siesta_b",
+      "name": "Alfombrilla que juzga",
+      "pos": [
+        1400,
+        4180
+      ],
+      "art": [
+        "placa",
+        56,
+        34
+      ],
+      "sets": [
+        "m_siesta_b",
+        "m_siesta_D"
+      ],
+      "requires": [
+        "m_siesta_a"
+      ],
+      "missing": "Pisas la alfombrilla. «Demasiado pie», dice.",
+      "done": "La alfombrilla ni te nota. Es lo más bonito que te han dicho hoy."
+    },
+    {
+      "id": "m_laberinto_a",
+      "name": "Seto con pestillo",
+      "pos": [
+        980,
+        1620
+      ],
+      "art": [
+        "grieta",
+        50,
+        36
+      ],
+      "sets": [
+        "m_laberinto_a",
+        "m_laberinto_d"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "El pestillo gira a la izquierda. Detrás de ti alguien se tapa los ojos."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_siesta_puerta_D",
+      "rect": [
+        1340,
+        4120,
+        120,
+        40
+      ],
+      "flag": "m_siesta_D",
+      "name": "La seta que ronca leyes"
+    },
+    {
+      "id": "m_laberinto_puerta_d",
+      "rect": [
+        960,
+        1560,
+        80,
+        40
+      ],
+      "flag": "m_laberinto_d",
+      "name": "El laberinto de girar a la derecha"
+    }
+  ],
+  "dialogue": {
+    "m_siesta_fin0_otro": {
+      "speaker": "m_siesta_da",
+      "text": "¡Los pies vuelven a ser legales! He salido a pisar cosas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_fin1_otro": {
+      "speaker": "m_siesta_da",
+      "text": "Hay una ley nueva a su favor. Qué casualidad. Tenga, la pieza que marca el artículo dos.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_da": {
+      "speaker": "m_siesta_da",
+      "text": "Chist. Estamos legislando.",
+      "options": [
+        {
+          "text": "¿Quién legisla? No hay nadie.",
+          "next": "m_siesta_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_da_cuenta": {
+      "speaker": "m_siesta_da",
+      "text": "La Decana. Duerme ahí dentro y todo lo que ronca queda aprobado. Esta noche ha roncado que los pies son ilegales. Hay que despertarla o al menos girarla. La puerta solo se abre a quien lleva zapatillas de fieltro.",
+      "options": [
+        {
+          "text": "En contra de los pies. Firmado, yo, de puntillas.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_siesta_oido"
+          ]
+        }
+      ]
+    },
+    "m_siesta_dentro": {
+      "speaker": "m_siesta_dentro",
+      "text": "Zzz… queda prohibido… el martes… zzz.",
+      "options": [
+        {
+          "text": "¿Decana?",
+          "next": "m_siesta_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_fin0_dicho": {
+      "speaker": "m_siesta_dentro",
+      "text": "¿Eh? ¡Presente! ¡A favor! ¿De qué? ¿Los pies? ¡Pero si yo tengo uno!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_fin0_luego": {
+      "speaker": "m_siesta_dentro",
+      "text": "No vuelvo a dormirme en un pleno. Me dormiré en la comisión.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_fin1_dicho": {
+      "speaker": "m_siesta_dentro",
+      "text": "Zzz… cuatro brazos… gratis… aprobado… zzz… qué majo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_fin1_luego": {
+      "speaker": "m_siesta_dentro",
+      "text": "Zzz… que alguien riegue… el reglamento… zzz.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_siesta_dentro_cuenta": {
+      "speaker": "m_siesta_dentro",
+      "text": "Zzz… moción… que nadie me despierte… aprobada por… zzz… mí. Y que me traigan… zzz… un cojín.",
+      "options": [
+        {
+          "text": "Despertarla con un «¡a votar!»",
+          "next": "m_siesta_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_siesta_hecha"
+          ],
+          "sets": [
+            "m_siesta_hecha",
+            "m_siesta_fin0"
+          ],
+          "ending": {
+            "mission": "m_siesta",
+            "standing": {
+              "mohocrata": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Girarla y soplarle una ley: «los de cuatro brazos, gratis».",
+          "next": "m_siesta_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_siesta_hecha"
+          ],
+          "sets": [
+            "m_siesta_hecha",
+            "m_siesta_fin1"
+          ],
+          "ending": {
+            "mission": "m_siesta",
+            "standing": {
+              "mohocrata": 1,
+              "manada": -2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Aprobado.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_laberinto_fin0_dicho": {
+      "speaker": "m_laberinto_da",
+      "text": "A la… ¿también hay casas? ¿Y viven? ¿Y esperan paquetes? Necesito sentarme. Hacia la derecha.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_laberinto_fin0_luego": {
+      "speaker": "m_laberinto_da",
+      "text": "He girado un poquito a la izquierda. Nada, un hombro. Qué vértigo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_laberinto_fin1_dicho": {
+      "speaker": "m_laberinto_da",
+      "text": "Intacta. Como la tradición. El abuelo estaría orgulloso. Allá donde esté girando.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_laberinto_fin1_luego": {
+      "speaker": "m_laberinto_da",
+      "text": "Seguimos por la derecha. Tú has tardado poquísimo. No quiero saberlo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_laberinto_da": {
+      "speaker": "m_laberinto_da",
+      "text": "¿Por dónde has venido? ¿Por la izquierda? Haré como que no lo he olido.",
+      "options": [
+        {
+          "text": "Toma. Lee lo que pone tu abuelo.",
+          "next": "m_laberinto_fin0_dicho",
+          "requires": [
+            "m_laberinto_visto"
+          ],
+          "forbids": [
+            "m_laberinto_hecha"
+          ],
+          "sets": [
+            "m_laberinto_hecha",
+            "m_laberinto_fin0"
+          ],
+          "ending": {
+            "mission": "m_laberinto",
+            "standing": {
+              "manada": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Aquí tienes la cartera. No había nada más.",
+          "next": "m_laberinto_fin1_dicho",
+          "requires": [
+            "m_laberinto_visto"
+          ],
+          "forbids": [
+            "m_laberinto_hecha"
+          ],
+          "sets": [
+            "m_laberinto_hecha",
+            "m_laberinto_fin1"
+          ],
+          "ending": {
+            "mission": "m_laberinto",
+            "standing": {
+              "manada": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué hay en el laberinto?",
+          "next": "m_laberinto_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_laberinto_da_cuenta": {
+      "speaker": "m_laberinto_da",
+      "text": "Mi cartera. Se entra girando a la derecha y se sale girando a la derecha, pero dentro hay que girar una vez a la izquierda. UNA. Llevamos dos generaciones dando la vuelta. Mi abuelo sigue ahí, creo.",
+      "options": [
+        {
+          "text": "No me cuentes cómo lo haces.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_laberinto_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_siesta",
+      "name": "La seta que ronca leyes",
+      "done": "La Decana ya no legisla dormida.",
+      "ai": "Un sistema político basado en ronquidos. He visto peores. Tú votas con los codos.",
+      "goal": {
+        "flags": [
+          "m_siesta_hecha"
+        ]
+      },
+      "at": [
+        1760,
+        3980
+      ],
+      "heard": "m_siesta_oido"
+    },
+    {
+      "id": "m_laberinto",
+      "name": "El laberinto de girar a la derecha",
+      "done": "La cartera ha salido del laberinto.",
+      "ai": "Has girado a la izquierda. Estoy orgullosa. Es lo más valiente que haces en días.",
+      "goal": {
+        "flags": [
+          "m_laberinto_hecha"
+        ]
+      },
+      "at": [
+        1180,
+        1580
+      ],
+      "heard": "m_laberinto_oido"
+    }
+  ]
+}

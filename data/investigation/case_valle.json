@@ -32,8 +32,8 @@
       "name": "Palco Incisivo (Grux)",
       "race": "grux",
       "pos": [
-        970,
-        2730
+        3390,
+        2890
       ],
       "dialogue": "palco_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Maestra Vértice (Plegada)",
       "race": "plegado",
       "pos": [
-        2850,
-        1750
+        3290,
+        1710
       ],
       "dialogue": "vertice_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Medidores a Destajo (Grux)",
       "race": "grux",
       "pos": [
-        3780,
-        990
+        1540,
+        1770
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_marcas",
       "name": "Marcas viejas del suelo",
       "pos": [
-        2350,
-        1850
+        2170,
+        2970
       ],
       "art": [
         "placa",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3080,
+        3060,
         2310,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         3340,
-        2100,
+        2110,
         40,
         80
       ],
@@ -1131,10 +1131,10 @@
       "name": "Entrar en la sala de la escuadra",
       "goal": {
         "area": [
-          2940,
-          1990,
-          400,
-          320
+          3020,
+          2070,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala de la escuadra.",

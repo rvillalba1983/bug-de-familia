@@ -32,8 +32,8 @@
       "name": "Murmullo Cuarto (Eco)",
       "race": "eco",
       "pos": [
-        1450,
-        2330
+        3070,
+        350
       ],
       "dialogue": "murmullo_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Registrador Ojal (Plegado)",
       "race": "plegado",
       "pos": [
-        1550,
-        2950
+        3950,
+        2510
       ],
       "dialogue": "ojal_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_abrigo",
       "name": "Abrigo de la cola",
       "pos": [
-        2730,
-        1790
+        3690,
+        3330
       ],
       "art": [
         "corbata_que_se_anuda_sola",
@@ -143,8 +143,8 @@
       "id": "e_inventario",
       "name": "Inventario de la sala",
       "pos": [
-        1150,
-        1670
+        330,
+        3110
       ],
       "art": [
         "acta",
@@ -798,9 +798,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3180,
+        3160,
         2360,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         3440,
-        2150,
+        2160,
         40,
         80
       ],
@@ -990,10 +990,10 @@
       "name": "Entrar en la sala del botón",
       "goal": {
         "area": [
-          3040,
-          2040,
-          400,
-          320
+          3120,
+          2120,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala del botón.",

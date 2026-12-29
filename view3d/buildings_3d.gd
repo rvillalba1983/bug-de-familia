@@ -37,6 +37,8 @@ func setup(zone: ZoneBase) -> void:
 	_walls.material_override = _look
 	_walls.scale = Vector3.ONE * WorldView.SCALE
 	add_child(_walls)
+	_structure_look = ShaderMaterial.new()
+	_structure_look.shader = STRUCTURE_SHADER
 	_build_walls()
 	_build_structures()
 	_build_facades()
@@ -82,7 +84,7 @@ func _build_walls() -> void:
 		if node is Wall and TALL.has((node as Wall).kind) and not (node as Wall).is_tree():
 			if (node as Wall).kind == Wall.Kind.DOOR:
 				doors.append(node)
-			else:
+			elif (node as Wall).model == null:
 				_add_wall(node as Wall, rng)
 	_add_skyline(rng)
 	_walls.mesh = _tool.commit()
@@ -102,6 +104,9 @@ func _add_wall(wall: Wall, rng: RandomNumberGenerator) -> void:
 
 
 func _add_door(door: Wall) -> void:
+	if door.model != null:
+		_doors[door] = _raise(door.model, door.footprint.position, ZoneStructure.RISE)
+		return
 	_tool = SurfaceTool.new()
 	_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var colors: Array[Color] = door.kind_colors()
@@ -174,14 +179,14 @@ func _add_face(corner: Vector3, right: Vector3, up: Vector3, color: Color) -> vo
 ## Las estructuras de cada zona, con el mismo modelo que las dibuja en 2D. Una malla por
 ## estructura: así la cámara descarta las que no ve.
 func _build_structures() -> void:
-	_structure_look = ShaderMaterial.new()
-	_structure_look.shader = STRUCTURE_SHADER
 	for node: Node in _zone.actors.get_children():
 		if node is ZoneStructure:
 			var structure: ZoneStructure = node
 			_raise(structure.model, structure.footprint.position, structure.rise())
 		elif node is PassageGate:
 			_raise((node as PassageGate).model, (node as PassageGate).corner, PassageGate.RISE)
+		elif node is Wall and (node as Wall).model != null and (node as Wall).kind != Wall.Kind.DOOR:
+			_raise((node as Wall).model, (node as Wall).footprint.position, ZoneStructure.RISE)
 		elif node is Thicket and (node as Thicket).model != null:
 			var piece: Thicket = node
 			var shape: MeshInstance3D = _raise(piece.model, piece.footprint.position, ZoneStructure.RISE)

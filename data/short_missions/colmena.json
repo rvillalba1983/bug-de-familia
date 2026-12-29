@@ -1,0 +1,974 @@
+{
+  "enclosures": [
+    {
+      "id": "m_miel",
+      "skin": "panal",
+      "walls": [
+        [
+          500,
+          3660,
+          160,
+          40
+        ],
+        [
+          740,
+          3660,
+          160,
+          40
+        ],
+        [
+          460,
+          3700,
+          80,
+          40
+        ],
+        [
+          620,
+          3700,
+          160,
+          40
+        ],
+        [
+          860,
+          3700,
+          80,
+          40
+        ],
+        [
+          420,
+          3740,
+          80,
+          40
+        ],
+        [
+          660,
+          3740,
+          80,
+          40
+        ],
+        [
+          900,
+          3740,
+          80,
+          40
+        ],
+        [
+          420,
+          3780,
+          40,
+          40
+        ],
+        [
+          940,
+          3780,
+          40,
+          40
+        ],
+        [
+          380,
+          3820,
+          80,
+          40
+        ],
+        [
+          940,
+          3820,
+          80,
+          40
+        ],
+        [
+          420,
+          3860,
+          40,
+          40
+        ],
+        [
+          940,
+          3860,
+          40,
+          40
+        ],
+        [
+          420,
+          3900,
+          80,
+          40
+        ],
+        [
+          660,
+          3900,
+          80,
+          40
+        ],
+        [
+          900,
+          3900,
+          80,
+          40
+        ],
+        [
+          460,
+          3940,
+          80,
+          40
+        ],
+        [
+          620,
+          3940,
+          160,
+          40
+        ],
+        [
+          860,
+          3940,
+          80,
+          40
+        ],
+        [
+          500,
+          3980,
+          40,
+          40
+        ],
+        [
+          620,
+          3980,
+          40,
+          40
+        ],
+        [
+          740,
+          3980,
+          40,
+          40
+        ],
+        [
+          860,
+          3980,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          540,
+          3700,
+          80,
+          280
+        ],
+        [
+          780,
+          3700,
+          80,
+          280
+        ],
+        [
+          500,
+          3740,
+          40,
+          200
+        ],
+        [
+          620,
+          3740,
+          40,
+          200
+        ],
+        [
+          740,
+          3740,
+          40,
+          200
+        ],
+        [
+          860,
+          3740,
+          40,
+          200
+        ],
+        [
+          460,
+          3780,
+          40,
+          120
+        ],
+        [
+          660,
+          3780,
+          80,
+          120
+        ],
+        [
+          900,
+          3780,
+          40,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "m_reina",
+      "skin": "seta",
+      "walls": [
+        [
+          1580,
+          2180,
+          160,
+          40
+        ],
+        [
+          1500,
+          2220,
+          120,
+          40
+        ],
+        [
+          1700,
+          2220,
+          120,
+          40
+        ],
+        [
+          1460,
+          2260,
+          80,
+          40
+        ],
+        [
+          1780,
+          2260,
+          80,
+          40
+        ],
+        [
+          1420,
+          2300,
+          80,
+          40
+        ],
+        [
+          1820,
+          2300,
+          80,
+          40
+        ],
+        [
+          1420,
+          2340,
+          40,
+          120
+        ],
+        [
+          1540,
+          2340,
+          80,
+          40
+        ],
+        [
+          1700,
+          2340,
+          80,
+          40
+        ],
+        [
+          1860,
+          2340,
+          40,
+          120
+        ],
+        [
+          1420,
+          2460,
+          80,
+          40
+        ],
+        [
+          1820,
+          2460,
+          80,
+          40
+        ],
+        [
+          1460,
+          2500,
+          120,
+          40
+        ],
+        [
+          1700,
+          2500,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          1620,
+          2220,
+          80,
+          240
+        ],
+        [
+          1540,
+          2260,
+          80,
+          80
+        ],
+        [
+          1700,
+          2260,
+          80,
+          80
+        ],
+        [
+          1500,
+          2300,
+          40,
+          200
+        ],
+        [
+          1780,
+          2300,
+          40,
+          200
+        ],
+        [
+          1460,
+          2340,
+          40,
+          120
+        ],
+        [
+          1820,
+          2340,
+          40,
+          120
+        ],
+        [
+          1540,
+          2380,
+          80,
+          80
+        ],
+        [
+          1700,
+          2380,
+          80,
+          120
+        ],
+        [
+          1540,
+          2460,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_miel_da",
+      "patient": true,
+      "name": "Celda Diecinueve (Mohócrata)",
+      "race": "mohocrata",
+      "pos": [
+        960,
+        4040
+      ],
+      "dialogue": "m_miel_da",
+      "art": [
+        "res://art/shared/mohocrata.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_miel_fin0"
+          ],
+          "dialogue": "m_miel_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_miel_fin1"
+          ],
+          "dialogue": "m_miel_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_miel_dentro",
+      "patient": true,
+      "name": "La miel",
+      "race": "maquina",
+      "pos": [
+        680,
+        3840
+      ],
+      "dialogue": "m_miel_dentro",
+      "art": [
+        "aceite",
+        60,
+        72
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_miel_fin0"
+          ],
+          "dialogue": "m_miel_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_miel_fin1"
+          ],
+          "dialogue": "m_miel_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_reina_da",
+      "patient": true,
+      "name": "Zumbo Segundo (Eco)",
+      "race": "eco",
+      "pos": [
+        1920,
+        2560
+      ],
+      "dialogue": "m_reina_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_reina_fin0"
+          ],
+          "dialogue": "m_reina_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_reina_fin1"
+          ],
+          "dialogue": "m_reina_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_reina_visto",
+      "name": "Trono con polvo",
+      "pos": [
+        1680,
+        2400
+      ],
+      "art": [
+        "placa",
+        60,
+        60
+      ],
+      "text": "En el respaldo hay un espejo y una frase: «La reina es la última que se sentó». Hay una huella de culo pequeña. Es la de Zumbo, que limpia.",
+      "observation": "Un trono libre. No. NO. Te conozco."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_miel_a",
+      "name": "Tarrito de muestra",
+      "pos": [
+        480,
+        4080
+      ],
+      "art": [
+        "vaso_que_nunca_se_vacia",
+        40,
+        48
+      ],
+      "sets": [
+        "m_miel_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Dulce. Muy dulce. De pronto todo te parece razonable. Hasta tus progenitores."
+    },
+    {
+      "id": "m_miel_b",
+      "name": "Puerta persuasiva",
+      "pos": [
+        600,
+        4080
+      ],
+      "art": [
+        "panel",
+        48,
+        56
+      ],
+      "sets": [
+        "m_miel_b",
+        "m_miel_D"
+      ],
+      "requires": [
+        "m_miel_a"
+      ],
+      "missing": "«Usted no quiere entrar», dice la puerta. Le discutes. Mal: aquí no se discute.",
+      "done": "«Usted quiere entrar despacito», dice la puerta. Qué razón tiene."
+    },
+    {
+      "id": "m_miel_c",
+      "name": "Celda blanda",
+      "pos": [
+        840,
+        4080
+      ],
+      "art": [
+        "grieta",
+        50,
+        36
+      ],
+      "sets": [
+        "m_miel_c",
+        "m_miel_d"
+      ],
+      "requires": [],
+      "missing": "La cera cede por abajo. De pie solo te pegas.",
+      "done": "Te cuelas por la cera. Sales con brillo y con hambre.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_reina_a",
+      "name": "Pasos pintados",
+      "pos": [
+        1440,
+        2600
+      ],
+      "art": [
+        "placa",
+        64,
+        40
+      ],
+      "sets": [
+        "m_reina_a"
+      ],
+      "requires": [],
+      "missing": "Son pasos de reverencia: hay que verlos desde abajo.",
+      "done": "Uno, dos y casi te caes. Ya te sabes la reverencia real.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_reina_b",
+      "name": "Alfombra del trono",
+      "pos": [
+        1560,
+        2560
+      ],
+      "art": [
+        "toldo",
+        70,
+        46
+      ],
+      "sets": [
+        "m_reina_b",
+        "m_reina_D"
+      ],
+      "requires": [
+        "m_reina_a"
+      ],
+      "missing": "Saludas con la mano. Con las cuatro. La alfombra se enrolla, ofendida.",
+      "done": "Tres reverencias. Trompetas. Nadie las toca: es el viento, pero queda bien."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_miel_puerta_D",
+      "rect": [
+        540,
+        3980,
+        80,
+        40
+      ],
+      "flag": "m_miel_D",
+      "name": "La miel que opina"
+    },
+    {
+      "id": "m_miel_puerta_d",
+      "rect": [
+        780,
+        3980,
+        80,
+        40
+      ],
+      "flag": "m_miel_d",
+      "name": "La miel que opina"
+    },
+    {
+      "id": "m_reina_puerta_D",
+      "rect": [
+        1580,
+        2460,
+        120,
+        40
+      ],
+      "flag": "m_reina_D",
+      "name": "La reina que no sabía"
+    }
+  ],
+  "dialogue": {
+    "m_miel_fin0_otro": {
+      "speaker": "m_miel_da",
+      "text": "Una cucharadita después de votar. Hemos acabado a la hora. ¡A la hora!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_fin1_otro": {
+      "speaker": "m_miel_da",
+      "text": "Falta un frasco. No me enfado. No puedo. Me la acabo de tomar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_da": {
+      "speaker": "m_miel_da",
+      "text": "No pruebes la miel. O pruébala. Ella te dirá que no pasa nada.",
+      "options": [
+        {
+          "text": "¿La miel habla?",
+          "next": "m_miel_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_da_cuenta": {
+      "speaker": "m_miel_da",
+      "text": "Opina. Quien la prueba empieza a estar de acuerdo con todo. Tenemos la cosecha encerrada y ha hecho amigos. Para entrar hay que dejar que la puerta te convenza de algo… o tapar el conducto y pasar por detrás, sin discutir.",
+      "options": [
+        {
+          "text": "De acuerdo. Uy. ¿He probado algo?",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_miel_oido"
+          ]
+        }
+      ]
+    },
+    "m_miel_dentro": {
+      "speaker": "m_miel_dentro",
+      "text": "Glup. Qué buena cara traes. Qué bien esos brazos. Todos.",
+      "options": [
+        {
+          "text": "¿Tú qué quieres?",
+          "next": "m_miel_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_fin0_dicho": {
+      "speaker": "m_miel_dentro",
+      "text": "Glup. Un poquito. Qué idea tan buena. ¿Ves? Ya estoy de acuerdo yo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_fin0_luego": {
+      "speaker": "m_miel_dentro",
+      "text": "Glup. Hoy he conseguido que dos se den la mano. Pegada, pero la mano.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_fin1_dicho": {
+      "speaker": "m_miel_dentro",
+      "text": "Glup. Para llevar. Qué moderno. Echa también esta pieza, que se me quedó pegada.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_fin1_luego": {
+      "speaker": "m_miel_dentro",
+      "text": "Glup. Te has llevado lo mejor de mí. Y te sienta bien.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_miel_dentro_cuenta": {
+      "speaker": "m_miel_dentro",
+      "text": "Glup. Que nadie se enfade. Antes discutían a voces y yo era solo un postre. Ahora me escuchan. Es muy pegajoso esto de ser querida.",
+      "options": [
+        {
+          "text": "Quédate en el postre. Un poquito por persona.",
+          "next": "m_miel_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_miel_hecha"
+          ],
+          "sets": [
+            "m_miel_hecha",
+            "m_miel_fin0"
+          ],
+          "ending": {
+            "mission": "m_miel",
+            "standing": {
+              "mohocrata": 4,
+              "eco": 2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Llenar un frasco para casos difíciles.",
+          "next": "m_miel_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_miel_hecha"
+          ],
+          "sets": [
+            "m_miel_hecha",
+            "m_miel_fin1"
+          ],
+          "ending": {
+            "mission": "m_miel",
+            "standing": {
+              "mohocrata": -2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Me lo pienso. Yo solo. Creo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_reina_fin0_dicho": {
+      "speaker": "m_reina_da",
+      "text": "…¿yo? ¿Yo? Pero si yo paso el trapo. …¿Majestad yo? ¿Oyo?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_reina_fin0_luego": {
+      "speaker": "m_reina_da",
+      "text": "…he decretado que limpiemos entre todos. Dos.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_reina_fin1_dicho": {
+      "speaker": "m_reina_da",
+      "text": "…majestad. Cuatro brazos. Claro. Aro. Los impuestos se los damos en piezas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_reina_fin1_luego": {
+      "speaker": "m_reina_da",
+      "text": "…majestad, preguntan si el baile de hoy es obligatorio. Torio.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_reina_da": {
+      "speaker": "m_reina_da",
+      "text": "…majestad. Perdón. Te he confundido. Undido.",
+      "options": [
+        {
+          "text": "La reina eres tú. Te sentaste a descansar.",
+          "next": "m_reina_fin0_dicho",
+          "requires": [
+            "m_reina_visto"
+          ],
+          "forbids": [
+            "m_reina_hecha"
+          ],
+          "sets": [
+            "m_reina_hecha",
+            "m_reina_fin0"
+          ],
+          "ending": {
+            "mission": "m_reina",
+            "standing": {
+              "eco": 4,
+              "mohocrata": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Me he sentado yo. Arrodíllate un poco.",
+          "next": "m_reina_fin1_dicho",
+          "requires": [
+            "m_reina_visto"
+          ],
+          "forbids": [
+            "m_reina_hecha"
+          ],
+          "sets": [
+            "m_reina_hecha",
+            "m_reina_fin1"
+          ],
+          "ending": {
+            "mission": "m_reina",
+            "standing": {
+              "eco": -1,
+              "mohocrata": 2
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Con quién me has confundido?",
+          "next": "m_reina_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_reina_da_cuenta": {
+      "speaker": "m_reina_da",
+      "text": "…confundido con la reina. Hay un salón del trono y nadie la ha visto nunca. Preparan un baile cada noche. La puerta solo se abre con el paso real: tres reverencias. Están dibujadas en el suelo, por ahí. Aquí nadie se atreve.",
+      "options": [
+        {
+          "text": "Majestad. Digo, adiós. Diós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_reina_oido"
+          ]
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_miel",
+      "name": "La miel que opina",
+      "done": "La miel ha encontrado su lugar.",
+      "ai": "Estuviste de acuerdo conmigo durante nueve segundos. Los he guardado.",
+      "goal": {
+        "flags": [
+          "m_miel_hecha"
+        ]
+      },
+      "at": [
+        960,
+        4040
+      ],
+      "heard": "m_miel_oido"
+    },
+    {
+      "id": "m_reina",
+      "name": "La reina que no sabía",
+      "done": "La colmena ya tiene reina.",
+      "ai": "Has rechazado un trono. O no. No estaba mirando. Sí estaba.",
+      "goal": {
+        "flags": [
+          "m_reina_hecha"
+        ]
+      },
+      "at": [
+        1920,
+        2560
+      ],
+      "heard": "m_reina_oido"
+    }
+  ]
+}

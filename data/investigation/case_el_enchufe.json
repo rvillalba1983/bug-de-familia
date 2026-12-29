@@ -144,8 +144,8 @@
       "id": "e_reloj",
       "name": "Reloj parado",
       "pos": [
-        4350,
-        610
+        4270,
+        2030
       ],
       "art": [
         "reloj_que_marca_la_hora_en_base_7",
@@ -159,8 +159,8 @@
       "id": "e_papel",
       "name": "Papel con sello",
       "pos": [
-        4530,
-        3890
+        1910,
+        3690
       ],
       "art": [
         "acta",
@@ -892,9 +892,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2980,
+        2960,
         3200,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -904,7 +904,7 @@
       "id": "rejilla_sala",
       "rect": [
         3240,
-        2990,
+        3000,
         40,
         80
       ],
@@ -1059,10 +1059,10 @@
       "name": "Entrar en la sala del enchufe",
       "goal": {
         "area": [
-          2840,
-          2880,
-          400,
-          320
+          2920,
+          2960,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala del enchufe.",

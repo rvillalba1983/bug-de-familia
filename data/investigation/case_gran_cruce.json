@@ -32,8 +32,8 @@
       "name": "Bombillo Sarraceno (Grux)",
       "race": "grux",
       "pos": [
-        570,
-        2510
+        2210,
+        690
       ],
       "dialogue": "bombilla_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Resma Constancia (Plegada)",
       "race": "plegado",
       "pos": [
-        990,
-        2630
+        630,
+        2370
       ],
       "dialogue": "expediente_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_ultimo_saludo",
       "name": "Registro de saludos",
       "pos": [
-        2050,
-        610
+        4370,
+        2690
       ],
       "art": [
         "acta",
@@ -143,8 +143,8 @@
       "id": "e_prohibido",
       "name": "Cartel de prohibido",
       "pos": [
-        4270,
-        2190
+        1330,
+        2330
       ],
       "art": [
         "placa",
@@ -798,9 +798,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        2230,
+        2210,
         2160,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         2490,
-        1950,
+        1960,
         40,
         80
       ],
@@ -990,10 +990,10 @@
       "name": "Entrar en el recinto de la farola",
       "goal": {
         "area": [
-          2090,
-          1840,
-          400,
-          320
+          2170,
+          1920,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el recinto de la farola.",

@@ -1,0 +1,918 @@
+{
+  "enclosures": [
+    {
+      "id": "m_senal",
+      "skin": "tabla",
+      "walls": [
+        [
+          260,
+          4220,
+          160,
+          40
+        ],
+        [
+          180,
+          4260,
+          120,
+          40
+        ],
+        [
+          380,
+          4260,
+          200,
+          40
+        ],
+        [
+          140,
+          4300,
+          80,
+          40
+        ],
+        [
+          540,
+          4300,
+          80,
+          40
+        ],
+        [
+          100,
+          4340,
+          80,
+          40
+        ],
+        [
+          580,
+          4340,
+          80,
+          40
+        ],
+        [
+          100,
+          4380,
+          40,
+          40
+        ],
+        [
+          620,
+          4380,
+          40,
+          40
+        ],
+        [
+          100,
+          4420,
+          80,
+          40
+        ],
+        [
+          580,
+          4420,
+          80,
+          40
+        ],
+        [
+          140,
+          4460,
+          80,
+          40
+        ],
+        [
+          540,
+          4460,
+          80,
+          40
+        ],
+        [
+          180,
+          4500,
+          160,
+          40
+        ],
+        [
+          420,
+          4500,
+          120,
+          40
+        ],
+        [
+          300,
+          4540,
+          40,
+          80
+        ],
+        [
+          420,
+          4540,
+          40,
+          80
+        ]
+      ],
+      "inside": [
+        [
+          300,
+          4260,
+          80,
+          240
+        ],
+        [
+          220,
+          4300,
+          80,
+          200
+        ],
+        [
+          380,
+          4300,
+          160,
+          200
+        ],
+        [
+          180,
+          4340,
+          40,
+          120
+        ],
+        [
+          540,
+          4340,
+          40,
+          120
+        ],
+        [
+          140,
+          4380,
+          40,
+          40
+        ],
+        [
+          580,
+          4380,
+          40,
+          40
+        ],
+        [
+          340,
+          4500,
+          80,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_partida",
+      "skin": "ladrillo",
+      "walls": [
+        [
+          4300,
+          4220,
+          240,
+          40
+        ],
+        [
+          4620,
+          4220,
+          240,
+          40
+        ],
+        [
+          4300,
+          4260,
+          40,
+          120
+        ],
+        [
+          4500,
+          4260,
+          160,
+          40
+        ],
+        [
+          4820,
+          4260,
+          40,
+          120
+        ],
+        [
+          4500,
+          4340,
+          40,
+          40
+        ],
+        [
+          4620,
+          4340,
+          40,
+          40
+        ],
+        [
+          4300,
+          4380,
+          80,
+          40
+        ],
+        [
+          4780,
+          4380,
+          80,
+          40
+        ],
+        [
+          4300,
+          4420,
+          80,
+          40
+        ],
+        [
+          4780,
+          4420,
+          80,
+          40
+        ],
+        [
+          4300,
+          4460,
+          40,
+          120
+        ],
+        [
+          4500,
+          4460,
+          40,
+          40
+        ],
+        [
+          4620,
+          4460,
+          40,
+          40
+        ],
+        [
+          4820,
+          4460,
+          40,
+          120
+        ],
+        [
+          4500,
+          4540,
+          160,
+          40
+        ],
+        [
+          4300,
+          4580,
+          120,
+          40
+        ],
+        [
+          4500,
+          4580,
+          40,
+          40
+        ],
+        [
+          4620,
+          4580,
+          240,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4340,
+          4260,
+          160,
+          120
+        ],
+        [
+          4660,
+          4260,
+          160,
+          120
+        ],
+        [
+          4500,
+          4300,
+          160,
+          40
+        ],
+        [
+          4540,
+          4340,
+          80,
+          200
+        ],
+        [
+          4380,
+          4380,
+          160,
+          80
+        ],
+        [
+          4620,
+          4380,
+          160,
+          80
+        ],
+        [
+          4340,
+          4460,
+          160,
+          120
+        ],
+        [
+          4660,
+          4460,
+          160,
+          120
+        ],
+        [
+          4500,
+          4500,
+          40,
+          40
+        ],
+        [
+          4620,
+          4500,
+          40,
+          40
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_senal_da",
+      "patient": true,
+      "name": "Guía Extraviado (Eco)",
+      "race": "eco",
+      "pos": [
+        120,
+        4640
+      ],
+      "dialogue": "m_senal_da",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_senal_fin0"
+          ],
+          "dialogue": "m_senal_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_senal_fin1"
+          ],
+          "dialogue": "m_senal_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_partida_da",
+      "patient": true,
+      "name": "Mirona Tacaña (Grux)",
+      "race": "grux",
+      "pos": [
+        4840,
+        4640
+      ],
+      "dialogue": "m_partida_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_partida_fin0"
+          ],
+          "dialogue": "m_partida_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_partida_fin1"
+          ],
+          "dialogue": "m_partida_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_partida_dentro",
+      "patient": true,
+      "name": "La mesa de los cuatro",
+      "race": "jubilado",
+      "pos": [
+        4560,
+        4400
+      ],
+      "dialogue": "m_partida_dentro",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_partida_fin0"
+          ],
+          "dialogue": "m_partida_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_partida_fin1"
+          ],
+          "dialogue": "m_partida_fin1_luego"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_senal_visto",
+      "name": "La señal",
+      "pos": [
+        360,
+        4400
+      ],
+      "art": [
+        "placa",
+        60,
+        70
+      ],
+      "text": "Tiene ocho flechas y todas dicen «casa». Quien la pintó vivía muy lejos y no se acordaba de por dónde.",
+      "observation": "Ocho flechas a casa y ninguna a la nuestra. Ya me lo esperaba."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_senal_a",
+      "name": "Mapa del revés",
+      "pos": [
+        240,
+        4680
+      ],
+      "art": [
+        "acta",
+        54,
+        48
+      ],
+      "sets": [
+        "m_senal_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Lo estudias boca abajo. Ahora sabes exactamente dónde no estás."
+    },
+    {
+      "id": "m_senal_b",
+      "name": "Telefonillo de la caseta",
+      "pos": [
+        360,
+        4640
+      ],
+      "art": [
+        "contestador",
+        44,
+        50
+      ],
+      "sets": [
+        "m_senal_b",
+        "m_senal_D"
+      ],
+      "requires": [
+        "m_senal_a"
+      ],
+      "missing": "«¿La señal?», preguntas. «Esto es una panadería», contesta. Has preguntado demasiado bien.",
+      "done": "«¿La panadería?», preguntas. «No, esto es donde la señal», contesta. Te abren."
+    },
+    {
+      "id": "m_partida_a",
+      "name": "Carta que voló",
+      "pos": [
+        4640,
+        4640
+      ],
+      "art": [
+        "etiqueta",
+        40,
+        50
+      ],
+      "sets": [
+        "m_partida_a"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "El siete de tornillos. Está marcado. Está marcadísimo. Pone «marcada»."
+    },
+    {
+      "id": "m_partida_b",
+      "name": "Mirilla de la timba",
+      "pos": [
+        4440,
+        4680
+      ],
+      "art": [
+        "placa",
+        46,
+        46
+      ],
+      "sets": [
+        "m_partida_b",
+        "m_partida_D"
+      ],
+      "requires": [
+        "m_partida_a"
+      ],
+      "missing": "Un ojo te mira las manos. «¿Cuatro manos y ninguna carta? Sospechoso».",
+      "done": "Enseñas el siete. «Por fin alguien que hace trampas con honradez». Pasas."
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_senal_puerta_D",
+      "rect": [
+        340,
+        4580,
+        80,
+        40
+      ],
+      "flag": "m_senal_D",
+      "name": "La señal que miente"
+    },
+    {
+      "id": "m_partida_puerta_D",
+      "rect": [
+        4420,
+        4580,
+        80,
+        40
+      ],
+      "flag": "m_partida_D",
+      "name": "La partida a cuatro bandas"
+    }
+  ],
+  "dialogue": {
+    "m_senal_fin0_dicho": {
+      "speaker": "m_senal_da",
+      "text": "…a casa. ¿A la mía? Es por ahí. ¡Es por ahí! ¡Lo sabía! ¡Ía!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_senal_fin0_luego": {
+      "speaker": "m_senal_da",
+      "text": "…he llegado. He vuelto. Solo quería saber que se podía. Día.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_senal_fin1_dicho": {
+      "speaker": "m_senal_da",
+      "text": "…un favor. ¿Perderse cuesta? Entonces he perdido mucho. Ucho.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_senal_fin1_luego": {
+      "speaker": "m_senal_da",
+      "text": "…los Grux hacen cola para perderse. Dicen que revaloriza. Iza.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_senal_da": {
+      "speaker": "m_senal_da",
+      "text": "…norte. ¿O era «ponte»? Onte.",
+      "options": [
+        {
+          "text": "Todas apuntan a casa. Cada uno sabrá a cuál.",
+          "next": "m_senal_fin0_dicho",
+          "requires": [
+            "m_senal_visto"
+          ],
+          "forbids": [
+            "m_senal_hecha"
+          ],
+          "sets": [
+            "m_senal_hecha",
+            "m_senal_fin0"
+          ],
+          "ending": {
+            "mission": "m_senal",
+            "standing": {
+              "eco": 4,
+              "jubilado": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Le he puesto precio: un favor por flecha.",
+          "next": "m_senal_fin1_dicho",
+          "requires": [
+            "m_senal_visto"
+          ],
+          "forbids": [
+            "m_senal_hecha"
+          ],
+          "sets": [
+            "m_senal_hecha",
+            "m_senal_fin1"
+          ],
+          "ending": {
+            "mission": "m_senal",
+            "standing": {
+              "grux": 4,
+              "eco": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Te has perdido?",
+          "next": "m_senal_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_senal_da_cuenta": {
+      "speaker": "m_senal_da",
+      "text": "…perdido. Soy el guía. La señal del cruce apunta donde le da la gana. Dice «pueblo» y hay un pozo. La tienen encerrada en la caseta de los caminos, y la caseta tiene un truco: solo se abre a quien pregunta mal. Pregunta mal, por favor. Or.",
+      "options": [
+        {
+          "text": "…por ahí. O por ahí. Ahí.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_senal_oido"
+          ]
+        }
+      ]
+    },
+    "m_partida_fin0_otro": {
+      "speaker": "m_partida_da",
+      "text": "Han vuelto a empezar. Y se ríen. No hay quien robe con este ambiente.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_fin1_otro": {
+      "speaker": "m_partida_da",
+      "text": "¡Has ganado! ¡Familia! Ven a mis brazos. A los cuatro tuyos, mejor. ¿Cuánto era?",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_da": {
+      "speaker": "m_partida_da",
+      "text": "Chist. Le toca al Jubilado. Le toca desde el jueves.",
+      "options": [
+        {
+          "text": "¿A qué juegan?",
+          "next": "m_partida_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_da_cuenta": {
+      "speaker": "m_partida_da",
+      "text": "A las cartas. Un Eco, un Plegado, un Jubilado y uno de los míos. Hay un dineral en la mesa y nadie juega, porque todos esperan a que otro haga trampas primero. Se entra con una carta en la mano. La que sea. Yo vi volar una.",
+      "options": [
+        {
+          "text": "Si ganas, somos familia.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_partida_oido"
+          ]
+        }
+      ]
+    },
+    "m_partida_dentro": {
+      "speaker": "m_partida_dentro",
+      "text": "¿Jugamos o no? No me metan prisa. Es que si gano, se acaba.",
+      "options": [
+        {
+          "text": "¿Por qué no echa la carta?",
+          "next": "m_partida_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_fin0_dicho": {
+      "speaker": "m_partida_dentro",
+      "text": "¡Empate! ¡Pues la de desempate! ¿Otra ronda? ¡Otra ronda! ¡Corta, Eco! ¡Orta!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_fin0_luego": {
+      "speaker": "m_partida_dentro",
+      "text": "¡Le toca al Plegado! Se lo está pensando por triplicado.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_fin1_dicho": {
+      "speaker": "m_partida_dentro",
+      "text": "¡El siete! ¡Marcado! ¡Qué poca vergüenza! ¡Qué jugada! …Bueno. Pues ya está. Buenas noches.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_fin1_luego": {
+      "speaker": "m_partida_dentro",
+      "text": "Las sillas están recogidas. Queda una ficha en el suelo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_partida_dentro_cuenta": {
+      "speaker": "m_partida_dentro",
+      "text": "Mire: fuera, este me cobraría el aire, aquel me pondría una multa y el otro repetiría todo lo que digo. Aquí, no. Aquí me toca a mí.",
+      "options": [
+        {
+          "text": "Barajar otra vez y repartir. Empate a todo.",
+          "next": "m_partida_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_partida_hecha"
+          ],
+          "sets": [
+            "m_partida_hecha",
+            "m_partida_fin0"
+          ],
+          "ending": {
+            "mission": "m_partida",
+            "standing": {
+              "jubilado": 2,
+              "eco": 2,
+              "plegado": 2,
+              "grux": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Echar el siete marcado y llevarte el bote.",
+          "next": "m_partida_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_partida_hecha"
+          ],
+          "sets": [
+            "m_partida_hecha",
+            "m_partida_fin1"
+          ],
+          "ending": {
+            "mission": "m_partida",
+            "standing": {
+              "grux": 3,
+              "jubilado": -2,
+              "eco": -1,
+              "plegado": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Piénselo tranquilo.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_senal",
+      "name": "La señal que miente",
+      "done": "La señal del cruce ya no confunde a nadie.",
+      "ai": "Una señal que quería volver a casa. Nosotros tenemos quince casas y ninguna ganas.",
+      "goal": {
+        "flags": [
+          "m_senal_hecha"
+        ]
+      },
+      "at": [
+        120,
+        4640
+      ],
+      "heard": "m_senal_oido"
+    },
+    {
+      "id": "m_partida",
+      "name": "La partida a cuatro bandas",
+      "done": "La partida a cuatro bandas tiene final. O no.",
+      "ai": "Cuatro enemigos inventándose reglas para no levantarse. Tú y yo somos más de tres.",
+      "goal": {
+        "flags": [
+          "m_partida_hecha"
+        ]
+      },
+      "at": [
+        4840,
+        4640
+      ],
+      "heard": "m_partida_oido"
+    }
+  ]
+}

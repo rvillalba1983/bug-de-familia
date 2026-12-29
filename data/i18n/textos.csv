@@ -58,6 +58,8 @@ ZONE_RETO_SACAR,Sacar la bobina del depósito
 ZONE_RETO_CRUZAR,Cruzar la tierra de nadie
 ZONE_RETO_ENCONTRAR,Encontrar a Don Ramón
 ZONE_OBJECTIVE_PENDING,"Asuntos pendientes: %s"
+ERRAND_PIECE,"Te llevas: %s."
+ERRAND_REPAIR,"No te cabe otra pieza. Te arreglan la que peor estaba."
 BETA_PLACE_LOOKOUT,Mirador
 BETA_PLACE_NORTH,Barrio de los Jubilados
 BETA_PLACE_SOUTH,Barrio mohócrata

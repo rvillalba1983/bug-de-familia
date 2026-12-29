@@ -32,8 +32,8 @@
       "name": "Reverbero Segundo (Eco)",
       "race": "eco",
       "pos": [
-        3850,
-        3210
+        2930,
+        2870
       ],
       "dialogue": "reverbero_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Galope Certificado (Manada)",
       "race": "manada",
       "pos": [
-        3590,
-        450
+        410,
+        1530
       ],
       "dialogue": "galope_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Ronda de Silencio (Ecos)",
       "race": "eco",
       "pos": [
-        80,
-        2570
+        100,
+        290
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_albaran",
       "name": "Albarán sin firmar",
       "pos": [
-        410,
-        4150
+        3650,
+        1830
       ],
       "art": [
         "acta",
@@ -194,8 +194,8 @@
       "id": "e_programa",
       "name": "Programa de mano",
       "pos": [
-        1350,
-        930
+        2130,
+        1830
       ],
       "art": [
         "etiqueta",
@@ -922,7 +922,7 @@
       "rect": [
         2620,
         2360,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         2420,
-        2150,
+        2160,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en la sala del timbre",
       "goal": {
         "area": [
-          2460,
-          2040,
-          400,
-          320
+          2540,
+          2120,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala del timbre.",

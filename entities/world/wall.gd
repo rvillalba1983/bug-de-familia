@@ -38,6 +38,9 @@ var kind: Kind = Kind.SOLID
 var is_open: bool = false
 var label_key: String = ""
 
+## Muro con aspecto propio (ADR 0110); null si es un edificio corriente.
+var model: SolidModel
+
 var _collider: CollisionShape2D
 var _mesh: ArrayMesh
 var _lit_windows: Array[Dictionary] = []
@@ -58,6 +61,13 @@ func setup(new_footprint: Rect2, new_front_height: float, new_kind: Kind = Kind.
 	add_child(_collider)
 
 
+## Cambia el edificio por un muro de seto, papel, chatarra... con el mismo choque.
+func dress(skin: String) -> void:
+	var kit: WallSkins = WallSkins.new()
+	kit.skin = skin
+	model = kit.build(&"puerta" if kind == Kind.DOOR else StringName(skin), footprint, 0)
+
+
 ## El fondo de corredor es solo visual: no bloquea, porque el hueco del pasillo
 ## tiene que seguir abierto (la transición la dispara el Area2D del corredor).
 func _collision_layer() -> int:
@@ -75,11 +85,13 @@ func _draw() -> void:
 		return
 	if _mesh == null:
 		_mesh = _build_mesh()
-	draw_mesh(_mesh, null)
+	draw_mesh(_mesh, null, Transform2D(0.0, Vector2(0.0, -footprint.size.y)) if model != null else Transform2D.IDENTITY)
 
 
 ## Toda la pared en una malla, hecha una vez: su aspecto solo depende de la huella.
 func _build_mesh() -> ArrayMesh:
+	if model != null:
+		return model.build_2d()
 	var batch: PolyBatch = PolyBatch.new()
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash(footprint.position)
@@ -185,6 +197,8 @@ func _add_windows(batch: PolyBatch, front: Rect2, rng: RandomNumberGenerator) ->
 
 ## Ventanas encendidas, en coordenadas de la zona, para sus halos de noche.
 func lit_windows() -> Array[Dictionary]:
+	if model != null:
+		return model.lights_at(position - Vector2(0.0, footprint.size.y))
 	if _mesh == null and not is_tree():
 		_mesh = _build_mesh()
 	return _lit_windows
@@ -220,6 +234,8 @@ func set_open(value: bool) -> void:
 
 ## Rectángulo visible: huella elevada más frente.
 func visual_rect() -> Rect2:
+	if model != null:
+		return Rect2(footprint.position + model.drawn_bounds().position, model.drawn_bounds().size)
 	if is_tree():
 		return footprint.grow_individual(TREE_VISUAL_MARGIN.x, TREE_VISUAL_MARGIN.y, TREE_VISUAL_MARGIN.x, 0.0)
 	return footprint.grow_side(SIDE_TOP, front_height + (MAX_EXTRA_HEIGHT if kind == Kind.SOLID else 0.0))

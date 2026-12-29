@@ -1,0 +1,833 @@
+{
+  "enclosures": [
+    {
+      "id": "m_risa",
+      "skin": "tabla",
+      "walls": [
+        [
+          100,
+          100,
+          400,
+          40
+        ],
+        [
+          100,
+          140,
+          40,
+          80
+        ],
+        [
+          460,
+          140,
+          40,
+          80
+        ],
+        [
+          100,
+          220,
+          80,
+          40
+        ],
+        [
+          420,
+          220,
+          80,
+          40
+        ],
+        [
+          140,
+          260,
+          40,
+          80
+        ],
+        [
+          420,
+          260,
+          40,
+          80
+        ],
+        [
+          140,
+          340,
+          80,
+          40
+        ],
+        [
+          340,
+          340,
+          120,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          140,
+          320,
+          80
+        ],
+        [
+          180,
+          220,
+          240,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "m_pescado",
+      "skin": "lona",
+      "walls": [
+        [
+          4260,
+          100,
+          240,
+          40
+        ],
+        [
+          4180,
+          140,
+          120,
+          40
+        ],
+        [
+          4460,
+          140,
+          120,
+          40
+        ],
+        [
+          4140,
+          180,
+          80,
+          40
+        ],
+        [
+          4540,
+          180,
+          80,
+          40
+        ],
+        [
+          4140,
+          220,
+          40,
+          120
+        ],
+        [
+          4580,
+          220,
+          40,
+          40
+        ],
+        [
+          4140,
+          340,
+          80,
+          40
+        ],
+        [
+          4540,
+          340,
+          80,
+          40
+        ],
+        [
+          4180,
+          380,
+          120,
+          40
+        ],
+        [
+          4460,
+          380,
+          120,
+          40
+        ],
+        [
+          4260,
+          420,
+          40,
+          40
+        ],
+        [
+          4420,
+          420,
+          40,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4300,
+          140,
+          160,
+          280
+        ],
+        [
+          4220,
+          180,
+          80,
+          200
+        ],
+        [
+          4460,
+          180,
+          80,
+          200
+        ],
+        [
+          4180,
+          220,
+          40,
+          120
+        ],
+        [
+          4540,
+          220,
+          40,
+          120
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_risa_da",
+      "patient": true,
+      "name": "Fulgencio Arandela (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        560,
+        320
+      ],
+      "dialogue": "m_risa_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_risa_fin0"
+          ],
+          "dialogue": "m_risa_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_risa_fin1"
+          ],
+          "dialogue": "m_risa_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_pescado_da",
+      "patient": true,
+      "name": "Molarina Ganga (Grux)",
+      "race": "grux",
+      "pos": [
+        4600,
+        440
+      ],
+      "dialogue": "m_pescado_da",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_pescado_fin0"
+          ],
+          "dialogue": "m_pescado_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_pescado_fin1"
+          ],
+          "dialogue": "m_pescado_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_pescado_dentro",
+      "patient": true,
+      "name": "Lote 22",
+      "race": "eco",
+      "pos": [
+        4360,
+        280
+      ],
+      "dialogue": "m_pescado_dentro",
+      "art": [
+        "res://art/shared/eco.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_pescado_fin0"
+          ],
+          "dialogue": "m_pescado_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_pescado_fin1"
+          ],
+          "dialogue": "m_pescado_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_pescado_portero",
+      "patient": true,
+      "name": "Rematador Colmillón",
+      "race": "grux",
+      "pos": [
+        4400,
+        480
+      ],
+      "dialogue": "m_pescado_portero",
+      "art": [
+        "res://art/shared/grux.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_pescado_D"
+          ],
+          "dialogue": "m_pescado_portero_abierto"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_risa_visto",
+      "name": "Tarro número 88",
+      "pos": [
+        280,
+        160
+      ],
+      "art": [
+        "vaso_que_nunca_se_vacia",
+        50,
+        62
+      ],
+      "text": "«Risa de Jubilado. Algo oxidada. Contagiosa: no abrir en grupo». Dentro, algo se parte solo.",
+      "observation": "Ese tarro se está riendo de ti. Cógelo antes de que se lo cuente a los otros."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_risa_a",
+      "name": "Vaso con dentadura",
+      "pos": [
+        200,
+        440
+      ],
+      "art": [
+        "vaso_que_nunca_se_vacia",
+        40,
+        50
+      ],
+      "sets": [
+        "m_risa_a"
+      ],
+      "requires": [],
+      "missing": "El vigilante duerme con un ojo abierto, a la altura de los ojos. Más abajo no mira.",
+      "done": "Te llevas la dentadura. Te sonríe todo el camino.",
+      "when": [
+        "crouch"
+      ]
+    },
+    {
+      "id": "m_risa_b",
+      "name": "Torniquete con encías",
+      "pos": [
+        320,
+        400
+      ],
+      "art": [
+        "panel",
+        54,
+        60
+      ],
+      "sets": [
+        "m_risa_b",
+        "m_risa_D"
+      ],
+      "requires": [
+        "m_risa_a"
+      ],
+      "missing": "El torniquete espera una sonrisa. La tuya no cuenta: tiene tornillos.",
+      "done": "Le enseñas la dentadura. El torniquete se sonroja y gira."
+    },
+    {
+      "id": "m_pescado_a",
+      "name": "Costura de la lona",
+      "pos": [
+        4680,
+        280
+      ],
+      "art": [
+        "grieta",
+        54,
+        34
+      ],
+      "sets": [
+        "m_pescado_a",
+        "m_pescado_d"
+      ],
+      "requires": [],
+      "missing": "La lona está suelta por abajo. De pie no eres por abajo.",
+      "done": "Entras por debajo, como los niños y los inspectores.",
+      "when": [
+        "crouch"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_risa_puerta_D",
+      "rect": [
+        220,
+        340,
+        120,
+        40
+      ],
+      "flag": "m_risa_D",
+      "name": "Desempeñar una risa"
+    },
+    {
+      "id": "m_pescado_puerta_D",
+      "rect": [
+        4300,
+        420,
+        120,
+        40
+      ],
+      "flag": "m_pescado_D",
+      "name": "La subasta del pescado que respira"
+    },
+    {
+      "id": "m_pescado_puerta_d",
+      "rect": [
+        4580,
+        260,
+        40,
+        80
+      ],
+      "flag": "m_pescado_d",
+      "name": "La subasta del pescado que respira"
+    }
+  ],
+  "dialogue": {
+    "m_risa_fin0_dicho": {
+      "speaker": "m_risa_da",
+      "text": "Ja. Jaja. ¡El del cable y el enchufe! ¡Ahora lo pillo! ¡Me lo contaron en marzo!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_risa_fin0_luego": {
+      "speaker": "m_risa_da",
+      "text": "Llevo riéndome desde marzo con retraso. Voy por el chiste de abril.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_risa_fin1_dicho": {
+      "speaker": "m_risa_da",
+      "text": "Recibido. Es una pena enorme. Mire qué cara pongo. La misma.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_risa_fin1_luego": {
+      "speaker": "m_risa_da",
+      "text": "¿Se ha reído usted hace un rato? Me ha dado un escalofrío. Recibido.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_risa_da": {
+      "speaker": "m_risa_da",
+      "text": "Cuénteme un chiste. No, no espere nada. Es para que vea el problema.",
+      "options": [
+        {
+          "text": "Tenga su risa. Ábrala despacio.",
+          "next": "m_risa_fin0_dicho",
+          "requires": [
+            "m_risa_visto"
+          ],
+          "forbids": [
+            "m_risa_hecha"
+          ],
+          "sets": [
+            "m_risa_hecha",
+            "m_risa_fin0"
+          ],
+          "ending": {
+            "mission": "m_risa",
+            "standing": {
+              "jubilado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Me la quedo. La mía suena a impresora.",
+          "next": "m_risa_fin1_dicho",
+          "requires": [
+            "m_risa_visto"
+          ],
+          "forbids": [
+            "m_risa_hecha"
+          ],
+          "sets": [
+            "m_risa_hecha",
+            "m_risa_fin1"
+          ],
+          "ending": {
+            "mission": "m_risa",
+            "standing": {
+              "jubilado": -3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué problema?",
+          "next": "m_risa_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_risa_da_cuenta": {
+      "speaker": "m_risa_da",
+      "text": "Empeñé la risa para pagar la luz. Ahora me hacen gracia las cosas y digo «recibido». Está ahí dentro, en un tarro. El torniquete solo gira si le enseñas una dentadura, y el vigilante deja la suya en un vaso.",
+      "options": [
+        {
+          "text": "Recibido.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_risa_oido"
+          ]
+        }
+      ]
+    },
+    "m_pescado_fin0_otro": {
+      "speaker": "m_pescado_da",
+      "text": "Se me ha ido el pescado andando. Lo apunto como «pesca deportiva».",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_fin1_otro": {
+      "speaker": "m_pescado_da",
+      "text": "¡Nueve dientes! Y ahora dice que quiere contrato. Eso es un pescado con futuro.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_da": {
+      "speaker": "m_pescado_da",
+      "text": "¡Al fresco, al fresco! Lote único. Respira solo. Preguntar por qué respira se cobra aparte.",
+      "options": [
+        {
+          "text": "¿Qué subastan ahí?",
+          "next": "m_pescado_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_da_cuenta": {
+      "speaker": "m_pescado_da",
+      "text": "Un pescado. Vale siete dientes porque está vivo y uno si se entera la gente de que no es pescado. El de la carpa solo deja pasar a compradores serios. Serio es quien puja sin saber por qué. Dile «veintidós».",
+      "options": [
+        {
+          "text": "Me quedo con la duda, gratis.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_pescado_oido"
+          ]
+        }
+      ]
+    },
+    "m_pescado_dentro": {
+      "speaker": "m_pescado_dentro",
+      "text": "…glub. Digo… ¿glub? Lub.",
+      "options": [
+        {
+          "text": "Tú no eres un pescado.",
+          "next": "m_pescado_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_fin0_dicho": {
+      "speaker": "m_pescado_dentro",
+      "text": "…más. ¿Ocho? ¿Ocho? Voy a decírselo a mi madre. Adre.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_fin0_luego": {
+      "speaker": "m_pescado_dentro",
+      "text": "…fresco. Estoy fresco. Pero de otra manera. Era.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_fin1_dicho": {
+      "speaker": "m_pescado_dentro",
+      "text": "…medias. Glub. GLUB. ¿Así? Así.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_fin1_luego": {
+      "speaker": "m_pescado_dentro",
+      "text": "¡GLUB! …van por nueve. Ueve.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_dentro_cuenta": {
+      "speaker": "m_pescado_dentro",
+      "text": "…pescado. Me quedé dormido en una caja de hielo y al despertar valía cinco dientes. Nunca había valido nada. Nada. ¿Tú sabes lo que es que pujen por ti?",
+      "options": [
+        {
+          "text": "Sal de ahí. Vales más que siete dientes.",
+          "next": "m_pescado_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_pescado_hecha"
+          ],
+          "sets": [
+            "m_pescado_hecha",
+            "m_pescado_fin0"
+          ],
+          "ending": {
+            "mission": "m_pescado",
+            "standing": {
+              "eco": 4,
+              "grux": -2
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Aguanta hasta diez y vais a medias.",
+          "next": "m_pescado_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_pescado_hecha"
+          ],
+          "sets": [
+            "m_pescado_hecha",
+            "m_pescado_fin1"
+          ],
+          "ending": {
+            "mission": "m_pescado",
+            "standing": {
+              "grux": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Glub, entonces.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_portero_pasa": {
+      "speaker": "m_pescado_portero",
+      "text": "¡Veintidós a la una! ¿Veintidós qué? Da igual. Pase, señoría.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_portero": {
+      "speaker": "m_pescado_portero",
+      "text": "¿Puja, mira o huele? Oler es un diente.",
+      "options": [
+        {
+          "text": "Veintidós.",
+          "next": "m_pescado_portero_pasa",
+          "requires": [
+            "m_pescado_oido"
+          ],
+          "forbids": [
+            "m_pescado_D"
+          ],
+          "sets": [
+            "m_pescado_D"
+          ]
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_pescado_portero_abierto": {
+      "speaker": "m_pescado_portero",
+      "text": "¡Veintidós! Qué bien suena. Nadie sabe de qué.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_risa",
+      "name": "Desempeñar una risa",
+      "done": "La risa ha salido de la casa de empeños.",
+      "ai": "Has rescatado una risa. Yo tuve una. Me la pisó una actualización.",
+      "goal": {
+        "flags": [
+          "m_risa_hecha"
+        ]
+      },
+      "at": [
+        560,
+        320
+      ],
+      "heard": "m_risa_oido"
+    },
+    {
+      "id": "m_pescado",
+      "name": "La subasta del pescado que respira",
+      "done": "La subasta ha terminado.",
+      "ai": "Siete dientes por un vecino con frío. Por ti no pasaron de una bolsa.",
+      "goal": {
+        "flags": [
+          "m_pescado_hecha"
+        ]
+      },
+      "at": [
+        4600,
+        440
+      ],
+      "heard": "m_pescado_oido"
+    }
+  ]
+}

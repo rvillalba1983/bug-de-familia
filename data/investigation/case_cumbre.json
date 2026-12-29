@@ -32,8 +32,8 @@
       "name": "Carpeta Severa (Archivista)",
       "race": "plegado",
       "pos": [
-        4510,
-        2910
+        3570,
+        470
       ],
       "dialogue": "carpeta_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Solapa Abierta (Desplegadora)",
       "race": "plegado",
       "pos": [
-        3130,
-        2510
+        3070,
+        1930
       ],
       "dialogue": "solapa_start",
       "art": [
@@ -128,8 +128,8 @@
       "id": "e_esquina",
       "name": "Esquina que asoma",
       "pos": [
-        170,
-        1310
+        110,
+        3270
       ],
       "art": [
         "etiqueta",
@@ -143,8 +143,8 @@
       "id": "e_medidas_cumbre",
       "name": "Libro de medidas",
       "pos": [
-        2470,
-        2430
+        2850,
+        2790
       ],
       "art": [
         "acta",
@@ -800,7 +800,7 @@
       "rect": [
         2650,
         2110,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -810,7 +810,7 @@
       "id": "hueco_sala",
       "rect": [
         2450,
-        1900,
+        1910,
         40,
         80
       ],
@@ -891,7 +891,7 @@
       "name": "Taco de impresos",
       "pos": [
         1050,
-        2950
+        530
       ],
       "art": [
         "acta",
@@ -1009,10 +1009,10 @@
       "name": "Entrar en la sala de medidas",
       "goal": {
         "area": [
-          2490,
-          1790,
-          400,
-          320
+          2570,
+          1870,
+          240,
+          220
         ]
       },
       "done": "Has entrado en la sala de medidas.",

@@ -1,0 +1,926 @@
+{
+  "enclosures": [
+    {
+      "id": "m_vacio",
+      "skin": "caja",
+      "walls": [
+        [
+          100,
+          3660,
+          640,
+          40
+        ],
+        [
+          100,
+          3700,
+          40,
+          280
+        ],
+        [
+          220,
+          3700,
+          40,
+          80
+        ],
+        [
+          420,
+          3700,
+          40,
+          80
+        ],
+        [
+          580,
+          3700,
+          40,
+          80
+        ],
+        [
+          700,
+          3700,
+          40,
+          280
+        ],
+        [
+          180,
+          3860,
+          80,
+          40
+        ],
+        [
+          500,
+          3860,
+          80,
+          40
+        ],
+        [
+          100,
+          3980,
+          120,
+          40
+        ],
+        [
+          340,
+          3980,
+          160,
+          40
+        ],
+        [
+          580,
+          3980,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          140,
+          3700,
+          80,
+          160
+        ],
+        [
+          260,
+          3700,
+          160,
+          280
+        ],
+        [
+          460,
+          3700,
+          120,
+          160
+        ],
+        [
+          620,
+          3700,
+          80,
+          280
+        ],
+        [
+          220,
+          3780,
+          40,
+          80
+        ],
+        [
+          420,
+          3780,
+          40,
+          200
+        ],
+        [
+          580,
+          3780,
+          40,
+          200
+        ],
+        [
+          140,
+          3860,
+          40,
+          120
+        ],
+        [
+          460,
+          3860,
+          40,
+          120
+        ],
+        [
+          180,
+          3900,
+          80,
+          80
+        ],
+        [
+          500,
+          3900,
+          80,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "m_carretilla",
+      "skin": "obra",
+      "walls": [
+        [
+          4420,
+          3660,
+          400,
+          40
+        ],
+        [
+          4380,
+          3700,
+          80,
+          40
+        ],
+        [
+          4780,
+          3700,
+          80,
+          40
+        ],
+        [
+          4340,
+          3740,
+          80,
+          40
+        ],
+        [
+          4820,
+          3740,
+          80,
+          40
+        ],
+        [
+          4340,
+          3780,
+          40,
+          120
+        ],
+        [
+          4860,
+          3780,
+          40,
+          120
+        ],
+        [
+          4340,
+          3900,
+          80,
+          40
+        ],
+        [
+          4820,
+          3900,
+          80,
+          40
+        ],
+        [
+          4380,
+          3940,
+          80,
+          40
+        ],
+        [
+          4780,
+          3940,
+          80,
+          40
+        ],
+        [
+          4420,
+          3980,
+          160,
+          40
+        ],
+        [
+          4660,
+          3980,
+          160,
+          40
+        ]
+      ],
+      "inside": [
+        [
+          4460,
+          3700,
+          320,
+          280
+        ],
+        [
+          4420,
+          3740,
+          40,
+          200
+        ],
+        [
+          4780,
+          3740,
+          40,
+          200
+        ],
+        [
+          4380,
+          3780,
+          40,
+          120
+        ],
+        [
+          4820,
+          3780,
+          40,
+          120
+        ]
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "m_vacio_da",
+      "patient": true,
+      "name": "Rellena Hueco (Manada)",
+      "race": "manada",
+      "pos": [
+        640,
+        4040
+      ],
+      "dialogue": "m_vacio_da",
+      "art": [
+        "res://art/shared/manada.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_vacio_fin0"
+          ],
+          "dialogue": "m_vacio_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_vacio_fin1"
+          ],
+          "dialogue": "m_vacio_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_carretilla_da",
+      "patient": true,
+      "name": "Encargado Tornasol (Jubilado)",
+      "race": "jubilado",
+      "pos": [
+        4840,
+        4040
+      ],
+      "dialogue": "m_carretilla_da",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_carretilla_fin0"
+          ],
+          "dialogue": "m_carretilla_fin0_otro"
+        },
+        {
+          "requires": [
+            "m_carretilla_fin1"
+          ],
+          "dialogue": "m_carretilla_fin1_otro"
+        }
+      ]
+    },
+    {
+      "id": "m_carretilla_dentro",
+      "patient": true,
+      "name": "Carretilla 7",
+      "race": "maquina",
+      "pos": [
+        4600,
+        3840
+      ],
+      "dialogue": "m_carretilla_dentro",
+      "art": [
+        "generador",
+        76,
+        70
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_carretilla_fin0"
+          ],
+          "dialogue": "m_carretilla_fin0_luego"
+        },
+        {
+          "requires": [
+            "m_carretilla_fin1"
+          ],
+          "dialogue": "m_carretilla_fin1_luego"
+        }
+      ]
+    },
+    {
+      "id": "m_carretilla_portero",
+      "patient": true,
+      "name": "Guarda Contera",
+      "race": "jubilado",
+      "pos": [
+        4480,
+        4080
+      ],
+      "dialogue": "m_carretilla_portero",
+      "art": [
+        "res://art/shared/jubilado_hierro.svg",
+        77,
+        77
+      ],
+      "later": [
+        {
+          "requires": [
+            "m_carretilla_D"
+          ],
+          "dialogue": "m_carretilla_portero_abierto"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "m_vacio_visto",
+      "name": "Mesa de embalaje",
+      "pos": [
+        360,
+        3880
+      ],
+      "art": [
+        "caja",
+        64,
+        56
+      ],
+      "text": "Una nota junto al precinto: «Van vacías para que cada cual ponga lo que echa de menos. Por favor, no abrir». Firma: el turno de noche.",
+      "observation": "Cajas llenas de nada. La herencia de tu familia, pero bien envuelta."
+    }
+  ],
+  "objects": [
+    {
+      "id": "m_vacio_b",
+      "name": "Báscula de nada",
+      "pos": [
+        280,
+        4080
+      ],
+      "art": [
+        "placa",
+        64,
+        44
+      ],
+      "sets": [
+        "m_vacio_b",
+        "m_vacio_D"
+      ],
+      "requires": [],
+      "missing": "La aguja baila. Quédate quieto un rato encima, sin pensar en nada. Se te da bien.",
+      "done": "La aguja marca cero. No sabes si alegrarte. La puerta sí.",
+      "when": [
+        "still"
+      ]
+    },
+    {
+      "id": "m_vacio_a",
+      "name": "Muelle de carga atascado",
+      "pos": [
+        520,
+        4080
+      ],
+      "art": [
+        "caja",
+        58,
+        56
+      ],
+      "sets": [
+        "m_vacio_a",
+        "m_vacio_d"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Empujas con todo lo que tienes, que es mucho. ¡CLANG! Muy discreto no ha sido.",
+      "noise": 1200
+    },
+    {
+      "id": "m_carretilla_b",
+      "name": "Barrera del circuito",
+      "pos": [
+        4600,
+        4040
+      ],
+      "art": [
+        "panel",
+        48,
+        50
+      ],
+      "sets": [
+        "m_carretilla_b",
+        "m_carretilla_D"
+      ],
+      "requires": [],
+      "missing": "No pasa nada.",
+      "done": "Doblas la barrera. La carretilla 7 da un bocinazo con la boca. Le has caído bien.",
+      "noise": 1300
+    }
+  ],
+  "doors": [
+    {
+      "id": "m_vacio_puerta_D",
+      "rect": [
+        220,
+        3980,
+        120,
+        40
+      ],
+      "flag": "m_vacio_D",
+      "name": "El almacén de paquetes vacíos"
+    },
+    {
+      "id": "m_vacio_puerta_d",
+      "rect": [
+        500,
+        3980,
+        80,
+        40
+      ],
+      "flag": "m_vacio_d",
+      "name": "El almacén de paquetes vacíos"
+    },
+    {
+      "id": "m_carretilla_puerta_D",
+      "rect": [
+        4580,
+        3980,
+        80,
+        40
+      ],
+      "flag": "m_carretilla_D",
+      "name": "La carretilla con carácter"
+    }
+  ],
+  "dialogue": {
+    "m_vacio_fin0_dicho": {
+      "speaker": "m_vacio_da",
+      "text": "¿Entonces reparto… eso? Pues claro que me daban las gracias. Voy a coger las cajas con las dos patas.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vacio_fin0_luego": {
+      "speaker": "m_vacio_da",
+      "text": "He abierto la mía. Había un parque. Muy grande.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vacio_fin1_dicho": {
+      "speaker": "m_vacio_da",
+      "text": "¡Un aumento! ¡De peso! ¡Quiero cajas con cosas! ¡Con piedras, si hace falta!",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vacio_fin1_luego": {
+      "speaker": "m_vacio_da",
+      "text": "Ahora llevan una piedra. Me duele la espalda. Soy alguien.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vacio_da": {
+      "speaker": "m_vacio_da",
+      "text": "¿Te pesa algo? A mí no. Es lo malo.",
+      "options": [
+        {
+          "text": "No van vacías. La gente mete dentro lo que echa de menos.",
+          "next": "m_vacio_fin0_dicho",
+          "requires": [
+            "m_vacio_visto"
+          ],
+          "forbids": [
+            "m_vacio_hecha"
+          ],
+          "sets": [
+            "m_vacio_hecha",
+            "m_vacio_fin0"
+          ],
+          "ending": {
+            "mission": "m_vacio",
+            "standing": {
+              "manada": 4,
+              "jubilado": 1
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Van vacías porque ahorran. Pide un aumento.",
+          "next": "m_vacio_fin1_dicho",
+          "requires": [
+            "m_vacio_visto"
+          ],
+          "forbids": [
+            "m_vacio_hecha"
+          ],
+          "sets": [
+            "m_vacio_hecha",
+            "m_vacio_fin1"
+          ],
+          "ending": {
+            "mission": "m_vacio",
+            "standing": {
+              "manada": 2,
+              "jubilado": -1
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "¿Qué te pasa con los paquetes?",
+          "next": "m_vacio_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_vacio_da_cuenta": {
+      "speaker": "m_vacio_da",
+      "text": "Reparto cajas vacías. Todas. Tres años. La gente da las gracias igual. Quiero saber quién las llena de nada. El almacén se abre pesando: hay que pesar lo mismo que una caja vacía. O sea, estarse muy quieto y no pensar.",
+      "options": [
+        {
+          "text": "Voy a repartir otra. Pesa un disgusto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_vacio_oido"
+          ]
+        }
+      ]
+    },
+    "m_carretilla_fin0_otro": {
+      "speaker": "m_carretilla_da",
+      "text": "Los domingos, dice. Está bien. Los domingos no oigo. Los otros días tampoco, pero disimulo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_fin1_otro": {
+      "speaker": "m_carretilla_da",
+      "text": "La han visto en la autopista. Adelantaba. No sé si llorar o cronometrar.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_da": {
+      "speaker": "m_carretilla_da",
+      "text": "Cuidado al cruzar. Ella tiene preferencia. Se la ha dado ella.",
+      "options": [
+        {
+          "text": "¿Quién es ella?",
+          "next": "m_carretilla_da_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_da_cuenta": {
+      "speaker": "m_carretilla_da",
+      "text": "La carretilla 7. Le quité el claxon por hacer ruido y se ha encerrado en el circuito. Derrapa. El guarda te dejará pasar si llevas algo de jubilado puesto: aquí solo confiamos en el hierro de casa. Si no, pregúntale por su rodilla.",
+      "options": [
+        {
+          "text": "Mire a los dos lados. Y arriba.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": [
+            "m_carretilla_oido"
+          ]
+        }
+      ]
+    },
+    "m_carretilla_dentro": {
+      "speaker": "m_carretilla_dentro",
+      "text": "Te enfoca. Levanta las palas un palmo. Es un saludo o una amenaza.",
+      "options": [
+        {
+          "text": "¿Qué quieres, carretilla?",
+          "next": "m_carretilla_dentro_cuenta",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_fin0_dicho": {
+      "speaker": "m_carretilla_dentro",
+      "text": "Baja las palas muy despacio, hasta el suelo. Luego da una vuelta de campana. De alegría, se supone.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_fin0_luego": {
+      "speaker": "m_carretilla_dentro",
+      "text": "Limpia, aparcada, contando los días hasta el domingo.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_fin1_dicho": {
+      "speaker": "m_carretilla_dentro",
+      "text": "Sale con las palas en alto. Se oye un motor alejándose y a alguien gritando «¡preferencia!».",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_fin1_luego": {
+      "speaker": "m_carretilla_dentro",
+      "text": "Dos marcas de goma y una pieza que se le cayó en la primera curva.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_dentro_cuenta": {
+      "speaker": "m_carretilla_dentro",
+      "text": "Señala el hueco donde iba el claxon. Baja las palas. Con el tubo de escape dibuja una nota musical muy triste.",
+      "options": [
+        {
+          "text": "Prometerle el claxon los domingos.",
+          "next": "m_carretilla_fin0_dicho",
+          "requires": [],
+          "forbids": [
+            "m_carretilla_hecha"
+          ],
+          "sets": [
+            "m_carretilla_hecha",
+            "m_carretilla_fin0"
+          ],
+          "ending": {
+            "mission": "m_carretilla",
+            "standing": {
+              "jubilado": 4
+            },
+            "piece": false
+          }
+        },
+        {
+          "text": "Abrirle la valla del polígono.",
+          "next": "m_carretilla_fin1_dicho",
+          "requires": [],
+          "forbids": [
+            "m_carretilla_hecha"
+          ],
+          "sets": [
+            "m_carretilla_hecha",
+            "m_carretilla_fin1"
+          ],
+          "ending": {
+            "mission": "m_carretilla",
+            "standing": {
+              "manada": 3,
+              "jubilado": -3
+            },
+            "piece": true
+          }
+        },
+        {
+          "text": "Me aparto.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_portero_pasa": {
+      "speaker": "m_carretilla_portero",
+      "text": "¡La rodilla! Pues mire, hoy chirría en la mayor. Cuarenta años y nadie me pregunta. Pase, pase, y luego le cuento la otra.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_portero_pieza": {
+      "speaker": "m_carretilla_portero",
+      "text": "¡Hombre! ¡Ese hierro lo conozco yo! Bueno, conocía al dueño. Pase, pase, y no pregunte.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_portero": {
+      "speaker": "m_carretilla_portero",
+      "text": "Alto. ¿Es usted de la casa? No me suena el ruido que hace al andar.",
+      "options": [
+        {
+          "text": "¿Qué tal la rodilla?",
+          "next": "m_carretilla_portero_pasa",
+          "requires": [
+            "m_carretilla_oido"
+          ],
+          "forbids": [
+            "m_carretilla_D"
+          ],
+          "sets": [
+            "m_carretilla_D"
+          ]
+        },
+        {
+          "text": "Mira qué pieza llevo. Hierro de casa.",
+          "next": "m_carretilla_portero_pieza",
+          "requires": [],
+          "forbids": [
+            "m_carretilla_D"
+          ],
+          "sets": [
+            "m_carretilla_D"
+          ],
+          "when": [
+            "piece:jubilado"
+          ]
+        },
+        {
+          "text": "Sigo a lo mío.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    },
+    "m_carretilla_portero_abierto": {
+      "speaker": "m_carretilla_portero",
+      "text": "La otra rodilla chirría en menor. Juntas hacen un vals.",
+      "options": [
+        {
+          "text": "Adiós.",
+          "next": "",
+          "requires": [],
+          "forbids": [],
+          "sets": []
+        }
+      ]
+    }
+  },
+  "challenges": [
+    {
+      "id": "m_vacio",
+      "name": "El almacén de paquetes vacíos",
+      "done": "Ya se sabe qué llevan los paquetes vacíos.",
+      "ai": "¿Qué pondrías tú en una caja vacía? No contestes. Se me ha metido algo en el sensor.",
+      "goal": {
+        "flags": [
+          "m_vacio_hecha"
+        ]
+      },
+      "at": [
+        640,
+        4040
+      ],
+      "heard": "m_vacio_oido"
+    },
+    {
+      "id": "m_carretilla",
+      "name": "La carretilla con carácter",
+      "done": "La carretilla 7 ha vuelto a su sitio.",
+      "ai": "Le quitan la voz y se pone a derrapar. No sé por qué me la has enseñado.",
+      "goal": {
+        "flags": [
+          "m_carretilla_hecha"
+        ]
+      },
+      "at": [
+        4840,
+        4040
+      ],
+      "heard": "m_carretilla_oido"
+    }
+  ]
+}

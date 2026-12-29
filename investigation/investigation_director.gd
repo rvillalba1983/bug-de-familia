@@ -27,6 +27,10 @@ const COLOR_EVIDENCE_NEAR: float = 1.0
 
 var level: Sandbox
 var case_path: String = CASE_PATH
+## Misiones cortas de la zona (ADR 0110); vacío si no tiene.
+var missions_path: String = ""
+## Comprueba las condiciones `when` de una respuesta: devuelve la que falla, o vacío.
+var unmet: Callable = Callable()
 ## Las zonas genéricas no montan caso: solo tienen mundo vivo.
 var enabled: bool = true
 var case_data: Dictionary = {}
@@ -67,12 +71,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not enabled:
 		return
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(case_path))
-	if not data is Dictionary:
-		push_error("Datos ilegibles en %s" % case_path)
+	case_data = CaseFile.read(case_path, missions_path, layout)
+	if case_data.is_empty():
 		return
-	case_data = data
-	ZoneVariation.apply_to_case(case_data, layout)
 	bar = ConversationBar.new()
 	add_child(bar)
 	_build_world()
@@ -238,7 +239,7 @@ func choose(index: int) -> void:
 		_exhaust_option()
 		return
 	if option.get("cost_piece", false):
-		_pay_one_spare()
+		pay_one_spare()
 	for flag: String in option["sets"]:
 		flags[flag] = true
 	option_chosen.emit(option)
@@ -366,6 +367,8 @@ func meets(entry: Dictionary) -> bool:
 	for flag: String in entry.get("forbids", []):
 		if has_flag(flag):
 			return false
+	if entry.has("when") and unmet.is_valid() and not str(unmet.call(entry["when"])).is_empty():
+		return false
 	return not entry.get("cost_piece", false) or _has_spare()
 
 
@@ -376,7 +379,7 @@ func _has_spare() -> bool:
 	return false
 
 
-func _pay_one_spare() -> void:
+func pay_one_spare() -> void:
 	for slot: int in ModularBody.Slot.values():
 		if not level.player.body.spares(slot as ModularBody.Slot).is_empty():
 			level.player.body.discard_spare(slot as ModularBody.Slot, 0)

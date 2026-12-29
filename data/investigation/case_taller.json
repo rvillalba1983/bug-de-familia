@@ -32,8 +32,8 @@
       "name": "Virtudes Remache (Jubilada)",
       "race": "jubilado",
       "pos": [
-        70,
-        3970
+        3090,
+        1650
       ],
       "dialogue": "virtudes_start",
       "art": [
@@ -68,8 +68,8 @@
       "name": "Espora Enmienda (Mohócrata)",
       "race": "mohocrata",
       "pos": [
-        1890,
-        2210
+        1470,
+        2830
       ],
       "dialogue": "espora_start",
       "art": [
@@ -128,8 +128,8 @@
       "name": "Turno de Repaso (Jubilados)",
       "race": "jubilado",
       "pos": [
-        100,
-        2290
+        720,
+        2370
       ],
       "dialogue": "ronda_alto",
       "art": [
@@ -164,8 +164,8 @@
       "id": "e_pizarra",
       "name": "Pizarra de quejas",
       "pos": [
-        610,
-        1470
+        410,
+        2890
       ],
       "art": [
         "panel",
@@ -179,8 +179,8 @@
       "id": "e_ficha",
       "name": "Ficha de defunción",
       "pos": [
-        3410,
-        2190
+        2750,
+        3030
       ],
       "art": [
         "acta",
@@ -920,9 +920,9 @@
     {
       "id": "puerta_sala",
       "rect": [
-        3080,
+        3060,
         3010,
-        100,
+        120,
         40
       ],
       "flag": "sala_abierta",
@@ -932,7 +932,7 @@
       "id": "hueco_sala",
       "rect": [
         3340,
-        2800,
+        2810,
         40,
         80
       ],
@@ -1112,10 +1112,10 @@
       "name": "Entrar en el depósito del taller",
       "goal": {
         "area": [
-          2940,
-          2690,
-          400,
-          320
+          3020,
+          2770,
+          240,
+          220
         ]
       },
       "done": "Has entrado en el depósito.",
